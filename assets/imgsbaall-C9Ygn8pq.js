@@ -1,1 +1,0 @@
-var e=window.__D[`data/imgsba1`].imgSba1,t=window.__D[`data/imgsba2`].imgSba2,n=window.__D[`data/imgsba3`].imgSba3,r=[...e,...t,...n];export{r as imgSbaAll};
