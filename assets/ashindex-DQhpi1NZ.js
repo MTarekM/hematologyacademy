@@ -1,1 +1,0 @@
-var e=window.__D[`morph/ashindex`].ashIndex;export{e as ashIndex};
