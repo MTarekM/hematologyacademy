@@ -1,0 +1,1 @@
+var e=[...window.__D[`data/imgsba1`].imgSba1];export{e as imgSbaAll};
