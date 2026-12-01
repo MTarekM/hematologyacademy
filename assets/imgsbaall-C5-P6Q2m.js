@@ -1,0 +1,1 @@
+export{n as imgSbaAll}from"./App-BWo48bxy.js";
