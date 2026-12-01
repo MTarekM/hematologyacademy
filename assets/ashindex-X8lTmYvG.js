@@ -1,1 +1,0 @@
-export{r as ashIndex}from"./App-CS1Y4OY-.js";
