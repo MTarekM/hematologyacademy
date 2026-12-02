@@ -24,3 +24,5 @@
 .pw-methods{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.pw-method{border:1px solid var(--pw-line);border-radius:9px;padding:8px 12px;font-size:14px;background:var(--pw-bg);color:var(--pw-mute)}
 .pw-foot{font-size:12px;color:var(--pw-mute);margin-top:18px}
 @media(max-width:640px){.pw-plans{grid-template-columns:1fr}.pw h1{font-size:22px}}
+
+.pw-usd{display:block;font-size:.75rem;opacity:.7}

@@ -33,12 +33,12 @@
         if (!C.paymentsActive) btn.setAttribute('disabled', 'disabled');
         wrap.appendChild(h('div', { class: 'pw-card' + (best ? ' best' : '') }, [
           best ? h('span', { class: 'pw-badge', text: 'Best value' }) : h('span'),
-          h('h2', { text: p.name }), h('div', { class: 'pw-price' }, [money(p.amountEgp), h('small', { text: ' / ' + p.period })]),
+          h('h2', { text: p.name }), h('div', { class: 'pw-price' }, [money(p.amountEgp), h('small', { text: ' / ' + p.period }), p.usd ? h('small', { class: 'pw-usd', text: ' ' + p.usd }) : h('span')]),
           h('div', { class: 'pw-note', text: best ? '12 months of access, 12 for the price of 10' : 'One month of access' }),
           h('ul', {}, [h('li', { text: 'All four exam tracks' }), h('li', { text: 'Study planner and progress tracking' }), h('li', { text: 'Department members only' })]), btn]));
       });
       var box = h('div', { class: 'pw-box' }, [h('h2', { text: 'Payment methods' }), h('div', { class: 'pw-methods' }, C.methods.map(function (m) { return h('span', { class: 'pw-method', text: m.label + (m.available ? '' : ' (not connected yet)') }); })),
-        h('div', { class: 'pw-note', text: 'Payment details and renewal terms will appear here once payments are connected.' })]);
+        (function(){ var mn = h('div', { class: 'pw-note' }); mn.innerHTML = C.methodsNote || 'Payment details and renewal terms will appear here once payments are connected.'; return mn; })()]);
       return h('div', {}, [wrap, h('div', { style: 'height:14px' }), box]);
     }
     function checkout(p) { settle(A.startCheckout(p.id, 'card')).then(function (r) { if (r && r.url) location.href = r.url; }); }
