@@ -1,0 +1,1 @@
+export{r as ashIndex}from"./App-CUa_5xU9.js";
