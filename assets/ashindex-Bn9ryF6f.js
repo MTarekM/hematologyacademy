@@ -1,1 +1,0 @@
-export{r as ashIndex}from"./App-C20Vm6IN.js";
