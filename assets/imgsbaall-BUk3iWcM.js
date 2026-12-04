@@ -1,0 +1,1 @@
+export{n as imgSbaAll}from"./App-sg_HYH7G.js";
