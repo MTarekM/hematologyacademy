@@ -1,0 +1,1 @@
+export{n as imgSbaAll}from"./App-tk9vShq5.js";
