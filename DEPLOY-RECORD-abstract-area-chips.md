@@ -1,34 +1,36 @@
 # Deploy record: the Conference Updates area row shows every topic
 
 Parent commit: 4f35b76
-This commit: build id ugx-2026-12-06l, stamped 2026-12-06T20:09:46Z
+This commit: build id ugx-2026-12-06m, stamped 2026-12-06T20:15:36Z
 
 ## What changed
 The area chip row on Conference Updates was capped at the ten most populated
-topics. The cap was one call in the app chunk:
+topics. The cap was one call in the app chunk, in the `re` memo of that view:
 
   [...e.entries()].sort((e,t)=>t[1]-e[1]).slice(0,10)
 
-in the `re` memo of the Conference Updates view. The `.slice(0,10)` is removed,
-so the row renders every area label present in the abstract data.
+The `.slice(0,10)` is removed, so the row renders every area label present in
+the abstract data. No other code changed.
 
-No other code changed. The area data is unchanged: 16 labels over 12,654
-abstracts, 1,641 of them in the six labels the cap was hiding.
+Data is unchanged: 16 area labels over 12,654 abstracts. The cap was hiding six
+of those labels, which carry 1,641 abstracts.
 
-Files that differ from the parent:
-- added assets/App-adca9c87.js (app chunk, cap removed)
-- deleted assets/App-a0ab0abf.js
-- added assets/index-001eae42.js (entry chunk, new App name)
-- modified assets/index-ba0d6eca.js (fallback copy of the same entry bytes)
-- deleted assets/index-71bd9f88.js (previous fallback)
-- modified assets/ashindex-wy1nQTzJ.js, assets/imgsbaall-Bh1QOeI8.js (re-export the new App name)
-- modified entries.json, index.html (entry reference and build stamp), build.json
+## Chunk graph
+- assets/App-adca9c87.js (new app chunk) imports ./index-001eae42.js (the new
+  current entry), not the fallback copy, so there is one module instance.
+- assets/index-001eae42.js (new current entry) imports ./App-adca9c87.js.
+- assets/index-ba0d6eca.js is a byte-identical fallback copy of the new entry.
+- assets/ashindex-wy1nQTzJ.js and assets/imgsbaall-Bh1QOeI8.js re-export from
+  the new app chunk name.
+- deleted assets/App-a0ab0abf.js and assets/index-71bd9f88.js.
+- entries.json, index.html (entry reference and build stamp), build.json.
 
 No payload chunk changed.
 
-## Proof
-See the report to the owner: area chips before and after on the live page, and
-the label list.
+## Note on ugx-2026-12-06l
+Build l (commit 3c57b4b) named the new app chunk but left its import pointing at
+the previous entry name, which loaded a second copy of the entry module. It is
+superseded by this build. Rollback target is 4f35b76, not l.
 
 ## Rollback
 Revert this commit.
