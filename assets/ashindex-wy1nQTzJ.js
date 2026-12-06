@@ -1,1 +1,1 @@
-export{r as ashIndex}from"./App-ef023970.js";
+export{r as ashIndex}from"./App-af4a396e.js";
