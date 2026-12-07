@@ -105,6 +105,16 @@ def main():
     print("app chunk    %s  md5 %s  %d bytes" % (old_app, digest, os.path.getsize(old_path)))
     print("name wanted  %s" % want)
 
+    # 0. the live chunk must still be the file its name claims
+    # (a build that overwrites the live chunk in place leaves the old URL
+    # serving new bytes, which is the cache-honesty failure this guard exists
+    # to prevent; catch it before anything else runs)
+    if not old_app.endswith("-" + digest[:8] + ".js") and "-" + digest[:8] + ".js" not in old_app:
+        ok = fail(
+            "%s does not hold the bytes its name claims (md5 %s). The live chunk was "
+            "overwritten in place. Restore it from git before deploying." % (old_app, digest)
+        )
+
     # 1. content-addressed name
     if want != old_app:
         new_path = os.path.join(ASSETS, want)
