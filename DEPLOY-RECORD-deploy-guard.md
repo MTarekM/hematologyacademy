@@ -41,3 +41,29 @@ so a new entry name would load a second copy of the runtime.
   `App-ef023970.js`, which is not in the tree. Nothing reachable loads it.
 
 Rollback is `git revert <this commit>`.
+
+## The entry file name never changes, so a browser can keep running the old app
+
+GitHub Pages serves assets with a ten minute cache. The app chunk is
+content-addressed and the previous chunk is kept, so a stale entry never 404s;
+it simply keeps pointing at the chunk it was built against.
+
+What that means for a student: anyone who loaded the site before a deploy keeps
+running the previous app until their cache expires, and the build id shown on
+the page can disagree with the code their browser is running. That is a known
+cost of not renaming the entry, not a fault to chase.
+
+What that means for verification: a live check that did not force the entry
+fetch is not done. Fetch the entry with `cache: 'reload'`, confirm the page's
+own resource list names the expected App chunk, and only then read the page.
+build.json alone proves the origin published the build, never that the browser
+loaded it.
+
+Renaming the entry is not an option. The app chunk imports its own entry, so a
+second entry name loads a second copy of React and the page dies on error #321.
+
+Promotion rule that follows from the same lesson: a chunk built by the smoke
+harness rewrites the app chunk's self-import to the harness entry. Before
+content-addressing, rewrite that import back to the entry name in
+`entries.json`, then grep the promoted file for the string `smoke-entry` and
+require zero hits. The string itself, not the step that produced it.
