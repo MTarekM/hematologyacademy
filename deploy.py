@@ -181,6 +181,71 @@ def main():
     else:
         print("name         already content-addressed, nothing to rename")
 
+    # 1b. content-address the entry, so a new build never reuses a cached entry URL.
+    # The entry and the app chunk import each other, so a true content hash of both
+    # is a hash cycle that has no fixed point. Instead: name the entry after the
+    # bytes it has now, then re-point the app chunk's import of it and give the
+    # chunk its own content-addressed name. The old entry keeps the old chunk, and
+    # the old chunk keeps importing the old entry, so a cached page still loads one
+    # React and one app; the new pair is self-consistent too.
+    # The entry name is a hash of the entry's own code plus the app chunk's bytes,
+    # with both cross-references replaced by a placeholder, so the build and the
+    # check compute the same value whatever the final names are, and the name moves
+    # whenever either the entry code or the app bytes move.
+    entry_path = os.path.join(ASSETS, entry_name)
+    entry_text_now = read(entry_path)
+    app_text_now = read(os.path.join(ASSETS, old_app))
+    p_app = hashlib.md5(app_text_now.replace(entry_name, "index-PLACEHOLDER.js").encode()).hexdigest()
+    p_entry = hashlib.md5((entry_text_now.replace(old_app, "App-PLACEHOLDER.js") + "|" + p_app).encode()).hexdigest()
+    new_entry = "index-%s.js" % p_entry[:8]
+    if new_entry == entry_name:
+        print("entry name   already content-addressed (%s)" % entry_name)
+    elif args.check:
+        ok = fail("entry name %s does not match its md5 (%s); rerun without --check" % (entry_name, new_entry))
+    else:
+        new_entry_path = os.path.join(ASSETS, new_entry)
+        old_app_path = os.path.join(ASSETS, old_app)
+        app_text = app_text_now
+        n = app_text.count(entry_name)
+        if n == 0:
+            ok = fail("app chunk %s does not import the entry %s" % (old_app, entry_name))
+        app_final = app_text.replace(entry_name, new_entry)
+        tmp_path = os.path.join(ROOT, ".tmp-app.js")
+        write(tmp_path, app_final)
+        app_digest2 = md5(tmp_path)
+        app_new = "App-%s.js" % app_digest2[:8]
+        shutil.copyfile(tmp_path, os.path.join(ASSETS, app_new))
+        os.remove(tmp_path)
+        print("entry copy   %s -> %s (old file kept for cached pages)" % (entry_name, new_entry))
+        if app_new != old_app:
+            print("copied       %s -> %s (entry import re-pointed, %d reference%s)" % (old_app, app_new, n, "" if n == 1 else "s"))
+            ck = os.path.join(ROOT, ".chunkkeep.json")
+            if os.path.exists(ck):
+                keep = json.loads(read(ck))
+                if app_new not in keep:
+                    keep.append(app_new)
+                    write(ck, json.dumps(keep))
+                    print("chunkkeep    + %s" % app_new)
+        else:
+            print("copied       %s (entry import re-pointed in place, %d reference%s)" % (app_new, n, "" if n == 1 else "s"))
+        write(new_entry_path, read(entry_path).replace(old_app, app_new))
+        html_path = os.path.join(ROOT, "index.html")
+        html_now = read(html_path)
+        hn = html_now.count(entry_name)
+        write(html_path, html_now.replace(entry_name, new_entry))
+        print("re-pointed   index.html (%d reference%s) -> %s" % (hn, "" if hn == 1 else "s", new_entry))
+        if hn == 0:
+            ok = fail("index.html did not reference the entry %s" % entry_name)
+        entries["current"] = new_entry
+        fb = entries.get("fallbacks", [])
+        if entry_name not in fb:
+            fb.insert(0, entry_name)
+        entries["fallbacks"] = fb
+        write(os.path.join(ROOT, "entries.json"), json.dumps(entries))
+        print("entries.json current %s, fallbacks %d" % (new_entry, len(fb)))
+        entry_name = new_entry
+        old_app = app_new
+
     # 2. everything reachable from index.html resolves; stale orphans are warnings
     ASSET_RE = re.compile(r"(?:App|index|ashindex|imgsbaall|App-CpGxaIjD)-[A-Za-z0-9]+\.(?:js|css)")
     reachable = set()
