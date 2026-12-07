@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Deploy guard for the Hematology Academy static bundle.
 
-Three invariants, checked and enforced on every deploy:
+Four invariants, checked and enforced on every deploy:
 
+0. The mock builder's pool+hub dedupe is still identity-based, checked by
+   tests/draw-dedupe.test.mjs. This runs first and stops the deploy before any
+   file is touched: if the hub starts copying its items the Set still returns a
+   plausible number and the first N items silently carry double weight in every
+   mock, which nothing else would catch.
 1. The app chunk's filename is the first 8 hex of its own md5. If it is not,
    the chunk is COPIED to the right name (the old file stays, so a client
    holding a cached entry that still points at the old name is not 404ed) and
@@ -24,6 +29,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 
@@ -54,6 +60,29 @@ def write(path, text):
 def fail(msg):
     print("FAIL: " + msg)
     return False
+
+
+def draw_dedupe_gate():
+    """Run the draw dedupe test. False stops the deploy before any write."""
+    test = os.path.join(ROOT, "tests", "draw-dedupe.test.mjs")
+    if not os.path.exists(test):
+        print("dedupe test  MISSING %s" % os.path.relpath(test, ROOT))
+        return False
+    try:
+        r = subprocess.run(["node", test], capture_output=True, text=True, timeout=180)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print("dedupe test  could not run: %s" % exc)
+        return False
+    lines = (r.stdout or "").strip().splitlines()
+    print("dedupe test  %s" % (lines[-1] if lines else "no output"))
+    if r.returncode != 0:
+        for line in lines:
+            if line.startswith("FAIL") or line.startswith("      "):
+                print("             " + line)
+        if r.stderr.strip():
+            print("             " + r.stderr.strip().splitlines()[-1])
+        return False
+    return True
 
 
 def current_entry():
@@ -95,6 +124,12 @@ def main():
     args = ap.parse_args()
 
     ok = True
+
+    # 0. the draw dedupe, before anything is written
+    if not draw_dedupe_gate():
+        print("RESULT       FAILED")
+        return 1
+
     entry_name, entries = current_entry()
     old_app = app_chunk_from_entry(entry_name)
     old_path = os.path.join(ASSETS, old_app)
