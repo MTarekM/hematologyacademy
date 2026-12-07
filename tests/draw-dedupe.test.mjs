@@ -66,10 +66,10 @@ console.log('chunk ' + chunkPath);
 //    Any map/spread/clone here breaks identity dedupe without an error.
 // Capture each `items:` value up to the next comma or brace at paren depth 0,
 // so m.slice(0,P) survives its own comma.
-function itemsValues(text) {
+function keyValues(text, key) {
   const out = [];
-  for (let i = text.indexOf('items:'); i >= 0; i = text.indexOf('items:', i + 1)) {
-    let j = i + 6, depth = 0, val = '';
+  for (let i = text.indexOf(key); i >= 0; i = text.indexOf(key, i + 1)) {
+    let j = i + key.length, depth = 0, val = '';
     for (; j < text.length; j++) {
       const ch = text[j];
       if (ch === '(' || ch === '[' || ch === '{') depth++;
@@ -83,7 +83,7 @@ function itemsValues(text) {
   }
   return out;
 }
-const allItems = itemsValues(src);
+const allItems = keyValues(src, 'items:');
 const hubExprs = allItems.filter((e) => /slice\(|\.map\(|\[\.\.\./.test(e));
 const hubSlice = allItems.filter((e) => /^m\.slice\(0,P\)$/.test(e));
 const hubCopy = allItems.filter((e) => /^m\.slice\(0,P\)\s*\./.test(e) || /^\[\.\.\.m\b/.test(e));
@@ -95,6 +95,19 @@ ok(
     : 'no bare m.slice(0,P) found') +
     '\n      Hub item expressions found: ' + JSON.stringify(hubExprs) +
     '\n      If the names changed, update this assertion. If the expression now maps or spreads the items, the identity dedupe has silently stopped working and the first N items are double-weighted again.'
+);
+
+// 1b. The hub must be handed the builder's own array, not a derived copy.
+//     Everything downstream preserves references (l = base.filter(...),
+//     m = l.filter(...), items = m.slice(0,P)), so this call site is the only
+//     place in the chain where a copy could break identity dedupe.
+const poolValues = keyValues(src, '{pool:');
+const poolDerived = poolValues.filter((e) => !/^[A-Za-z_$][\w$]*$/.test(e) && !/^\(\)=>[A-Za-z_$][\w$]*$/.test(e));
+ok(
+  poolValues.length > 0 && poolDerived.length === 0,
+  'the hub is handed a bare array reference as its pool (no map or spread at the call site)',
+  'pool values found: ' + JSON.stringify(poolValues) +
+    '\n      A derived pool here gives the hub its own objects, so the hub list and the pool never share a reference and the identity Set cannot dedupe them.'
 );
 
 // 2. The draw must wrap the union in a Set, in every branch that builds it.
