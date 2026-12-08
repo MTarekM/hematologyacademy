@@ -69,3 +69,24 @@ the wrong deck.
   that all deck lists share, but the module itself has no single-button entry, because its chapter
   list is assembled from the EBMT Handbook chapters and its pool was never defined as a module-level
   target. Adding one means deciding what belongs to M4 first, not adding a button.
+
+## No agent can look at a signed-in screen
+
+The app gates every page behind a Google identity (Supabase auth) plus a per-account bank key that is
+derived from that account. A build agent has neither, so any check that needs the app's own pages
+after sign-in lands on one of two places and nowhere else:
+
+- the cloud browser daemon, which has the user's saved session, or
+- the user, looking at it on his phone.
+
+Do not spend an hour trying to render a signed-in screen locally. What a local headless Chrome
+reaches is the access gate, not the page behind it. Two specific traps:
+
+- `config.json` ships without the `qa` field, so the local-test flag that skips the gate is not in
+  the served config and cannot be turned on from a build.
+- `admin-config.js` points at the Supabase project, but the session it would need comes from the
+  user's Google account, not from anything in the repo.
+
+What a build agent can still verify: the served bytes. Fetch the chunk from the live URL and search
+it, compare md5s, count entries. That is evidence about what shipped. It is not evidence about how a
+screen looks, and it should never be reported as such.
