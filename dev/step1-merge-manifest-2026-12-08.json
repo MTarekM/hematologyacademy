@@ -2,6 +2,9 @@
  "manifest_name": "step1-merge-manifest-2026-12-08",
  "built_at": "2026-12-08T09:22",
  "note": "one explicit file per chapter where one exists; blocks2and3 is a second source for ten chapters and the only source for ten more. No filename guessing.",
+ "repoint_notes": {
+  "mrcp1": "MERGE INTO LIVE PART 1, NEVER A REPLACE. This payload (mrcp1-bank-payload-live-*.json, 549 items, Drive 1lHV2OypM3m3iuVTUA7XhHOFXkhcdMBHa) is three chapters only - pharmacology 100, endocrinology 349, gastroenterology 100. The live Part 1 bank is 1,451 items, so a straight replace drops the other 902 (derm 133, psych 127, geriatric 125, ophthalmology 108, palliative 108, pastest 100, onexamination 100, rest). Two conditions on any repoint: keep MRCP1-ENDO-246, which is live and absent from the payload, and keep style and chapter set to 'academy' on every item, because MrcpPanel filters on style, renders no chip for a null style, and still counts those items in the Part 1 headline. Held as a staged diff on 2026-12-08, not shipped."
+ },
  "patches": [
   {
    "path": "/downloads/imm-700028-replacement-2026-12-08 (1).json",
