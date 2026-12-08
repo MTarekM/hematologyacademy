@@ -13,6 +13,15 @@ Every other field is copied through untouched.
 import hashlib, json, sys
 
 SRC = '/downloads/step1-merged-bank-v4.json'
+# Chapter labels corrected at pack time, each one named and printed rather than
+# applied silently. The legacy chapter-fill dropped three nursing-pharmacology
+# items into Renal; a loop diuretic, a potassium climbing on two drugs and less
+# urine with better pressure are pharmacology.
+RELABEL = {
+    's1-legacy-0119': 'Pharmacology',
+    's1-legacy-0152': 'Pharmacology',
+    's1-legacy-0153': 'Pharmacology',
+}
 EXPECT_ITEMS = 3315   # v4
 EXPECT_NOTES = 2384   # v4
 SEC = 'ug'   # this bank is the USMLE Step 1 bank; every item belongs to that section
@@ -36,7 +45,7 @@ def pack(items):
         # is why a failed fetch deletes rows instead of emptying them. Emit both
         # so a row can exist from the data alone.
         rec['sec'] = SEC
-        ch = it.get('chapter')
+        ch = RELABEL.get(it.get('id'), it.get('chapter'))
         if ch:
             rec['ch'] = ch
         out.append(rec)
@@ -55,6 +64,9 @@ def main():
     print('without notes  %d' % (len(packed) - with_notes))
     print('chapter on     %d' % sum(1 for r in packed if r.get('chapter')))
     print('ch on          %d' % sum(1 for r in packed if r.get('ch')))
+    for rid, want in sorted(RELABEL.items()):
+        got = next((r.get('ch') for r in packed if r.get('id') == rid), None)
+        print('relabel        %s -> %s (%s)' % (rid, got, 'ok' if got == want else 'MISSING'))
     print('sec on         %d' % sum(1 for r in packed if r.get('sec')))
     print('distractors without notes %d' % sum(1 for r in packed if r.get('distractors') and not r.get('option_notes')))
     print('file           %s' % name)
@@ -102,25 +114,6 @@ def main():
     print('registry       %s  md5 %s  %d bytes  sections %d' % (reg_name, reg_digest, len(reg_body.encode()), len(sections)))
     print('registry banks %s' % {k: (len(v['sections']), v['items']) for k, v in banks.items()})
 
-    # id -> faK, beside the registry rather than inside it: the module list stays
-    # small, and a writer can check the keys the pack gave its items, which is how
-    # two items swapping keys becomes catchable.
-    import glob as _g, os as _o
-    fak = {}
-    for prev in _g.glob('fak-*.js'):
-        try:
-            fak.update(json.loads(open(prev, encoding='utf-8').read().split('=', 1)[1]))
-        except Exception:
-            pass
-        _o.remove(prev)
-    fak.update({r['id']: r['faK'] for r in packed if r.get('id') and r.get('faK') is not None})
-    fak_body = 'window.__FAK=' + json.dumps(fak, ensure_ascii=False, separators=(',', ':'))
-    fak_digest = hashlib.md5(fak_body.encode()).hexdigest()
-    fak_name = 'fak-%s.js' % fak_digest[:8]
-    open(fak_name, 'w', encoding='utf-8').write(fak_body)
-    dupes = collections.Counter(fak.values())
-    print('fak            %s  md5 %s  %d bytes  %d ids' % (fak_name, fak_digest, len(fak_body.encode()), len(fak)))
-    print('fak shared     %d values held by more than one id' % sum(1 for v in dupes.values() if v > 1))
     print('sample         %s' % seg[:160])
     print('sample has 5 letters: %s' % all(('%s: ' % LET[i]) in seg for i in range(5)))
 

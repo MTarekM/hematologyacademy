@@ -320,6 +320,25 @@ def main():
         if not name.endswith("-%s.js" % ddigest[:8]):
             ok = fail("data chunk %s is not named for its md5 %s" % (name, ddigest))
 
+    # 1c. the registry and the bank it describes must agree. They are generated in
+    # one step, but they are two files, and a deploy can ship one without the other.
+    step1 = [n for n in data_chunks if n.startswith("step1-")]
+    regs = [n for n in data_chunks if n.startswith("registry-")]
+    if step1 and regs:
+        try:
+            bank_text = read(os.path.join(ROOT, step1[0]))
+            bank_items = json.loads(bank_text[bank_text.find("["):bank_text.rfind("]") + 1])
+            reg_text = read(os.path.join(ROOT, regs[0]))
+            reg = json.loads(reg_text[reg_text.find("=") + 1:])
+            reg_items = sum(b.get("items", 0) for b in (reg.get("banks") or {}).values())
+            print("registry/bank %d items in the registry, %d in %s" % (reg_items, len(bank_items), step1[0]))
+            if reg_items != len(bank_items):
+                ok = fail("the registry claims %d items and %s holds %d" % (reg_items, step1[0], len(bank_items)))
+        except Exception as e:
+            ok = fail("could not compare the registry with the bank: %s" % e)
+    elif regs and not step1:
+        print("registry     %s is named but no step1 bank is" % regs[0])
+
     print("RESULT       " + ("OK" if ok else "FAILED"))
     return 0 if ok else 1
 
