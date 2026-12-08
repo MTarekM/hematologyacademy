@@ -62,3 +62,10 @@ the wrong deck.
   `morph/`, so do not assume the `data/` prefix.
 - 30,194 of the 37,452 items carry an integer `n`. The rest, mostly the image items, have no `n` and
   can only be addressed by `id`.
+
+## Known gaps
+
+- No whole-module Blitz button for M4. Every M4 chapter carries its own Blitz through the deck strip
+  that all deck lists share, but the module itself has no single-button entry, because its chapter
+  list is assembled from the EBMT Handbook chapters and its pool was never defined as a module-level
+  target. Adding one means deciding what belongs to M4 first, not adding a button.
