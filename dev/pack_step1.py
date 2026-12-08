@@ -10,7 +10,7 @@ joins them with the option letter in front, "A: ... B: ...", in option order, an
 keeps `option_notes` alongside so a later per-option rendering needs no repack.
 Every other field is copied through untouched.
 """
-import hashlib, json, sys
+import hashlib, json, re, sys
 
 SRC = '/downloads/step1-merged-bank-v7.json'
 # Chapter labels corrected at pack time, each one named and printed rather than
@@ -93,6 +93,24 @@ def pack(items):
         if ch:
             rec['ch'] = ch
         out.append(rec)
+    # n is assigned here and nowhere else: chapters in the order the bundle
+    # presents them, items within a chapter in digit-aware natural id order,
+    # numbered contiguously from 1 with no gaps and no repeats. The app uses n
+    # as a React key and a DOM id, so a duplicate or a missing n reconciles
+    # expand state, figures and markdown blocks against the wrong question.
+    def _nat(i):
+        return [int(t) if t.isdigit() else t for t in re.split(r'(\\d+)', i)]
+    order, seen_ch = [], set()
+    for rec in out:
+        ch = rec.get('ch') or ''
+        if ch not in seen_ch:
+            seen_ch.add(ch); order.append(ch)
+    counter = 0
+    for ch in order:
+        for rec in sorted((r for r in out if (r.get('ch') or '') == ch),
+                          key=lambda r: _nat(r.get('id') or '')):
+            counter += 1
+            rec['n'] = counter
     return out
 
 def main():
