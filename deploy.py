@@ -297,6 +297,24 @@ def main():
     if not stamp.get("at"):
         ok = fail("build.json has no timestamp")
 
+    # 3b. the reload check compares build ids, so every build must stamp its id in
+    # two places: the ha-build meta in index.html (what the loaded page believes it
+    # is) and version.json (what the site says is current). A build that writes
+    # build.json alone is a build no open page can notice, which is how z136 and
+    # z137 shipped without a reload signal.
+    if not args.check:
+        hp = os.path.join(ROOT, "index.html")
+        hnew, hn = re.subn(r'(<meta name="ha-build" content=")[^"]*(")',
+                           lambda mo: mo.group(1) + args.build + mo.group(2), read(hp))
+        if hn != 1:
+            ok = fail("index.html carries %d ha-build meta tags, expected exactly 1" % hn)
+        else:
+            write(hp, hnew)
+            write(os.path.join(ROOT, "version.json"),
+                  json.dumps({"build": args.build, "entry": "assets/%s" % entry_name, "at": stamp["at"]},
+                             separators=(",", ":")))
+            print("ha-build     index.html and version.json stamped %s" % args.build)
+
     app_now = app_chunk_from_entry(entry_name)
     app_digest = md5(os.path.join(ASSETS, app_now))
     print("final app    %s  md5 %s" % (app_now, app_digest))
