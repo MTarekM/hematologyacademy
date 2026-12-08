@@ -32,3 +32,17 @@ loads a working bundle.
 GitHub Pages takes about 80 seconds to publish a data part and up to four or five minutes for a code
 build. A label-only commit (`build.json`, `version.json`) needs its own wait after the commit it
 labels.
+
+## Facts that look like keys but are not
+
+Anyone writing a tool that sets answer keys from these banks meets three traps. None of them is
+discoverable from the field names.
+
+- In `data/atlassba` (453 rows, one deck) the field `k` is the integer `15` on every row. It is not an
+  answer index, and a tool that reads it as one keys all 453 atlas items to option 15. Those items key
+  option 0 by construction: the explanation names `options[0]` verbatim on 434 of the 453.
+- In the ASH image-bank decks `data/imgsbaAsh1` to `data/imgsbaAsh14` (5,813 rows) `qn` is `null` on
+  every row. The image number is in `id`. Their explanation names `options[0]` verbatim on all 5,813.
+- In `data/imgsba1` to `data/imgsba38` (189 rows, `qn` 700001 to 700205, marked `conf: "caption"`)
+  there is an `options` array and no answer field of any kind. These are real vignettes, not caption
+  items, so option 0 is not reliably correct for them and their keys have to be set by hand.
