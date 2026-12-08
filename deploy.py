@@ -307,7 +307,7 @@ def main():
     # 1b. a data payload chunk named in index.html is named for its md5.
     # The bank swap is one line in index.html pointing at a name, so a name that
     # does not match its bytes is a served bank nobody hashed.
-    data_chunks = re.findall(r'src="\./(step1-[0-9a-f]+\.js)"', read(os.path.join(ROOT, "index.html")))
+    data_chunks = re.findall(r'src="\./((?:step1|registry)-[0-9a-f]+\.js)"', read(os.path.join(ROOT, "index.html")))
     if not data_chunks:
         print("data chunk   none named in index.html")
     for name in data_chunks:
@@ -317,7 +317,7 @@ def main():
             continue
         ddigest = md5(dpath)
         print("data chunk   %s  md5 %s  %d bytes" % (name, ddigest, os.path.getsize(dpath)))
-        if name != "step1-%s.js" % ddigest[:8]:
+        if not name.endswith("-%s.js" % ddigest[:8]):
             ok = fail("data chunk %s is not named for its md5 %s" % (name, ddigest))
 
     print("RESULT       " + ("OK" if ok else "FAILED"))
