@@ -70,3 +70,15 @@ Rollback rule that follows: z121 is not rolled back because a card could not be 
 - Why 3 and 4 together: the served payload carried neither sec nor ch before this morning's swap, so the screen could only group on the source book, which is why "by module" showed one book and a scattering of titles.
 - Verified: node --check; all four served files fetched back and hashed; registry parses to ug, 17 modules, 3,315 items.
 - NOT verified: that a card renders, and that the counts table renders in a signed-in view. The registry script is read at render time, not fetched, so it cannot fail to load.
+
+### 0004 - the pages bundle, nine entries rebuilt (z127)
+
+- Base: App-6f92de90.js, md5 6f92de905667c4b43bbbd322aceb3e5e, 8,832,141 bytes
+- Written chunk: App-938d60dc.js, md5 938d60dc00c7786f9d3747e2f6999866, 8,855,442 bytes (+23,301)
+- New entry: index-2d5b89e6.js. The old pair index-2359dd9d.js + App-6f92de90.js stays on disk, so a cached page still loads one React.
+- Source: a rebased pages bundle supplied to the deploy agent, built on the served z126 chunk rather than on z120. Bundle b4 (7ded9a12) is withdrawn: it was built on z120 and would have reverted z121 to z126.
+- Entries rebuilt, each now carrying a dated "Last checked 8 December 2026" marker: cll, cml, aml, dlbcl, fl, all, myelofibrosis, thalassemia, sickle.
+- Verified here, not taken from the author: the two chunks split into 66 page entries each, in the same order, and exactly nine differ, being those nine. Every other entry, the text outside the entries and the prefix before the first entry are byte-identical. At file level one line of 145 differs.
+- Also verified: node --check passes as .mjs; patches 0001 and 0002 survive at unchanged counts (__secLabel 3, __Audio 2, __Source 2, __exErr 5); the thalassemia entry keeps its six sections and its alpha/beta, HbH and hydrops text; deploy.py's name, reachability and registry-against-bank guards pass.
+- Markers in the served chunk: "Last checked" 14 -> 21 (12 dated 7 December, 9 dated 8 December); source markers whose label carries no year 87 -> 74; pages 67 in both, pages with no dated last-checked marker 49 -> 42.
+- NOT verified: the author's counts of 39 -> 16 undated markers and 19 -> 10 thin pages do not reproduce under any definition tried here. Card level is still unseen: the cloud browser would not start today, so no rendered page has been checked since the shell render of 10:58.
