@@ -92,6 +92,7 @@ def pack(items):
             ch = UNLABELLED[it['id']]
         if ch:
             rec['ch'] = ch
+            rec['chapter'] = ch
         out.append(rec)
     # n is assigned here and nowhere else: chapters in the order the bundle
     # presents them, items within a chapter in digit-aware natural id order,
