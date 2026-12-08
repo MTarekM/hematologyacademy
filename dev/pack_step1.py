@@ -99,7 +99,7 @@ def pack(items):
     # as a React key and a DOM id, so a duplicate or a missing n reconciles
     # expand state, figures and markdown blocks against the wrong question.
     def _nat(i):
-        return [int(t) if t.isdigit() else t for t in re.split(r'(\\d+)', i)]
+        return [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', i)]
     order, seen_ch = [], set()
     for rec in out:
         ch = rec.get('ch') or ''
