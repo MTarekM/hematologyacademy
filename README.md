@@ -46,3 +46,19 @@ discoverable from the field names.
 - In `data/imgsba1` to `data/imgsba38` (189 rows, `qn` 700001 to 700205, marked `conf: "caption"`)
   there is an `options` array and no answer field of any kind. These are real vignettes, not caption
   items, so option 0 is not reliably correct for them and their keys have to be set by hand.
+
+## Address map for writing into the haematology bank
+
+The bank in the `d` group is not a set of chapter packs. It is one JSON object of 635 deck keys, and
+the text items live inside each deck value, under an inner list, not at a path per chapter. A writer
+that looks for a `src` path per item finds nothing to match, and an applier that guesses writes into
+the wrong deck.
+
+- An item is addressed `<deck key>#<n>`, for example `data/acestems1#9101`, where `n` is the item's own
+  integer `n` field. `data/acestems1` holds 20 items numbered 9101 to 9120.
+- No key inside the payload contains `#`. The address is how a writer names an item; the deck key plus
+  that item's `n` is how it resolves.
+- 627 of the 635 keys are `data/<deck>`. The other eight are `ebmtdata`, `sapchapters` and six under
+  `morph/`, so do not assume the `data/` prefix.
+- 30,194 of the 37,452 items carry an integer `n`. The rest, mostly the image items, have no `n` and
+  can only be addressed by `id`.
