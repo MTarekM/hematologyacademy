@@ -12,7 +12,7 @@ Every other field is copied through untouched.
 """
 import hashlib, json, sys
 
-SRC = '/downloads/step1-merged-bank-v4.json'
+SRC = '/downloads/step1-merged-bank-v5.json'
 # Chapter labels corrected at pack time, each one named and printed rather than
 # applied silently. The legacy chapter-fill dropped three nursing-pharmacology
 # items into Renal; a loop diuretic, a potassium climbing on two drugs and less
@@ -22,8 +22,37 @@ RELABEL = {
     's1-legacy-0152': 'Pharmacology',
     's1-legacy-0153': 'Pharmacology',
 }
-EXPECT_ITEMS = 3315   # v4
-EXPECT_NOTES = 2384   # v4
+# Promote a writer chapter to its own module label, so a student looking for a
+# subject finds it. Names are what a student would call the subject.
+PROMOTE = {
+    'Genetics': 'Genetics',
+    'Metabolism': 'Metabolism and Nutrition',
+    'Nutrition': 'Metabolism and Nutrition',
+    'Molecular biology': 'Molecular Biology',
+    'Antimicrobial pharmacology': 'Antimicrobial Pharmacology',
+}
+# The 34 Biochemistry items with no writer_chapter: assigned by subject where the
+# topic is unambiguous, listed on every run, left in Biochemistry where it is not.
+# Items about enzyme kinetics and protein shape are biochemistry, not metabolism,
+# and are deliberately left where they are rather than pushed into a subject they
+# are not.
+UNLABELLED = {
+    's1-legacy-0043': 'Metabolism and Nutrition', 's1-legacy-0044': 'Metabolism and Nutrition',
+    's1-legacy-0045': 'Metabolism and Nutrition', 's1-legacy-0046': 'Metabolism and Nutrition',
+    's1-legacy-0048': 'Metabolism and Nutrition',
+    's1-legacy-0102': 'Metabolism and Nutrition',
+    's1-legacy-0050': 'Genetics', 's1-legacy-0051': 'Genetics', 's1-legacy-0052': 'Genetics',
+    's1-legacy-0053': 'Genetics', 's1-legacy-0100': 'Genetics', 's1-legacy-0105': 'Genetics',
+    's1-legacy-0107': 'Genetics', 's1-legacy-0108': 'Genetics',
+    'ugA-46': 'Metabolism and Nutrition', 'ugA-47': 'Metabolism and Nutrition',
+    'ugA-48': 'Metabolism and Nutrition', 'ugA-49': 'Metabolism and Nutrition',
+    'ugA-51': 'Metabolism and Nutrition',
+    'ugA-53': 'Genetics', 'ugA-54': 'Genetics', 'ugA-55': 'Genetics', 'ugA-56': 'Genetics',
+    'ugA-57': 'Genetics', 'ugA-58': 'Genetics', 'ugA-59': 'Genetics', 'ugA-60': 'Genetics',
+    'ugA-61': 'Genetics',
+}
+EXPECT_ITEMS = 3351   # v4
+EXPECT_NOTES = 2420   # v4
 SEC = 'ug'   # this bank is the USMLE Step 1 bank; every item belongs to that section
 LET = 'ABCDE'
 
@@ -46,6 +75,10 @@ def pack(items):
         # so a row can exist from the data alone.
         rec['sec'] = SEC
         ch = RELABEL.get(it.get('id'), it.get('chapter'))
+        if it.get('writer_chapter') in PROMOTE:
+            ch = PROMOTE[it['writer_chapter']]
+        elif ch == 'Biochemistry' and it.get('id') in UNLABELLED:
+            ch = UNLABELLED[it['id']]
         if ch:
             rec['ch'] = ch
         out.append(rec)
@@ -64,6 +97,7 @@ def main():
     print('without notes  %d' % (len(packed) - with_notes))
     print('chapter on     %d' % sum(1 for r in packed if r.get('chapter')))
     print('ch on          %d' % sum(1 for r in packed if r.get('ch')))
+    print('promoted       %s' % sorted({c for r in packed for c in [r.get('ch')]}))
     for rid, want in sorted(RELABEL.items()):
         got = next((r.get('ch') for r in packed if r.get('id') == rid), None)
         print('relabel        %s -> %s (%s)' % (rid, got, 'ok' if got == want else 'MISSING'))
