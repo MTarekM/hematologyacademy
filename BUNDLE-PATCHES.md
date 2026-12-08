@@ -26,3 +26,21 @@ The chunk name is the first eight hex of its md5, so the name and the bytes agre
 ### Earlier patches (before this log)
 
 Recorded in the repository history rather than here, because they were made as commits: see `git log --oneline`. The entries that touched the served chunk are the ones whose message names a new App-<md5>.js or index-<md5>.js pair. This log takes over from 8 December 2026; it does not restate those commits, and nothing here should be read as a claim about what they did beyond what their commit messages say.
+
+### 0002 - audio control, citation href, exam render, labels (shipped as z121)
+
+Applied on top of 0001 in one build, because the four ship together or not at all.
+
+- Base: App-687b7118.js, md5 687b711868d98007361ef8f0e45bddc1
+- Written chunk: App-77c30f86.js, md5 77c30f860246e537e28f82940401d350, 8,831,791 bytes (+1,410)
+- Final served chunk after deploy.py re-pointed the entry import: App-51b554eb.js, md5 51b554eba8494589321863b41dbad6ae
+- Entry: index-a10235c2.js re-pointed to the new chunk, deployed as index-5781fc28.js
+- Edits, all by exact-string substitution with the count asserted before writing:
+  1. section labels, two sites (see 0001) - replaced by `__secLabel`
+  2. after the ask paragraph in the study card: `__Audio` rendered with `src` from the item's `audio` field, or null
+  3. the source line in the answer block: `__Source` renders the first http URL in the string as an anchor, verbatim, and the rest as text; no URL means plain text
+  4. after the `Mock exam` heading: a read of `window.__exErr` that renders the message with a Try again button, and names the USMLE or MRCP part when the failure is a missing deck
+- The helpers are three functions prepended to the chunk. They reference `w` and `L` at call time, not at load time.
+- Untouched: no item data, no count, no other string, no CSS.
+- Verified before push: node --check on the final chunk, all four strings present in the served chunk, entry imports the served chunk, index.html loads the new entry.
+- NOT yet verified: that a card renders. This is the failure mode a JSX insertion produces, and it is checked on the live site after push, not before.
