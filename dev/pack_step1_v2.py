@@ -137,10 +137,71 @@ def _prev_payload():
         return None, 'none'
     return max(cands, key=_o.path.getmtime), 'newest mtime in %s (index.html named no step1 file)' % _o.getcwd()
 
+
+def _coherence(items):
+    """Contradictions an item carries in plain sight, independent of what is true.
+
+    1. the answer index must address an option that exists
+    2. an option list with fewer than two distinct options cannot be graded
+    3. the keyed option's own text must never appear as a distractor note: notes
+       are written for the wrong options, so a note on the keyed option means the
+       index and the option order disagree. Matched only at a segment start, so
+       "Complicated diverticulitis" is not caught by "Uncomplicated diverticulitis".
+
+    Returns (failures, drift). drift counts items whose notes name something that is
+    not exactly an option text - the fingerprint of notes generated against a
+    different option list. It is a review count, not a failure.
+    """
+    def norm(x):
+        return re.sub(r'\s+', ' ', str(x or '')).strip()
+    failures = []
+    drift = 0
+    for it in items:
+        iid = it.get('id')
+        opts = [norm(o) for o in (it.get('options') or [])]
+        a = it.get('answer')
+        if not isinstance(a, int) or isinstance(a, bool) or not (0 <= a < len(opts)):
+            failures.append((iid, 'answer index %r does not address an option (options %d)' % (a, len(opts))))
+            continue
+        if len(opts) < 2 or len(set(opts)) != len(opts):
+            failures.append((iid, 'option list has %d entries and %d distinct' % (len(opts), len(set(opts)))))
+            continue
+        d = norm(it.get('distractors') or '')
+        if not d:
+            continue
+        segs = re.findall(r'(?:^|\. )([^.]{8,200}?):', d)
+        for s_ in segs:
+            if s_ == opts[a]:
+                failures.append((iid, 'the keyed option %r is also described as a distractor' % opts[a][:60]))
+                break
+        # only meaningful when the notes are written as "<option text>: <note>";
+        # the Step 1 payload uses "A: ... B: ..." and is not counted here.
+        if segs and any(s_ in opts for s_ in segs) and any(s_ not in opts for s_ in segs):
+            drift += 1
+    return failures, drift
+
+
+def _check_file(path):
+    d = json.load(open(path, encoding='utf-8'))
+    items = d if isinstance(d, list) else (d.get('items') or [])
+    failures, drift = _coherence(items)
+    print('checked        %d items from %s' % (len(items), path))
+    print('notes not matching any option exactly (review, not a failure)  %d' % drift)
+    if failures:
+        for iid, why in failures[:40]:
+            print('FAIL           %s: %s' % (iid, why))
+        print('coherence      FAIL (%d of %d items)' % (len(failures), len(items)))
+        return 1
+    print('coherence      PASS')
+    return 0
+
 def main():
     # read before anything is written: the previous payload is the one served today,
     # not the file this run is about to create.
     global PREV_AT_START, PREV_FROM
+    if '--check' in sys.argv:
+        i = sys.argv.index('--check')
+        sys.exit(_check_file(sys.argv[i + 1]))
     PREV_AT_START, PREV_FROM = _prev_payload()
     print('baseline       %s (%s)' % (PREV_AT_START or 'NONE', PREV_FROM))
     items = json.load(open(SRC))
@@ -212,6 +273,15 @@ def main():
         print('WARN: guard SKIPPED on purpose (--allow-no-prev): this is a first pack of this bank and there is no served payload to compare against. Nothing checked this run.')
     else:
         _stop('STOP: no previous step1-*.js in this directory, so the guard has nothing to compare against. A guard that compares against nothing is a pass that means nothing.\n      Run the pack in the directory that holds the served payload (the repo root, where index.html names it), or pass --allow-no-prev for a genuine first pack of this bank.')
+    coh_fail, coh_drift = _coherence(packed)
+    print('coherence      %d items, %d failures, %d with notes that do not match an option exactly'
+          % (len(packed), len(coh_fail), coh_drift))
+    if coh_fail:
+        for iid, why in coh_fail[:20]:
+            print('       %s: %s' % (iid, why))
+        _stop('STOP: %d items carry a contradiction between the answer index and the options; a pack that ships one marks a student wrong for the right answer.' % len(coh_fail))
+    print('coherence      PASS')
+
     seg = [r for r in packed if r.get('distractors')][0]['distractors']
     # The registry is an artifact of this pack, not a hand-kept list: the only
     # way it can be wrong is if the bank is wrong. The app renders its seven
