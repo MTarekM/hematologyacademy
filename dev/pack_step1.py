@@ -63,6 +63,42 @@ def main():
     if with_notes != 2372:
         print('STOP: expected 2372 items with notes'); sys.exit(1)
     seg = [r for r in packed if r.get('distractors')][0]['distractors']
+    # The registry is an artifact of this pack, not a hand-kept list: the only
+    # way it can be wrong is if the bank is wrong. The app renders its seven
+    # section rows from its own closed list, so a section with no entry here
+    # still shows, with a state, instead of vanishing.
+    import collections
+    pairs = collections.Counter((r.get('sec'), r.get('ch')) for r in packed if r.get('sec') and r.get('ch'))
+    sections = []
+    for sec in sorted({s for s, _ in pairs}):
+        mods = [{'ch': ch, 'count': n} for (s, ch), n in pairs.items() if s == sec]
+        mods.sort(key=lambda m: (-m['count'], m['ch']))
+        sections.append({'sec': sec, 'modules': mods, 'total': sum(m['count'] for m in mods)})
+    # One registry for the whole site, regenerated per pack: read the registry
+    # this pack replaces if it is here, keep every other bank's sections, and
+    # replace only this bank's. A bank that has not been packed has no entry and
+    # its section still renders from the app's closed list of seven.
+    import glob as _glob
+    banks = {}
+    for prev in _glob.glob('registry-*.json'):
+        try:
+            old = json.load(open(prev))
+        except Exception:
+            continue
+        banks.update(old.get('banks') or {})
+    banks[SEC] = {'bank': SRC.rsplit('/', 1)[-1], 'items': len(packed),
+                  'sections': sections, 'packed_by': 'dev/pack_step1.py'}
+    for prev in _glob.glob('registry-*.json'):
+        import os as _os
+        _os.remove(prev)
+    reg = {'generated_by': 'dev/pack_step1.py', 'items': sum(b['items'] for b in banks.values()),
+           'banks': banks}
+    reg_body = json.dumps(reg, ensure_ascii=False, separators=(',', ':'))
+    reg_digest = hashlib.md5(reg_body.encode()).hexdigest()
+    reg_name = 'registry-%s.json' % reg_digest[:8]
+    open(reg_name, 'w', encoding='utf-8').write(reg_body)
+    print('registry       %s  md5 %s  %d bytes  sections %d' % (reg_name, reg_digest, len(reg_body.encode()), len(sections)))
+    print('registry banks %s' % {k: (len(v['sections']), v['items']) for k, v in banks.items()})
     print('sample         %s' % seg[:160])
     print('sample has 5 letters: %s' % all(('%s: ' % LET[i]) in seg for i in range(5)))
 
