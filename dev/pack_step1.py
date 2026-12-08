@@ -12,7 +12,7 @@ Every other field is copied through untouched.
 """
 import hashlib, json, re, sys
 
-SRC = '/downloads/step1-merged-bank-v7 (1).json'
+SRC = '/downloads/step1-merged-bank-v8.json'
 # Chapter labels corrected at pack time, each one named and printed rather than
 # applied silently. The legacy chapter-fill dropped three nursing-pharmacology
 # items into Renal; a loop diuretic, a potassium climbing on two drugs and less
@@ -62,8 +62,8 @@ UNLABELLED = {
     'ugA-57': 'Genetics', 'ugA-58': 'Genetics', 'ugA-59': 'Genetics', 'ugA-60': 'Genetics',
     'ugA-61': 'Genetics',
 }
-EXPECT_ITEMS = 3622   # v7drive
-EXPECT_NOTES = 2691   # v7drive
+EXPECT_ITEMS = 3622   # v8
+EXPECT_NOTES = 2691   # v8
 SEC = 'ug'   # this bank is the USMLE Step 1 bank; every item belongs to that section
 LET = 'ABCDE'
 
