@@ -44,3 +44,15 @@ Applied on top of 0001 in one build, because the four ship together or not at al
 - Untouched: no item data, no count, no other string, no CSS.
 - Verified before push: node --check on the final chunk, all four strings present in the served chunk, entry imports the served chunk, index.html loads the new entry.
 - NOT yet verified: that a card renders. This is the failure mode a JSX insertion produces, and it is checked on the live site after push, not before.
+
+#### Evidence: shell render, 2026-12-08 10:58
+
+The live site was rendered in a headless browser at 10:58 on 2026-12-08, over the network from https://mtarekm.github.io/hematologyacademy/, at a 430 by 3,000 viewport, and captured as one screenshot.
+
+What the screenshot shows: the sign-in gate in full. The Hematology Academy heading with its logo, the subtitle "Question Bank - Transplant and Clinical Hematology", the Google sign-in card with its instructions and Request access button, the personal code field with its explanation, the Open the question bank button greyed out beneath it, the "Keep it on your home screen" install card with Install app and Not now, the Support the project button, and the footer with About, Membership and prices, Contact +201100724183, Cairo, Egypt.
+
+What that establishes: index.html loads index-5781fc28.js, which imports App-51b554eb.js, the chunk carrying patches 0001 and 0002; the shell mounts, React renders, no error boundary and no missing chunk. So the bundle is not broken at load time.
+
+What it does not establish: anything at card level. The section label on a real item, the audio control, the citation anchor and the exam error state were not seen, because the gate needs a signed-in session that was not available. This is stated here rather than glossed: the four patches are unverified in a rendered card as of this entry.
+
+Rollback rule that follows: z121 is not rolled back because a card could not be rendered. It is rolled back only if a render produces a card that is wrong.
