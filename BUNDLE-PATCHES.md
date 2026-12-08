@@ -82,3 +82,12 @@ Rollback rule that follows: z121 is not rolled back because a card could not be 
 - Also verified: node --check passes as .mjs; patches 0001 and 0002 survive at unchanged counts (__secLabel 3, __Audio 2, __Source 2, __exErr 5); the thalassemia entry keeps its six sections and its alpha/beta, HbH and hydrops text; deploy.py's name, reachability and registry-against-bank guards pass.
 - Markers in the served chunk: "Last checked" 14 -> 21 (12 dated 7 December, 9 dated 8 December); source markers whose label carries no year 87 -> 74; pages 67 in both, pages with no dated last-checked marker 49 -> 42.
 - NOT verified: the author's counts of 39 -> 16 undated markers and 19 -> 10 thin pages do not reproduce under any definition tried here. Card level is still unseen: the cloud browser would not start today, so no rendered page has been checked since the shell render of 10:58.
+
+### 0005 - Step 2 CK payload, the 782 fix then W3's four chapters (z128, z129)
+
+Two payload builds, each its own build and its own report, both on the same App chunk (App-938d60dc.js) so the pages work is untouched.
+
+- z128: the 782 no-patient fix. Payload part 52a5b4f78222757e.bin, 1,859,372 bytes, sha256 5dfaf328195f389308113b9e7bb12925b2f1d584ac239c319ba477d8a10ba62b. 2,686 s2ck items, 752 differing from the bank before it, 0 ids lost or added.
+- z129: W3's four chapters, 431 ids as whole-item merges. Payload part 39aeccaaec052ca5.bin, 1,863,853 bytes, sha256 c9596f108c448f6c7e46f18a12f360e464bbabe4c2fbacf7449b2c86211afb01. 431 differing from z128, 0 ids lost or added, 34 short-stem items in both.
+- The z129 commit message quotes a part name from the dry run (d8963353c44da4b5.bin) that no build wrote, because the IV is random per run. The part actually shipped is the one named in meta.json and repeated above.
+- Held at z129: 206 Psychiatry ids that the 782 fix changed, obs-66 and psy-285 (open_ratio), and W1's eleven-id repair patch, whose downloaded bytes did not match the hash main gave.
