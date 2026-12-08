@@ -16,7 +16,8 @@ h1{font-size:1.4rem;margin:0 0 8px;text-align:center}p{margin:.5em 0}.muted{colo
 .plans{display:flex;gap:10px;margin:14px 0}
 .plan{flex:1;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;background:var(--tealbg)}
 .plan b{display:block;font-size:.85rem;letter-spacing:.04em;color:var(--teal);text-transform:uppercase}
-.plan .p{font-size:1.35rem;font-weight:700;margin-top:6px}
+.plan .p{font-size:1.35rem;font-weight:700;margin-top:6px;white-space:nowrap}
+@media (max-width:430px){.plan .p{font-size:1.12rem}.plan{padding:12px 8px}}
 .plan .per{color:var(--ink2);font-size:.85rem}
 .plan .usd{color:var(--ink2);font-size:.78rem;margin-top:2px}
 .box{background:var(--tealbg);border:1px dashed var(--teal);border-radius:10px;padding:12px 14px;margin:10px 0}
