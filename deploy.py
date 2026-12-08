@@ -322,6 +322,30 @@ def main():
     print("index.html   md5 %s" % md5(os.path.join(ROOT, "index.html")))
     if app_now != "App-%s.js" % app_digest[:8]:
         ok = fail("app chunk %s is not named for its md5 %s" % (app_now, app_digest))
+
+    # 1d. the app chunk must end up with the entry index.html loads. A build that
+    # renames the entry and leaves the app importing the previous one puts two
+    # copies of React in one page, and React throws #321 (invalid hook call) on the
+    # first hook. This is the check that would have caught z124 before a student saw it.
+    app_text = read(os.path.join(ASSETS, app_now))
+    imp = re.search(r'from"\./(index-[0-9a-f]+\.js)"', app_text)
+    if not imp:
+        print("app/entry    %s imports no entry chunk (not checked)" % app_now)
+    else:
+        imp_name = imp.group(1)
+        imp_path = os.path.join(ASSETS, imp_name)
+        stub_ok = False
+        if os.path.exists(imp_path) and os.path.getsize(imp_path) < 500:
+            stub_ok = ('export * from "./%s"' % entry_name) in read(imp_path)
+        print("app/entry    %s imports %s, index.html loads %s%s" % (
+            app_now, imp_name, entry_name, " (stub re-export)" if stub_ok else ""))
+        if imp_name != entry_name and not stub_ok:
+            ok = fail("%s imports %s but index.html loads %s: two copies of React in one page, "
+                      "and React throws #321 on the first hook call. This is the z124 fault "
+                      "(commit 6febf74, 2026-12-08 11:12:44): the entry was renamed and the app chunk "
+                      "kept importing the previous entry, and every build since inherited it. "
+                      "Re-point the app chunk's import at %s before deploying."
+                      % (app_now, imp_name, entry_name, entry_name))
     # 1b. a data payload chunk named in index.html is named for its md5.
     # The bank swap is one line in index.html pointing at a name, so a name that
     # does not match its bytes is a served bank nobody hashed.
