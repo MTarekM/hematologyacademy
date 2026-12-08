@@ -91,3 +91,30 @@ Two payload builds, each its own build and its own report, both on the same App 
 - z129: W3's four chapters, 431 ids as whole-item merges. Payload part 39aeccaaec052ca5.bin, 1,863,853 bytes, sha256 c9596f108c448f6c7e46f18a12f360e464bbabe4c2fbacf7449b2c86211afb01. 431 differing from z128, 0 ids lost or added, 34 short-stem items in both.
 - The z129 commit message quotes a part name from the dry run (d8963353c44da4b5.bin) that no build wrote, because the IV is random per run. The part actually shipped is the one named in meta.json and repeated above.
 - Held at z129: 206 Psychiatry ids that the 782 fix changed, obs-66 and psy-285 (open_ratio), and W1's eleven-id repair patch, whose downloaded bytes did not match the hash main gave.
+
+## 0006 - the z141 window, and the rule it adds
+
+Build z141 carried GI combined v2 and was live from 12:27 to 12:29 on
+2026-12-08, about two minutes, before z142 replaced it with v3. v2's sex fix
+replaced "men" with "women" without word boundaries and produced text inside
+other words. The ids that carried a broken token while z141 was live:
+
+s2ck-gi-154, 160, 161, 191, 195, 212, 213, 216, 223, 245, 247, 263.
+
+If a report of a strange word in a GI item ever arrives, check whether the
+reader was on z141 rather than guess.
+
+The rule this adds: a merge is not done when the ids, fields and lengths
+match. Scan the changed items' text for tokens that the bank does not use
+elsewhere. /tmp/scan_words.py does that: it builds a vocabulary from the
+pre-merge payload and prints every token in the changed items that is not in
+it, plus any word with women or woment fused onto the end of another word.
+A transform that rewrites inside words keeps every structural check green;
+only the vocabulary check and a human eye catch it.
+
+## 0007 - payload part rule, restated with the count
+
+Before any build that replaces rather than patches, compare the file's id set
+against the live id set and report the ids that would be lost. MRCP v2 would
+have deleted 1,501 of 2,051 live ids. If the answer is not zero, the build is
+an overlay or it does not run.
