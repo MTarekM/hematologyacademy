@@ -24,29 +24,40 @@ RELABEL = {
 }
 # Promote a writer chapter to its own module label, so a student looking for a
 # subject finds it. Names are what a student would call the subject.
+#
+# NOTE: the merged bank's own chapter field still folds these into Biochemistry.
+# The promotion happens here, at pack time, because the merge was not ours to
+# change. If the merge ever promotes them itself, delete this table, and do not
+# let the two disagree: the served chapter is this table's answer, not the merge's.
 PROMOTE = {
     'Genetics': 'Genetics',
-    'Metabolism': 'Metabolism and Nutrition',
-    'Nutrition': 'Metabolism and Nutrition',
+    'Metabolism': 'Biochemistry, Metabolism and Nutrition',
+    'Nutrition': 'Biochemistry, Metabolism and Nutrition',
     'Molecular biology': 'Molecular Biology',
     'Antimicrobial pharmacology': 'Antimicrobial Pharmacology',
 }
 # The 34 Biochemistry items with no writer_chapter: assigned by subject where the
 # topic is unambiguous, listed on every run, left in Biochemistry where it is not.
-# Items about enzyme kinetics and protein shape are biochemistry, not metabolism,
-# and are deliberately left where they are rather than pushed into a subject they
-# are not.
+# The six items about enzyme kinetics and protein shape are biochemistry by
+# subject, and they fold into the renamed module rather than sitting alone as a
+# row of six, because a six-item row reads as an empty subject.
 UNLABELLED = {
-    's1-legacy-0043': 'Metabolism and Nutrition', 's1-legacy-0044': 'Metabolism and Nutrition',
-    's1-legacy-0045': 'Metabolism and Nutrition', 's1-legacy-0046': 'Metabolism and Nutrition',
-    's1-legacy-0048': 'Metabolism and Nutrition',
-    's1-legacy-0102': 'Metabolism and Nutrition',
+    's1-legacy-0047': 'Biochemistry, Metabolism and Nutrition',
+    's1-legacy-0049': 'Biochemistry, Metabolism and Nutrition',
+    's1-legacy-0054': 'Biochemistry, Metabolism and Nutrition',
+    'ugA-50': 'Biochemistry, Metabolism and Nutrition',
+    'ugA-52': 'Biochemistry, Metabolism and Nutrition',
+    'ugA-62': 'Biochemistry, Metabolism and Nutrition',
+    's1-legacy-0043': 'Biochemistry, Metabolism and Nutrition', 's1-legacy-0044': 'Biochemistry, Metabolism and Nutrition',
+    's1-legacy-0045': 'Biochemistry, Metabolism and Nutrition', 's1-legacy-0046': 'Biochemistry, Metabolism and Nutrition',
+    's1-legacy-0048': 'Biochemistry, Metabolism and Nutrition',
+    's1-legacy-0102': 'Biochemistry, Metabolism and Nutrition',
     's1-legacy-0050': 'Genetics', 's1-legacy-0051': 'Genetics', 's1-legacy-0052': 'Genetics',
     's1-legacy-0053': 'Genetics', 's1-legacy-0100': 'Genetics', 's1-legacy-0105': 'Genetics',
     's1-legacy-0107': 'Genetics', 's1-legacy-0108': 'Genetics',
-    'ugA-46': 'Metabolism and Nutrition', 'ugA-47': 'Metabolism and Nutrition',
-    'ugA-48': 'Metabolism and Nutrition', 'ugA-49': 'Metabolism and Nutrition',
-    'ugA-51': 'Metabolism and Nutrition',
+    'ugA-46': 'Biochemistry, Metabolism and Nutrition', 'ugA-47': 'Biochemistry, Metabolism and Nutrition',
+    'ugA-48': 'Biochemistry, Metabolism and Nutrition', 'ugA-49': 'Biochemistry, Metabolism and Nutrition',
+    'ugA-51': 'Biochemistry, Metabolism and Nutrition',
     'ugA-53': 'Genetics', 'ugA-54': 'Genetics', 'ugA-55': 'Genetics', 'ugA-56': 'Genetics',
     'ugA-57': 'Genetics', 'ugA-58': 'Genetics', 'ugA-59': 'Genetics', 'ugA-60': 'Genetics',
     'ugA-61': 'Genetics',
