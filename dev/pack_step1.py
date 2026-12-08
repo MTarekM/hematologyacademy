@@ -12,7 +12,9 @@ Every other field is copied through untouched.
 """
 import hashlib, json, sys
 
-SRC = '/downloads/step1-merged-bank-v3 (1).json'
+SRC = '/downloads/step1-merged-bank-v4.json'
+EXPECT_ITEMS = 3315   # v4
+EXPECT_NOTES = 2384   # v4
 SEC = 'ug'   # this bank is the USMLE Step 1 bank; every item belongs to that section
 LET = 'ABCDE'
 
@@ -58,10 +60,10 @@ def main():
     print('file           %s' % name)
     print('md5            %s' % digest)
     print('bytes          %d' % len(body.encode()))
-    if len(packed) != 3303:
-        print('STOP: expected 3303 items'); sys.exit(1)
-    if with_notes != 2372:
-        print('STOP: expected 2372 items with notes'); sys.exit(1)
+    if len(packed) != EXPECT_ITEMS:
+        print('STOP: expected %d items' % EXPECT_ITEMS); sys.exit(1)
+    if with_notes != EXPECT_NOTES:
+        print('STOP: expected %d items with notes' % EXPECT_NOTES); sys.exit(1)
     seg = [r for r in packed if r.get('distractors')][0]['distractors']
     # The registry is an artifact of this pack, not a hand-kept list: the only
     # way it can be wrong is if the bank is wrong. The app renders its seven
@@ -80,7 +82,7 @@ def main():
     # its section still renders from the app's closed list of seven.
     import glob as _glob
     banks = {}
-    for prev in _glob.glob('registry-*.json'):
+    for prev in _glob.glob('registry-*.js'):
         try:
             old = json.load(open(prev))
         except Exception:
@@ -88,17 +90,37 @@ def main():
         banks.update(old.get('banks') or {})
     banks[SEC] = {'bank': SRC.rsplit('/', 1)[-1], 'items': len(packed),
                   'sections': sections, 'packed_by': 'dev/pack_step1.py'}
-    for prev in _glob.glob('registry-*.json'):
+    for prev in _glob.glob('registry-*.js'):
         import os as _os
         _os.remove(prev)
     reg = {'generated_by': 'dev/pack_step1.py', 'items': sum(b['items'] for b in banks.values()),
            'banks': banks}
-    reg_body = json.dumps(reg, ensure_ascii=False, separators=(',', ':'))
+    reg_body = 'window.__REGISTRY=' + json.dumps(reg, ensure_ascii=False, separators=(',', ':'))
     reg_digest = hashlib.md5(reg_body.encode()).hexdigest()
-    reg_name = 'registry-%s.json' % reg_digest[:8]
+    reg_name = 'registry-%s.js' % reg_digest[:8]
     open(reg_name, 'w', encoding='utf-8').write(reg_body)
     print('registry       %s  md5 %s  %d bytes  sections %d' % (reg_name, reg_digest, len(reg_body.encode()), len(sections)))
     print('registry banks %s' % {k: (len(v['sections']), v['items']) for k, v in banks.items()})
+
+    # id -> faK, beside the registry rather than inside it: the module list stays
+    # small, and a writer can check the keys the pack gave its items, which is how
+    # two items swapping keys becomes catchable.
+    import glob as _g, os as _o
+    fak = {}
+    for prev in _g.glob('fak-*.js'):
+        try:
+            fak.update(json.loads(open(prev, encoding='utf-8').read().split('=', 1)[1]))
+        except Exception:
+            pass
+        _o.remove(prev)
+    fak.update({r['id']: r['faK'] for r in packed if r.get('id') and r.get('faK') is not None})
+    fak_body = 'window.__FAK=' + json.dumps(fak, ensure_ascii=False, separators=(',', ':'))
+    fak_digest = hashlib.md5(fak_body.encode()).hexdigest()
+    fak_name = 'fak-%s.js' % fak_digest[:8]
+    open(fak_name, 'w', encoding='utf-8').write(fak_body)
+    dupes = collections.Counter(fak.values())
+    print('fak            %s  md5 %s  %d bytes  %d ids' % (fak_name, fak_digest, len(fak_body.encode()), len(fak)))
+    print('fak shared     %d values held by more than one id' % sum(1 for v in dupes.values() if v > 1))
     print('sample         %s' % seg[:160])
     print('sample has 5 letters: %s' % all(('%s: ' % LET[i]) in seg for i in range(5)))
 
