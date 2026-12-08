@@ -1,0 +1,87 @@
+{
+ "manifest_name": "step1-sync-manifest-2026-12-08",
+ "built_at": "2026-12-08T09:13:43",
+ "note": "one entry per chapter, latest version of each frozen file; gen is v3, written 09:10 today",
+ "chapters": [
+  {
+   "chapter": "car",
+   "version": "v6",
+   "drive_id": "1ghj4Kwf0xeD8Tl912X-_EP9WMDBb1Wqq",
+   "path": "/downloads/s1-car-frozen-v6.json",
+   "byte_size": 852067,
+   "sha256": "8ccf10db416f41fd74cb859e0900e9774fe3c0062f0e6a0d399a4e37ab8d4413",
+   "items": 233,
+   "downloaded_at": "2026-12-08T09:09:40"
+  },
+  {
+   "chapter": "gen",
+   "version": "v3",
+   "drive_id": "10gWxu4nul8A3yWUJizmZMMBcejIVYGua",
+   "path": "/downloads/s1-gen-frozen-v3.json",
+   "byte_size": 95268,
+   "sha256": "3fae14f163484a85367159c60b007b93afeea721ed7e5619426cafa53c7ed84c",
+   "items": 25,
+   "downloaded_at": "2026-12-08T09:11:46"
+  },
+  {
+   "chapter": "imm",
+   "version": "v10",
+   "drive_id": "1gJvL02lOctoxXGUQiuwL1ZG-Gjz-5vMf",
+   "path": "/downloads/s1-imm-items-v10-frozen.json",
+   "byte_size": 129559,
+   "sha256": "c0d0ac596a000452fa6a771713d52ea9972aa85c6e1d05aef2dac197b156977c",
+   "items": 33,
+   "downloaded_at": "2026-12-08T09:09:42"
+  },
+  {
+   "chapter": "met",
+   "version": "v3",
+   "drive_id": "1pUl4wubh4VDMqW7RZwk4oAWkkOFxBY8E",
+   "path": "/downloads/s1-met-frozen-v3.json",
+   "byte_size": 384536,
+   "sha256": "08525f9dde589946d1ddaa4c369be71c564752f8f13da00486f47afbbddb39cd",
+   "items": 120,
+   "downloaded_at": "2026-12-08T09:09:44"
+  },
+  {
+   "chapter": "mic",
+   "version": "v33",
+   "drive_id": "1J6IqndCfXfSUkv6ERsZQtTj4rvOaCfaz",
+   "path": "/downloads/s1-mic-frozen-v33.json",
+   "byte_size": 639038,
+   "sha256": "c4ecec7010afdd62ec94dc1c03611429a4d006deb711a7c5fed3be7ba7c8f4d5",
+   "items": 183,
+   "downloaded_at": "2026-12-08T09:09:45"
+  },
+  {
+   "chapter": "msk",
+   "version": "v3",
+   "drive_id": "1ow4KqLDtCrzoRbEppTlbNr7IETMx4QDQ",
+   "path": "/downloads/s1-msk-frozen-v3.json",
+   "byte_size": 555451,
+   "sha256": "199f22e6efddf6b87d478647057b0e349d4f1669a7b2aaf7ee343d6367acb0b6",
+   "items": 250,
+   "downloaded_at": "2026-12-08T09:09:46"
+  },
+  {
+   "chapter": "nut",
+   "version": "v2",
+   "drive_id": "1lMSBNtN88SZ2mxnV5kz17JBld8GZF0MN",
+   "path": "/downloads/s1-nut-frozen-v2 (1).json",
+   "byte_size": 248730,
+   "sha256": "2b08bbafe3e965d0a324c6f2aeb295adb88fad48f3392fe50b5037f8b9df18d1",
+   "items": 90,
+   "downloaded_at": "2026-12-08T09:09:55"
+  },
+  {
+   "chapter": "pat",
+   "version": "v29",
+   "drive_id": "1XgWNGc7dS44sH4Btb10JTiAyOjwkNMV3",
+   "path": "/downloads/s1-pat-frozen-v29-written-58.json",
+   "byte_size": 206659,
+   "sha256": "92c3022fb0c7bda3b50e9c6ac554daa2b89184137e0379da2b1204d9468f1e64",
+   "items": 58,
+   "downloaded_at": "2026-12-08T09:09:48"
+  }
+ ]
+}
