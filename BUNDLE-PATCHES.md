@@ -56,3 +56,17 @@ What that establishes: index.html loads index-5781fc28.js, which imports App-51b
 What it does not establish: anything at card level. The section label on a real item, the audio control, the citation anchor and the exam error state were not seen, because the gate needs a signed-in session that was not available. This is stated here rather than glossed: the four patches are unverified in a rendered card as of this entry.
 
 Rollback rule that follows: z121 is not rolled back because a card could not be rendered. It is rolled back only if a render produces a card that is wrong.
+
+### 0003 - browse rows from the registry (z124)
+
+- Base: App-51b554eb.js, md5 51b554eba8494589321863b41dbad6ae
+- Written chunk: App-6f92de90.js, md5 6f92de905667c4b43bbbd322aceb3e5e, 8,832,141 bytes (+1,526)
+- Served with: registry-1f36825d.js (866 bytes, md5 1f36825da0246097bede45c7f8f7bb1a) and step1-2af7af28.js (11,849,701 bytes, md5 2af7af2812ab416adf111ad0734458d4, the v4 bank at 3,315 items). One deploy, one entry chunk, three hashed files.
+- Edits:
+  1. the counts table's section list becomes all seven ids from `__secLabel` instead of three literals (tx, ch, ug)
+  2. a section with no items shows "no items loaded" instead of a bare 0
+  3. rows group on `ch` with a fallback to `grp`, so a row is a chapter rather than a source book
+  4. modules the registry knows about but the pool has not loaded are appended at zero, so the row exists before its data arrives
+- Why 3 and 4 together: the served payload carried neither sec nor ch before this morning's swap, so the screen could only group on the source book, which is why "by module" showed one book and a scattering of titles.
+- Verified: node --check; all four served files fetched back and hashed; registry parses to ug, 17 modules, 3,315 items.
+- NOT verified: that a card renders, and that the counts table renders in a signed-in view. The registry script is read at render time, not fetched, so it cannot fail to load.
