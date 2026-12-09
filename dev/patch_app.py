@@ -13,16 +13,49 @@ BT = chr(96)
 ROOT = '/tmp/w164'
 ASSETS = os.path.join(ROOT, 'assets')
 
+# The station's own numbers, derived from the set it draws rather than typed in.
+# usmle1 picks every item whose sec is ug, and the packer writes ug on all of them,
+# so the pool is the packed item count. mock.count is a third of it capped at 160
+# (the cap and the 90 seconds are the station's stated rule), and mock.minutes is
+# 90 seconds a question rounded up to the minute.
+RULE_RE = re.compile(rb'a third of the pool capped at (\d+), at (\d+) seconds a question')
+STATION = re.compile(
+    rb'pick:e=>e\.sec===' + BT.encode() + rb'ug' + BT.encode()
+    + rb',mock:\{count:\d+,minutes:\d+\},verified:\['
+    + BT.encode() + rb'Pool: the undergraduate items already in the bank, \d+ of them\.'
+    + BT.encode() + rb'\]')
+
+
+def station_numbers(chunk_path, cap, seconds):
+    raw = open(chunk_path, 'rb').read()
+    pool = raw.count(b'"sec":"ug"')
+    items = raw.count(b'"id":')
+    if pool <= 0:
+        sys.exit('REFUSING: chunk %s has no items with sec ug' % chunk_path)
+    print('pool         %d items with sec ug (chunk holds %d items)' % (pool, items))
+    if pool != items:
+        print('note         pool is a subset: %d of %d items carry sec ug' % (pool, items))
+    count = min(-(-pool // 3), cap)
+    minutes = -(-count * seconds // 60)
+    print('derived      mock.count %d (a third of %d capped at %d), mock.minutes %d (%ds a question)'
+          % (count, pool, cap, minutes, seconds))
+    return pool, count, minutes
+
 
 def md5(b):
     return hashlib.md5(b).hexdigest()
 
 
 def main():
+    global ROOT, ASSETS
     ap = argparse.ArgumentParser()
     ap.add_argument('--build', required=True)
     ap.add_argument('--date', default='9 Dec 2026')
+    ap.add_argument('--root', default=ROOT)
+    ap.add_argument('--chunk', help='packed step1 data chunk the station draws from')
     a = ap.parse_args()
+    ROOT = a.root
+    ASSETS = os.path.join(ROOT, 'assets')
 
     entries = json.load(open(os.path.join(ROOT, 'entries.json')))
     entry_name = entries['current']
@@ -61,6 +94,29 @@ def main():
     if re.search(rb'Build z[0-9]+ \xc2\xb7', out) and want not in out:
         sys.exit('REFUSING: an unstamped footer label survives')
 
+    # 3. the usmle1 station's pool line and its mock numbers, derived from the chunk it draws from
+    if not a.chunk:
+        sys.exit('REFUSING: --chunk is required for the station numbers')
+    rules = sorted(set(RULE_RE.findall(out)))
+    print('rule         %s' % [(c.decode(), sec.decode()) for c, sec in rules])
+    if len(rules) != 1:
+        sys.exit('REFUSING: %d different cap/second rules stated in the bundle, expected 1' % len(rules))
+    cap, seconds = int(rules[0][0]), int(rules[0][1])
+    pool, count, minutes = station_numbers(a.chunk, cap, seconds)
+    hits = STATION.findall(out)
+    print('station      %d match(es) of the usmle1 pick + mock + pool line' % len(hits))
+    if len(hits) != 1:
+        sys.exit('REFUSING: station needle count %d, expected 1' % len(hits))
+    want_station = ('pick:e=>e.sec===' + BT + 'ug' + BT + ',mock:{count:%d,minutes:%d},verified:['
+                    + BT + 'Pool: the undergraduate items already in the bank, %d of them.' % (count, minutes, pool)
+                    + BT + ']').encode()
+    before = hits[0].decode()
+    out = out.replace(hits[0], want_station)
+    if out.count(want_station) != 1:
+        sys.exit('REFUSING: rewritten station not exactly once')
+    print('station      %s' % before)
+    print('             -> %s' % want_station.decode())
+
     digest = md5(out)
     name = 'App-%s.js' % digest[:8]
     dst = os.path.join(ASSETS, name)
@@ -68,6 +124,7 @@ def main():
     back = open(dst, 'rb').read()
     assert md5(back) == digest, 'written bytes do not hash to the name'
     assert back.count(new1) == 1 and back.count(want) == 1
+    assert back.count(want_station) == 1 and sorted(set(RULE_RE.findall(back))) == rules
     print('wrote        %s  %d bytes  md5 %s' % (name, len(out), digest))
     print('old chunk    kept on disk: %s %d bytes' % (app_name, len(raw)))
 

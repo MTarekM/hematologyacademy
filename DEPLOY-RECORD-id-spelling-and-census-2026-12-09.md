@@ -54,3 +54,25 @@ reported an id that exists in no artefact at all. The last writing gap on record
 `s1-legacy-0335` and `s1-legacy-0336`, the two cytokines missing from every artefact of the
 450-item legacy set, which was found by comparing the served set against the 450-item list
 rather than by this census. Both are merged now, so that gap is closed.
+
+## The usmle1 station's pool line, now derived at pack time
+
+The station definition in the App bundle carried three hand-typed numbers:
+`mock:{count:150,minutes:225}` and `Pool: the undergraduate items already in the bank, 450 of
+them.` All three were sized when the undergraduate set was 450 items. The station picks
+`e.sec===`ug``, the packer writes `"sec":"ug"` on every packed item, so the set the station
+actually draws from is the whole packed bank: 3,926 items on bank v14, not 450 and not the 336
+`s1-legacy-*` rows or the 3,651 `sec`-field count in the bank file. A student entering the
+station sees the packed bank, so that is the number the sentence has to state.
+
+`dev/patch_app.py` now derives all three from the packed chunk, beside the footer build label:
+pool = the chunk's items with `sec` ug, mock.count = a third of the pool capped at 160,
+mock.minutes = 90 seconds a question rounded up to the minute. The cap and the 90 seconds are
+read from the bundle's own prose, so if that prose changes the derivation follows it instead of
+drifting. On bank v14 that is 3,926, 160 and 240, and the sentence "a third of the pool capped
+at 160, at 90 seconds a question" stays true. Below 480 items the cap stops binding and the
+numbers fall with the pool.
+
+The script refuses rather than guesses: it stops if the pool is empty, if the station needle is
+not exactly one match, if the bundle states more than one cap/second rule, or if the rewritten
+bytes do not carry the new text exactly once.
