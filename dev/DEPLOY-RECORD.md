@@ -18,7 +18,8 @@ Rule on record: a deploy that cannot say which ids it changed does not run.
 - input: none (structural push)
 - items in / out: 3,838 / 3,838 (unchanged)
 - ids added / changed / removed: 0 / 0 / 0
-- served sha measured after: build for bedd0b8 was still running at 17:23, so this line is completed in the revision of this file that follows the build
+- served sha measured after (measured 17:27:14, from the served bytes, not from build status): version.json build z211 entry assets/index-9c4b1e07.js; index.html names ./assets/index-9c4b1e07.js; the entry 200 at 285,269 B, sha256 801155652a44e4f504dea25f59b4011d45386930d5a047df7affbfcefea15228, importing App-9c4b1e07.js; that app 200 at 10,833,176 B, sha256 9621d326b5934a2a83a1548c22f073559a319e55b0a2518f658899bf1a45d39a, importing ./index-9c4b1e07.js and nothing else; served-graph check PASS, 12 files from index-9c4b1e07.js, 0 failed; the bank unchanged at md5 5f9cf08b7b2d607d0a7a994094ee67e8
+- note on the build status: the builds API showed both this commit and 972e9ad as "Page build failed." while the site was already serving z211. The served bytes are the authority; build status disagreed with them here.
 - who: task agent "Academy deploy 2" (agent-01M96ERGAFTKRZXH256H79ZHCG)
 - why: the z210 failure below. The app chunk names the entry and the entry names the app chunk, so both are now named as a pair (index-9c4b1e07 / App-9c4b1e07) instead of each by its own content hash. Local served-graph check PASS before the push: 12 files from index-9c4b1e07.js, 0 failed, and App-9c4b1e07.js imports ./index-9c4b1e07.js, the entry the page loads. Rollback rehearsed before the push by running git revert bedd0b8, which restored index.html to ./assets/index-9820abd5.js and version.json to z209; the tree was then reset to bedd0b8.
 
