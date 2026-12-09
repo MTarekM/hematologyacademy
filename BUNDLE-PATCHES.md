@@ -290,3 +290,15 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Stub: assets/index-7dfd895a.js re-exports ./index-7359f5ef.js (37 bytes), retargeted in the same commit.
 - Build: `python3 deploy.py --build z200+patch4` returned RESULT OK, and the five marker lines print 1/0/1/0/0, so the membership fix and the guidelines split are both still in the chunk that now carries the tabs.
 - Does not touch: the bank chunk step1-6c123399.js, registry-33696f3e.js, the CSS, the payload, preview/, the three home cards.
+
+### 0012 - the two tabs actually change the view: key on zu, mode cleared on Home (live, 2026-12-09)
+
+- Base: assets/App-b5ed35eb.js (the 0011 chunk), then App-564e95ba.js after the first of the two edits below.
+- Final chunk: assets/App-f6bc641d.js, md5 f6bc641dc256c24a96b2c64d10986a52, 10,830,208 bytes. Entry assets/index-6fb2bce9.js, stub retargeted, index.html points at it.
+- Two edits, both found by testing 0011 in a browser rather than by reading it:
+  1. `(0,L.jsx)(zu,{...,mode:__qbMode})` gains a third argument `__qbMode`, i.e. React's key. Without it zu stays mounted and its `useState(mode||"menu")` initialiser never runs again, so tapping Browse by Source while the cards were already showing changed nothing: measured on 0011 at 11:10, the by-source pill left the card menu on screen.
+  2. `onHome` gains `__setQbMode(null)`, so Home returns to the cards after a tab has set a mode. Without it the key stays "src" and Home re-renders the source view.
+- Why a key rather than an effect: the mode is a request to show a view once. A key remounts the screen and applies it; an effect would need the request cleared afterwards and would fire on the next render that had the same value, which is the same bug one step later.
+- Proven locally at 11:13 on a local server before the push: Browse by Module lands on "Browse Transplant material / SECTION / Transplant material / Clinical hematology / USMLE Step 1", Browse by Source lands on "Back to start / Browse by source / Books (each with its chapters)", Home returns to the cards, and the Browse Randomly card opens the question view at "Page 1 of 350". 0 page errors.
+- Not yet proven: the By Source card and Home pressed from inside the random question view (the run's last two steps did not land on the card menu). Next run settles both.
+- Does not touch: the bank chunk, the registry, the CSS, the payload, preview/, the cards' own handlers.
