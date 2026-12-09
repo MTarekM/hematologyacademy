@@ -52,3 +52,11 @@ Run against the z63 chunk it fails eight of ten lines, which is the point: a tes
 What it does not cover: no React render happens. The stub runtime supports `useState` and `useEffect` only, so a crash inside a child component, such as PacesPanel's own body or the question card, is outside this gate. The startup gate covers the index builder; neither replaces a check on a real screen.
 
 This copy is the source of truth. Working copies elsewhere are convenience.
+
+## Deploy notes, learned the hard way
+
+- A path in a message is a name, not a delivery. A file that exists in one sandbox and is named in another has not travelled; attach it, or it does not exist for the reader.
+- A chapter file with fewer ids than served is a deploy that removes content. Count the ids a build would drop and print them, or refuse; a count against served catches this, a count against a file never will.
+- An exclusion is not a repair. An item held out of a deploy for a defect is an item with a defect that is still there when someone finally includes it.
+- Served is the baseline, not a file. A dump whose part has been retired is a STALE BASELINE: its numbers can still be true of the content, but the comparison is no longer reproducible and must not be quoted as if it were. dev/served_vs_branch_census.py prints the dump sha, the part and, with --live, marks a retired baseline.
+- Expect an option-order divergence between any chapter file and the served chunk: the same options in a different order with the answer index moved to match. It is a property of how the served chunk was built. Two namespaces showed it tonight (legacy 350 items, ugA 294). Do not apply options or answer from such a file.
