@@ -10,6 +10,20 @@ after the push, who ran it, and the outcome.
 
 Rule on record: a deploy that cannot say which ids it changed does not run.
 
+## 2026-12-09 17:44:56 - content push, the ug store loses its 1,303 "Objective:" build notes
+- commit: 8f107b8
+- entry: unchanged (assets/index-c90254ab.js, loads assets/App-108b08ab.js); no build id change, no chunk rename, version.json stays z212
+- content: the ug store part c:ug-items, cb2c174b3cbb32f1.bin (2,492,456 B) -> 232ca89d9a75bf96.bin (2,480,597 B, -11,859), sha256 5eae76ad305d6c48e29a2d6bdffcfd630c051173d03b44351c71f3526b200e6c. Same content key, new IV, new part name; the old part stays in .packkeep.json and still returns 200.
+- input: the served part itself, decrypted, plaintext reproduced byte for byte from the parse before anything was stripped
+- items in / out: 4,388 / 4,388; ids added / changed / removed: 0 / 1,303 / 0, all on explanation only
+- what changed: 1,303 items carried a writer's "Objective: ..." line inside the explanation a student reads (Step 3 1,060 of 1,702, Step 2 CK 243 of 2,686). Stripped with the Step 1 packer's own anchored pattern and repeat-until-none loop (strip_served.OBJ / strip_note), imported rather than re-implemented. Tool: dev/ug_strip_objective.py.
+- gate: ids, order and count unchanged; the only field that moved is explanation and only on the 1,303 ids that carried a note; zero notes survive on any text field per surface; no explanation emptied; none grew. GATE PASS before the write, and the script exits non-zero on any of those rather than warning.
+- served sha measured after (measured 17:48:18 from the served bytes): meta.json names c:ug-items -> 232ca89d9a75bf96.bin at 2,480,597 B with a matching sha256; decrypted and gunzipped, 4,388 items, "objective:" case-insensitive over stem/ask/explanation/distractors/topic/evidence/options/option_notes = 0 of 2,686 Step 2 CK and 0 of 1,702 Step 3; the replaced part cb2c174b3cbb32f1.bin still 200 at 2,492,456 B; version.json still z212
+- timing note: the Pages build reported "built" at 15:47:55Z but the CDN served the previous meta.json for about 100 seconds after that, so a poll inside the first two minutes reads the old part. Measure the part name, not the build status.
+- rollback rehearsed by name before the push: git revert 8f107b8 returns meta.json to c:ug-items -> cb2c174b3cbb32f1.bin, which is still on disk; the tree was reset to 8f107b8 afterwards.
+- who: task agent "Academy deploy 2" (agent-01M96ERGAFTKRZXH256H79ZHCG)
+- why: a student was reading writer instructions on Step 2 CK and Step 3. Note for the record: the Step 1 zero is not a clean bank, it is a working packer. Step 1 carries zero objective notes because its packer strips them and prints the count on every build; the ug store carried 1,303 because its build had no such pass. Zero on one surface is not zero everywhere, and the difference between the surfaces was the packer, not the writers.
+
 ## 2026-12-09 17:37:10 - z212, window.__PACKS capped with revokeObjectURL on eviction
 - commit: e6b3a06 (pushed 17:39)
 - entry: assets/index-c90254ab.js (285,457 B, sha256 fb84e7408124ee5fbbf6880a821dc20405ac6be09e108db5deedc2450f3e20b8), which loads assets/App-108b08ab.js (10,833,176 B, sha256 55de203fba5eaa1f534c2716d3d1e8c89a6b8d353dba4d111e4510026458e5e8)
