@@ -12,7 +12,10 @@ Every other field is copied through untouched.
 """
 import hashlib, json, re, sys
 
-SRC = '/downloads/step1-merged-bank-v8.json'
+import sys as _sys
+if len(_sys.argv) < 2 or _sys.argv[1].startswith('--'):
+    _sys.exit('STOP: pack_step1.py takes the merged bank as a required argument; there is no default. Prefer pack_step1_v2.py, which also guards against dropping served ids.')
+SRC = _sys.argv[1]
 # Chapter labels corrected at pack time, each one named and printed rather than
 # applied silently. The legacy chapter-fill dropped three nursing-pharmacology
 # items into Renal; a loop diuretic, a potassium climbing on two drugs and less

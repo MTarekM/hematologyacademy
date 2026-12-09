@@ -13,14 +13,37 @@ Every other field is copied through untouched.
 import hashlib, json, re, sys
 
 import glob as _g, os as _o, re as _re
-def _newest_bank():
-    cands = _g.glob('/downloads/step1-merged-bank-v*.json')
-    def key(p):
-        m = _re.search(r'-v(\d+)\.json$', p)
-        return int(m.group(1)) if m else -1
-    return sorted(cands, key=key)[-1] if cands else None
-_ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
-SRC = _ARGS[0] if _ARGS else _newest_bank()
+# The merged bank is a REQUIRED explicit argument. There is no default and no glob:
+# a glob picked the highest -vN file, which is ordered by version and not by time,
+# and could eat a stale bank silently. Usage:
+#   pack_step1_v2.py <merged-bank.json> [--drops <ids-file>] [--check-only] [--allow-no-prev]
+_FLAGS_WITH_VALUE = {'--drops', '--check'}
+_ARGS = []
+_skip = False
+for _i, _a in enumerate(sys.argv[1:]):
+    if _skip: _skip = False; continue
+    if _a in _FLAGS_WITH_VALUE: _skip = True; continue
+    if _a.startswith('--'): continue
+    _ARGS.append(_a)
+if '--check' not in sys.argv and not _ARGS:
+    sys.exit('STOP: no merged bank given. pack_step1_v2.py takes the merged file as a required argument; it has no default and no glob.\n'
+             '      usage: pack_step1_v2.py <merged-bank.json> [--drops <ids-file>] [--check-only] [--allow-no-prev]')
+SRC = _ARGS[0] if _ARGS else None
+def _drops():
+    """Ids the merge diff (step1_merge.py) explicitly drops. One id per line, # comments allowed."""
+    if '--drops' not in sys.argv: return set()
+    p = sys.argv[sys.argv.index('--drops') + 1]
+    return {l.split('#')[0].strip() for l in open(p) if l.split('#')[0].strip()}
+def _header(path):
+    import time
+    raw = open(path, 'rb').read()
+    d = json.loads(raw)
+    n = len(d if isinstance(d, list) else (d.get('items') or []))
+    print('merged file    %s' % _o.path.abspath(path))
+    print('  mtime        %s' % time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(_o.path.getmtime(path))))
+    print('  sha256       %s' % hashlib.sha256(raw).hexdigest())
+    print('  bytes        %d' % len(raw))
+    print('  items        %d' % n)
 # Chapter labels corrected at pack time, each one named and printed rather than
 # applied silently. The legacy chapter-fill dropped three nursing-pharmacology
 # items into Renal; a loop diuretic, a potassium climbing on two drugs and less
@@ -195,6 +218,27 @@ def _check_file(path):
     print('coherence      PASS')
     return 0
 
+def _check_only(items):
+    """Compare the merged id set to the served payload and print what would be refused. Writes nothing."""
+    prev_path = PREV_AT_START
+    if not prev_path:
+        print('CHECK-ONLY: no served payload named by index.html, nothing to compare against'); return 2
+    ps = open(prev_path, encoding='utf-8').read()
+    prev = json.loads(ps[ps.index('['):ps.rindex(']') + 1])
+    items = items if isinstance(items, list) else (items.get('items') or [])
+    prev_ids = [x.get('id') for x in prev]; new = {x.get('id') for x in items}
+    drops = _drops()
+    missing = [i for i in prev_ids if i not in new]
+    unauth = [i for i in missing if i not in drops]
+    print('served payload %s: %d ids' % (prev_path, len(prev_ids)))
+    print('merged         %d ids; added %d; served ids absent from merged %d; of those with an explicit drop %d; WITHOUT %d' % (len(new), len(new - set(prev_ids)), len(missing), len(missing) - len(unauth), len(unauth)))
+    import collections
+    byp = collections.Counter(re.sub(r'-?\d+$', '', str(i)) for i in unauth)
+    print('refused by prefix %s' % dict(byp.most_common(20)))
+    print('refused sample    %s' % unauth[:30])
+    print('CHECK-ONLY RESULT %s' % ('WOULD REFUSE (%d ids)' % len(unauth) if unauth else 'WOULD PASS the id-set guard'))
+    return 1 if unauth else 0
+
 def main():
     # read before anything is written: the previous payload is the one served today,
     # not the file this run is about to create.
@@ -204,7 +248,10 @@ def main():
         sys.exit(_check_file(sys.argv[i + 1]))
     PREV_AT_START, PREV_FROM = _prev_payload()
     print('baseline       %s (%s)' % (PREV_AT_START or 'NONE', PREV_FROM))
+    _header(SRC)
     items = json.load(open(SRC))
+    if '--check-only' in sys.argv:
+        sys.exit(_check_only(items))
     packed = pack(items)
     body = 'window.__UGDATA=' + json.dumps(packed, ensure_ascii=False, separators=(',', ':'))
     digest = hashlib.md5(body.encode()).hexdigest()
@@ -253,7 +300,8 @@ def main():
             _stop('STOP: could not read the previous payload %s (%s)' % (prev_path, e))
         prev_ids = [x.get('id') for x in prev]
         new_ids = [r.get('id') for r in packed]
-        missing = [i for i in prev_ids if i not in set(new_ids)]
+        missing = [i for i in prev_ids if i not in set(new_ids) and i not in _drops()]
+        print('guard drops    %d explicit drops accepted from %s' % (len(_drops()), sys.argv[sys.argv.index('--drops') + 1] if '--drops' in sys.argv else 'none'))
         prev_notes = sum(1 for x in prev if x.get('distractors'))
         added = [i for i in new_ids if i not in set(prev_ids)]
         print('guard served   %d items, %d with notes' % (len(prev), prev_notes))
@@ -263,7 +311,7 @@ def main():
         print('guard count    %+d' % (len(packed) - len(prev)))
         print('guard notes    %+d' % (with_notes - prev_notes))
         if missing:
-            _stop('STOP: %d ids served today are missing from this pack: %s' % (len(missing), missing[:20]))
+            _stop('STOP: %d ids served today are missing from this pack and carry no explicit drop: %s' % (len(missing), missing[:20]))
         if len(packed) < len(prev):
             _stop('STOP: pack has %d items, fewer than the %d served today' % (len(packed), len(prev)))
         if with_notes < prev_notes:
@@ -273,6 +321,20 @@ def main():
         print('WARN: guard SKIPPED on purpose (--allow-no-prev): this is a first pack of this bank and there is no served payload to compare against. Nothing checked this run.')
     else:
         _stop('STOP: no previous step1-*.js in this directory, so the guard has nothing to compare against. A guard that compares against nothing is a pass that means nothing.\n      Run the pack in the directory that holds the served payload (the repo root, where index.html names it), or pass --allow-no-prev for a genuine first pack of this bank.')
+    # licence gate: no verbatim page text or quoted source fragment may ship, and the listed ids are ship-blockers by id
+    sys.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+    import strip_served as _S
+    lic_fact = [r['id'] for r in packed if r.get('fact_source')]
+    lic_quote = [r['id'] for r in packed if _S.QUOTE.search(str(r.get('source', '')))]
+    try:
+        _bl = set(json.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'ship-blockers-book-quotes.json')))['ids'])
+    except Exception as e:
+        _stop('STOP: dev/ship-blockers-book-quotes.json unreadable (%s)' % e)
+    lic_block = [r['id'] for r in packed if r['id'] in _bl]
+    print('licence gate   items %d | fact_source %d | quoted source %d | named ship-blockers present %d (list holds %d)' % (len(packed), len(lic_fact), len(lic_quote), len(lic_block), len(_bl)))
+    if lic_fact or lic_quote or lic_block:
+        _stop('STOP: licence gate. fact_source on %d items, quoted source on %d, ship-blocker ids %d. Run dev/strip_served.py or rewrite in own words first.' % (len(lic_fact), len(lic_quote), len(lic_block)))
+    print('licence gate   PASS')
     coh_fail, coh_drift = _coherence(packed)
     print('coherence      %d items, %d failures, %d with notes that do not match an option exactly'
           % (len(packed), len(coh_fail), coh_drift))

@@ -92,6 +92,15 @@ def draw_dedupe_gate():
     return True
 
 
+def html_entry(html):
+    """The entry index.html actually loads. version.json must name this, not entries.json current:
+    a manual stub retarget after the content-address step moves index.html and leaves entries.json behind."""
+    m = re.search(r'assets/(index-[0-9a-f]{8}\.js)', html)
+    if not m:
+        raise SystemExit("index.html names no assets/index-XXXXXXXX.js entry")
+    return m.group(1)
+
+
 def current_entry():
     entries = json.loads(read(os.path.join(ROOT, "entries.json")))
     return entries["current"], entries
@@ -337,9 +346,19 @@ def main():
         else:
             write(hp, hnew)
             write(os.path.join(ROOT, "version.json"),
-                  json.dumps({"build": args.build, "entry": "assets/%s" % entry_name, "at": stamp["at"]},
+                  json.dumps({"build": args.build, "entry": "assets/%s" % html_entry(read(hp)), "at": stamp["at"]},
                              separators=(",", ":")))
             print("ha-build     index.html and version.json stamped %s" % args.build)
+
+    # the witness check, in --check mode too: version.json must name the entry index.html loads
+    _he = html_entry(read(os.path.join(ROOT, "index.html")))
+    _ve = json.loads(read(os.path.join(ROOT, "version.json"))).get("entry", "")
+    print("entry loaded by index.html  %s" % _he)
+    print("entry named by version.json %s" % _ve)
+    if _ve != "assets/%s" % _he:
+        ok = fail("version.json names %s but index.html loads %s" % (_ve, _he))
+    else:
+        print("version.json entry matches index.html entry: yes")
 
     app_now = app_chunk_from_entry(entry_name)
     app_digest = md5(os.path.join(ASSETS, app_now))
