@@ -210,3 +210,10 @@ Diagnosis so far, in a real browser (puppeteer-core + /usr/bin/google-chrome), s
 Leading hypothesis: LlL now includes the "Basic science lectures" group, so seven lecture entries that had no group and never rendered now render; if one of those paths calls a hook conditionally, the first signed-in user to reach it throws an invalid hook call, and the stack frame lands in the entry chunk because that is where React's dispatcher lives.
 
 Rule adopted: served bytes being the patched bytes says nothing about whether the app runs. A patch is not live until the page has loaded in a real browser and the tab it changes has been seen working.
+
+## Patch 2 (standalone) - nav label only, applied to the pre-patch chunk (2026-12-09)
+
+Rebuilt from assets/App-88e77878.js, not from the reverted patch 1 chunk, so the label change stands alone.
+before: t(`MRCP`,e.onMr),t(`Guidelines`,e.onGuide),t(`Membership`,e.onMember)
+after:  t(`MRCP`,e.onMr),t(`Guidelines and Lectures`,e.onGuide),t(`Membership`,e.onMember)
+Chunks: new App chunk and new entry chunk, old ones left served; index.html points at the new entry. Smoke test: puppeteer-core + google-chrome against the live site with the new App chunk swapped in by request interception, landing page renders, 0 pageerror, 0 console errors.
