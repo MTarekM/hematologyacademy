@@ -322,7 +322,19 @@ def main():
     PREV_AT_START, PREV_FROM = _prev_payload()
     print('baseline       %s (%s)' % (PREV_AT_START or 'NONE', PREV_FROM))
     _header(SRC)
-    items = json.load(open(SRC))
+    # A bank may be a list of items, or a dict carrying a _FILE_STATUS header beside
+    # them. Feeding the dict straight into pack() iterates its keys and dies with
+    # "dictionary update sequence element #0 has length 1", which is what v17 hit.
+    _raw = json.load(open(SRC))
+    if isinstance(_raw, dict) and isinstance(_raw.get('items'), list):
+        _hdr = _raw.get('_FILE_STATUS')
+        if _hdr:
+            print('bank header    %s' % json.dumps(_hdr)[:400])
+        items = _raw['items']
+    elif isinstance(_raw, list):
+        items = _raw
+    else:
+        raise SystemExit('STOP: %s is neither a list of items nor a dict carrying an items list' % SRC)
     if '--check-only' in sys.argv:
         if SERVED:
             _served_guard(items, 'check-only')
