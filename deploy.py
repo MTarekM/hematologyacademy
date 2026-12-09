@@ -133,10 +133,86 @@ def importers_of(old_name):
     return out
 
 
+
+BUILD_NAME_PATTERNS = [
+    r"App-[A-Za-z0-9]+\.js",
+    r"index-[A-Za-z0-9]+\.js",
+    r"step1-[0-9a-f]{8}\.js",
+    r"registry-[A-Za-z0-9]+\.js",
+    r"candidate-[A-Za-z0-9]+\.js",
+    r"smoke-entry-[A-Za-z0-9]+\.js",
+    r"ashindex-[A-Za-z0-9]+\.js",
+    r"lhimg-[A-Za-z0-9]+\.js",
+    r"imgsbaall-[A-Za-z0-9]+\.js",
+    r"[0-9a-f]{16}\.bin",
+]
+
+
+def prune_stale(dry):
+    """Delete build output the current build does not point at.
+
+    Pages publishes the whole tree, so every chunk and shard a past build left behind is
+    still served and still counted against the 1 GB cap. The tree refills at roughly 23 MB
+    a build, so removing them by hand buys one deploy and the next build fills it again.
+
+    Reachability is followed to a fixed point, because the app imports some chunks lazily:
+    the entry names the app chunk without an extension, the app chunk imports an image
+    bundle, and that bundle imports further chunks. Anything named by a reachable file,
+    with or without its extension, is kept. A file is removed only when its name appears
+    nowhere in the reachable set, so the failure mode is keeping too much, never deleting
+    something the app loads.
+    """
+    roots = [os.path.join(ROOT, rel) for rel in ("index.html", "meta.json", ".packkeep.json")]
+    keep, seen = set(), set()
+    for path in roots:
+        if os.path.exists(path):
+            keep |= set(re.findall(r"[A-Za-z0-9_.\-]+", read(path)))
+    for _ in range(8):
+        frontier = [n for n in keep if n not in seen]
+        if not frontier:
+            break
+        for name in frontier:
+            seen.add(name)
+            for cand in (name, name + ".js", name + ".bin"):
+                for base in (ROOT, ASSETS):
+                    path = os.path.join(base, cand)
+                    if os.path.isfile(path):
+                        try:
+                            keep |= set(re.findall(r"[A-Za-z0-9_.\-]+", read(path)))
+                        except Exception:
+                            pass
+    pattern = re.compile("|".join("(?:%s)" % p for p in BUILD_NAME_PATTERNS))
+    stale = []
+    for base in (ROOT, ASSETS):
+        if not os.path.isdir(base):
+            continue
+        for name in os.listdir(base):
+            if not pattern.fullmatch(name) or name in keep:
+                continue
+            if name.rsplit(".", 1)[0] in keep:
+                continue
+            path = os.path.join(base, name)
+            if os.path.isfile(path):
+                stale.append((path, os.path.getsize(path)))
+    freed = sum(sz for _, sz in stale)
+    print("prune        %d stale build files, %.1f MB (%s)"
+          % (len(stale), freed / 1e6, "dry run" if dry else "removing"))
+    for path, _ in sorted(stale)[:6]:
+        print("             %s" % os.path.relpath(path, ROOT))
+    if len(stale) > 6:
+        print("             ... and %d more" % (len(stale) - 6))
+    if not dry:
+        for path, _ in stale:
+            os.remove(path)
+    return len(stale), freed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", required=True, help="build id, e.g. ugx-2026-12-07z22")
     ap.add_argument("--check", action="store_true", help="assert only, write nothing")
+    ap.add_argument("--no-prune", action="store_true",
+                    help="keep stale build output instead of removing it")
     args = ap.parse_args()
 
     ok = True
@@ -474,6 +550,12 @@ def main():
             print("marker       %-38s %d (expected %d)" % (mk["label"], n, want))
             if n != want:
                 ok = fail("patch marker %r appears %d time(s), expected %d" % (mk["label"], n, want))
+
+    # 6. stale build output, so the tree does not refill past the cap again.
+    if args.no_prune:
+        print("prune        skipped (--no-prune)")
+    else:
+        prune_stale(args.check)
 
     print("RESULT       " + ("OK" if ok else "FAILED"))
     return 0 if ok else 1
