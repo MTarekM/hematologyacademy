@@ -239,3 +239,13 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Effect: one React in the preview. App-cd242c55.js is kept, so the preview still tests the split.
 - Does not touch: preview/assets/index-eb7f30f1.js, App-cd242c55.js, step1-6c123399.js, the CSS, preview/index.html.
 - A 37-byte file here is deliberate. It is a stub, not a build artefact.
+
+### 0008 - guidelines split: the two mislabelled chips removed, Rl renders its own toggle (live, 2026-12-09)
+
+- Base: assets/App-bf3fca69.js, md5 bf3fca695e747682412d0e2141ed0cb1, 10,691,336 bytes (read back from the live URL before patching).
+- New chunk: assets/App-0c47a961.js, md5 0c47a961fdf2cbc0bf6b510bcdc46a7e, 10,691,125 bytes (-211). Name is the first eight hex of its own md5.
+- One replacement at offset 10,179,018, unique in the file: removed `children:[jsxs(div,{...children:[o(`Classical Hematology`,...),o(`Guidelines`,...)]}),jsx(Rl,{onBack:e,groups:r})]})}`, now `children:[jsx(Rl,{onBack:e})]})}`.
+- Why: the chip label function returns `Classical` for the Classical Hematology group and `Malignant` for every other value, and it was called with `Guidelines`. So the 54 guideline pages, including Evans syndrome in adults, sat behind a chip labelled "Malignant", and the groups prop suppressed Rl's own Lectures/Guidelines toggle (Rl renders it only when groups is absent). Deleting the chips and the prop turns the split on.
+- Entry: assets/index-5377c836.js, md5 5377c83675e76172f9ea9c1c803eb203, 285,111 bytes, written from index-bfc89344.js with both app-chunk references switched to App-0c47a961.js. index.html points at it.
+- Stub: assets/index-7dfd895a.js now re-exports ./index-5377c836.js, 37 bytes, so the app chunk's import resolves to the entry index.html loads. Same stub shape as 0006, retargeted in the same commit, because the entry name changed.
+- Does not touch: the bank chunk step1-6c123399.js, App-CpGxaIjD.css, the payload, preview/.
