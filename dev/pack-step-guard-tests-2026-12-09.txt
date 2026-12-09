@@ -1,0 +1,47 @@
+PACK STEP TESTS - 9 December 2026, /tmp/work/run (scratch copy, nothing in the repo touched)
+File under test: dev/pack_step1_v2.py = original sha ec88c80c + the pipeline agent's guard diff (sha 603784be) + three fixes by the deploy owner.
+
+T1  one served id dropped from the bank (s1-imm-c1 removed, 3,837 rows)
+    population named: /downloads/served-step1-live-2026-12-09T1620-z209.json
+                      sha256 03e09cf8, 13,448,980 bytes, 3,838 items, id-set sha 7d52e139
+    "== REFUSED: this pack would drop 1 served item(s)"
+    "STOP: the publish guard refused this pack (pack). Nothing was written."
+    exit 2. Directory after: no step1-*.js, no registry-*.js, no .tmp. The guard runs before the first byte.
+
+T2  clean pack of the full merged bank v16 (3,838 items, sha 9fb75b05)
+    "== PASS: every one of the 3838 served ids is in this pack"
+    "guard dump-id  PASS: the served dump carries the same 3838 ids as the served payload step1-45f8cc7d.js"
+    licence gate   items 3838 | fact_source 0 | quoted source 0 | named ship-blockers present 0 (list holds 168) - PASS
+    coherence      PASS
+    payload        step1-45f8cc7d.js, md5 45f8cc7ddd2565221e7d682fde96993c, 13,253,359 bytes
+                   byte-identical to the chunk served today, so the pack from v16 reproduces the live build exactly
+    no .tmp left behind; os.replace completed
+    registry       registry-d9a86836.js, 1,014 bytes, single file
+                   packed_by "dev/pack_step1_v2.py", generated_by "dev/pack_step1_v2.py"
+    exit 0
+
+T3  no previous payload in the directory
+    "STOP: no previous step1-*.js in this directory, so the guard has nothing to compare against."
+    --allow-no-prev is removed, not defaulted off; the message tells the reader to pass --served instead.
+    exit 1, nothing left in the directory except what was already there.
+
+NOT YET TESTED: an interrupted registry write (the temp-then-rename is written, not yet killed mid-flight), and the merged guard's --pin (staged in the deploy owner's copy, not in this diff).
+
+SIGKILL TESTS - /tmp/killtest, harness widens the window with a sleep between fsync and os.replace; ordering unchanged.
+
+K1  killed at the payload temp write (step1-45f8cc7d.js.tmp on disk)
+    old payload  step1-45f8cc7d.js  sha256 868483ef... intact (sha256sum -c OK)
+    old registry registry-9a5f377c.js sha256 b88989bf... intact
+    leftover     step1-45f8cc7d.js.tmp - not matched by 'step1-*.js' and not named by index.html, so the app cannot pick it up
+K2  next pack from the K1 state: completed, exit 0, all gates PASS, payload rewritten byte-identical (sha 868483ef), the stale .tmp replaced and gone, registry written once.
+K3  killed at the registry temp write (registry-d9a86836.js.tmp on disk)
+    old registry intact and it names the payload that exists; the payload itself intact (sha 868483ef)
+    leftover registry-d9a86836.js.tmp - not matched by 'registry-*.js', not named by index.html
+K4  next pack from the K3 state: completed, exit 0, registry written, both stale .tmp files gone.
+
+GUARD REFUSALS ADDED TO THE PIPELINE AGENT'S GUARD (merged, not replaced)
+T4  served dump with no ids: REFUSED, exit 2 ("a guard that could not read its population has not run")
+T5  --pin mismatch (wrong dump sha, id-set sha, item count): REFUSED, exit 2, all three differences named
+T6  --pin match on the real dump + full v16 pack: PASS, exit 0
+T7  pack input with rows and no id field: REFUSED (mis-shaped input, not an empty chapter)
+The guard prints its own sha256 in every run: publish_guard.py sha256 028dfa2d...

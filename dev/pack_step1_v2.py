@@ -16,8 +16,8 @@ import glob as _g, os as _o, re as _re
 # The merged bank is a REQUIRED explicit argument. There is no default and no glob:
 # a glob picked the highest -vN file, which is ordered by version and not by time,
 # and could eat a stale bank silently. Usage:
-#   pack_step1_v2.py <merged-bank.json> [--drops <ids-file>] [--check-only] [--allow-no-prev]
-_FLAGS_WITH_VALUE = {'--drops', '--check'}
+#   pack_step1_v2.py <merged-bank.json> [--drops <ids-file>] [--check-only] [--served <dump.json>]
+_FLAGS_WITH_VALUE = {'--drops', '--check', '--served', '--allow', '--new-items'}
 _ARGS = []
 _skip = False
 for _i, _a in enumerate(sys.argv[1:]):
@@ -27,13 +27,30 @@ for _i, _a in enumerate(sys.argv[1:]):
     _ARGS.append(_a)
 if '--check' not in sys.argv and not _ARGS:
     sys.exit('STOP: no merged bank given. pack_step1_v2.py takes the merged file as a required argument; it has no default and no glob.\n'
-             '      usage: pack_step1_v2.py <merged-bank.json> [--drops <ids-file>] [--check-only] [--allow-no-prev]')
+             '      usage: pack_step1_v2.py <merged-bank.json> [--drops <ids-file>] [--check-only] [--served <dump.json>]')
 SRC = _ARGS[0] if _ARGS else None
+# The script that actually ran, recorded in the registry. A provenance field naming a
+# different file is worse than no field: it sends a reader to code that did not run.
+_THIS = 'dev/' + _o.path.basename(_o.path.abspath(__file__))
+def _argval(flag):
+    return sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else None
+# The population a pass is a statement about. Named on the command line, never
+# guessed from the directory: a glob or an mtime picked a stale bank once already.
+SERVED = _argval('--served')          # the served dump (JSON) this pack must not shrink or grow past
+SERVED_ALLOW = _argval('--allow')     # removals that are meant to happen, each with a reason
+NEW_ITEMS = _argval('--new-items')    # additions that are meant to happen, each with a reason
 def _drops():
-    """Ids the merge diff (step1_merge.py) explicitly drops. One id per line, # comments allowed."""
-    if '--drops' not in sys.argv: return set()
-    p = sys.argv[sys.argv.index('--drops') + 1]
-    return {l.split('#')[0].strip() for l in open(p) if l.split('#')[0].strip()}
+    """Ids whose removal is recorded. One id per line, # comments allowed, from --drops;
+    plus every id named in the publish guard's --allow file, so that the removal the guard
+    accepted and the removal this older check expects are the same record and not two."""
+    out = set()
+    if '--drops' in sys.argv:
+        p = sys.argv[sys.argv.index('--drops') + 1]
+        out |= {l.split('#')[0].strip() for l in open(p) if l.split('#')[0].strip()}
+    if _argval('--allow') and _o.path.exists(_argval('--allow')):
+        _a = json.load(open(_argval('--allow')))
+        out |= {str(k) for k, v in ((_a.get('ids') if isinstance(_a, dict) and 'ids' in _a else _a) or {}).items() if str(v or '').strip()}
+    return out
 def _header(path):
     import time
     raw = open(path, 'rb').read()
@@ -239,6 +256,62 @@ def _check_only(items):
     print('CHECK-ONLY RESULT %s' % ('WOULD REFUSE (%d ids)' % len(unauth) if unauth else 'WOULD PASS the id-set guard'))
     return 1 if unauth else 0
 
+_PG = None
+def _served_guard(packed, stage):
+    """THE PUBLISH GUARD. Runs before any byte of this pack is written.
+
+    Two refusals, both about the same mistake: measuring against the wrong population.
+
+    1. The id set. The population is the served dump named by --served, by file,
+       bytes and sha256 printed here, not whichever step1-*.js sits in this
+       directory. A pack that loses a served id that students can answer today is
+       refused; a removal that is meant to happen is written with a reason into
+       --allow. A pack that carries an id which is not served is refused too; an
+       addition that is meant to happen is written with a reason into --new-items.
+       New items are the point of writing, so the addition side is a manifest
+       rather than a wall: name it, or name its family.
+
+    2. The dump's identity. The ids in --served must be the ids in the payload the
+       site actually serves today (index.html names it). A dump that has drifted
+       from the served payload makes every line of this run a statement about a
+       file nobody is serving.
+
+    There is no flag to skip this, no warning mode and no environment variable.
+    Publishing through a deliberate removal means writing the reason down.
+    """
+    global _PG
+    if _PG is None:
+        sys.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+        import publish_guard as _pg
+        _PG = _pg
+    if not SERVED:
+        raise SystemExit('STOP: no --served <dump.json> given. The publish guard is not optional: it needs the served dump to know which items students can answer today.\n      usage: pack_step1_v2.py <merged-bank.json> --served <served-dump.json> [--allow <removals.json>] [--new-items <additions.json>]')
+    if not _o.path.exists(SERVED):
+        raise SystemExit('STOP: --served %s does not exist. A guard that compares against nothing is a pass that means nothing.' % SERVED)
+    print('guard served   %s' % _o.path.abspath(SERVED))
+    print('  sha256       %s' % hashlib.sha256(open(SERVED, 'rb').read()).hexdigest())
+    print('  bytes        %d' % _o.path.getsize(SERVED))
+    res = _PG.check_files(SERVED, [r.get('id') for r in packed], SERVED_ALLOW, NEW_ITEMS)
+    if not res['ok']:
+        raise SystemExit('STOP: the publish guard refused this pack (%s). Nothing was written.' % stage)
+    served_ids = _PG.ids_of(SERVED)
+    if PREV_AT_START:
+        try:
+            ps = open(PREV_AT_START, encoding='utf-8').read()
+            prev = json.loads(ps[ps.index('['):ps.rindex(']') + 1])
+        except Exception as e:
+            raise SystemExit('STOP: could not read the payload the site serves (%s: %s), so the served dump cannot be checked against it.' % (PREV_AT_START, e))
+        pids = {str(x.get('id')) for x in prev}
+        sids = set(served_ids)
+        if pids != sids:
+            raise SystemExit('STOP: --served %s does not carry the ids of the payload the site serves (%s): %d id(s) only in the payload, %d only in the dump. Re-cut the served dump or name the right one; a guard about a stale dump is a guard about the wrong population.'
+                             % (SERVED, PREV_AT_START, len(pids - sids), len(sids - pids)))
+        print('guard dump-id  PASS: %s carries the same %d ids as the served payload %s' % (SERVED, len(pids), PREV_AT_START))
+    else:
+        print('guard dump-id  UNVERIFIED: no served payload was found in this directory, so nothing checked that --served is the payload the site serves. Not a pass.')
+    return res
+
+
 def main():
     # read before anything is written: the previous payload is the one served today,
     # not the file this run is about to create.
@@ -251,6 +324,10 @@ def main():
     _header(SRC)
     items = json.load(open(SRC))
     if '--check-only' in sys.argv:
+        if SERVED:
+            _served_guard(items, 'check-only')
+        else:
+            print('publish guard  NOT RUN in --check-only: no --served named, so nothing checked the id set. The pack itself refuses without one.')
         sys.exit(_check_only(items))
     packed = pack(items)
     import internal_keys as IK
@@ -260,10 +337,21 @@ def main():
     print('internal keys  removed %s | survivors %d' % (dict(_ik_before), len(_ik_bad)))
     if _ik_bad:
         raise SystemExit('REFUSING: ' + '; '.join(_ik_bad))
+    # Before the first byte of this pack is written. Everything below this line
+    # can write: the payload chunk, the registry removals, the registry itself.
+    _served_guard(packed, 'pack')
     body = 'window.__UGDATA=' + json.dumps(packed, ensure_ascii=False, separators=(',', ':'))
     digest = hashlib.md5(body.encode()).hexdigest()
     name = 'step1-%s.js' % digest[:8]
-    open(name, 'w', encoding='utf-8').write(body)
+    # temp-then-rename. A killed process must leave the previous chunk intact, not a
+    # truncated file that index.html already names. os.replace is atomic on the same
+    # filesystem, so the worst case is the old chunk surviving rather than half a new one.
+    _tmp = name + '.tmp'
+    with open(_tmp, 'w', encoding='utf-8') as _fh:
+        _fh.write(body)
+        _fh.flush()
+        _o.fsync(_fh.fileno())
+    _o.replace(_tmp, name)
     with_notes = sum(1 for r in packed if r.get('distractors'))
     print('items          %d' % len(packed))
     print('with notes     %d' % with_notes)
@@ -328,10 +416,8 @@ def main():
         if with_notes < prev_notes:
             _stop('STOP: pack has %d items with notes, fewer than the %d served today' % (with_notes, prev_notes))
         print('guard          PASS')
-    elif '--allow-no-prev' in sys.argv:
-        print('WARN: guard SKIPPED on purpose (--allow-no-prev): this is a first pack of this bank and there is no served payload to compare against. Nothing checked this run.')
     else:
-        _stop('STOP: no previous step1-*.js in this directory, so the guard has nothing to compare against. A guard that compares against nothing is a pass that means nothing.\n      Run the pack in the directory that holds the served payload (the repo root, where index.html names it), or pass --allow-no-prev for a genuine first pack of this bank.')
+        _stop('STOP: no previous step1-*.js in this directory, so the guard has nothing to compare against. A guard that compares against nothing is a pass that means nothing.\n      Run the pack in the directory that holds the served payload (the repo root, where index.html names it). --allow-no-prev is gone: a first pack of a bank is exactly the run that most needs a population named, and it has one - pass --served.')
     # licence gate: no verbatim page text or quoted source fragment may ship, and the listed ids are ship-blockers by id
     sys.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
     import strip_served as _S
@@ -380,16 +466,24 @@ def main():
             continue
         banks.update(old.get('banks') or {})
     banks[SEC] = {'bank': SRC.rsplit('/', 1)[-1], 'items': len(packed),
-                  'sections': sections, 'packed_by': 'dev/pack_step1.py'}
-    for prev in _glob.glob('registry-*.js'):
-        import os as _os
-        _os.remove(prev)
-    reg = {'generated_by': 'dev/pack_step1.py', 'items': sum(b['items'] for b in banks.values()),
+                  'sections': sections, 'packed_by': _THIS}
+    reg = {'generated_by': _THIS, 'items': sum(b['items'] for b in banks.values()),
            'banks': banks}
     reg_body = 'window.__REGISTRY=' + json.dumps(reg, ensure_ascii=False, separators=(',', ':'))
     reg_digest = hashlib.md5(reg_body.encode()).hexdigest()
     reg_name = 'registry-%s.js' % reg_digest[:8]
-    open(reg_name, 'w', encoding='utf-8').write(reg_body)
+    # temp-then-rename, and the old registries are removed AFTER the new one is in
+    # place. The old order deleted every registry first and wrote afterwards, so a
+    # crash between the two left the site with no registry at all.
+    _rtmp = reg_name + '.tmp'
+    with open(_rtmp, 'w', encoding='utf-8') as _fh:
+        _fh.write(reg_body)
+        _fh.flush()
+        _o.fsync(_fh.fileno())
+    _o.replace(_rtmp, reg_name)
+    for _prev in _glob.glob('registry-*.js'):
+        if _prev != reg_name:
+            _o.remove(_prev)
     print('registry       %s  md5 %s  %d bytes  sections %d' % (reg_name, reg_digest, len(reg_body.encode()), len(sections)))
     print('registry banks %s' % {k: (len(v['sections']), v['items']) for k, v in banks.items()})
 
