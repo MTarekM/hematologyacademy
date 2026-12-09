@@ -3,8 +3,8 @@
  "built_at": "2026-12-09T06:28:00+02:00",
  "note": "One chapter, two fields. The pathology chapter's 58 written items take a per-item topic title in place of the section name, and nine of them also carry a source string. No stem, option, answer or explanation moves.",
  "base": {
-  "served_chunk": "step1-1b145bad.js",
-  "served_chunk_sha256": "fde2fe4098f76edb20556833e6cb981172e505f7e86e1a45bc022ad606a5d610",
+  "served_chunk": "step1-3a63b957.js",
+  "served_chunk_sha256": "3a6a819ab6e964a251748c511d0592abb510aaf255871f38b1b0a2775e3faedf",
   "served_registry": "registry-33696f3e.js",
   "items": 3630
  },

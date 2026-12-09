@@ -46,6 +46,8 @@ def main():
     ap.add_argument('--manifest', default=os.path.join(ROOT, 'dev', 'step1-chapters-2026-12-09.json'))
     ap.add_argument('--write', action='store_true', help='write the chunk and registry')
     ap.add_argument('--set-base', action='store_true', help='record the served chunk sha256 as the base')
+    ap.add_argument('--map', default='dev/step1-id-n-map.json', help='frozen id to n map')
+    ap.add_argument('--update-map', action='store_true', help='add ids new to this build to the map')
     a = ap.parse_args()
 
     man = json.load(open(a.manifest, encoding='utf-8'))
@@ -67,6 +69,32 @@ def main():
     idx = {x['id']: i for i, x in enumerate(items)}
     if len(idx) != len(items):
         raise SystemExit('duplicate ids in the served chunk')
+
+    # n is the number a student's saved block answers are keyed to, so it must never
+    # move for an id that already exists. The map is frozen in the repo and this build
+    # refuses to write a chunk that renumbers anything.
+    map_path = a.map if os.path.isabs(a.map) else os.path.join(ROOT, a.map)
+    nmap = {}
+    if os.path.exists(map_path):
+        nm = json.load(open(map_path, encoding='utf-8'))
+        nmap = {k: int(v) for k, v in (nm.get('ids') or {}).items()}
+    base_n = {x['id']: x.get('n') for x in items}
+    nxt = max(nmap.values()) + 1 if nmap else 1
+    new_ids = [x['id'] for x in items if x['id'] not in nmap]
+    for x in items:
+        if x['id'] in nmap:
+            x['n'] = nmap[x['id']]
+    for x in items:
+        if x['id'] in new_ids:
+            x['n'] = nxt
+            nxt += 1
+    renumbered = sorted(i for i in base_n if i in nmap and base_n[i] != nmap[i])
+    print('n map %s: %d ids frozen, renumbered %d, new ids %d'
+          % (os.path.basename(map_path), len(nmap), len(renumbered), len(new_ids)))
+    if renumbered:
+        print('REFUSING: the map would renumber %d id(s) that already exist: %s'
+              % (len(renumbered), renumbered[:10]))
+        raise SystemExit(3)
 
     total_changed = 0
     for ch in man['chapters']:
@@ -168,6 +196,14 @@ def main():
     open(os.path.join(ROOT, rout), 'w', encoding='utf-8').write(rbody)
     print('wrote %s %d bytes' % (rout, len(rbody)))
     print('next: point index.html at %s and %s, then deploy.py --build --check' % (out, rout))
+    if a.update_map and new_ids:
+        for x in items:
+            if x['id'] in new_ids:
+                nmap[x['id']] = x['n']
+        nm = {'note': 'Frozen id to n map for the Step 1 chunk. n is the number the app keys a student block answer to, so it must never move for an id that already exists. New ids take the next numbers after the highest value here.',
+              'frozen_from': out, 'count': len(nmap), 'next': max(nmap.values()) + 1, 'ids': nmap}
+        json.dump(nm, open(map_path, 'w', encoding='utf-8'), indent=0)
+        print('map updated: %d ids, next %d' % (len(nmap), nm['next']))
 
 
 if __name__ == '__main__':
