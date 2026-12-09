@@ -2,6 +2,22 @@
  "manifest_name": "step1-chapters-2026-12-09",
  "built_at": "2026-12-09T05:54",
  "note": "The chapters the next Step 1 chunk build applies to the served chunk, one explicit file per chapter, every file pinned by sha256 and by item count. The build refuses a file whose sha256 does not match, and refuses to run at all if the served chunk has moved from the base recorded here. A path alone is never enough: a path can resolve to an older copy.",
+ "option_order_divergence": {
+  "rule": "The served option order is what students see and it stays. An authored chapter file can carry the same options in a different order, with the answer index moved to match, so a field-by-field diff shows option and answer differences that are not content changes. A build must therefore never write options or answer from a chapter file onto a served item; it applies the fields named in apply_fields and reports the rest.",
+  "measured": {
+   "legacy": {
+    "items": 363,
+    "what": "options in a different order from the served chunk, answer index moved to match",
+    "action": "not applied; explanation only"
+   },
+   "immunology": {
+    "items": 8,
+    "what": "option field differed on the 8 items whose options changed in the 9 December chapter; applied as reviewed content changes, not reorders",
+    "action": "applied under z183"
+   }
+  },
+  "why": "A pipeline property that has to be rediscovered is one that will eventually be applied by mistake. Written down once, here, so no future build has to find it again."
+ },
  "base": {
   "served_chunk": "step1-b682bda3.js",
   "served_chunk_sha256": "62f7aba352817798c89444d0bc3d0a0056a73c02c521bf801dbef736c6902680",
@@ -17,7 +33,8 @@
    "drive_id": "1Nn97joih5dB-pIYUu54vPJ1J8hblImk-",
    "sha256": "4763434886c39784e0958da74184ac1ad3d763bea2653d52a39e34317063a3d4",
    "items": 325,
-   "apply_fields": null
+   "apply_fields": null,
+   "note": "325 items in the file, 302 of which exist in the served chunk. The other 23 (s1-imm-c1179 to c1202, with c1195 absent from the file itself) are written items the served chunk has never carried. They are excluded from this build deliberately and are not to be added without a separate decision: adding items is not this build's job, which changes fields on items that already exist."
   },
   {
    "chapter": "Legacy items",
@@ -28,7 +45,7 @@
    "sha256": "66c85047a0b563aa9ac59e83248af42b84ac2dbf7b61afee569e1fe12df64cf5",
    "items": 450,
    "expected_changed": 408,
-   "note": "450 in, 450 out, no id added or dropped; every field other than explanation byte-identical to the file it came from. Gate v7.11: fails 562, frames 0. The census says 408 of these legacy items should come out different from served, of which 233 were already divergent before this pass. APPLY FIELDS: explanation only. The file's options are in a different order from the served chunk with the answer index moved to match (363 items), so applying options or answer would reorder live items; the build reports those differences and refuses to apply them.",
+   "note": "450 in, 450 out, no id added or dropped; every field other than explanation byte-identical to the file it came from. Gate v7.11: fails 562, frames 0. The census says 408 of these legacy items should come out different from served, of which 233 were already divergent before this pass. APPLY FIELDS: explanation only. The file's options are in a different order from the served chunk with the answer index moved to match (363 items), so applying options or answer would reorder live items; the build reports those differences and refuses to apply them. OPEN, unreconciled: the census expects 408 changed; a dry run of this build reports 442 explanations would change. Working hypothesis, not accepted: the chapter file was already ahead of the served copy on 34 items before this pass, so 442 = 408 + 34. The check waits on the pre-repair file's Drive id and sha256 so the subtraction is done here rather than either number being taken on trust. No write until then.",
    "apply_fields": [
     "explanation"
    ],
