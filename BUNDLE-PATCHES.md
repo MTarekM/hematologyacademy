@@ -259,3 +259,16 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Entry: assets/index-00af5136.js written from index-5377c836.js with both app-chunk references switched to App-11486be1.js; index.html points at it.
 - Stub: assets/index-7dfd895a.js re-exports the new entry module (37 bytes). The entry name changed, so the stub had to follow it; without that the app chunk would resolve to the previous entry module and produce two React instances again.
 - Does not touch: the bank chunk step1-6c123399.js, App-CpGxaIjD.css, the payload, preview/.
+
+### 0010 - six classical pages and four figure registries on top of 0009 (live, 2026-12-09)
+
+- Base: assets/App-11486be1.js, md5 11486be1708b6195ff8c936a1235ddd1, 10,691,143 bytes (the 0009 chunk, unmodified).
+- New chunk: assets/App-f8f32603.js, md5 f8f32603b1bd45567f238a9391e3b8c6, 10,829,894 bytes (+138,751). Name is the first eight hex of its own md5.
+- Pages: two added, four replaced in place, all grp `Classical Hematology`. Added: `g6pd` (Glucose-6-phosphate dehydrogenase deficiency), `pnh` (Paroxysmal nocturnal haemoglobinuria), appended with the file's own `ms=ms.concat([...])` idiom. Replaced, same key, newer file: `itp` 13,028 -> 13,570 bytes, `ttp` 7,645 -> 14,674, `scd-pain` 8,993 -> 11,730, `haemophilia-wfh` 13,924 -> 18,244. The four already shipped; the files are their v2 revisions and a second object with the same key is what breaks the app, so they replace rather than append.
+- Registries: `__GLFIGX` gains 11 drawings (hw-pro, hw-at, hw-card, itp-dx, itp-tx, itp-algo, spn-hour, spn-silent, spn-chron, ttp-acute, ttp-hus) and one is replaced: `ttp-dx` already existed and now carries the drawing from ttp4-svg-registry-005e671d.json, which is the registry for the page that references it. `ttp-tx` is left in place and is now referenced by no page.
+- Figures resolve: 165 ids in `__GLFIGX`, 194 references from pages, 30 unresolved, and the same 30 unresolved before this build (cml/aml/apl/bpdcn/all/cll/richter/dlbcl/mm/evans -dx/-tx/-alg on the gl-* guideline pages). This build adds none. Those 30 are a pre-existing hole and are still empty boxes.
+- Entry: assets/index-d879bc61.js, md5 4a5002016daa38bad264eed070ab42ac, 285,119 bytes, written from index-00af5136.js with both app-chunk references switched to App-f8f32603.js; index.html points at it.
+- Stub: assets/index-7dfd895a.js re-exports ./index-d879bc61.js (37 bytes), retargeted in the same commit, and the new chunk imports that entry name directly. Without it a cached older app chunk resolves to a previous entry module and the page runs two copies of React.
+- Build: `python3 deploy.py --build z200+patch3` returned RESULT OK. build.json, the ha-build meta in index.html and version.json are all stamped z200+patch3 by that run.
+- entries.json: `current` read `index-7dfd895a.js`, the stub, which names no App chunk. That is why the dedupe gate printed "no output" and deploy.py stopped with RESULT FAILED on every run today: tests/draw-dedupe.test.mjs resolves the live chunk from entries.json, threw "entry names no app chunk", and printed its error to stderr. `current` now names the entry; the previous entry was added to fallbacks. The gate is no longer skipped.
+- Does not touch: the bank chunk step1-6c123399.js, registry-33696f3e.js, App-CpGxaIjD.css, the payload, preview/.
