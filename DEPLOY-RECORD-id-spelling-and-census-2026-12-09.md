@@ -76,3 +76,23 @@ numbers fall with the pool.
 The script refuses rather than guesses: it stops if the pool is empty, if the station needle is
 not exactly one match, if the bundle states more than one cap/second rule, or if the rewritten
 bytes do not carry the new text exactly once.
+
+## The post-push readback now gates the two numbers a student reads
+
+`dev/served_readback.py` used to stop at the files index.html references by name. The App chunk
+is imported from the entry, so the footer build label and the station's pool sentence were never
+read back from the site, only from a local build. Both are build-time values, so both were
+assumed rather than checked.
+
+It now resolves the App chunk the served entry imports and checks:
+
+- the footer build label names the build `version.json` names;
+- the usmle1 pool sentence equals the number of items the served data chunk actually holds;
+- `mock.count` is a third of that count capped at 160 and `mock.minutes` is 90 seconds a
+  question rounded up, both read from the rule the bundle itself states.
+
+It prints `RESULT: PASS` or `RESULT: FAIL` and exits 1 on any disagreement. Run against the site
+on 9 December 2026, before the fix ships, it fails the station check as it should: the served
+build z206 says 450 of them while the served chunk holds 3,630 items, and carries 150 questions
+in 225 minutes where the stated rule gives 160 in 240. That is the defect, measured from the
+site rather than argued from the code.

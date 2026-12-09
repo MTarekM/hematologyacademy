@@ -8,6 +8,13 @@ chunk and the registry, the item count parsed out of the served bytes.
 Optionally compares a served file against a local build file byte for byte.
 
 usage: served_readback.py [--base URL] [--compare NAME=LOCALPATH ...] [--dump DIR]
+
+Also resolves the App chunk the entry imports and checks the two numbers a student
+reads there, because both are build-time values that no amount of local testing
+proves are on the site: the footer build label must name the build version.json
+names, and the usmle1 station's pool sentence must equal the number of items the
+served data chunk actually holds, with mock.count and mock.minutes following the
+station's own stated rule. Exits 1 if either disagrees.
 """
 import argparse, hashlib, json, os, re, sys, urllib.request
 
@@ -21,6 +28,56 @@ def parse_ugdata(raw):
     if not m: return None
     try: return json.JSONDecoder().raw_decode(s[m.end():])[0]
     except Exception: return None
+
+POOL_RE = re.compile(rb"Pool: the undergraduate items already in the bank, (\d+) of them\.")
+MOCK_RE = re.compile(rb"pick:e=>e\.sec===" + b"`ug`" + rb",mock:\{count:(\d+),minutes:(\d+)\}")
+RULE_RE = re.compile(rb"a third of the pool capped at (\d+), at (\d+) seconds a question")
+FOOT_RE = re.compile(rb"Build (z[0-9]+) \xc2\xb7")
+
+
+def check_app(base, entry_raw, served_items, version):
+    """The footer label and the station numbers, read from the served App chunk."""
+    ok = True
+    refs = sorted(set(re.findall(rb"App-[0-9a-f]{8}", entry_raw)))
+    print("  app chunks the entry imports:", ", ".join(r.decode() for r in refs))
+    for ref in refs:
+        url = base + "assets/" + ref.decode() + ".js"
+        try:
+            raw = get(url)
+        except Exception as e:
+            print("    %s: FETCH FAILED %s" % (ref.decode(), e)); ok = False; continue
+        md5 = hashlib.md5(raw).hexdigest()
+        print("    %s.js: %d bytes md5 %s name_matches_md5=%s"
+              % (ref.decode(), len(raw), md5, md5.startswith(ref.decode().split("-")[1])))
+        foot = FOOT_RE.findall(raw)
+        want = version.get("build")
+        print("    footer label %s (version.json build %s)"
+              % ([f.decode() for f in foot] or "none", want))
+        if not foot or (want and foot[0].decode() != want):
+            print("    FAIL footer label does not name the build version.json names"); ok = False
+        pool = POOL_RE.findall(raw)
+        mock = MOCK_RE.findall(raw)
+        rules = sorted(set(RULE_RE.findall(raw)))
+        if len(pool) != 1 or len(mock) != 1 or len(rules) != 1:
+            print("    FAIL station needle: %d pool sentences, %d pick+mock, %d rules"
+                  % (len(pool), len(mock), len(rules))); ok = False
+            continue
+        stated, count, minutes = int(pool[0]), int(mock[0][0]), int(mock[0][1])
+        cap, secs = int(rules[0][0]), int(rules[0][1])
+        if served_items is None:
+            print("    station pool sentence says %d, served item count unknown" % stated)
+            continue
+        want_count = min(-(-served_items // 3), cap)
+        want_minutes = -(-want_count * secs // 60)
+        print("    station sentence: %d of them, mock %d questions in %d minutes" % (stated, count, minutes))
+        print("    served chunk holds %d items, rule %d capped at %d at %ds gives %d questions in %d minutes"
+              % (served_items, -(-served_items // 3), cap, secs, want_count, want_minutes))
+        if stated != served_items:
+            print("    FAIL pool sentence says %d, served chunk holds %d" % (stated, served_items)); ok = False
+        if count != want_count or minutes != want_minutes:
+            print("    FAIL mock numbers do not follow the station's own rule"); ok = False
+    return ok
+
 
 def parse_registry(raw):
     s = raw.decode("utf-8", "replace")
@@ -40,6 +97,13 @@ def main():
     print(f"index.html: {len(html.encode())} bytes, http 200")
     srcs = re.findall(r'src="\./([^"]+)"', html)
     print("scripts referenced:", ", ".join(srcs))
+    version = {}
+    try:
+        version = json.loads(get(base + "version.json").decode("utf-8", "replace"))
+        print("version.json: build %s" % version.get("build"))
+    except Exception as e:
+        print("version.json: FETCH FAILED %s" % e)
+    entry_raw, served_items = None, None
     compares = {}
     for c in a.compare:
         k, _, p = c.partition("="); compares[k] = p
@@ -62,10 +126,20 @@ def main():
             local = open(compares[name], "rb").read()
             line += f" local_match={raw == local} (local {len(local)} bytes md5 {hashlib.md5(local).hexdigest()})"
         print(line)
+        if isinstance(ug, list):
+            served_items = len(ug)
+        if name.startswith("assets/index-"):
+            entry_raw = raw
         if a.dump:
             out = os.path.join(a.dump, name)
             os.makedirs(os.path.dirname(out) or a.dump, exist_ok=True)
             open(out, "wb").write(raw)
+    if entry_raw is not None:
+        print("app-side checks:")
+        if not check_app(base, entry_raw, served_items, version):
+            print("RESULT: FAIL")
+            return 1
+        print("RESULT: PASS")
     return 0
 
 if __name__ == "__main__":
