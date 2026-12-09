@@ -10,6 +10,24 @@ after the push, who ran it, and the outcome.
 
 Rule on record: a deploy that cannot say which ids it changed does not run.
 
+## Finding, 2026-12-09 17:50 - review state is keyed to the item's text, not to its id
+
+Not a push. Recorded because it changes what a content edit means.
+
+Review state lives in localStorage under `tabank.profiles.v1`, one entry per profile, and a record is `recs[key] = {c, ok, w, s, t, f, b}` (seen count, correct, wrong, streak, last seen, flag, bookmark). The key comes from `Qt(item)`: if the item carries an `ak` field the app returns that string and never computes anything else; otherwise it returns `jt(stem, ask)`, which is "q" + djb2 of `stem + "|" + ask` in base36 + the length in base36. 0 of 8,226 served items carry `ak` (0 of 4,388 in the ug store, 0 of 3,838 in the Step 1 chunk), so today every record is keyed on the item's text.
+
+Two opposite silent behaviours follow, and both have been running all evening:
+ - Rewriting an item's stem or ask changes the hash, so the item returns to the student as unseen and their bookmark and flag on it are orphaned.
+ - Changing the correct answer letter does not touch the key at all, so a record saying the student got it right sits against an item whose correct answer has moved.
+
+Measured on the served Step 2 CK bank between the 06:05 capture and the 17:44 push: 1,182 of 2,686 stems changed, 11 answer indices changed, and of those 11, nine are pure permutations of the options with the correct option's text byte-identical, so nothing about the student's record is wrong; the other two (s2ck-psy-109 and s2ck-ped-80) were rewritten into vignettes (stems 159 -> 932 and 446 -> 816) and their correct text changed with the rewrite. So on tonight's evidence the harmful direction has not landed on a served item yet: every served answer change so far is either a permutation or part of a rewrite that makes the item materially new.
+
+### The designed migration, if it is ever taken
+Set `ak` to the exact string `jt(stem, ask)` produces today for that item. Every existing record then keeps matching under the new field, and from that moment the item's identity stops depending on its text, so a stem rewrite no longer re-keys it.
+Two cautions, both of which decide whether it is safe:
+ 1. The hash runs over UTF-16 code units (JS `charCodeAt`), so any implementation outside the browser must not use `ord()` on non-BMP characters or it will compute a different string.
+ 2. `ak` would then have to survive every pack, merge, delta and rewrite. A field that silently drops on the next regeneration resets the whole bank in one go - the objective-note failure in a worse direction, because that one was visible and this one would be silent.
+
 ## 2026-12-09 17:44:56 - content push, the ug store loses its 1,303 "Objective:" build notes
 - commit: 8f107b8
 - entry: unchanged (assets/index-c90254ab.js, loads assets/App-108b08ab.js); no build id change, no chunk rename, version.json stays z212
