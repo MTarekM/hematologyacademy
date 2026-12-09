@@ -28,9 +28,27 @@ REQUIRED = ["id", "stem", "ask", "options", "answer", "explanation", "topic", "s
 def ser(items):
     return json.dumps(items, separators=(",", ":"), ensure_ascii=False).encode()
 
+def natural(i):
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", str(i))]
+
+
 def spread(rows):
     c = collections.Counter(r.get("answer") for r in rows)
-    return "/".join(str(c.get(i, 0)) for i in range(5)) + "  (A/B/C/D/E)"
+    n = len(rows) or 1
+    top = max(c.values()) if c else 0
+    run = 1
+    best = 1
+    prev = None
+    for r in sorted(rows, key=lambda x: natural(x.get("id"))):
+        a = r.get("answer")
+        if a == prev:
+            run += 1
+            best = max(best, run)
+        else:
+            run = 1
+            prev = a
+    return ("/".join(str(c.get(i, 0)) for i in range(5)) + "  (A/B/C/D/E)"
+            + f", largest {top} of {len(rows)} ({top / n:.0%}), longest run {best if rows else 0}")
 
 def main():
     ap = argparse.ArgumentParser()
