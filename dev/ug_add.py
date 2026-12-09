@@ -19,6 +19,7 @@ usage: ug_add.py --chapter FILE [--chapter FILE ...] [--build ID] [--write]
 """
 import argparse, base64, collections, gzip, hashlib, json, os, re, sys, urllib.request, datetime
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+import note_coherence
 
 BASE = "https://mtarekm.github.io/hematologyacademy/"
 KEY = "/home/sandbox/.vault/hap-academy-content-key-v2-rotated-content-key-b64-930269/password"

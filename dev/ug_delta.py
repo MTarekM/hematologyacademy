@@ -12,6 +12,7 @@ usage: ug_delta.py --delta FILE --build ugx-YYYY-MM-DDzNNN [--write]
 """
 import argparse, base64, gzip, hashlib, json, os, re, sys, urllib.request, datetime
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+import note_coherence
 
 BASE = "https://mtarekm.github.io/hematologyacademy/"
 KEY = "/home/sandbox/.vault/hap-academy-content-key-v2-rotated-content-key-b64-930269/password"
@@ -67,6 +68,7 @@ def main():
             byid[i][k] = v
     newbody = ser(items)
     after = json.loads(newbody)
+    note_coherence.assert_clean(after, "this delta")
 
     assert [it["id"] for it in after] == [it["id"] for it in before], "id order changed"
     diffs = {}
