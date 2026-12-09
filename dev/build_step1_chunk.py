@@ -92,9 +92,19 @@ def main():
         blocked = collections.Counter()
         blocked_ids = set()
         touched = 0
+        exclude = set(ch.get('exclude_ids') or [])
+        if exclude:
+            rot = exclude - {r['id'] for r in rows}
+            if rot:
+                raise SystemExit('REFUSING: excluded ids absent from %s, so the exclusion has rotted: %s'
+                                 % (label, sorted(rot)))
+        excluded = set()
         for r in rows:
             i = idx.get(r['id'])
             if i is None:
+                continue
+            if r['id'] in exclude:
+                excluded.add(r['id'])
                 continue
             for k in take:
                 if k in r and items[i].get(k) != r[k]:
@@ -108,6 +118,8 @@ def main():
         matched = sum(1 for r in rows if r['id'] in idx)
         changed_ids = {r['id'] for r in rows if r['id'] in idx and any(k in r and items[idx[r['id']]].get(k) == r.get(k) for k in take)}
         print('%-16s rows %4d matched %4d  applied %s' % (label, len(rows), matched, dict(changed)))
+        if excluded:
+            print('%-16s excluded by the manifest, not applied: %d %s' % ('', len(excluded), sorted(excluded)))
         if blocked:
             print('%-16s NOT APPLIED (would change %d ids): %s' % ('', len(blocked_ids), dict(blocked)))
             if ch.get('refuse_on_other_fields'):

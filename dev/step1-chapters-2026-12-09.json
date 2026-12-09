@@ -40,16 +40,19 @@
    "chapter": "Legacy items",
    "code": "legacy",
    "status": "pending-build",
-   "path": "/downloads/usmle-step1-legacy-items-450-2026-12-09-voice-v2.json",
-   "drive_id": "1KsQWhDCo4QPkXaQyIKcjPls9XbV9JC9g",
-   "sha256": "66c85047a0b563aa9ac59e83248af42b84ac2dbf7b61afee569e1fe12df64cf5",
+   "path": "/downloads/usmle-step1-legacy-items-450-2026-12-09-voice-v2-stripped.json",
+   "drive_id": "1w6Lw-1LYPTP7mY65TLSZtLJZN8V85DAO",
+   "sha256": "bbd995ee3e24d091bf8eccc48650b565d3e997f9d9f2fab9a728b3da263ba698",
    "items": 450,
-   "expected_changed": 408,
-   "note": "450 in, 450 out, no id added or dropped; every field other than explanation byte-identical to the file it came from. Gate v7.11: fails 562, frames 0. The census says 408 of these legacy items should come out different from served, of which 233 were already divergent before this pass. APPLY FIELDS: explanation only. The file's options are in a different order from the served chunk with the answer index moved to match (363 items), so applying options or answer would reorder live items; the build reports those differences and refuses to apply them. OPEN, unreconciled: the census expects 408 changed; a dry run of this build reports 442 explanations would change. Working hypothesis, not accepted: the chapter file was already ahead of the served copy on 34 items before this pass, so 442 = 408 + 34. The check waits on the pre-repair file's Drive id and sha256 so the subtraction is done here rather than either number being taken on trust. No write until then.",
+   "expected_changed": 409,
+   "note": "450 in, 450 out, no id added or dropped; every field other than explanation byte-identical to the file it came from. The chapter file is v2 with the edit-history paragraph stripped: 209 rows carried an appended paragraph, either \"The full reasoning behind the answer, carried over from the option it replaced: ...\" (174 rows) or that plus \"Superseded option wording: ...\" (35 rows). It was process language in a student-facing explanation and the served chunk has never carried it on any row, so the strip preserves what students see rather than changing it. Stripped on all 209 rows, not only the ones the build would touch, so the file holds no copy of it. The unstripped v2 is Drive 1KsQWhDCo4QPkXaQyIKcjPls9XbV9JC9g, kept as the record of what the repair produced. APPLY FIELDS: explanation only. CHANGE SET: 410 explanations differ from served after the strip; 0199 is excluded, so 409 are applied. Of the 410: 406 are the repaired rows that exist in served, and 4 are residue rows the repair left untouched which still differ from served - 0198, 0200 and 0204 where the file has the UK name salbutamol and served has albuterol, and 0199 where the served copy is fuller than the chapter (a tryptase explanation of 1,060 characters against the file's 661) and served is left alone. The three albuterol rows are a ruling for main, not a build decision. The file's options are in a different order from the served chunk with the answer index moved to match (363 items), so applying options or answer would reorder live items; the build reports those differences and refuses to apply them.",
    "apply_fields": [
     "explanation"
    ],
-   "refuse_on_other_fields": true
+   "refuse_on_other_fields": true,
+   "exclude_ids": [
+    "s1-legacy-0199"
+   ]
   },
   {
    "chapter": "ugA",
