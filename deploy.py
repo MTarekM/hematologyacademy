@@ -148,6 +148,33 @@ BUILD_NAME_PATTERNS = [
 ]
 
 
+def trim_entries(dry):
+    """Drop fallback entries whose file is gone, and keep only the last two that remain.
+
+    A cached page needs the entry it was served with, so the chain is kept; but the list
+    grows by one every build, and each one drags its app chunk and data chunk back into
+    the published tree. Two is enough for a browser that loaded the previous build.
+    """
+    entries_path = os.path.join(ROOT, "entries.json")
+    if not os.path.exists(entries_path):
+        return
+    try:
+        ent = json.loads(read(entries_path))
+    except Exception as exc:
+        print("entries      not trimmed: %s" % exc)
+        return
+    old = ent.get("fallbacks", [])
+    have = [f for f in old if os.path.exists(os.path.join(ASSETS, f))]
+    keep_fb = have[-2:]
+    if keep_fb != old:
+        ent["fallbacks"] = keep_fb
+        if not dry:
+            write(entries_path, json.dumps(ent))
+        print("entries      fallbacks %d -> %d, %d named a file that is gone (%s)"
+              % (len(old), len(keep_fb), len([f for f in old if f not in have]),
+                 "dry run" if dry else "written"))
+
+
 def prune_stale(dry):
     """Delete build output the current build does not point at.
 
@@ -162,7 +189,8 @@ def prune_stale(dry):
     nowhere in the reachable set, so the failure mode is keeping too much, never deleting
     something the app loads.
     """
-    roots = [os.path.join(ROOT, rel) for rel in ("index.html", "meta.json", ".packkeep.json")]
+    roots = [os.path.join(ROOT, rel) for rel in ("index.html", "meta.json", ".packkeep.json",
+                                                 "entries.json")]
     keep, seen = set(), set()
     for path in roots:
         if os.path.exists(path):
@@ -222,6 +250,7 @@ def main():
         print("RESULT       FAILED")
         return 1
 
+    trim_entries(args.check)
     entry_name, entries = current_entry()
     old_app = app_chunk_from_entry(entry_name)
     old_path = os.path.join(ASSETS, old_app)
