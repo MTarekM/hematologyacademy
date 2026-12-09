@@ -10,6 +10,23 @@ after the push, who ran it, and the outcome.
 
 Rule on record: a deploy that cannot say which ids it changed does not run.
 
+## 2026-12-09 17:37:10 - z212, window.__PACKS capped with revokeObjectURL on eviction
+- commit: e6b3a06 (pushed 17:39)
+- entry: assets/index-c90254ab.js (285,457 B, sha256 fb84e7408124ee5fbbf6880a821dc20405ac6be09e108db5deedc2450f3e20b8), which loads assets/App-108b08ab.js (10,833,176 B, sha256 55de203fba5eaa1f534c2716d3d1e8c89a6b8d353dba4d111e4510026458e5e8)
+- other files the page loads: registry-4c95be08.js, step1-5f9cf08b.js, admin-config.js, presence.js
+- content: none. The bank did not change in this push; step1-5f9cf08b.js still md5 5f9cf08b7b2d607d0a7a994094ee67e8.
+- input: none (structural push)
+- items in / out: 3,838 / 3,838 (unchanged); ids added / changed / removed: 0 / 0 / 0
+- change: the entry keeps every image part it fetches as a blob URL in window.__PACKS and released none. A FIFO cap of 4 part URLs now revokes the blob URL and deletes the map entry on eviction, so a later request re-creates it through __getLazyPack. The app chunk's decoded LRU drops from 3 to 2. No fetch-path change, no data change.
+- served sha measured after (measured 17:42:04 from the served bytes): version.json build z212 entry assets/index-c90254ab.js at 2026-12-09T15:37:10Z; the entry 200 at 285,457 B, sha256 fb84e7408124ee5fbbf6880a821dc20405ac6be09e108db5deedc2450f3e20b8, carrying _pcap=4, URL.revokeObjectURL(f[k]) and _pk.push(e); the app 200 at 10,833,176 B, sha256 55de203fba5eaa1f534c2716d3d1e8c89a6b8d353dba4d111e4510026458e5e8, carrying var Mn=new Map,Nn=2 with Nn=3 absent, footer "Build z212", importing ./index-c90254ab.js and nothing else; served-graph check PASS, 12 files from index-c90254ab.js, 0 failed
+- rollback rehearsed before the push by name: git revert e6b3a06 restores index.html to ./assets/index-9c4b1e07.js with version.json back at z211, and restores assets/App-9c4b1e07.js (10,833,176 B) carrying Nn=3; the tree was then reset to e6b3a06. The revert is one step and needs no reconstruction.
+- who: task agent "Academy deploy 2" (agent-01M96ERGAFTKRZXH256H79ZHCG)
+- why: the user reported morphology images that do not load or take time to load. One image is 16.8 KB inside an 8.4 MB part encrypted whole, and the un-evicted blob map plus the 3-pack decoded LRU is what killed the tab.
+
+### The guard was reading a different artifact from the one under test
+deploy.py took the entry from entries.json, not from index.html. After the z211 retarget entries.json still said index-9820abd5.js while index.html loaded index-9c4b1e07.js, so the guard compared the pair it was about to publish against a stale pointer: it failed on "index.html does not reference the current entry", then pruned assets/App-a1bbe36b.js - the app chunk the patched entry imported - while the tree was still consistent on disk. It failed safe by luck, not by design.
+Two fixes owed, neither in this push: the guard must read the entry from index.html, because index.html is what the browser loads, and entries.json must be derived from index.html at build time rather than carried forward. In this push entries.json was set to match index.html by hand.
+
 ## 2026-12-09 17:17:10 - z211, the entry and the app chunk named as a pair
 - commit: bedd0b8
 - entry: assets/index-9c4b1e07.js (285,269 B, sha256 3594e0d5... see below), which loads assets/App-9c4b1e07.js (10,833,176 B)
