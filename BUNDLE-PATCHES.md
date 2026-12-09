@@ -146,3 +146,28 @@ The cloud browser was unavailable for the whole of this window (three acquire at
 ## MRCP Part 1 payload: the 550 against its blocks, 9 December 2026
 
 Recorded in `dev/mrcp550-provenance-and-reconciliation-2026-12-09.md`. The live 550 are the reviewed artefact and the blocks are that state before review: the live rows carry a review verdict, an evidence list and a per-option note, and the blocks carry none of the three. Rebuilding from the blocks would replace reviewed content with unreviewed content, so the payload is not rebuilt. The diff is 538 identical, 0 cosmetic, 11 substantive, 1 present on one side only (MRCP1-ENDO-246, which exists only in live because endo block 10 holds 24 rows where every other block holds 25). The eleven are recorded for reconciliation by hand, with MRCP1-GASTRO-036 named as an open clinical question because its two texts make opposite claims about azathioprine in pregnancy. Nothing was repacked.
+
+## 0010 - classical pages: figures on eleven pages, and the build number (z198)
+
+Written by the lecture writer as BUNDLE-PATCHES-0010.txt, applied here with the build number in the same chunk.
+
+- Base: App-167a2d0f.js, md5 167a2d0f92cdcde29e8c2a749d881c11, 10,515,046 bytes. The base md5 was asserted by the applier before it wrote anything, and hashed again by the deploy agent on download.
+- Writer's chunk: App-a303abf8.js, md5 a303abf8d2bc3122985b776ee5562582, 10,691,233 bytes (+175,911). Hashed independently on download: match.
+- Rebuild: the same bytes were reproduced from the base and the spec with patch_bundle.py, md5 a303abf8d2bc3122985b776ee5562582, byte for byte. Two independent routes to one file.
+- New chunk: App-88e77878.js, md5 88e77878a37d83120fedfb9740f5084b, 10,691,323 bytes (+90 over the writer's chunk). The 90 bytes are the build number only.
+- Entry: index-7dfd895a.js; index.html and version.json stamped z198.
+
+What the patch does:
+
+- Twenty-two SVG strings inserted at the head of __GLFIGX: 162 registry ids to 184.
+- Eleven classical page objects gain figs[2] and a figsNote: thalassemia, ironoverload, vte, transfusion, sickle, hemophilia, ttp, cold-agglutinin, b12-folate, itp-children, scd-transfusion. Anchors per page are the writer's, listed in BUNDLE-PATCHES-0010.txt.
+- Six provenance lines rewritten in the same edit, from a claim that the page carried no drawing to a sentence naming the two it carries (five pages) and ttp's own wording.
+- 65 pages carry figures after the patch: 54 Guidelines, 11 classical. The classical page count is unchanged at 32.
+
+What it does not touch: no item, no count, no question text, no other page text, no other page's figures.
+
+Checks: removing the insertions reproduces the base byte for byte. node --check passes on both chunks. The registry parses to 184 ids, every new id present and every figure anchor resolving to a key on its page.
+
+Reproduce from the base with: python3 patch_bundle.py App-167a2d0f.js figs-11pages.json
+
+The build number: the string "Build z198 - 9 Dec 2026" is a literal in the same chunk, inserted in the footer component (function Bn(), offset 5,914,572 in the base), rendered small and at 0.55 opacity beside the copyright line, so it is visible on the start screen without competing with it. Same string here, in the commit message, and in build.json's id.
