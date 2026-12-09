@@ -1,0 +1,9 @@
+{
+ "entries": {
+  "index-f8deec0b.js": [
+   "App-b6693c3a.js"
+  ]
+ },
+ "reason": "App-b6693c3a.js is absent from the tree and from git history (git log --all on the path returns nothing), and is served as 404, so the hole is permanent and cannot be repaired by restoring anything. index-262594ca.js -> App-d28f185c.js was the second such hole and was removed from fallbacks on 2026-12-09 with the stub index-5781fc28.js that re-exported it.",
+ "recorded": "2026-12-09"
+}

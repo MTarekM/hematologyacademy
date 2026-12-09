@@ -277,9 +277,28 @@ def main():
                     orphans.append((fn, name))
     for fn, name in orphans:
         print("WARN: orphan %s points at missing %s (nothing reachable loads it)" % (fn, name))
+    # A fallback is a net only if it is whole. The old check asked whether the file existed, which is a
+    # narrower question than whether a document that names it can still load: two of twenty-eight fallbacks
+    # pointed at app chunks that were absent, and the check called them fine. Resolve each fallback's own
+    # imports too. A name in dev/known-holes.json is printed as a recorded hole rather than failing the
+    # build, because those holes cannot be repaired; anything new fails.
+    holes = {}
+    try:
+        holes = json.loads(read(os.path.join(ROOT, "dev", "known-holes.json"))).get("entries", {})
+    except Exception:
+        holes = {}
     for name in [entry_name] + entries.get("fallbacks", []):
-        if not os.path.exists(os.path.join(ASSETS, name)):
+        p = os.path.join(ASSETS, name)
+        if not os.path.exists(p):
             ok = fail("entries.json names missing asset %s" % name)
+            continue
+        for chunk in sorted(set(ASSET_RE.findall(read(p)))):
+            if os.path.exists(os.path.join(ASSETS, chunk)):
+                continue
+            if chunk in holes.get(name, []):
+                print("KNOWN HOLE   %s -> %s (recorded in dev/known-holes.json, unrecoverable)" % (name, chunk))
+            else:
+                ok = fail("fallback entry %s imports missing chunk %s" % (name, chunk))
     html = read(os.path.join(ROOT, "index.html"))
     if ("./assets/%s" % entry_name) not in html:
         ok = fail("index.html does not reference the current entry %s" % entry_name)
