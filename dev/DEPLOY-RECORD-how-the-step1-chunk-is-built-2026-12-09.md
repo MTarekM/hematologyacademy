@@ -13,8 +13,9 @@ files, and nothing in the repo said so.
 3. `deploy.py --build zNNN` then writes `version.json`, the entry copy and the
    app chunk, and prunes stale build output.
 4. The bank JSON the packer consumes is the bank of record. Until today it lived
-   only in `/tmp/merge/`; it is now committed at
-   `dev/step1-merged-bank-v16.json` (13,358,282 bytes, sha256
+   only in `/tmp/merge/`; it is now kept on the branch `bank-of-record` at
+   `dev/step1-merged-bank-v16.json`, not on main, because Pages publishes main
+   and dev/ with it (13,358,282 bytes, sha256
    `9fb75b05cb2f0e03abfc7167fcdafbf1e45c61fcc3f85653708c951b6b19ba24`,
    3,838 items) and copied to Drive as `step1-merged-bank-v16-2026-12-09.json`,
    id `1JyDM2_cSQfCKUepdSMvQJp_pypTRHtmV`.
@@ -47,3 +48,21 @@ Chunks produced from this lineage: `step1-1d7dee81.js` (build z208) from v15,
 - The packer rebuilds the notes string from `option_notes` at pack time and
   never carries a source `distractors` field through, so bank-level staleness in
   that field cannot reach a student.
+
+## The notes patch is string surgery on a built bundle
+
+The card's two notes render sites were patched in the built chunk by
+`dev/patch_notes_letters.py`, because the app source is not in this repo: the
+served `assets/App-*.js` is an artifact and `dev/patch_app.py` is the only thing
+here that edits it.
+
+What the patch changes: the served notes string is built by the packer in bank
+order, the card permutes the option display order per session and numbers the
+letters by display position, and the string used to be printed verbatim. The
+patch prints one line per note under the display letter of the option that note
+describes, and prints the paragraph unchanged when the string does not parse
+into one note per option.
+
+A rebuild of the app from its real source will silently undo this unless the
+same change is made there. The defect returns with the rebuild, and nothing in
+the build will report it.
