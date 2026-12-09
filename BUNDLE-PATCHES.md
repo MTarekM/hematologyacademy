@@ -200,3 +200,13 @@ Chunk produced: assets/App-728835ab.js (+13 bytes). Previous chunk assets/App-cd
 Verification: node --check on both new chunks. No render seen (cloud browser daemon timing out); the string change is one label in an existing nav element.
 
 Revert: point index.html back at assets/index-eb7f30f1.js.
+
+## Patch 1 REVERTED - React error 321 on startup (2026-12-09 09:18-09:21)
+
+The user saw a blank page with "Startup error: Uncaught Error: Minified React error #321" pointing at assets/index-eb7f30f1.js:9. Reverted at 09:21:56 by pointing index.html back at index-7dfd895a.js (commit b0a442c). Served entry confirmed index-7dfd895a.js, that chunk 200 and importing App-88e77878.js, App-88e77878.js 200.
+
+Diagnosis so far, in a real browser (puppeteer-core + /usr/bin/google-chrome), swapping each candidate chunk in by request interception against the live site: the prepatch chunk, the map-only chunk, the initialiser-only chunk and the full patched chunk all render the signed-out landing page with zero pageerror and zero console errors. So neither edit throws at module evaluation or at landing, and the module-level block (SIXCELL, LLSEC, LlG, LlL) cannot be the cause. The failing path is behind sign-in.
+
+Leading hypothesis: LlL now includes the "Basic science lectures" group, so seven lecture entries that had no group and never rendered now render; if one of those paths calls a hook conditionally, the first signed-in user to reach it throws an invalid hook call, and the stack frame lands in the entry chunk because that is where React's dispatcher lives.
+
+Rule adopted: served bytes being the patched bytes says nothing about whether the app runs. A patch is not live until the page has loaded in a real browser and the tab it changes has been seen working.
