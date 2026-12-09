@@ -134,3 +134,11 @@ Three snapshot builds in the working files are marked `DO-NOT-WIRE-` and must no
 - `DO-NOT-WIRE-served-step1-renumbered-v3-2026-12-08.js` (13,022,370 bytes)
 
 They were renamed rather than deleted so their bytes stay available for the id-set diff. Whether the 30 are renumbered elsewhere in those files or genuinely absent is not settled, and the diff has to say which before any of them is read again for a cut.
+
+## 9 December 2026, 03:32-03:49Z: three cuts, none of them seen rendering
+
+The cloud browser was unavailable for the whole of this window (three acquire attempts, two daemon timeouts and one non-JSON response), so every cut below was verified from served bytes only. Nothing here was ever seen rendering. Recording that plainly so no later reader believes these were checked in a browser.
+
+- z182 (21c01cb): corrected page bundle wired as a self-consistent entry and chunk pair, entry index-7698ae80.js, chunk App-167a2d0f.js md5 167a2d0f92cdcde29e8c2a749d881c11. Verified down the import chain from the served index.html and by per-object comparison: 146 objects, exactly hemophilia, itp and scd-stroke changed, haemophilia-wfh byte-identical to its z179 object.
+- z183 (5d2a968): immunology chapter of record applied to the served Step 1 chunk and the two legacy items retired. 105 of 302 chapter ids changed (49 stems, 53 sources, 44 fact_source, 8 option sets, 3 explanations), 3,630 items, chunk step1-b682bda3.js. Key check on the 49 stems: 47 kept the identical keyed option text, and the 2 that moved (s1-imm-c4, s1-imm-c41) moved because their option sets were rewritten, with the key following the rewrite. That is 49 stems and 44 fact_source values live without anyone seeing them render.
+- z184 (eefd59f): style set to "academy" on the 2,008 written MRCP Part 1 rows that carried null, so the Academy chip lists them. New part 0440e45073c921e2.bin, 940,083 bytes, sha1 390b949f8bce854b583ea03f88e508a9ff67fad3; the previous part 8b251804a6964604.bin is untouched for rollback. Proven to be a one-field change: every field of every row compared before and after, and only style differs. Served part counts: Part 1 academy 3,159 / pastest 100 / onexamination 100 / passmedicine 100, total 3,459; Part 2 600; whole part 4,059.
