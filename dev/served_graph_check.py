@@ -100,17 +100,77 @@ def check(base, fetch=http_text, expect_build=None):
         else:
             bad('%s imports ./%s but the served entry is %s: two copies of React in one page '
                 'and #321 on the first hook call' % (app, spec, entry_name))
+    if ok:
+        ok = check_reachable(base, fetch, entry_name, lines)
     return ok, lines
+
+
+REL_RE = re.compile(r'(?:from|import)\s*\(?\s*["\'`]\./([A-Za-z0-9_.\-]+\.js)["\'`]')
+
+
+def reachable(base, fetch, start):
+    """Every relative specifier reachable from `start`, followed to a fixed point.
+
+    The entry-edge check above tests one import. The App chunk imports siblings by
+    name (ashindex-7193ae56.js, imgsbaall-Bh1QOeI8.js, lhimg-ed26623c.js) and the
+    browser swallows a 404 for any of them inside a catch that does nothing, so a
+    missing sibling renders a blank panel and no error. This pass exists because on
+    9 December lhimg-ed26623c.js was deleted by a prune and the entry-edge check
+    still passed: it never looked.
+    """
+    seen = {}
+    order = [start]
+    while order:
+        name = order.pop(0)
+        if name in seen:
+            continue
+        try:
+            text = fetch(base + 'assets/' + name)
+        except Exception as exc:
+            seen[name] = ('FAIL', str(exc))
+            continue
+        seen[name] = ('OK', text)
+        for dep in REL_RE.findall(text):
+            if dep not in seen:
+                order.append(dep)
+    return seen
+
+
+def check_reachable(base, fetch, start, lines):
+    ok = True
+    seen = reachable(base, fetch, start)
+    for name in sorted(seen):
+        state, val = seen[name]
+        if state == 'OK':
+            lines.append('reachable     %-26s 200  %d bytes' % (name, len(val)))
+        else:
+            ok = False
+            lines.append('FAIL  reachable %-24s NOT LOADING: %s' % (name, val))
+    lines.append('reachable     %d file(s) from %s, %d failed' % (len(seen), start, sum(1 for v in seen.values() if v[0] == 'FAIL')))
+    return ok
+
+
+def fetch_local(root):
+    """A fetch() over a directory, so a fixture can stand in for the site as it was."""
+    import os
+    def _f(url):
+        path = url.split('hematologyacademy/', 1)[-1] if 'hematologyacademy/' in url else url.split('://', 1)[-1].split('/', 1)[-1]
+        full = os.path.join(root, path)
+        with open(full, encoding='utf-8') as fh:
+            return fh.read()
+    return _f
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--base', default=BASE)
+    ap.add_argument('--local-dir', help='read from a local directory instead of the site (fixture)')
     ap.add_argument('--expect-build')
     a = ap.parse_args()
     if not a.base.endswith('/'):
         a.base += '/'
-    ok, lines = check(a.base, expect_build=a.expect_build)
+    fetch = fetch_local(a.local_dir) if a.local_dir else http_text
+    ok, lines = check(a.base, fetch=fetch, expect_build=a.expect_build)
     for ln in lines:
         print(ln)
     print('SERVED GRAPH %s' % ('PASS' if ok else 'FAIL'))
