@@ -373,6 +373,17 @@ def main():
     # copies of React in one page, and React throws #321 (invalid hook call) on the
     # first hook. This is the check that would have caught z124 before a student saw it.
     app_text = read(os.path.join(ASSETS, app_now))
+    # 1e. the footer build label is the third artifact that names the build, after
+    # version.json and the ha-build meta. It was a hardcoded literal for five builds
+    # ("Build z198") while version.json moved on, so the site told every reader it was
+    # older than it was. It is stamped from the same value at pack time and must agree.
+    _foot = re.findall(r"Build (z[0-9]+)", app_text)
+    if not _foot:
+        ok = fail("app chunk %s carries no footer build label" % app_now)
+    elif set(_foot) != {args.build}:
+        ok = fail("app chunk %s footer names %s but this build is %s" % (app_now, sorted(set(_foot)), args.build))
+    else:
+        print("footer       %s carries 'Build %s'" % (app_now, args.build))
     imp = re.search(r'from"\./(index-[0-9a-f]+\.js)"', app_text)
     if not imp:
         print("app/entry    %s imports no entry chunk (not checked)" % app_now)
