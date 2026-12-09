@@ -272,3 +272,21 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Build: `python3 deploy.py --build z200+patch3` returned RESULT OK. build.json, the ha-build meta in index.html and version.json are all stamped z200+patch3 by that run.
 - entries.json: `current` read `index-7dfd895a.js`, the stub, which names no App chunk. That is why the dedupe gate printed "no output" and deploy.py stopped with RESULT FAILED on every run today: tests/draw-dedupe.test.mjs resolves the live chunk from entries.json, threw "entry names no app chunk", and printed its error to stderr. `current` now names the entry; the previous entry was added to fallbacks. The gate is no longer skipped.
 - Does not touch: the bank chunk step1-6c123399.js, registry-33696f3e.js, App-CpGxaIjD.css, the payload, preview/.
+
+### 0011 - browse by source and browse by module as top tabs, cards untouched (live, 2026-12-09)
+
+- Base: assets/App-f8f32603.js, md5 f8f32603b1bd45567f238a9391e3b8c6, 10,829,894 bytes (the 0010 chunk, unmodified).
+- New chunk: assets/App-b5ed35eb.js, md5 b5ed35eb440a937599389136513b78d9, 10,830,181 bytes (+287).
+- Six edits, each anchor unique in the chunk:
+  1. shell p2 state: `[E,D]=useState(!0),` gains `[__qbMode,__setQbMode]=useState(null),`
+  2. the zu render gains `mode:__qbMode`.
+  3. the rs (nav) props gain `onQbSource:()=>{setGlOn(!1),__setQbMode("src"),D(!0)}` and `onQbModule:()=>{setGlOn(!1),__setQbMode(null),D(!1)}`.
+  4. rs gains two pills after My Progress: `Browse by Source` and `Browse by Module`, each guarded on its handler being present.
+  5. zu's signature gains `mode:__qm`.
+  6. zu's home-mode state becomes `useState(__qm||"menu")` instead of `useState("menu")`.
+- Why: the two views existed only as home cards, whose handlers set a state inside zu that the shell could not reach. The tab hands a requested mode in on mount; the cards keep their own handlers unchanged, so both routes call the same state. Nothing was moved, duplicated or renamed, and browse randomly is untouched.
+- E is the shell's `[E,D]=useState(!0)`: true shows the card menu (zu), false shows the other branch. The by-source pill sets E true and hands "src"; the by-module pill does what the module card already does, `D(!1)`.
+- Entry: assets/index-7359f5ef.js, md5 44b176e7a45cdb4d3936bcef09c0e8e1, written from index-d879bc61.js with both app-chunk references switched to App-b5ed35eb.js; index.html points at it.
+- Stub: assets/index-7dfd895a.js re-exports ./index-7359f5ef.js (37 bytes), retargeted in the same commit.
+- Build: `python3 deploy.py --build z200+patch4` returned RESULT OK, and the five marker lines print 1/0/1/0/0, so the membership fix and the guidelines split are both still in the chunk that now carries the tabs.
+- Does not touch: the bank chunk step1-6c123399.js, registry-33696f3e.js, the CSS, the payload, preview/, the three home cards.
