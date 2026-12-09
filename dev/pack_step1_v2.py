@@ -319,8 +319,12 @@ def main():
         print('guard notes    %+d' % (with_notes - prev_notes))
         if missing:
             _stop('STOP: %d ids served today are missing from this pack and carry no explicit drop: %s' % (len(missing), missing[:20]))
+        declared = len(_drops())
         if len(packed) < len(prev):
-            _stop('STOP: pack has %d items, fewer than the %d served today' % (len(packed), len(prev)))
+            unexplained = (len(prev) - len(packed)) - declared
+            if unexplained > 0:
+                _stop('STOP: pack has %d items, fewer than the %d served today, and only %d of the %d missing are declared drops' % (len(packed), len(prev), declared, len(prev) - len(packed)))
+            print('guard shrink   %d fewer items, all %d accounted for by declared drops' % (len(prev) - len(packed), declared))
         if with_notes < prev_notes:
             _stop('STOP: pack has %d items with notes, fewer than the %d served today' % (with_notes, prev_notes))
         print('guard          PASS')
