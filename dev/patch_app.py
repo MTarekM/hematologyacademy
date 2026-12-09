@@ -75,14 +75,37 @@ def main():
     raw = open(app_path, 'rb').read()
     print('app in       %s  %d bytes  md5 %s' % (app_name, len(raw), md5(raw)))
 
-    # 1. PkQ: distractors:`` -> distractors:it.distractors||``
-    old1 = (',rationale:it.explanation||' + BT + BT + ',distractors:' + BT + BT + ',source:it.source||').encode()
-    new1 = (',rationale:it.explanation||' + BT + BT + ',distractors:it.distractors||' + BT + BT + ',source:it.source||').encode()
-    n1 = raw.count(old1)
-    print('PkQ needle   %d' % n1)
-    if n1 != 1:
-        sys.exit('REFUSING: PkQ needle count %d, expected 1' % n1)
-    out = raw.replace(old1, new1)
+    out = raw
+
+    # 1. PkQ: the mapper that feeds the served item list must pass distractors through.
+    # The committed bundle already carries the patched form, so this asserts the patched
+    # text when it is there and applies it when it is not. Exact literals, no pattern:
+    # three known shapes, one of which must hold exactly once.
+    patched = (',rationale:e.explanation,distractors:e.distractors||' + BT + BT
+               + ',source:e.source,').encode()
+    fresh_e = (',rationale:e.explanation,distractors:' + BT + BT + ',source:e.source,').encode()
+    fresh_it = (',rationale:it.explanation||' + BT + BT + ',distractors:' + BT + BT
+                + ',source:it.source||').encode()
+    patched_it = (',rationale:it.explanation||' + BT + BT + ',distractors:it.distractors||' + BT + BT
+                  + ',source:it.source||').encode()
+    n_patched, n_fresh_e, n_fresh_it = out.count(patched), out.count(fresh_e), out.count(fresh_it)
+    print('PkQ patched  %d | unpatched e %d | unpatched it %d' % (n_patched, n_fresh_e, n_fresh_it))
+    if n_patched == 1:
+        print('PkQ          already applied, nothing to change')
+        new1 = patched
+    elif n_fresh_e == 1:
+        out = out.replace(fresh_e, patched)
+        print('PkQ          applied to the e-variable mapper')
+        new1 = patched
+    elif n_fresh_it == 1:
+        out = out.replace(fresh_it, patched_it)
+        print('PkQ          applied to the it-variable mapper')
+        new1 = patched_it
+    else:
+        sys.exit('REFUSING: no PkQ mapper shape matched exactly once (patched %d, fresh e %d, fresh it %d)'
+                 % (n_patched, n_fresh_e, n_fresh_it))
+    if out.count(new1) != 1:
+        sys.exit('REFUSING: PkQ text not exactly once after the step')
 
     # 2. footer build label, exactly one literal "Build zNNN · <date>"
     foot = re.findall(rb'Build z[0-9]+ \xc2\xb7 [0-9]{1,2} [A-Z][a-z]{2} [0-9]{4}', out)
@@ -114,9 +137,10 @@ def main():
         print('station      %d match(es) of the usmle1 pick + mock + pool line' % len(hits))
         if len(hits) != 1:
             sys.exit('REFUSING: station needle count %d, expected 1' % len(hits))
-        want_station = ('pick:e=>e.sec===' + BT + 'ug' + BT + ',mock:{count:%d,minutes:%d},verified:['
-                        + BT + 'Pool: the undergraduate items already in the bank, %d of them.' % (count, minutes, pool)
-                        + BT + ']').encode()
+        want_station = (('pick:e=>e.sec===' + BT + 'ug' + BT
+                         + ',mock:{count:%d,minutes:%d},verified:['
+                         + BT + 'Pool: the undergraduate items already in the bank, %d of them.'
+                         + BT + ']') % (count, minutes, pool)).encode()
         before = hits[0].decode()
         out = out.replace(hits[0], want_station)
         if out.count(want_station) != 1:

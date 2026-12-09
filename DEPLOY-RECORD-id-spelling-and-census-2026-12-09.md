@@ -96,3 +96,36 @@ on 9 December 2026, before the fix ships, it fails the station check as it shoul
 build z206 says 450 of them while the served chunk holds 3,630 items, and carries 150 questions
 in 225 minutes where the stated rule gives 160 in 240. That is the defect, measured from the
 site rather than argued from the code.
+
+## What the drug-name screen found across the bank on 9 December 2026
+
+Run over all 3,838 bank items, option text, explanation and stem, for paracetamol, salbutamol,
+adrenaline, noradrenaline, hydroxycarbamide, rifampicin and cyclosporin, counting only hits
+outside a quoted span.
+
+| term | bare hits |
+| --- | --- |
+| paracetamol, salbutamol, adrenaline, noradrenaline, rifampicin | 0 |
+| cyclosporin | 0 real: the 2 hits are the substring inside "cyclosporine", the correct US spelling |
+| hydroxycarbamide | 1, in `s1-legacy-0178`, which reads "hydroxyurea (hydroxycarbamide)" |
+
+So the conversion ran in the right direction. The one remaining British form is a parenthetical
+gloss beside the US name, and it is the only one.
+
+The direction question came from `s1-legacy-0171`, retired in this same commit. The served z206
+build has "give paracetamol"; the bank's later copy has "give acetaminophen". The pass ran
+forward and the served build predates it. An earlier report of mine described that comparison
+backwards.
+
+## Two process points, recorded so they are not relearned
+
+1. A retirement list is a claim about content, so it is checked against content, always. The 122
+   list was applied on id existence alone and two of its ids had moved since the build the list
+   was measured against. The 88 list was checked on stem, options, answer and explanation
+   against the served chunk before anything was removed, and all 88 came out identical.
+2. A patch script's needle has to be correct against the file that ships. `dev/patch_app.py`'s
+   PkQ needle expected the `it`-variable mapper and the committed bundle carries the
+   `e`-variable one, so the assertion had never guarded a deploy. It now asserts the exact
+   patched text when it is present, applies it when it is absent, and refuses on any other
+   shape. `source` is rendered: the served item mapper carries `source:e.source` and the card
+   prints it under `qb-source` as "Source: ...", so the citation does reach the student.
