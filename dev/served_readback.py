@@ -35,9 +35,17 @@ RULE_RE = re.compile(rb"a third of the pool capped at (\d+), at (\d+) seconds a 
 FOOT_RE = re.compile(rb"Build (z[0-9]+) \xc2\xb7")
 
 
-def check_app(base, entry_raw, served_items, version):
-    """The footer label and the station numbers, read from the served App chunk."""
-    ok = True
+def check_app(base, entry_raw, served_items, version, expect_items):
+    """Two groups, because two different pushes move them.
+
+    content: the footer label names the build version.json names, and the served data
+             chunk holds the items it says it holds. A content push moves these.
+    rule:    the station's pool sentence equals the served item count, and its mock
+             numbers follow the rule the bundle states. Only an app-chunk change moves
+             these, because the sentence lives in the app chunk and the data push does
+             not rewrite it.
+    """
+    content_ok, rule_ok = True, True
     refs = sorted(set(re.findall(rb"App-[0-9a-f]{8}", entry_raw)))
     print("  app chunks the entry imports:", ", ".join(r.decode() for r in refs))
     for ref in refs:
@@ -45,7 +53,8 @@ def check_app(base, entry_raw, served_items, version):
         try:
             raw = get(url)
         except Exception as e:
-            print("    %s: FETCH FAILED %s" % (ref.decode(), e)); ok = False; continue
+            print("    %s: FETCH FAILED %s" % (ref.decode(), e))
+            content_ok = rule_ok = False; continue
         md5 = hashlib.md5(raw).hexdigest()
         print("    %s.js: %d bytes md5 %s name_matches_md5=%s"
               % (ref.decode(), len(raw), md5, md5.startswith(ref.decode().split("-")[1])))
@@ -54,13 +63,15 @@ def check_app(base, entry_raw, served_items, version):
         print("    footer label %s (version.json build %s)"
               % ([f.decode() for f in foot] or "none", want))
         if not foot or (want and foot[0].decode() != want):
-            print("    FAIL footer label does not name the build version.json names"); ok = False
+            print("    FAIL content: footer label does not name the build version.json names")
+            content_ok = False
         pool = POOL_RE.findall(raw)
         mock = MOCK_RE.findall(raw)
         rules = sorted(set(RULE_RE.findall(raw)))
         if len(pool) != 1 or len(mock) != 1 or len(rules) != 1:
-            print("    FAIL station needle: %d pool sentences, %d pick+mock, %d rules"
-                  % (len(pool), len(mock), len(rules))); ok = False
+            print("    FAIL rule: station needle: %d pool sentences, %d pick+mock, %d rules"
+                  % (len(pool), len(mock), len(rules)))
+            rule_ok = False
             continue
         stated, count, minutes = int(pool[0]), int(mock[0][0]), int(mock[0][1])
         cap, secs = int(rules[0][0]), int(rules[0][1])
@@ -73,10 +84,12 @@ def check_app(base, entry_raw, served_items, version):
         print("    served chunk holds %d items, rule %d capped at %d at %ds gives %d questions in %d minutes"
               % (served_items, -(-served_items // 3), cap, secs, want_count, want_minutes))
         if stated != served_items:
-            print("    FAIL pool sentence says %d, served chunk holds %d" % (stated, served_items)); ok = False
+            print("    FAIL rule: pool sentence says %d, served chunk holds %d" % (stated, served_items))
+            rule_ok = False
         if count != want_count or minutes != want_minutes:
-            print("    FAIL mock numbers do not follow the station's own rule"); ok = False
-    return ok
+            print("    FAIL rule: mock numbers do not follow the station's own rule")
+            rule_ok = False
+    return content_ok, rule_ok
 
 
 def parse_registry(raw):
@@ -91,6 +104,9 @@ def main():
     ap.add_argument("--base", default="https://mtarekm.github.io/hematologyacademy/")
     ap.add_argument("--compare", action="append", default=[], help="NAME=LOCALPATH")
     ap.add_argument("--dump", default="")
+    ap.add_argument("--expect-items", type=int, help="item count the pushed bank should serve")
+    ap.add_argument("--require", choices=["content", "rule", "both"], default="both",
+                    help="which gate this push has to pass")
     a = ap.parse_args()
     base = a.base if a.base.endswith("/") else a.base + "/"
     html = get(base).decode("utf-8", "replace")
@@ -104,6 +120,7 @@ def main():
     except Exception as e:
         print("version.json: FETCH FAILED %s" % e)
     entry_raw, served_items = None, None
+    data_ok = True
     compares = {}
     for c in a.compare:
         k, _, p = c.partition("="); compares[k] = p
@@ -128,19 +145,27 @@ def main():
         print(line)
         if isinstance(ug, list):
             served_items = len(ug)
+            if a.expect_items is not None and len(ug) != a.expect_items:
+                print("  FAIL content: served chunk holds %d items, expected %d" % (len(ug), a.expect_items))
+                data_ok = False
         if name.startswith("assets/index-"):
             entry_raw = raw
         if a.dump:
             out = os.path.join(a.dump, name)
             os.makedirs(os.path.dirname(out) or a.dump, exist_ok=True)
             open(out, "wb").write(raw)
+    content_ok, rule_ok = True, True
     if entry_raw is not None:
         print("app-side checks:")
-        if not check_app(base, entry_raw, served_items, version):
-            print("RESULT: FAIL")
-            return 1
-        print("RESULT: PASS")
-    return 0
+        content_ok, rule_ok = check_app(base, entry_raw, served_items, version, a.expect_items)
+    else:
+        print("app-side checks: no entry found, skipped")
+    content_ok = content_ok and data_ok
+    print("CONTENT: %s" % ("PASS" if content_ok else "FAIL"))
+    print("RULE:    %s" % ("PASS" if rule_ok else "FAIL"))
+    need = {"content": content_ok, "rule": rule_ok, "both": content_ok and rule_ok}[a.require]
+    print("RESULT: %s (required: %s)" % ("PASS" if need else "FAIL", a.require))
+    return 0 if need else 1
 
 if __name__ == "__main__":
     sys.exit(main())
