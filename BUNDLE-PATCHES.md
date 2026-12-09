@@ -249,3 +249,13 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Entry: assets/index-5377c836.js, md5 5377c83675e76172f9ea9c1c803eb203, 285,111 bytes, written from index-bfc89344.js with both app-chunk references switched to App-0c47a961.js. index.html points at it.
 - Stub: assets/index-7dfd895a.js now re-exports ./index-5377c836.js, 37 bytes, so the app chunk's import resolves to the entry index.html loads. Same stub shape as 0006, retargeted in the same commit, because the entry name changed.
 - Does not touch: the bank chunk step1-6c123399.js, App-CpGxaIjD.css, the payload, preview/.
+
+### 0009 - membership pane address fix, on top of 0008 (live, 2026-12-09)
+
+- Base: assets/App-0c47a961.js, md5 0c47a961fdf2cbc0bf6b510bcdc46a7e, 10,691,125 bytes (the 0008 chunk, unmodified).
+- New chunk: assets/App-11486be1.js, md5 11486be1708b6195ff8c936a1235ddd1, 10,691,143 bytes (+18).
+- Edit: one occurrence of `n=document.baseURI` replaced with `n=new URL(".",document.baseURI).href`. Nothing else changed; the 0008 guidelines replacement at offset 10,179,018 is carried in this chunk unchanged.
+- Why: the membership pane built its own file addresses by gluing a filename onto document.baseURI, which includes the query string. The app is loaded with a version tag, so the request went to /?v=z200%2Bpatch2paywall-ui.js, which resolves to index.html with a 200, and the browser parsed HTML as JavaScript: "Unexpected token '<'". The stylesheet failed the same way, which is why the pane was also unstyled. Reproduced on the QA path at 10:43:55 on the served build.
+- Entry: assets/index-00af5136.js written from index-5377c836.js with both app-chunk references switched to App-11486be1.js; index.html points at it.
+- Stub: assets/index-7dfd895a.js re-exports the new entry module (37 bytes). The entry name changed, so the stub had to follow it; without that the app chunk would resolve to the previous entry module and produce two React instances again.
+- Does not touch: the bank chunk step1-6c123399.js, App-CpGxaIjD.css, the payload, preview/.
