@@ -3,8 +3,8 @@
  "built_at": "2026-12-09T06:25:00+02:00",
  "note": "One chapter, one field pair. s1-res-1201 carried salbutamol in its stem and in one option note; the USMLE Step 1 bank takes American names, so the chapter owner's file renames it to albuterol. The other seven rows in the file are byte-identical to served.",
  "base": {
-  "served_chunk": "step1-1f0f60de.js",
-  "served_chunk_sha256": "05782b985a9dbb83d6969718c66f1e6d93e2c2910007843bfe318ece4b35e430",
+  "served_chunk": "step1-1b145bad.js",
+  "served_chunk_sha256": "fde2fe4098f76edb20556833e6cb981172e505f7e86e1a45bc022ad606a5d610",
   "served_registry": "registry-33696f3e.js",
   "items": 3630
  },
