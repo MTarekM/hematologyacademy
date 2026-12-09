@@ -186,3 +186,17 @@ Chunk produced: assets/App-cd242c55.js (10,698,575 bytes, +7,252). Previous chun
 Verification: node --check passed on both new chunks. The data logic was checked in node without React: guidelines 5 transplant / 6 classical / 74 malignant, lectures 2 / 45 / 7 plus 7 basic science lectures in their own group, 85 + 61 = 146. All 146 keys exist as literal keys in the chunk. No render was seen before serving: the cloud browser daemon was timing out, so the first render is the user's.
 
 Revert: point index.html back at assets/index-7dfd895a.js (or its own name if it was re-emitted), one line.
+
+## Patch 2 - nav label "Guidelines" becomes "Guidelines and Lectures" (2026-12-09)
+
+Why: the user asked for the tab to be named for what it now holds. The nav row is the only place the label is shown.
+
+What changed, one exact string, anchored so the ten other `Guidelines` strings in the chunk are untouched:
+before: t(`MRCP`,e.onMr),t(`Guidelines`,e.onGuide),t(`Membership`,e.onMember)
+after:  t(`MRCP`,e.onMr),t(`Guidelines and Lectures`,e.onGuide),t(`Membership`,e.onMember)
+
+Chunk produced: assets/App-728835ab.js (+13 bytes). Previous chunk assets/App-cd242c55.js (md5 cd242c55b23cd9b82b65df6933b53c4b) left in the tree as the fallback. Entry re-emitted as assets/index-c8fa17e0.js, index.html switched to it; assets/index-eb7f30f1.js left in place.
+
+Verification: node --check on both new chunks. No render seen (cloud browser daemon timing out); the string change is one label in an existing nav element.
+
+Revert: point index.html back at assets/index-eb7f30f1.js.
