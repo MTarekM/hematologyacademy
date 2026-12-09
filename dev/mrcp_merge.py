@@ -44,6 +44,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--patch", action="append", required=True)
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--retirements", help="a retirement record: the served ids this build removes on purpose. A dropped id is otherwise a truncation, so the expected set is named here rather than the guard being silenced")
     ap.add_argument("--self-test", action="store_true",
                     help="also build a part with the merged evidence stripped, the defect this gate exists for, and show the gate refusing it")
     a = ap.parse_args()
@@ -103,13 +104,36 @@ def main():
             s[k] = v
         touched[s["id"]] = sorted(ch)
 
+    retired, retired_absent = [], []
+    if a.retirements:
+        rd = json.load(open(a.retirements))
+        wanted = [r["id"] if isinstance(r, dict) else r for r in rd["retirements"]]
+        for i in wanted:
+            if i in by_out:
+                retired.append(i)
+            else:
+                retired_absent.append(i)
+        out = [x for x in out if x["id"] not in retired]
+        for i in retired: by_out.pop(i, None)
+        print("\nRETIREMENTS  %s: %d named, %d present in the served set"
+              % (os.path.basename(a.retirements), len(wanted), len(retired)))
+        if retired_absent:
+            print("  named but not served, so nothing to remove: %s" % ", ".join(retired_absent))
+
     print("\nGATE C  the built item set against the served set")
     missing = [x['id'] for x in served if x['id'] not in by_out]
-    print("  in %d, out %d, added %d, missing %d" % (len(served), len(out), len(added), len(missing)))
+    unexpected = [i for i in missing if i not in retired]
+    print("  in %d, out %d, added %d, missing %d (expected %d, unexpected %d)"
+          % (len(served), len(out), len(added), len(missing), len(retired), len(unexpected)))
+    print("  ids removed on purpose: %s" % (", ".join(retired) if retired else "none"))
     print("  ids added: %s" % (", ".join(added) if added else "none"))
+    if unexpected:
+        print("  UNEXPECTED MISSING IDS, a truncation: %s" % ", ".join(unexpected))
     drift = []
     for x in served:
-        y = by_out[x["id"]]
+        if x["id"] in retired: continue
+        y = by_out.get(x["id"])
+        if y is None: continue   # an id that vanished unannounced is GATE C's refusal, not a crash here
         for k in x:
             if k in touched.get(x["id"], []): continue
             if x[k] != y.get(k): drift.append((x["id"], k))
@@ -135,6 +159,9 @@ def main():
         ok = ok and (not it.get("source") or y.get("source") == it["source"])
         if ok: present += 1
         else: print("  %-18s merged fields not present as given" % it["id"])
+    still_there = [i for i in retired if any(x["id"] == i for x in back)]
+    print("  retired ids absent from the built part: %d of %d %s"
+          % (len(retired) - len(still_there), len(retired), ("STILL PRESENT: " + ", ".join(still_there)) if still_there else ""))
     print("  merged items whose changed fields are present in the built part: %d of %d" % (present, len(ops)))
     print("  items carrying evidence in the built part: %d of %d" % (sum(1 for x in back if x.get("evidence")), len(back)))
 
@@ -155,7 +182,8 @@ def main():
         print("  items whose merged evidence the read-back finds missing: %d of %d" % (caught, len(ops)))
         print("  the gate would %s this build" % ("REFUSE" if caught else "PASS"))
 
-    ok = (a_bad == 0 and b_bad == 0 and not drift and not missing and present == len(ops))
+    ok = (a_bad == 0 and b_bad == 0 and not drift and not unexpected and not retired_absent
+          and not still_there and present == len(ops))
     print("\nVERDICT %s" % ("PASS" if ok else "REFUSED"))
     if not ok:
         print("nothing written"); return 1
