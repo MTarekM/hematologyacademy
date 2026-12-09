@@ -49,6 +49,26 @@ def spread(rows):
     return counts
 
 
+def natural(i):
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", str(i))]
+
+
+def longest_run(rows):
+    """Longest run of one key letter in id order: what a student notices in ten questions."""
+    best = 1
+    cur = 1
+    prev = None
+    for r in sorted(rows, key=lambda x: natural(x.get("id"))):
+        a = r.get("answer")
+        if a == prev:
+            cur += 1
+            best = max(best, cur)
+        else:
+            cur = 1
+            prev = a
+    return best if rows else 0
+
+
 def report(bank, rows, strict):
     by = collections.defaultdict(list)
     for r in rows:
@@ -60,13 +80,14 @@ def report(bank, rows, strict):
         n = len(rs)
         top = max(counts)
         share = top / n if n else 0
+        run = longest_run(rs)
         mark = ""
         if n >= 40 and share >= 0.40:
             mark = "  SKEW"
             flagged += 1
         print(f"  {bank} / {name!r}: {n} items, keys "
               f"{counts[0]}/{counts[1]}/{counts[2]}/{counts[3]}/{counts[4]}"
-              f"  (A/B/C/D/E), largest {share:.0%}{mark}")
+              f"  (A/B/C/D/E), largest {top} of {n} ({share:.0%}), longest run {run}{mark}")
     return flagged
 
 
