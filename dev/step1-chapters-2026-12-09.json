@@ -44,15 +44,24 @@
    "drive_id": "1w6Lw-1LYPTP7mY65TLSZtLJZN8V85DAO",
    "sha256": "bbd995ee3e24d091bf8eccc48650b565d3e997f9d9f2fab9a728b3da263ba698",
    "items": 450,
-   "expected_changed": 409,
-   "note": "450 in, 450 out, no id added or dropped; every field other than explanation byte-identical to the file it came from. The chapter file is v2 with the edit-history paragraph stripped: 209 rows carried an appended paragraph, either \"The full reasoning behind the answer, carried over from the option it replaced: ...\" (174 rows) or that plus \"Superseded option wording: ...\" (35 rows). It was process language in a student-facing explanation and the served chunk has never carried it on any row, so the strip preserves what students see rather than changing it. Stripped on all 209 rows, not only the ones the build would touch, so the file holds no copy of it. The unstripped v2 is Drive 1KsQWhDCo4QPkXaQyIKcjPls9XbV9JC9g, kept as the record of what the repair produced. APPLY FIELDS: explanation only. CHANGE SET: 410 explanations differ from served after the strip; 0199 is excluded, so 409 are applied. Of the 410: 406 are the repaired rows that exist in served, and 4 are residue rows the repair left untouched which still differ from served - 0198, 0200 and 0204 where the file has the UK name salbutamol and served has albuterol, and 0199 where the served copy is fuller than the chapter (a tryptase explanation of 1,060 characters against the file's 661) and served is left alone. The three albuterol rows are a ruling for main, not a build decision. The file's options are in a different order from the served chunk with the answer index moved to match (363 items), so applying options or answer would reorder live items; the build reports those differences and refuses to apply them.",
+   "expected_changed": 406,
+   "note": "450 in, 450 out, no id added or dropped; every field other than explanation byte-identical to the file it came from. The chapter file is v2 with the edit-history paragraph stripped: 209 rows carried an appended paragraph, either \"The full reasoning behind the answer, carried over from the option it replaced: ...\" (174 rows) or that plus \"Superseded option wording: ...\" (35 rows). It was process language in a student-facing explanation and the served chunk has never carried it on any row, so the strip preserves what students see rather than changing it. Stripped on all 209 rows, not only the ones the build would touch, so the file holds no copy of it. The unstripped v2 is Drive 1KsQWhDCo4QPkXaQyIKcjPls9XbV9JC9g, kept as the record of what the repair produced. APPLY FIELDS: explanation only. CHANGE SET: 410 explanations differ from served after the strip; four are excluded, so 406 are applied, which is the repaired rows that exist in served. Of the 410: 406 repaired rows, plus 0198, 0200 and 0204 where the chapter file says salbutamol and served says albuterol, plus 0199 where served is fuller. NAME RULE, applied here: MRCP chapters take UK names, USMLE Step 1, Step 2 CK and Step 3 take American names. A name fix in the wrong direction is a defect, not a repair. The three salbutamol rows are therefore not build changes; they are a defect in the chapter file for its owner to restore, and they stay on the excluded list until the file is fixed and re-pinned. The file's options are in a different order from the served chunk with the answer index moved to match (362 items), so applying options or answer would reorder live items; the build reports those differences and refuses to apply them.",
    "apply_fields": [
     "explanation"
    ],
    "refuse_on_other_fields": true,
    "exclude_ids": [
-    "s1-legacy-0199"
-   ]
+    "s1-legacy-0198",
+    "s1-legacy-0199",
+    "s1-legacy-0200",
+    "s1-legacy-0204"
+   ],
+   "exclude_reasons": {
+    "s1-legacy-0199": "served is fuller than the chapter: a tryptase explanation of 1,060 characters against the file's 661, so served is left alone",
+    "s1-legacy-0198": "the file says salbutamol where served says albuterol, and this is the USMLE Step 1 bank, whose sources are American and whose readers sit an American exam. The chapter file is the thing that is wrong here, not served; a named list for the chapter owner to restore albuterol in the file, not a build change.",
+    "s1-legacy-0200": "same as 0198: salbutamol in the file against albuterol in served, USMLE bank so American names are correct",
+    "s1-legacy-0204": "same as 0198: salbutamol in the file against albuterol in served, USMLE bank so American names are correct"
+   }
   },
   {
    "chapter": "ugA",
@@ -63,6 +72,27 @@
    "sha256": null,
    "items": 198,
    "note": "Second chapter in flight; arrives with its own sha256 and is added here before the build runs. The build refuses an entry with no sha256, so this slot cannot be packed by accident."
+  }
+ ],
+ "open_questions": [
+  {
+   "what": "residue-strip-carriedover-all-2026-12-07.json, 174 rows, is a fuller rewrite of those rows, not a strip: 757 characters where the same rows of the chapter file are 674, different wording. It is not in tonight's build, which is the voice repair and nothing else. Main decides in daylight with the text in front of it.",
+   "drive_id": "1H-BnCEmWv7sm6TmUFHwwW7wQNLkGJQye",
+   "rows": 174,
+   "bytes": 459497,
+   "written": "2026-12-07T22:41:48+02:00",
+   "siblings": {
+    "residue-strip-patch-2026-12-07.json": {
+     "drive_id": "1X-AjT6gKIjOa1Xxd1FCudjSn8r6Gs8q9",
+     "rows": 34,
+     "note": "the strip of those 34 rows; the stripped chapter reproduces it exactly, 34 of 34"
+    },
+    "residue-strip-imm-carriedover-2026-12-07.json": {
+     "drive_id": "1uQwUlMez3HEGOxR6qYhXaRXzZvnQNKMD",
+     "bytes": 47740,
+     "note": "an immunology sibling in Drive, not examined; the served chunk carries no copy of either phrase, so nothing of it is live"
+    }
+   }
   }
  ]
 }
