@@ -74,13 +74,20 @@ def draw_dedupe_gate():
         print("dedupe test  could not run: %s" % exc)
         return False
     lines = (r.stdout or "").strip().splitlines()
-    print("dedupe test  %s" % (lines[-1] if lines else "no output"))
+    if not lines:
+        print("dedupe test  FAILED to run (exit %d), reason below" % r.returncode)
+    else:
+        print("dedupe test  %s" % lines[-1])
     if r.returncode != 0:
         for line in lines:
             if line.startswith("FAIL") or line.startswith("      "):
                 print("             " + line)
         if r.stderr.strip():
-            print("             " + r.stderr.strip().splitlines()[-1])
+            # the last line of a node traceback is the version banner, which says
+            # nothing about the failure; print the first line that names it.
+            err = r.stderr.strip().splitlines()
+            named = [l for l in err if l.startswith("Error:") or l.strip().startswith("Error:") or l.startswith("throw ")]
+            print("             " + (named[0] if named else err[0]))
         return False
     return True
 
@@ -415,6 +422,28 @@ def main():
             print("key spread   could not run: %s" % (tail[-1] if tail else "exit %d" % r.returncode))
     except Exception as e:
         print("key spread   could not run: %s" % e)
+
+    # 5. the hand patches this build relies on, counted in the final chunk.
+    # A content-hashed chunk means the app was regenerated, and a regeneration can
+    # quietly undo a byte patch: the deploy then serves a build that lost a fix
+    # nobody would notice until a student hit it. Every marker is printed with the
+    # count it saw, so a clean path shows its numbers instead of its silence.
+    markers_path = os.path.join(ROOT, "dev", "patch-markers.json")
+    if not os.path.exists(markers_path):
+        print("markers      none declared (dev/patch-markers.json absent)")
+    else:
+        try:
+            marker_list = json.loads(read(markers_path)).get("markers", [])
+        except Exception as exc:
+            marker_list = []
+            ok = fail("dev/patch-markers.json is unreadable: %s" % exc)
+        marker_chunk = read(os.path.join(ASSETS, app_chunk_from_entry(entry_name)))
+        for mk in marker_list:
+            n = marker_chunk.count(mk["pattern"])
+            want = mk.get("expect", 1)
+            print("marker       %-38s %d (expected %d)" % (mk["label"], n, want))
+            if n != want:
+                ok = fail("patch marker %r appears %d time(s), expected %d" % (mk["label"], n, want))
 
     print("RESULT       " + ("OK" if ok else "FAILED"))
     return 0 if ok else 1
