@@ -1,0 +1,28 @@
+{
+ "manifest_name": "step1 respiratory 1196-1203, 9 December 2026",
+ "built_at": "2026-12-09T06:25:00+02:00",
+ "note": "One chapter, one field pair. s1-res-1201 carried salbutamol in its stem and in one option note; the USMLE Step 1 bank takes American names, so the chapter owner's file renames it to albuterol. The other seven rows in the file are byte-identical to served.",
+ "base": {
+  "served_chunk": "step1-1f0f60de.js",
+  "served_chunk_sha256": "05782b985a9dbb83d6969718c66f1e6d93e2c2910007843bfe318ece4b35e430",
+  "served_registry": "registry-33696f3e.js",
+  "items": 3630
+ },
+ "chapters": [
+  {
+   "chapter": "Respiratory 1196-1203",
+   "code": "res",
+   "status": "ready",
+   "path": "/downloads/s1-res-1196-1203-fixed-2026-12-09b-4e7dfb0d.json",
+   "sha256": "b9b1340e41af0f44fecb7c8e58ccbe04803fbd95420c836fe09c37a686582454",
+   "items": 8,
+   "apply_fields": [
+    "stem",
+    "option_notes"
+   ],
+   "refuse_on_other_fields": true,
+   "note": "salbutamol to albuterol in the stem and in one option note of s1-res-1201; nothing else in the file differs from served."
+  }
+ ],
+ "open_questions": []
+}
