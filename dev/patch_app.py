@@ -53,6 +53,8 @@ def main():
     ap.add_argument('--date', default='9 Dec 2026')
     ap.add_argument('--root', default=ROOT)
     ap.add_argument('--chunk', help='packed step1 data chunk the station draws from')
+    ap.add_argument('--stations', action='store_true',
+                    help='also rewrite the usmle1 station pool line and mock numbers (app push only)')
     a = ap.parse_args()
     ROOT = a.root
     ASSETS = os.path.join(ROOT, 'assets')
@@ -94,28 +96,35 @@ def main():
     if re.search(rb'Build z[0-9]+ \xc2\xb7', out) and want not in out:
         sys.exit('REFUSING: an unstamped footer label survives')
 
-    # 3. the usmle1 station's pool line and its mock numbers, derived from the chunk it draws from
-    if not a.chunk:
-        sys.exit('REFUSING: --chunk is required for the station numbers')
-    rules = sorted(set(RULE_RE.findall(out)))
-    print('rule         %s' % [(c.decode(), sec.decode()) for c, sec in rules])
-    if len(rules) != 1:
-        sys.exit('REFUSING: %d different cap/second rules stated in the bundle, expected 1' % len(rules))
-    cap, seconds = int(rules[0][0]), int(rules[0][1])
-    pool, count, minutes = station_numbers(a.chunk, cap, seconds)
-    hits = STATION.findall(out)
-    print('station      %d match(es) of the usmle1 pick + mock + pool line' % len(hits))
-    if len(hits) != 1:
-        sys.exit('REFUSING: station needle count %d, expected 1' % len(hits))
-    want_station = ('pick:e=>e.sec===' + BT + 'ug' + BT + ',mock:{count:%d,minutes:%d},verified:['
-                    + BT + 'Pool: the undergraduate items already in the bank, %d of them.' % (count, minutes, pool)
-                    + BT + ']').encode()
-    before = hits[0].decode()
-    out = out.replace(hits[0], want_station)
-    if out.count(want_station) != 1:
-        sys.exit('REFUSING: rewritten station not exactly once')
-    print('station      %s' % before)
-    print('             -> %s' % want_station.decode())
+    # 3. the usmle1 station's pool line and its mock numbers, derived from the chunk it draws
+    # from. Opt-in, so a content push stamps the footer without also shipping an app-side
+    # change: the two land in separate pushes, and this flag is what keeps them apart.
+    want_station = None
+    if a.stations:
+        # 3. the usmle1 station's pool line and its mock numbers, derived from the chunk it draws from
+        if not a.chunk:
+            sys.exit('REFUSING: --chunk is required for the station numbers')
+        rules = sorted(set(RULE_RE.findall(out)))
+        print('rule         %s' % [(c.decode(), sec.decode()) for c, sec in rules])
+        if len(rules) != 1:
+            sys.exit('REFUSING: %d different cap/second rules stated in the bundle, expected 1' % len(rules))
+        cap, seconds = int(rules[0][0]), int(rules[0][1])
+        pool, count, minutes = station_numbers(a.chunk, cap, seconds)
+        hits = STATION.findall(out)
+        print('station      %d match(es) of the usmle1 pick + mock + pool line' % len(hits))
+        if len(hits) != 1:
+            sys.exit('REFUSING: station needle count %d, expected 1' % len(hits))
+        want_station = ('pick:e=>e.sec===' + BT + 'ug' + BT + ',mock:{count:%d,minutes:%d},verified:['
+                        + BT + 'Pool: the undergraduate items already in the bank, %d of them.' % (count, minutes, pool)
+                        + BT + ']').encode()
+        before = hits[0].decode()
+        out = out.replace(hits[0], want_station)
+        if out.count(want_station) != 1:
+            sys.exit('REFUSING: rewritten station not exactly once')
+        print('station      %s' % before)
+        print('             -> %s' % want_station.decode())
+    else:
+        print('stations     skipped (--stations not given, so this is a content push)')
 
     digest = md5(out)
     name = 'App-%s.js' % digest[:8]
@@ -124,7 +133,8 @@ def main():
     back = open(dst, 'rb').read()
     assert md5(back) == digest, 'written bytes do not hash to the name'
     assert back.count(new1) == 1 and back.count(want) == 1
-    assert back.count(want_station) == 1 and sorted(set(RULE_RE.findall(back))) == rules
+    if want_station is not None:
+        assert back.count(want_station) == 1 and sorted(set(RULE_RE.findall(back))) == rules
     print('wrote        %s  %d bytes  md5 %s' % (name, len(out), digest))
     print('old chunk    kept on disk: %s %d bytes' % (app_name, len(raw)))
 
