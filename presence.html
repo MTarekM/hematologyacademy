@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Online now</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;margin:24px auto;max-width:720px;padding:0 16px;color:#111}
+h1{font-size:20px;margin:0 0 4px}
+p.note{color:#555;font-size:13px;margin:0 0 16px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e5e5e5;font-size:14px}
+th{color:#555;font-weight:600}
+td.id{font-family:ui-monospace,monospace;font-size:12px;color:#333}
+.empty{color:#777;padding:16px 0}
+</style></head>
+<body>
+<h1>Online now</h1>
+<p class="note" id="note">Connecting…</p>
+<table><thead><tr><th>Pseudonym</th><th>Page</th><th>Age</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="empty" id="empty" hidden>Nobody is connected right now.</div>
+<script src="admin-config.js"></script>
+<script type="module">
+const cfg = window.ACADEMY_ADMIN || {};
+const note = document.getElementById('note');
+const rows = document.getElementById('rows');
+const empty = document.getElementById('empty');
+if (!cfg.url || !cfg.anonKey) { note.textContent = 'No project configured.'; }
+else {
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm');
+  const client = createClient(cfg.url, cfg.anonKey);
+  const ch = client.channel('academy-presence', { config: { presence: { key: 'viewer' } } });
+  function age(iso) {
+    const s = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+    return s < 60 ? s + 's' : Math.round(s / 60) + 'm';
+  }
+  function render() {
+    const state = ch.presenceState();
+    const list = [];
+    Object.keys(state).forEach(k => (state[k] || []).forEach(p => {
+      if (!p || !p.uid || p.uid === 'viewer') return;
+      list.push(p);
+    }));
+    list.sort((a, b) => String(a.last_seen) < String(b.last_seen) ? 1 : -1);
+    rows.innerHTML = '';
+    list.forEach(p => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td class="id"></td><td></td><td></td>';
+      tr.children[0].textContent = String(p.uid).slice(0, 8);
+      tr.children[1].textContent = p.page || '';
+      tr.children[2].textContent = p.last_seen ? age(p.last_seen) : '';
+      rows.appendChild(tr);
+    });
+    empty.hidden = list.length > 0;
+    note.textContent = list.length + ' connected · pseudonym is the first 8 characters of the auth user id; no email or name is broadcast';
+  }
+  ch.on('presence', { event: 'sync' }, render);
+  ch.on('presence', { event: 'join' }, render);
+  ch.on('presence', { event: 'leave' }, render);
+  ch.subscribe(status => { note.textContent = status === 'SUBSCRIBED' ? 'Connected.' : status; if (status === 'SUBSCRIBED') render(); });
+  setInterval(render, 5000);
+}
+</script>
+</body></html>
