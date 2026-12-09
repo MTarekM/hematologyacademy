@@ -3,32 +3,76 @@
   "how_derived": "reconstructed from the served side on 9 Dec 2026 by diffing the 25 items of mrcp1_gastro_block3.json (MRCP1-GASTRO-051..075) against the served item of the same id. The served part keeps the writer's id namespace, so the join is by id.",
   "items_measured": 25,
   "fields": {
-    "id":        {"to": "id",         "equal_on": 25},
-    "stem":      {"to": "stem",       "equal_on": 24, "note": "one item's stem differs; the block is the writer's current text"},
-    "ask":       {"to": "ask",        "equal_on": 25},
-    "options":   {"to": "options",    "equal_on": 25, "note": "block options are [{label,text,reason}]; served options are the text strings in the same order, so the map is [o['text']] and the per-option reason is dropped"},
-    "key":       {"to": "answer",     "equal_on": 25, "note": "block key is a letter 'A'..'E'; served answer is the 0-based index. Letter to index, not a copy."},
-    "rationale": {"to": "explanation","equal_on": 23, "note": "two items differ; the block is the writer's current text"},
-    "source":    {"to": "source",     "equal_on": 25},
-    "exam":      {"to": "step",       "equal_on": 25, "note": "'MRCP Part 1' becomes the constant 'MRCP'"},
-    "branch":    {"to": "system",     "equal_on": 25, "note": "needs a decision: block 'Gastroenterology and hepatology' against served system 'Gastroenterology'. Same idea, different string, so this is a rename table and not a copy."},
-    "evidence":  {"to": null,         "carried_by": 25,
-                  "why": "the writer's verification trail: the url it opened, the located statement and whether the statement was found in the opened text. The served schema has no home for it, so it vanishes at pack time. This is the field whose loss matters most, because it is the only record that the citation was checked."},
-    "status":    {"to": null,         "carried_by": 25, "why": "review status; no served field. Dropping it means a student cannot be told an item is unreviewed."},
-    "reviewer":  {"to": null,         "carried_by": 25, "why": "who signed it off; no served field."}
+    "id": {
+      "to": "id",
+      "equal_on": 25
+    },
+    "stem": {
+      "to": "stem",
+      "equal_on": 24,
+      "note": "one item's stem differs; the block is the writer's current text"
+    },
+    "ask": {
+      "to": "ask",
+      "equal_on": 25
+    },
+    "options": {
+      "to": "options",
+      "equal_on": 25,
+      "note": "block options are [{label,text,reason}]; served options are the text strings in the same order, so the map is [o['text']] and the per-option reason is dropped"
+    },
+    "key": {
+      "to": "answer",
+      "equal_on": 25,
+      "note": "block key is a letter 'A'..'E'; served answer is the 0-based index. Letter to index, not a copy."
+    },
+    "rationale": {
+      "to": "explanation",
+      "equal_on": 23,
+      "note": "two items differ; the block is the writer's current text"
+    },
+    "source": {
+      "to": "source",
+      "equal_on": 25
+    },
+    "exam": {
+      "to": "step",
+      "equal_on": 25,
+      "note": "'MRCP Part 1' becomes the constant 'MRCP'"
+    },
+    "branch": {
+      "to": "system",
+      "equal_on": 25,
+      "note": "needs a decision: block 'Gastroenterology and hepatology' against served system 'Gastroenterology'. Same idea, different string, so this is a rename table and not a copy."
+    },
+    "evidence": {
+      "to": "evidence",
+      "carried_by": 25,
+      "note": "carried through per the 17:53 ruling, not dropped. The served schema names it from this build on."
+    },
+    "status": {
+      "to": "status",
+      "carried_by": 25,
+      "note": "carried through per the same ruling."
+    },
+    "reviewer": {
+      "to": "reviewer",
+      "carried_by": 25,
+      "note": "carried through per the same ruling."
+    }
   },
   "derived_at_build": {
-    "part":    "1 for the Part 1 chapter blocks",
-    "style":   "'academy'",
+    "part": "1 for the Part 1 chapter blocks",
+    "style": "'academy'",
     "chapter": "'academy'",
-    "member":  "'mrcp'",
-    "origin":  "'original'",
-    "topic":   "absent on the served item for this id (null)",
+    "member": "'mrcp'",
+    "origin": "'original'",
+    "topic": "absent on the served item for this id (null)",
     "difficulty": "absent on the served item for this id (null)"
   },
   "decision_list": [
-    "evidence: carry it into the served item, or lose the only record that the citation was checked",
-    "status and reviewer: carry them, or accept that an unreviewed item is indistinguishable from a reviewed one",
-    "branch to system: needs a rename table, not a copy"
-  ]
+    "evidence, status and reviewer are carried from this build on (main's ruling, 9 Dec 17:53).",
+    "branch to system needs the three-entry rename table now measured: Endocrinology, diabetes and metabolic medicine -> Endocrinology (349 ids), Clinical pharmacology and therapeutics -> Clinical pharmacology (100), Gastroenterology and hepatology -> Gastroenterology (100)."
+  ],
+  "revision": "9 Dec 2026 17:56: the three carried fields replace the three drops, on main's ruling."
 }

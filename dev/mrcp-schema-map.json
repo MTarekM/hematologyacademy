@@ -4,28 +4,95 @@
   "items_measured": 900,
   "served_part": "0440e45073c921e2.bin (4,059 items), c:mrcp-items",
   "fields": {
-    "id":           {"to": "id",           "equal_on": 900},
-    "part":         {"to": "part",         "equal_on": 900},
-    "style":        {"to": "style",        "equal_on": 900},
-    "system":       {"to": "system",       "equal_on": 900},
-    "topic":        {"to": "topic",        "equal_on": 900},
-    "difficulty":   {"to": "difficulty",   "equal_on": 900},
-    "stem":         {"to": "stem",         "equal_on": 900},
-    "ask":          {"to": "ask",          "equal_on": 900},
-    "option_texts": {"to": "options",      "equal_on": 828, "note": "the other 72 differ only in order: same texts, same correct text, different position"},
-    "answer":       {"to": "answer",       "equal_on": 828, "note": "moves with the option order; on all 72 reordered items the correct TEXT is unchanged"},
-    "rationale":    {"to": "explanation",  "equal_on": 900, "note": "renamed"},
-    "source":       {"to": "source",       "equal_on": 900},
-    "origin":       {"to": "origin",       "equal_on": 900},
-    "options":      {"to": null,           "equal_on": 0,   "carried_by": 900,
-                     "why": "a list of {text, correct, reason}. The texts survive as option_texts -> options. The per-option reason and the correct flag are dropped at pack time, so the writer's per-distractor notes never reach a student."}
+    "id": {
+      "to": "id",
+      "equal_on": 900
+    },
+    "part": {
+      "to": "part",
+      "equal_on": 900
+    },
+    "style": {
+      "to": "style",
+      "equal_on": 900
+    },
+    "system": {
+      "to": "system",
+      "equal_on": 900
+    },
+    "topic": {
+      "to": "topic",
+      "equal_on": 900
+    },
+    "difficulty": {
+      "to": "difficulty",
+      "equal_on": 900
+    },
+    "stem": {
+      "to": "stem",
+      "equal_on": 900
+    },
+    "ask": {
+      "to": "ask",
+      "equal_on": 900
+    },
+    "option_texts": {
+      "to": "options",
+      "equal_on": 828,
+      "note": "the other 72 differ only in order: same texts, same correct text, different position"
+    },
+    "answer": {
+      "to": "answer",
+      "equal_on": 828,
+      "note": "moves with the option order; on all 72 reordered items the correct TEXT is unchanged"
+    },
+    "rationale": {
+      "to": "explanation",
+      "equal_on": 900,
+      "note": "renamed"
+    },
+    "source": {
+      "to": "source",
+      "equal_on": 900
+    },
+    "origin": {
+      "to": "origin",
+      "equal_on": 900
+    },
+    "options": {
+      "to": null,
+      "equal_on": 0,
+      "carried_by": 900,
+      "why": "a list of {text, correct, reason}. The texts survive as option_texts -> options. The per-option reason and the correct flag are dropped at pack time, so the writer's per-distractor notes never reach a student."
+    },
+    "evidence": {
+      "to": "evidence",
+      "equal_on": 0,
+      "note": "carried through per the 17:53 ruling of 9 Dec: the served schema now names it, so the writer's verification trail (url, located statement, whether it was found in the opened text) reaches the item instead of vanishing at pack time. Not yet in the served bank: 0 of 4,059 served items carry it, which is what the rebuilt transform changes."
+    },
+    "review": {
+      "to": "status",
+      "equal_on": 0,
+      "note": "renamed to status and carried, per the same ruling. The payload field is review, the served field will be status."
+    },
+    "reviewer": {
+      "to": "reviewer",
+      "equal_on": 0,
+      "note": "carried, per the same ruling. Absent from this payload, so carried_by 0 here; the writer's blocks carry it."
+    },
+    "exam": {
+      "to": "step",
+      "equal_on": 0,
+      "note": "'MRCP Part 1' becomes the constant 'MRCP'. Missing from this map until 17:57, when the guard refused a 549-item payload over it: the guard caught my own omission, which is the reason it exists."
+    }
   },
   "derived_at_build": {
-    "step":    "the constant 'MRCP' on all 900",
+    "step": "the constant 'MRCP' on all 900",
     "chapter": "the source label: pastest / onexamination / passmedicine, all 900",
-    "member":  "the constant 'mrcp' on all 900"
+    "member": "the constant 'mrcp' on all 900"
   },
   "known_dropped_by_decision": {
     "held": "8 Dec decision: keep held in the bank and the MANIFEST, strip it at pack time and print how many were stripped. Not in the payload today (carried_by 0), so it is listed here as a decision and not as a mapping."
-  }
+  },
+  "revision": "9 Dec 2026 17:56: the three carried fields added on main's ruling; the payload map previously named only the 13 fields that reach today's served schema."
 }
