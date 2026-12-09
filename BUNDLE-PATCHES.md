@@ -228,3 +228,14 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Effect: the app chunk's import resolves to the entry the page already loaded, so there is one React. The file name is unchanged, so nothing else needs re-pointing.
 - Does not touch: the entry index-bfc89344.js, the app chunk App-bf3fca69.js, the bank chunk step1-6c123399.js, the CSS, index.html.
 - A 37-byte file here is deliberate. It is a stub, not a build artefact. Do not regenerate it from a build.
+
+### 0007 - entry stub for the preview copy (2026-12-09)
+
+- File replaced in place: preview/assets/index-7dfd895a.js
+- Base md5 c6e7cc38b12a1b559c2d7ac0f3d16dea, 285119 bytes. A second copy of the preview entry: byte-identical to preview/assets/index-eb7f30f1.js except the app name inside __vite__mapDeps.
+- New bytes, 37: `export * from "./index-eb7f30f1.js";`
+- New md5 1af2e5839855872a8cb7d4e39da5bcd1.
+- Why: same fault as 0006, one generation earlier. App-cd242c55.js imports its React bindings from ./index-7dfd895a.js while the page loads ./index-eb7f30f1.js, so the app chunk got a second React: error #321, #root emptied. Reproduced on the preview at 08:20 and again at 08:22 EET with the payload fully decrypted.
+- Effect: one React in the preview. App-cd242c55.js is kept, so the preview still tests the split.
+- Does not touch: preview/assets/index-eb7f30f1.js, App-cd242c55.js, step1-6c123399.js, the CSS, preview/index.html.
+- A 37-byte file here is deliberate. It is a stub, not a build artefact.
