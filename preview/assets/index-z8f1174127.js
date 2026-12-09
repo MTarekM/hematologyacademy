@@ -1,0 +1,1 @@
+import"./index-d498fe50.js";(function(){var n="index-b394be8d.css",q=document.querySelectorAll('link[rel=stylesheet]'),i;for(i=0;i<q.length;i++){if((q[i].getAttribute('href')||'').indexOf(n)>=0)return;}var l=document.createElement('link');l.rel='stylesheet';l.href=new URL('./index-b394be8d.css',import.meta.url).href;document.head.appendChild(l);})();
