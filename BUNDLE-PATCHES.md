@@ -171,3 +171,18 @@ Checks: removing the insertions reproduces the base byte for byte. node --check 
 Reproduce from the base with: python3 patch_bundle.py App-167a2d0f.js figs-11pages.json
 
 The build number: the string "Build z198 - 9 Dec 2026" is a literal in the same chunk, inserted in the footer component (function Bn(), offset 5,914,572 in the base), rendered small and at 0.55 opacity beside the copyright line, so it is visible on the start screen without competing with it. Same string here, in the commit message, and in build.json's id.
+
+## Patch 1 - Guidelines and Lectures split (hand-applied to the built output, 2026-12-09)
+
+Why: the guidelines tab split on a single field, grp, which carried a type label ('Guidelines') on 54 objects and a discipline label on the other 92, so no object could be both a classical page and a guideline. Evans syndrome was in malignant guidelines because that was the only guideline bucket that existed.
+
+What changed, three edits, exact strings, each unique in the file:
+1. Inserted `var SIXCELL={...}` (146 entries, key -> {k:"g"|"l", g:<discipline label>}) plus `LLSEC` and `LlG`/`LlL` immediately before `var Ll=[`. LLSEC builds the discipline tree from SIXCELL per section; Ll is untouched for other readers.
+2. `x&&x.grp===`Guidelines`?`Guidelines`:`Lectures`` became `x&&(SIXCELL[x.key]?SIXCELL[x.key].k===`g`:x.grp===`Guidelines`)?`Guidelines`:`Lectures``
+3. `a===`Guidelines`?Ll.filter(y=>y.grp===`Guidelines`):Ll.filter(y=>y.grp!==`Guidelines`)` became `a===`Guidelines`?LlG:LlL`
+
+Chunk produced: assets/App-cd242c55.js (10,698,575 bytes, +7,252). Previous chunk assets/App-88e77878.js (md5 88e77878a37d83120fedfb9740f5084b) left in the tree as the fallback. Entry chunk re-emitted as assets/index-eb7f30f1.js and index.html switched to it; assets/index-7dfd895a.js left in place.
+
+Verification: node --check passed on both new chunks. The data logic was checked in node without React: guidelines 5 transplant / 6 classical / 74 malignant, lectures 2 / 45 / 7 plus 7 basic science lectures in their own group, 85 + 61 = 146. All 146 keys exist as literal keys in the chunk. No render was seen before serving: the cloud browser daemon was timing out, so the first render is the user's.
+
+Revert: point index.html back at assets/index-7dfd895a.js (or its own name if it was re-emitted), one line.
