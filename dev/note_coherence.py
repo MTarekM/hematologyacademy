@@ -30,6 +30,13 @@ def failures(items):
             if seg == opts[a]:
                 out.append((it.get('id'), opts[a][:70]))
                 break
+        # shape 2: the notes paragraph opens by stating the keyed option, as prose rather than as a
+        # "label: note" pair, so the loop above walks past it. s2ck-em-106 opened "Observation with
+        # analgesia and a repeat radiograph in a day or two is the key." A notes paragraph that names the
+        # answer before it argues anything is the same fault in a shorter and more believable form.
+        first = d.split('. ')[0]
+        if first.startswith(opts[a]) and not first.startswith(opts[a] + ':'):
+            out.append((it.get('id'), 'the notes open by stating the keyed option: %r' % first[:70]))
     return out
 
 
