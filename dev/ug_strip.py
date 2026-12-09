@@ -35,7 +35,7 @@ BUILD = "ugx-2026-12-09z201"
 TEXT_FIELDS = ("stem", "ask", "explanation", "distractors", "topic", "evidence")
 LIST_FIELDS = ("options", "option_notes")
 PROSE = ("stem", "ask", "explanation", "distractors", "topic")   # spelling conversion only, never evidence/fact_source/source/page
-COMMERCIAL = ("first aid", "msdmanuals", "msd manual")
+COMMERCIAL = ("first aid", "msdmanuals", "msd manual", "jama")   # JAMA added on main's ruling 2026-12-09 (S3-06-034)
 CITE_FIELDS = ("source", "source_book", "source_url", "source_file", "source_page")
 
 
@@ -224,7 +224,15 @@ def main():
     open(os.path.join(WT, name), "wb").write(ct)
     meta_path = os.path.join(WT, "meta.json")
     meta_repo = json.loads(open(meta_path, "rb").read())
-    assert meta_repo == meta_live, "worktree meta.json is not the served meta.json"
+    if meta_repo != meta_live:
+        # Pages lag: the served meta can still be the previous build's. The base is what is served, so the
+        # live meta wins, and the only entry this build changes is c:ug-items. Anything else differing is a
+        # real divergence and refuses.
+        live_other = [x for x in meta_live["files"] if x["k"] != "c:ug-items"]
+        repo_other = [x for x in meta_repo["files"] if x["k"] != "c:ug-items"]
+        print("meta           served meta.json differs from the worktree (Pages lag); every other part entry is identical: %s" % (live_other == repo_other))
+        assert live_other == repo_other, "served meta.json differs from the worktree in a part this build does not touch"
+        meta_repo = meta_live
     for x in meta_repo["files"]:
         if x["k"] == "c:ug-items":
             x["n"], x["sz"], x["h"], x["iv"] = name, len(ct), hashlib.sha256(ct).hexdigest(), base64.b64encode(iv).decode()
