@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Support the academy</title>
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--ink:#17212b;--ink2:#5b6877;--line:#dde3ea;--teal:#b3141f;--tealbg:#f2f7f6;--ok:#14532d}
+[data-theme=dark]{--bg:#14181f;--surface:#1c222b;--ink:#e6e9ee;--ink2:#a3adba;--line:#333c48;--teal:#4fd1c5;--tealbg:#17323a;--ok:#86efac;color-scheme:dark}
+[data-theme=night]{--bg:#0b0d10;--surface:#12151a;--ink:#c9c2b4;--ink2:#8f897d;--line:#262b32;--teal:#c9a45a;--tealbg:#1a1710;--ok:#c9a45a;color-scheme:dark}
+[data-theme=sepia]{--bg:#f4ecd8;--surface:#fbf5e6;--ink:#3b3226;--ink2:#6b5d4a;--line:#d9cdb2;--teal:#0b5f58;--tealbg:#f1e9d2;--ok:#14532d}
+[data-theme=red]{--bg:#fff5f5;--surface:#fffafa;--ink:#2a1214;--ink2:#6e4448;--line:#efc9cc;--teal:#b3141f;--tealbg:#fdeeee;--ok:#7a0c14}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(1200px 500px at 50% -10%,rgba(179,20,31,.10),transparent 60%),var(--bg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+main{width:100%;max-width:460px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 24px 22px;box-shadow:0 10px 40px rgba(20,30,50,.12)}
+.mark{width:48px;height:48px;border-radius:50%;background:#b3141f;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.mark span{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5px #b3141f,0 0 0 3px #fff}
+h1{font-size:1.4rem;margin:0 0 8px;text-align:center}p{margin:.5em 0}.muted{color:var(--ink2);font-size:.92rem}
+.amts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;justify-content:center}
+.amts span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;background:var(--tealbg)}
+.box{background:var(--tealbg);border:1px dashed var(--teal);border-radius:10px;padding:12px 14px;margin:10px 0}
+.box b{display:block;font-size:.8rem;letter-spacing:.04em;color:var(--teal);text-transform:uppercase}
+.box code{font-size:1.1rem;word-break:break-all}
+button{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:700;margin-left:6px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ok{margin-top:14px;color:var(--ok);font-size:.9rem}
+.back{display:block;text-align:center;margin-top:16px;font-size:.9rem;color:var(--ink2)}.back a{color:var(--teal)}
+</style>
+<script>try{var t=(JSON.parse(localStorage.getItem('tabank-look-v1'))||{}).theme||'auto';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head><body><main><div class="card">
+<div class="mark" aria-hidden="true"><span></span></div>
+<h1>Support the academy</h1>
+<p>Access to the academy never depends on paying. Your access comes from your code. If you would like to help keep the questions and the service up to date, you can chip in. It is entirely optional.</p>
+<div class="amts"><span>EGP 100</span><span>EGP 250</span><span>EGP 500</span><span>Any amount</span></div>
+<div class="box"><b>InstaPay</b><code id="h">@motarekmo2</code> <button type="button" id="cp">Copy</button></div>
+<div class="box"><b>Account name</b>Mohammad Tarek</div>
+<p class="muted">From outside Egypt: bank transfer details on request, sent by the admin. There is no card form on this site and we never store payment details.</p>
+<p class="muted">Supporting does not unlock anything and is not required. It helps pay for the time spent collecting and checking material.</p>
+<p class="ok">Sent a transfer? A short note is welcome but not needed, and nothing changes in your access.</p>
+</div><p class="back"><a href="./">Back to the question bank</a> &middot; <a href="privacy.html">Privacy notice</a></p></main><script>document.getElementById("cp").onclick=function(){var b=this,t=document.getElementById("h").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){var r=document.createRange();r.selectNode(document.getElementById("h"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Select and copy"});};</script></body></html>
