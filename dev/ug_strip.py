@@ -28,7 +28,7 @@ import check_source_file_paths as CSF
 
 BASE = "https://mtarekm.github.io/hematologyacademy/"
 KEY = "/home/sandbox/.vault/hap-academy-content-key-v2-rotated-content-key-b64-930269/password"
-WT = "/tmp/w164"
+WT = "/tmp/hpush"
 SIDECAR_DIR = "/tmp/strip"
 BUILD = "ugx-2026-12-09z201"
 
