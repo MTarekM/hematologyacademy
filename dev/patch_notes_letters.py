@@ -34,6 +34,24 @@ AFTER = (
 )
 
 
+BEFORE2 = ('e.distractors?(0,L.jsxs)(`p`,{className:`qb-distractors`,children:[(0,L.jsx)(`strong`,'
+           '{children:`Why the others fail:`}),` `,e.distractors]}):null')
+
+AFTER2 = (
+    'e.distractors?(0,L.jsxs)(`div`,{className:`qb-distractors`,children:[(0,L.jsx)(`strong`,'
+    '{children:`Why the others fail:`}),(()=>{'
+    'let __segs=String(e.distractors).split(/(?:^|\\s)([A-E])\\s*:\\s*/);'
+    'if(__segs.length&&__segs[0].trim()===``)__segs=__segs.slice(1);'
+    'let __pairs=[];for(let __i=0;__i+1<__segs.length;__i+=2)__pairs.push([__segs[__i],__segs[__i+1]]);'
+    'let __bo=e.options||[];'
+    'if(!__pairs.length||__pairs.length!==__bo.length)return e.distractors;'
+    'return __pairs.map((__q)=>{let __bi=`ABCDEF`.indexOf(__q[0]),__di=d.indexOf(__bi);'
+    'return{di:__di<0?__bi:__di,bi:__bi,t:__q[1].trim()}}).sort((__a,__b)=>__a.di-__b.di)'
+    '.map((__n)=>(0,L.jsxs)(`p`,{children:[(0,L.jsx)(`b`,{children:String.fromCharCode(65+__n.di)+`.`}),` `,__n.t]},__n.bi))'
+    '})()]}):null'
+)
+
+
 def sha(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()
 
@@ -46,14 +64,16 @@ def main():
     if not os.path.exists(a.chunk):
         sys.exit('no such chunk: %s' % a.chunk)
     raw = open(a.chunk, 'rb').read()
-    if raw.count(BEFORE.encode()) != 1:
-        print('target appears %d times in %s' % (raw.count(BEFORE.encode()), a.chunk))
-        sys.exit(1)
+    for name, before in (('answered block', BEFORE), ('card notes block', BEFORE2)):
+        if raw.count(before.encode()) != 1:
+            print('%s: target appears %d times in %s' % (name, raw.count(before.encode()), a.chunk))
+            sys.exit(1)
     backup = a.chunk + '.bak'
     open(backup, 'wb').write(raw)
-    out = raw.replace(BEFORE.encode(), AFTER.encode())
-    if out.count(AFTER.encode()) != 1 or out.count(BEFORE.encode()) != 0:
-        sys.exit('REFUSING: replacement is not exactly once')
+    out = raw.replace(BEFORE.encode(), AFTER.encode()).replace(BEFORE2.encode(), AFTER2.encode())
+    for name, before, after in (('answered block', BEFORE, AFTER), ('card notes block', BEFORE2, AFTER2)):
+        if out.count(after.encode()) != 1 or out.count(before.encode()) != 0:
+            sys.exit('REFUSING: %s replacement is not exactly once' % name)
     open(a.out, 'wb').write(out)
     print('chunk in     %s  %d bytes  sha256 %s' % (a.chunk, len(raw), sha(a.chunk)))
     print('backup       %s' % backup)
@@ -61,6 +81,8 @@ def main():
     print('delta        %+d bytes' % (len(out) - len(raw)))
     print('BEFORE       %s' % BEFORE)
     print('AFTER        %s' % AFTER)
+    print('BEFORE2      %s' % BEFORE2)
+    print('AFTER2       %s' % AFTER2)
 
 
 if __name__ == '__main__':
