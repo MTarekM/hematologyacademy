@@ -381,6 +381,22 @@ def main():
     elif regs and not step1:
         print("registry     %s is named but no step1 bank is" % regs[0])
 
+    # 4. key spread per chapter, every bank, every build. Informational: a skewed
+    # chapter is content work, not a broken deploy, so it prints and never fails the
+    # build. dev/key_spread.py --strict turns it into an exit code for CI.
+    try:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "dev", "key_spread.py")],
+                           capture_output=True, text=True, timeout=240)
+        for line in (r.stdout or "").strip().splitlines():
+            t = line.strip()
+            if t.endswith("chapters") or "SKEW" in t or t.startswith("chapters flagged"):
+                print("key spread   " + t)
+        if r.returncode != 0:
+            tail = (r.stderr or "").strip().splitlines()
+            print("key spread   could not run: %s" % (tail[-1] if tail else "exit %d" % r.returncode))
+    except Exception as e:
+        print("key spread   could not run: %s" % e)
+
     print("RESULT       " + ("OK" if ok else "FAILED"))
     return 0 if ok else 1
 

@@ -81,7 +81,7 @@ def main():
             incoming.append(dict(r))
         ch = collections.Counter(r["chapter"] for r in rows)
         for name, n in ch.items():
-            print(f"  chapter {name!r}: {n} items, keys {spread([r for r in rows if r['chapter'] == name])}")
+            print(f"  incoming chapter {name!r}: {n} items, keys {spread([r for r in rows if r['chapter'] == name])}")
             old = served_by_chapter.get(name) or []
             if old:
                 print(f"    served already holds {len(old)} in this chapter, keys {spread(old)}")
@@ -89,7 +89,7 @@ def main():
 
     print("\nserved chapters, keys:")
     for name, rows in sorted(served_by_chapter.items(), key=lambda kv: -len(kv[1])):
-        print(f"  {name!r}: {len(rows)} items, keys {spread(rows)}")
+        print(f"  ug part / {name!r}: {len(rows)} items, keys {spread(rows)}")
 
     before = [json.loads(json.dumps(it)) for it in items]
     items.extend(incoming)
