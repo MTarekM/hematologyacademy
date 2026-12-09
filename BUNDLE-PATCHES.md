@@ -217,3 +217,14 @@ Rebuilt from assets/App-88e77878.js, not from the reverted patch 1 chunk, so the
 before: t(`MRCP`,e.onMr),t(`Guidelines`,e.onGuide),t(`Membership`,e.onMember)
 after:  t(`MRCP`,e.onMr),t(`Guidelines and Lectures`,e.onGuide),t(`Membership`,e.onMember)
 Chunks: new App chunk and new entry chunk, old ones left served; index.html points at the new entry. Smoke test: puppeteer-core + google-chrome against the live site with the new App chunk swapped in by request interception, landing page renders, 0 pageerror, 0 console errors.
+
+### 0006 - entry stub: the app chunk's React provider re-pointed to the served entry (live, 2026-12-09)
+
+- File replaced in place: assets/index-7dfd895a.js
+- Base md5 c6e7cc38b12a1b559c2d7ac0f3d16dea, 285,119 bytes. That file was a whole second copy of the entry (byte-identical to assets/index-bfc89344.js except the app name inside __vite__mapDeps), so loading it evaluated a second entry: a second React instance, a second createRoot() on #root.
+- New bytes, 37: `export * from "./index-bfc89344.js";`
+- New md5 ffddfc30a1fd297a69b6ea50811a3ead.
+- Why: App-bf3fca69.js imports its React bindings from ./index-7dfd895a.js as a named-only import. The entry the page loads is ./index-bfc89344.js. Because the two are different module URLs, the app chunk got a second React while being rendered by the first root: React error #321 (invalid hook call), then #root emptied to 0 bytes and two removeChild NotFoundErrors. Reproduced on the served bytes at 10:25:40 EET before the change.
+- Effect: the app chunk's import resolves to the entry the page already loaded, so there is one React. The file name is unchanged, so nothing else needs re-pointing.
+- Does not touch: the entry index-bfc89344.js, the app chunk App-bf3fca69.js, the bank chunk step1-6c123399.js, the CSS, index.html.
+- A 37-byte file here is deliberate. It is a stub, not a build artefact. Do not regenerate it from a build.
