@@ -103,3 +103,13 @@ Two fixes owed, neither in this push: the guard must read the entry from index.h
 - served sha measured after: step1-5f9cf08b.js at the site root, 13,252,408 B, md5 5f9cf08b7b2d607d0a7a994094ee67e8; registry-4c95be08.js, 1,061 B; served dump of the chunk 3,838 items, sha256 03e09cf8..., id-set sha 7d52e139; version.json build z209 at 2026-12-09T13:46:29Z
 - who: task agent "Academy deploy 2"
 - what the census does and does not say: it is a served-against-input comparison, per id. It says nothing else moved. It does not say the 183 changes are the ones intended: a census that is silent about intent reads like one that proves it.
+
+## The app chunk and its entry import each other, so neither can be renamed by hand (2026-12-10)
+
+Measured on z212, from the served files:
+- `assets/index-c90254ab.js` names `App-108b08ab.js` twice.
+- `assets/App-108b08ab.js` names `index-c90254ab.js` once.
+The cycle means renaming either file changes the content of the other, so a content-addressed rename is a fixed-point problem, not a one-line edit.
+The naming conventions also differ: the app chunk's name is exactly its md5 (`md5(App-108b08ab.js)` starts `108b08ab`), while the entry's name is neither its md5 (`3213b933`) nor its sha256 (`fb84e740`), so the entry name comes from the build tool and cannot be reproduced by hand.
+A hand-built candidate (`App-6ac90ab4.js` + `index-774a12f6.js`) was caught by `dev/served_graph_check.py` on the local tree before any push, with the exact #321 message: the renamed app chunk still imported the old entry name.
+Rule: ship app-chunk changes through the project's own build so both names come out of the tool that owns them, then run the graph check, then push. A leaf chunk named by a hash you can compute (e.g. `step1-<md5>.js`, referenced by one line in `index.html`) can still be renamed by hand, and that was done successfully at 00:41.
