@@ -66,12 +66,13 @@
   {
    "chapter": "ugA",
    "code": "uga",
-   "status": "awaiting-file",
-   "path": null,
+   "status": "pinned-owner-file",
+   "path": "/downloads/usmle-step1-uga-334-2026-12-09.json",
    "drive_id": null,
-   "sha256": null,
-   "items": 198,
-   "note": "Second chapter in flight; arrives with its own sha256 and is added here before the build runs. The build refuses an entry with no sha256, so this slot cannot be packed by accident."
+   "sha256": "2d84fbf77ab9486054af05bc67ce5c5435c799c68b66e3df377847bd3568704d",
+   "items": 334,
+   "note": "The ugA namespace was served and unowned: 334 ids (ugA-01 to ugA-475) are in the served chunk across nine chapters, and this slot said awaiting-file with 198 items and no path or sha until now. The owner file is built from /downloads/ugA-merged-334-for-review.json plus the batchA* writer batches, and keeps origin, qarena_topic and batch on every row because they are the only provenance these items have. RECONCILIATION against the served chunk: 294 items carry the same options in a different order with the answer index moved to match, and 7 carry different option text; 2 explanations differ. Options and answer are therefore not applied from this file, exactly as with the legacy chapter. FIXES MADE IN THIS FILE, not in served: ugA-270, ugA-367 and ugA-368 carried adrenaline in their prose, a UK name in a USMLE bank. Renamed to epinephrine in stem, explanation and options (270 and 367 twice in options, 368 three times in its explanation). The deploy delta for those three is /downloads/uga-adrenaline-fix-delta-2026-12-09.json, sha256 9e3e967215e778ccd143179539a694ec6900a889cc1a7fabd3e02cacc2181701, built from the served text so the live option order is not touched. The other two flagged items are file-side only: s1-legacy-0200 carries no UK drug name in served, and ugA-377 carries none in any field.",
+   "apply_fields": null
   }
  ],
  "open_questions": [
