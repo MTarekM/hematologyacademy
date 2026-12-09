@@ -1,30 +1,40 @@
 #!/usr/bin/env python3
 """Add whole chapters to the served c:ug-items part.
 
-Appends new items to the part the site serves right now. Refuses unless: the
-served plaintext re-serialises byte for byte, every existing item is untouched
-and in the same order, no incoming id is already served, and every incoming item
-is a complete Step 3 item (5 options, 0-based answer, all fields present).
+Appends new items to the part the site serves right now. The content owner sets
+every content field, including step and chapter: this path never injects or
+overwrites one. A required field that an item does not carry is printed and the
+run stops, because filling it here would be inventing content.
 
-Reports, before writing anything: id count before and after, the number of ids
-that are new, and whether any existing item carries an n at all.
+Refuses unless: the served plaintext re-serialises byte for byte, every existing
+item is untouched and in the same order, no incoming id is already served, and
+every incoming item is complete (5 options, 0-based int answer, all required
+fields present).
 
-usage: ug_add.py --chapter FILE:NAME [--chapter FILE:NAME ...] [--build ID] [--write]
+Prints the key distribution per chapter for the incoming chapters and for every
+served chapter: a chapter whose keys all sit on one letter is sound item by item
+and wrong as a chapter, and no per-item gate can see it.
+
+usage: ug_add.py --chapter FILE [--chapter FILE ...] [--build ID] [--write]
 """
-import argparse, base64, gzip, hashlib, json, os, re, sys, urllib.request, datetime
+import argparse, base64, collections, gzip, hashlib, json, os, re, sys, urllib.request, datetime
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 BASE = "https://mtarekm.github.io/hematologyacademy/"
 KEY = "/home/sandbox/.vault/hap-academy-content-key-v2-rotated-content-key-b64-930269/password"
 WT = "/tmp/w164"
-REQUIRED = ["id", "stem", "ask", "options", "answer", "explanation", "topic", "source", "tag"]
+REQUIRED = ["id", "stem", "ask", "options", "answer", "explanation", "topic", "source", "tag", "step", "chapter"]
 
 def ser(items):
     return json.dumps(items, separators=(",", ":"), ensure_ascii=False).encode()
 
+def spread(rows):
+    c = collections.Counter(r.get("answer") for r in rows)
+    return "/".join(str(c.get(i, 0)) for i in range(5)) + "  (A/B/C/D/E)"
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--chapter", action="append", required=True, help="FILE:CHAPTER_NAME")
+    ap.add_argument("--chapter", action="append", required=True, help="path to a chapter file")
     ap.add_argument("--build", default="ugx-2026-12-09z190")
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
@@ -42,33 +52,50 @@ def main():
     items = json.loads(body)
     assert ser(items) == body, "re-serialisation does not reproduce the served plaintext"
     print(f"items before {len(items)}; served plaintext reproduced byte for byte from the parse")
-    with_n = sum(1 for it in items if "n" in it)
-    print(f"existing items carrying an n: {with_n} of {len(items)}")
+    print(f"existing items carrying an n: {sum(1 for it in items if 'n' in it)} of {len(items)}")
+    served_by_chapter = collections.defaultdict(list)
+    for it in items:
+        served_by_chapter[it.get("chapter")].append(it)
 
     served_ids = [it["id"] for it in items]
     known = set(served_ids)
     incoming = []
-    for spec in a.chapter:
-        path, name = spec.rsplit(":", 1)
+    for path in a.chapter:
         rows = json.load(open(path))
-        print(f"{os.path.basename(path)}: {len(rows)} rows, chapter {name!r}")
+        print(f"\n{os.path.basename(path)}: {len(rows)} rows")
+        gaps = [(r.get("id"), [k for k in REQUIRED if not r.get(k) and r.get(k) != 0]) for r in rows]
+        gaps = [(i, f) for i, f in gaps if f]
+        if gaps:
+            print(f"STOP: {len(gaps)} items do not carry a required field; nothing written")
+            for i, f in gaps[:20]:
+                print(f"  {i}: missing {f}")
+            if len(gaps) > 20:
+                print(f"  ... {len(gaps) - 20} more")
+            print(f"missing fields overall: {sorted({f for _, fs in gaps for f in fs})}")
+            return 3
         for r in rows:
-            missing = [k for k in REQUIRED if not r.get(k) and r.get(k) != 0]
-            assert not missing, f"{r.get('id')} missing {missing}"
             assert isinstance(r["answer"], int) and 0 <= r["answer"] <= 4, f"{r['id']} answer {r['answer']!r}"
             assert len(r["options"]) == 5, f"{r['id']} has {len(r['options'])} options"
             assert r["id"] not in known, f"{r['id']} is already served"
             assert not any(r["id"] == x["id"] for x in incoming), f"{r['id']} appears twice"
-            it = dict(r)
-            it["step"] = "3"
-            it["chapter"] = name
-            incoming.append(it)
+            incoming.append(dict(r))
+        ch = collections.Counter(r["chapter"] for r in rows)
+        for name, n in ch.items():
+            print(f"  chapter {name!r}: {n} items, keys {spread([r for r in rows if r['chapter'] == name])}")
+            old = served_by_chapter.get(name) or []
+            if old:
+                print(f"    served already holds {len(old)} in this chapter, keys {spread(old)}")
+                print(f"    after the add: keys {spread(old + [r for r in rows if r['chapter'] == name])}")
+
+    print("\nserved chapters, keys:")
+    for name, rows in sorted(served_by_chapter.items(), key=lambda kv: -len(kv[1])):
+        print(f"  {name!r}: {len(rows)} items, keys {spread(rows)}")
 
     before = [json.loads(json.dumps(it)) for it in items]
     items.extend(incoming)
     newbody = ser(items)
     after = json.loads(newbody)
-    print(f"items after {len(after)}; new ids {len(incoming)}")
+    print(f"\nitems after {len(after)}; new ids {len(incoming)}")
     assert len(after) == len(before) + len(incoming), "count does not add up"
     assert [it["id"] for it in after[: len(before)]] == served_ids, "existing order changed"
     moved = 0
@@ -78,8 +105,7 @@ def main():
                 moved += 1
                 print(f"  EXISTING ITEM CHANGED: {old['id']} field {k}")
     assert moved == 0, f"{moved} fields moved on existing items"
-    n_moves = sum(1 for old, new in zip(before, after) if old.get("n") != new.get("n"))
-    print(f"existing ids whose n moved: {n_moves}")
+    print(f"existing ids whose n moved: {sum(1 for o, n in zip(before, after) if o.get('n') != n.get('n'))}")
 
     gz = gzip.compress(newbody, 6, mtime=0)
     iv = os.urandom(12)
