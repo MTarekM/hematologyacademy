@@ -1,0 +1,28 @@
+{
+ "manifest_name": "step1 pathology v29 topic relabel, 9 December 2026",
+ "built_at": "2026-12-09T06:28:00+02:00",
+ "note": "One chapter, two fields. The pathology chapter's 58 written items take a per-item topic title in place of the section name, and nine of them also carry a source string. No stem, option, answer or explanation moves.",
+ "base": {
+  "served_chunk": "step1-1b145bad.js",
+  "served_chunk_sha256": "fde2fe4098f76edb20556833e6cb981172e505f7e86e1a45bc022ad606a5d610",
+  "served_registry": "registry-33696f3e.js",
+  "items": 3630
+ },
+ "chapters": [
+  {
+   "chapter": "Pathology v29",
+   "code": "pat",
+   "status": "ready",
+   "path": "/downloads/s1-pat-frozen-v29-written-58.json",
+   "sha256": "92c3022fb0c7bda3b50e9c6ac554daa2b89184137e0379da2b1204d9468f1e64",
+   "items": 58,
+   "apply_fields": [
+    "topic",
+    "source"
+   ],
+   "refuse_on_other_fields": true,
+   "note": "topic on all 58, source on nine. The file also differs from served on faK (50 items) and fact_source (9), which this build does not apply: faK is a within-chapter grouping key the packer sets and fact_source is the quoted fact. Those differences are recorded here rather than applied, and they are a reconciliation question for the chapter owner."
+  }
+ ],
+ "open_questions": []
+}
