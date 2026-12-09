@@ -146,3 +146,20 @@ The cloud browser was unavailable for the whole of this window (three acquire at
 ## MRCP Part 1 payload: the 550 against its blocks, 9 December 2026
 
 Recorded in `dev/mrcp550-provenance-and-reconciliation-2026-12-09.md`. The live 550 are the reviewed artefact and the blocks are that state before review: the live rows carry a review verdict, an evidence list and a per-option note, and the blocks carry none of the three. Rebuilding from the blocks would replace reviewed content with unreviewed content, so the payload is not rebuilt. The diff is 538 identical, 0 cosmetic, 11 substantive, 1 present on one side only (MRCP1-ENDO-246, which exists only in live because endo block 10 holds 24 rows where every other block holds 25). The eleven are recorded for reconciliation by hand, with MRCP1-GASTRO-036 named as an open clinical question because its two texts make opposite claims about azathioprine in pregnancy. Nothing was repacked.
+
+## 0009 - guidelines pages: list only what opens, name the rest (build ugx-2026-12-09z195)
+
+Base: the served app chunk assets/App-167a2d0f.js, md5 167a2d0f (10,515,046 bytes).
+Patched: md5 e2f34037634418a8f0b226a88ccb7b7c (10,515,332 bytes, +286), two edits, no other byte moved.
+
+Why: the guidelines surface renders every page definition as a card, including pages that have no lecture body, so 19 of 27 classical pages and 15 of 54 malignant pages opened onto nothing. A student clicking one sees an empty page.
+
+What changed, in Rl() at byte offset 10001864 and 10002349:
+1. The topic list is filtered to pages that carry sections: `t.topics.filter(e=>e.sections&&e.sections.length).map(...)`. A page with no body is no longer rendered as a button.
+2. After the filtered list, one line per subgroup: `Still being written: <names>` naming the pages that were withheld, so the gap is stated in the page instead of shown as dead cards.
+
+Proof: `node --check` clean on the patched chunk. Behaviour is decided by the data: every page object in `ms` carries `sections`, and the card already printed `e.sections.length` unguarded, so the filter cannot throw on a page that used to render. Not yet seen in a rendered page: the cloud browser has been down, so this is proven in the served bundle and unconfirmed by eye.
+
+Rollback: restore the pristine chunk from /tmp/App-pristine-167a2d0f.js (md5 167a2d0f, 10,515,046 bytes) into assets/, run deploy.py --build with a new id, push. The entry re-points itself; nothing else in the bundle changed.
+
+Note for the parked 0008 entry: /tmp/patch-z194/BUNDLE-PATCHES.md holds the version written before this one. Rebase 0008 onto this file before pushing it, or the two entries will not coexist.
