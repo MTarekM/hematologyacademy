@@ -129,6 +129,15 @@ def main():
             print('%-16s %d ids in the file are absent from the served chunk: %s' % ('', len(missing), missing[:5]))
         total_changed += touched
 
+    base_ids = {x['id'] for x in load_items(path)}
+    out_ids = {x['id'] for x in items}
+    dropped = sorted(base_ids - out_ids)
+    if dropped or len(items) != len(base_ids):
+        print('REFUSING: this build would drop %d id(s) that the served chunk carries: %s'
+              % (len(dropped), dropped[:20]))
+        raise SystemExit(2)
+    print('id count unchanged: %d in, %d out, nothing dropped' % (len(base_ids), len(items)))
+
     imm = [x for x in items if x.get('faH') == 'Immunology']
     print('items %d  Immunology %d  Immunology topics %d' % (len(items), len(imm), len({x.get('topic') for x in imm})))
 
