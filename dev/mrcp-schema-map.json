@@ -84,6 +84,11 @@
       "to": "step",
       "equal_on": 0,
       "note": "'MRCP Part 1' becomes the constant 'MRCP'. Missing from this map until 17:57, when the guard refused a 549-item payload over it: the guard caught my own omission, which is the reason it exists."
+    },
+    "ak": {
+      "to": "ak",
+      "equal_on": 0,
+      "note": "carried through: the review-state key the app already honours, so an item can be keyed by its id instead of by djb2(stem|ask). Nothing carries it yet; the map names it so a patch that uses it is not silently stripped."
     }
   },
   "derived_at_build": {

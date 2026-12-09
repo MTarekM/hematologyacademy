@@ -22,7 +22,7 @@ SYS = {
     "Gastroenterology and hepatology": "Gastroenterology",
 }
 
-SERVED_FIELDS = ["answer", "ask", "chapter", "difficulty", "evidence", "explanation", "id",
+SERVED_FIELDS = ["ak", "answer", "ask", "chapter", "difficulty", "evidence", "explanation", "id",
                  "member", "options", "origin", "part", "reviewer", "source", "status", "stem",
                  "step", "style", "system", "topic"]
 
@@ -46,6 +46,7 @@ def from_payload(x):
         "evidence": x.get("evidence"),
         "status": x.get("review"),
         "reviewer": x.get("reviewer"),
+        "ak": x.get("ak"),
     }
 
 def from_block(x):
@@ -66,7 +67,7 @@ def from_block(x):
         "part": 1, "style": "academy", "chapter": "academy", "member": "mrcp",
         "origin": "original", "topic": None, "difficulty": None,
         "evidence": x.get("evidence"), "status": x.get("status"),
-        "reviewer": x.get("reviewer"),
+        "reviewer": x.get("reviewer"), "ak": x.get("ak"),
     }
 
 def items_of(obj):

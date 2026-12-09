@@ -59,6 +59,11 @@
       "to": "reviewer",
       "carried_by": 25,
       "note": "carried through per the same ruling."
+    },
+    "ak": {
+      "to": "ak",
+      "equal_on": 0,
+      "note": "carried through, same reason. Nothing carries it yet."
     }
   },
   "derived_at_build": {
