@@ -118,3 +118,19 @@ Before any build that replaces rather than patches, compare the file's id set
 against the live id set and report the ids that would be lost. MRCP v2 would
 have deleted 1,501 of 2,051 live ids. If the answer is not zero, the build is
 an overlay or it does not run.
+
+## Deploy rule: the served chunk is the only base
+
+Any Step 1 cut is the served chunk patched in place. The patch reads the chunk `index.html` currently names, records its sha256 as the base, and refuses to run if the served chunk is not that base. A cut never starts from a snapshot file, and a snapshot file may only be used when the run names its sha and shows that the source it reflects has not moved.
+
+This is what keeps unrelated repairs current by construction rather than by anyone remembering: on 9 December the served chunk carried 83 pathology items (s1-pat-1173 through s1-pat-1255) whose stems and explanations had been rewritten after 8 December, and a build from an 8 December snapshot would have reverted all 83 without any error.
+
+## Non-deployable files
+
+Three snapshot builds in the working files are marked `DO-NOT-WIRE-` and must not be wired, because each carries 6 distinct `s1-rep-*` ids where the served chunk carries 36, so wiring one would silently drop 30 live items (s1-rep-07 through s1-rep-36):
+
+- `DO-NOT-WIRE-served-step1-d7f9fce2-patched-2026-12-08.js` (13,036,760 bytes)
+- `DO-NOT-WIRE-served-step1-d7f9fce2-patched-v2-2026-12-08.js` (13,027,076 bytes)
+- `DO-NOT-WIRE-served-step1-renumbered-v3-2026-12-08.js` (13,022,370 bytes)
+
+They were renamed rather than deleted so their bytes stay available for the id-set diff. Whether the 30 are renumbered elsewhere in those files or genuinely absent is not settled, and the diff has to say which before any of them is read again for a cut.
