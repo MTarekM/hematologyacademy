@@ -1,5 +1,17 @@
 # dev
 
+## Next structural jobs
+
+### Progress should belong to the question, not to a position
+
+A student's saved block answer is stored against the item's `n`, a number the packer assigned by position. Until 9 December 2026 every rebuild reassigned it: comparing the 8 December chunk with the 9 December chunk, **3,560 of 3,590 ids that exist in both carried a different n**. Every stored block session from before such a rebuild therefore pointed at different questions, silently, and nothing reported an error because nothing was wrong by any measure the site could take.
+
+The stop-gap is in place: `dev/step1-id-n-map.json` freezes n per id for all 3,630 served ids, the build assigns n from it, new ids take the next numbers after the highest, and the build refuses to write a chunk that renumbers an existing id (exit 3).
+
+The repair, not yet built: store the item's bank id in the saved answer and read progress back by id, so progress survives any rebuild. Small change to the write, small change to the read. Until then the position is the identity, so the position must not move.
+
+The lesson, in one sentence: the site was storing a student's answer against a position in a list rather than against the question, so every rebuild silently re-pointed their answers at different questions, and nothing reported an error because nothing was wrong by any measure the site could take. A fix that makes the client detect the move treats the symptom; a fix that stops the move is the repair.
+
 ## gate.js
 
 Browser-free startup gate for the app.
@@ -61,3 +73,4 @@ This copy is the source of truth. Working copies elsewhere are convenience.
 - Served is the baseline, not a file. A dump whose part has been retired is a STALE BASELINE: its numbers can still be true of the content, but the comparison is no longer reproducible and must not be quoted as if it were. dev/served_vs_branch_census.py prints the dump sha, the part and, with --live, marks a retired baseline.
 - Expect an option-order divergence between any chapter file and the served chunk: the same options in a different order with the answer index moved to match. It is a property of how the served chunk was built. Two namespaces showed it tonight (legacy 350 items, ugA 294). Do not apply options or answer from such a file.
 - When a diff count moves after a deliberate change, split it into intended changes and unintended ones before reporting the number. A number that mixes a fix with a divergence cannot be acted on: the ugA count went from seven to nine only because two items were renamed on purpose.
+- A chapter file is not the site. An id in a file is a claim about what should be served; the served chunk is the only evidence of what is. Every duplicate count, id count and "we have N items" statement in this bank is checked against the chunk before it is believed. Four times in one night a file was believed about the site: a premise about 30 duplicated rep items, an organ systems count, a ugA slot that said awaiting-file while 334 items were served, and a manifest that said 198 where 334 were served.
