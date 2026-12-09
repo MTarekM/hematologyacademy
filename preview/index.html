@@ -24,7 +24,61 @@
 </script>
   <script src="./registry-33696f3e.js"></script>
   <script src="./step1-6c123399.js"></script>
-    <script type="module" crossorigin src="./assets/index-eb7f30f1.js"></script>
+    <!-- DIAGNOSTIC for this test copy only. It must be removed before anything goes live. -->
+<script>
+(function(){
+  var LOG=[],MAX=20;
+  function txt(v){try{v=String(v)}catch(e){v='(unprintable)'}return v.length>200?v.slice(0,200)+'\u2026':v}
+  function add(kind,detail){try{LOG.push({t:new Date().toISOString().slice(11,19),k:kind,d:detail});if(LOG.length>MAX)LOG.shift();render()}catch(e){}}
+  var panel=null,list=null,hidden=false;
+  function build(){
+    if(panel||!document.documentElement)return;
+    panel=document.createElement('div');
+    panel.style.cssText='position:fixed;left:0;right:0;top:0;max-height:45vh;overflow:auto;background:#fff;color:#000;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;z-index:2147483647;border-bottom:2px solid #000;padding:6px 8px;text-align:left;white-space:pre-wrap;word-break:break-word';
+    var head=document.createElement('div');
+    head.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:4px';
+    var t=document.createElement('span');t.textContent='TEST COPY DIAGNOSTIC';
+    var b=document.createElement('button');b.type='button';b.textContent='hide';
+    b.style.cssText='font:inherit;padding:2px 8px;border:1px solid #000;background:#eee;color:#000;border-radius:4px';
+    b.onclick=function(){hidden=true;panel.style.display='none'};
+    head.appendChild(t);head.appendChild(b);
+    list=document.createElement('div');
+    panel.appendChild(head);panel.appendChild(list);
+    document.documentElement.appendChild(panel);
+  }
+  function render(){
+    build();if(!panel||hidden)return;
+    var out=[];for(var i=0;i<LOG.length;i++)out.push(LOG[i].t+' '+LOG[i].k+' '+LOG[i].d);
+    if(!out.length)out.push('no failures recorded yet \u2014 '+new Date().toISOString().slice(11,19));
+    list.textContent=out.join('\n');
+  }
+  var of=window.fetch;
+  if(of){window.fetch=function(input,init){
+    var url='';try{url=typeof input==='string'?input:(input&&input.url)||String(input)}catch(e){}
+    var m=(init&&init.method)||'GET';
+    return of.apply(this,arguments).then(function(r){
+      try{if(!r.ok){r.clone().text().then(function(b){add('FETCH '+m+' '+r.status+' '+url,txt(b))},function(){add('FETCH '+m+' '+r.status+' '+url,'(body unreadable)')})}}catch(e){}
+      return r;
+    },function(err){add('FETCH REJECT '+m+' '+url,txt((err&&err.message)||err));throw err});
+  }}
+  window.addEventListener('error',function(e){
+    var st=(e&&e.error&&e.error.stack)||'';
+    add('ERROR '+(e&&e.message||''),txt(String(st).split('\n')[0]||(e&&e.filename||'')));
+  },true);
+  window.addEventListener('unhandledrejection',function(e){
+    var r=e&&e.reason,st=(r&&r.stack)||'';
+    add('REJECTION '+((r&&r.message)||r),txt(String(st).split('\n')[0]||'(no stack)'));
+  });
+  var oe=console.error;
+  console.error=function(){
+    try{add('CONSOLE.ERROR',txt(Array.prototype.slice.call(arguments).map(function(a){return (a&&a.message)||a}).join(' ')))}catch(e){}
+    return oe.apply(console,arguments);
+  };
+  render();
+  if(document.readyState!=='loading')render();else document.addEventListener('DOMContentLoaded',render);
+})();
+</script>
+<script type="module" crossorigin src="./assets/index-eb7f30f1.js"></script>
 
   <link rel="stylesheet" crossorigin href="./assets/index-b394be8d.css">
 </head>
