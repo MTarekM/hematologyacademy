@@ -253,6 +253,13 @@ def main():
     if '--check-only' in sys.argv:
         sys.exit(_check_only(items))
     packed = pack(items)
+    import internal_keys as IK
+    _ik_before = IK.count(packed)
+    IK.strip_all(packed)
+    _ik_bad = IK.gate(packed)
+    print('internal keys  removed %s | survivors %d' % (dict(_ik_before), len(_ik_bad)))
+    if _ik_bad:
+        raise SystemExit('REFUSING: ' + '; '.join(_ik_bad))
     body = 'window.__UGDATA=' + json.dumps(packed, ensure_ascii=False, separators=(',', ':'))
     digest = hashlib.md5(body.encode()).hexdigest()
     name = 'step1-%s.js' % digest[:8]

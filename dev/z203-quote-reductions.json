@@ -1,0 +1,884 @@
+{
+ "build": "z203",
+ "reason": "source still carried a verbatim quoted fragment after the z201/z202 gate; the gate predicate missed double-quoted fragments and fragments separated from the page reference by a long parenthetical",
+ "count": 145,
+ "by_chapter": {
+  "Pathology": 83,
+  "Reproductive": 30,
+  "Musculoskeletal, Skin and Connective Tissue": 18,
+  "Biochemistry, Metabolism and Nutrition": 13,
+  "Gastrointestinal": 1
+ },
+ "items": [
+  {
+   "id": "s1-git-1008",
+   "chapter": "Gastrointestinal",
+   "served": "StatPearls, Gastroesophageal Reflux Disease (GERD), p.NBK554462: \"Barrett's esophagus is well-known to increase the risk of distal esophageal adenocarcinoma.\"",
+   "z203": "StatPearls, Gastroesophageal Reflux Disease (GERD); p.NBK554462"
+  },
+  {
+   "id": "s1-met-80",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Dysbetalipoproteinemia (Type 3 Hyperlipoproteinemia), p.NBK611310 (full rendering ncbi.nlm.nih.gov/sites/books/, 50054 chars, captured 8 Dec 2026): 'Pathogenic variants in the APOE gene lead to defective apo E-mediated remnant clearance and accumulation of remnant lipoproteins characterized by elevation of both total cholesterol and triglyceride levels, palmar and tuberous xanthomas, and an increased risk of CAD and PAD.'",
+   "z203": "StatPearls, NCBI Bookshelf: Dysbetalipoproteinemia (Type 3 Hyperlipoproteinemia); p.NBK611310"
+  },
+  {
+   "id": "s1-met-85",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Biochemistry, Lipolysis, p.NBK560564 (full rendering ncbi.nlm.nih.gov/sites/books/, 18770 chars, captured 8 Dec 2026): 'The storage of TAGs in adipose tissue is mediated by insulin, which stimulates adipose cells to secrete lipoprotein lipase and to take up glucose, which converts to glycerol (via a DHAP intermediate) for triacylglycerol synthesis.'",
+   "z203": "StatPearls, NCBI Bookshelf: Biochemistry, Lipolysis; p.NBK560564"
+  },
+  {
+   "id": "s1-msk-029",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Slipped Capital Femoral Epiphysis, p.NBK538302 (full rendering ncbi.nlm.nih.gov/sites/books/, 27475 chars, captured 8 Dec 2026): 'The single most significant risk factor for SCFE is obesity.'",
+   "z203": "StatPearls, NCBI Bookshelf: Slipped Capital Femoral Epiphysis; p.NBK538302"
+  },
+  {
+   "id": "s1-msk-034",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma), p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 49883 chars, captured 8 Dec 2026): 'Osteosarcoma frequently occurs near the metaphysis of the long bones of the appendicular skeleton.'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma); p.NBK563177"
+  },
+  {
+   "id": "s1-msk-038",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma), p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 49883 chars, captured 8 Dec 2026): 'The osteoid matrix produced by tumor cells must be identified somewhere in the lesion, even if only in a minuscule amount.'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma); p.NBK563177"
+  },
+  {
+   "id": "s1-msk-042",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Developmental Dysplasia of the Hip, p.NBK563157 (full rendering ncbi.nlm.nih.gov/sites/books/, 34550 chars, captured 8 Dec 2026): 'Barlow maneuver: Employing the same initial position as the Ortolani maneuver, force may be applied posteriorly to the trochanter, although the AAP recommends against posterior force, and the hip is adducted.'",
+   "z203": "StatPearls, NCBI Bookshelf: Developmental Dysplasia of the Hip; p.NBK563157"
+  },
+  {
+   "id": "s1-msk-043",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Legg-Calve-Perthes Disease, p.NBK513230 (full rendering ncbi.nlm.nih.gov/sites/books/, 40189 chars, captured 8 Dec 2026): 'LCPD is self-limited, as the femoral head eventually revascularizes and heals.'",
+   "z203": "StatPearls, NCBI Bookshelf: Legg-Calve-Perthes Disease; p.NBK513230"
+  },
+  {
+   "id": "s1-msk-048",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma, p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 50141 chars, captured 8 Dec 2026): 'Primary osteosarcoma is primarily a lesion of childhood and adolescence with a marked propensity for the knee.'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma; p.NBK563177"
+  },
+  {
+   "id": "s1-msk-052",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteoporosis, p.NBK559156 (full rendering ncbi.nlm.nih.gov/sites/books/, 50017 chars, captured 8 Dec 2026): 'regions with trabecular bone predominance, such as the vertebral body which has a trabecular-to-cortical ratio of 75:25'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteoporosis; p.NBK559156"
+  },
+  {
+   "id": "s1-msk-099",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma), p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 49883 chars, captured 8 Dec 2026): 'High-grade osteosarcoma will often be described as having a permeative or moth-eaten appearance with a \"sunburst\" configuration due to aggressive periostitis or \"codman triangle\" configuration due to elevation of the periosteum away from the bone.'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma); p.NBK563177"
+  },
+  {
+   "id": "s1-msk-134",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma), p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 49883 chars, captured 8 Dec 2026): 'Osteosarcoma frequently occurs near the metaphysis of the long bones of the appendicular skeleton.'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma); p.NBK563177"
+  },
+  {
+   "id": "s1-msk-135",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma), p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 49883 chars, captured 8 Dec 2026): 'The combination of chemotherapy with surgical procedures and advanced imaging modalities has increased limb salvage rates from 53% in the 1980s to greater than 90% in recent times.'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma); p.NBK563177"
+  },
+  {
+   "id": "s1-msk-136",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma, p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 50141 chars, captured 8 Dec 2026): 'Low-grade osteosarcoma without metastasis - Intramedullary and surface - Wide excision alone (ie, no neoadjuvant chemotherapy)'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma; p.NBK563177"
+  },
+  {
+   "id": "s1-msk-137",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma), p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 49883 chars, captured 8 Dec 2026): 'Respiratory symptoms (eg, frequent cough and hemoptysis) are also uncommon and, when present, indicate extensive lung involvement.'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma); p.NBK563177"
+  },
+  {
+   "id": "s1-msk-149",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma), p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 49883 chars, captured 8 Dec 2026): 'This subtype is a biologically complex and aggressive tumor involving a long bone's metaphysis, usually adjacent to a physis with the most significant growth, such as the proximal humerus, distal femur, or proximal tibia.'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma); p.NBK563177"
+  },
+  {
+   "id": "s1-msk-189",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma), p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 49883 chars, captured 8 Dec 2026): 'This subtype is a biologically complex and aggressive tumor involving a long bone's metaphysis, usually adjacent to a physis with the most significant growth, such as the proximal humerus, distal femur, or proximal tibia.'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma); p.NBK563177"
+  },
+  {
+   "id": "s1-msk-200",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Anatomy, Head and Neck: Cervical Nerves, p.NBK538136 (full rendering ncbi.nlm.nih.gov/sites/books/, 29895 chars, captured 8 Dec 2026): 'C6 commonly affects wrist extension and sensation over the radial forearm or thumb.'",
+   "z203": "StatPearls, NCBI Bookshelf: Anatomy, Head and Neck: Cervical Nerves; p.NBK538136"
+  },
+  {
+   "id": "s1-msk-204",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Anatomy, Shoulder and Upper Limb, Hand Thenar Eminence, p.NBK580533 (full rendering ncbi.nlm.nih.gov/sites/books/, 13238 chars, captured 8 Dec 2026): 'The abductor pollicis brevis abducts the thumb.'",
+   "z203": "StatPearls, NCBI Bookshelf: Anatomy, Shoulder and Upper Limb, Hand Thenar Eminence; p.NBK580533"
+  },
+  {
+   "id": "s1-msk-219",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma), p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 49883 chars, captured 8 Dec 2026): 'Additional symptoms are unusual because metastases to other sites are extremely rare'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma); p.NBK563177"
+  },
+  {
+   "id": "s1-msk-239",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "served": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma), p.NBK563177 (full rendering ncbi.nlm.nih.gov/sites/books/, 49883 chars, captured 8 Dec 2026): 'Chemotherapy response: Poor response to chemotherapy, defined as >10% viable tumor at resection, is associated with significantly decreased event-free and overall survival (55% versus 78%).'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteosarcoma (Osteogenic Sarcoma); p.NBK563177"
+  },
+  {
+   "id": "s1-nut-1",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Vitamin A Deficiency, p.NBK567744 (condensed rendering ncbi.nlm.nih.gov/books/, 34414 chars, captured 8 Dec 2026): 'Deficiency can lead to night blindness due to poor regeneration of visual pigment in retinal rods.'",
+   "z203": "StatPearls, NCBI Bookshelf: Vitamin A Deficiency; p.NBK567744"
+  },
+  {
+   "id": "s1-nut-11",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Biotin Deficiency, p.NBK547751 (full rendering ncbi.nlm.nih.gov/sites/books/, 32069 chars, captured 8 Dec 2026): 'Discourage excessive consumption of raw egg whites, which contain avidin, a protein that binds to biotin and inhibits its absorption.'",
+   "z203": "StatPearls, NCBI Bookshelf: Biotin Deficiency; p.NBK547751"
+  },
+  {
+   "id": "s1-nut-12",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Folic Acid Deficiency, p.NBK535377 (full rendering ncbi.nlm.nih.gov/sites/books/, 45307 chars, captured 8 Dec 2026): 'Elevated homocysteine with normal MMA and normal vitamin B12 suggests folate deficiency.'",
+   "z203": "StatPearls, NCBI Bookshelf: Folic Acid Deficiency; p.NBK535377"
+  },
+  {
+   "id": "s1-nut-13",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Acrodermatitis Enteropathica (Archived), p.NBK441835 (full rendering ncbi.nlm.nih.gov/sites/books/, 18785 chars, captured 8 Dec 2026): 'The classic triad of periorificial and acral dermatitis, alopecia, and diarrhea is characteristic but is not present in all patients.'",
+   "z203": "StatPearls, NCBI Bookshelf: Acrodermatitis Enteropathica (Archived); p.NBK441835"
+  },
+  {
+   "id": "s1-nut-14",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Kwashiorkor (Archived), p.NBK507876 (full rendering ncbi.nlm.nih.gov/sites/books/, 15268 chars, captured 8 Dec 2026, two-sentence quote): 'While kwashiorkor is a disease of edematous malnutrition, marasmus is similar in appearance. Marasmus is known as the wasting syndrome (malnutrition without edema).'",
+   "z203": "StatPearls, NCBI Bookshelf: Kwashiorkor (Archived); p.NBK507876"
+  },
+  {
+   "id": "s1-nut-3",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Vitamin B1 (Thiamine) Deficiency, p.NBK537204 (full rendering ncbi.nlm.nih.gov/sites/books/, 23022 chars, captured 8 Dec 2026): 'Vitamin B1 deficiency is a common, underrecognized cause of multisystem illness that spans cardiovascular, neurologic, and metabolic complications across inpatient and outpatient settings, including dry and wet beriberi and the potentially life-threatening neurologic manifestations of Wernicke encephalopathy and Wernicke–Korsakoff syndrome.'",
+   "z203": "StatPearls, NCBI Bookshelf: Vitamin B1 (Thiamine) Deficiency; p.NBK537204"
+  },
+  {
+   "id": "s1-nut-4",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Riboflavin Deficiency, p.NBK470460 (full rendering ncbi.nlm.nih.gov/sites/books/, 48233 chars, captured 8 Dec 2026): 'Severe clinical deficiency (ariboflavinosis), characterized by cheilosis, angular stomatitis, glossitis, seborrheic dermatitis, and severe anemia with erythroid hypoplasia, is most often diagnosed in low-income countries.'",
+   "z203": "StatPearls, NCBI Bookshelf: Riboflavin Deficiency; p.NBK470460"
+  },
+  {
+   "id": "s1-nut-5",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Niacin Deficiency, p.NBK557728 (full rendering ncbi.nlm.nih.gov/sites/books/, 28707 chars, captured 8 Dec 2026): 'Niacin deficiency results in pellagra, which includes the triad or \"three Ds,\" dermatitis, dementia, and diarrhea, and can result in death.'",
+   "z203": "StatPearls, NCBI Bookshelf: Niacin Deficiency; p.NBK557728"
+  },
+  {
+   "id": "s1-nut-6",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Vitamin B6 Deficiency, p.NBK470579 (full rendering ncbi.nlm.nih.gov/sites/books/, 27835 chars, captured 8 Dec 2026): 'In patients with tuberculosis, isoniazid (INH) competitively inhibits the action of pyridoxine, and routine supplementation is recommended.'",
+   "z203": "StatPearls, NCBI Bookshelf: Vitamin B6 Deficiency; p.NBK470579"
+  },
+  {
+   "id": "s1-nut-7",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Vitamin C Deficiency, p.NBK493187 (full rendering ncbi.nlm.nih.gov/sites/books/, 28573 chars, captured 8 Dec 2026): 'Scurvy arises due to inadequate vitamin C intake, which is critical in synthesizing collagen.'",
+   "z203": "StatPearls, NCBI Bookshelf: Vitamin C Deficiency; p.NBK493187"
+  },
+  {
+   "id": "s1-nut-8",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "served": "StatPearls, NCBI Bookshelf: Vitamin D Deficiency, p.NBK532266 (full rendering ncbi.nlm.nih.gov/sites/books/, 31075 chars, captured 8 Dec 2026): 'Milk fortification with vitamin D in the 1930s effectively eradicated rickets worldwide, yet deficiency remains widespread, warranting screening in high-risk populations.'",
+   "z203": "StatPearls, NCBI Bookshelf: Vitamin D Deficiency; p.NBK532266"
+  },
+  {
+   "id": "s1-pat-1173",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Granulomatous Hepatitis, p.NBK564315 (full rendering ncbi.nlm.nih.gov/sites/books/, 28,397 chars as stored, captured 8 Dec 2026): 'Sarcoidosis and primary biliary cholangitis are the most common causes in the US'",
+   "z203": "StatPearls, NCBI Bookshelf: Granulomatous Hepatitis; p.NBK564315"
+  },
+  {
+   "id": "s1-pat-1174",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Fat Embolism, p.NBK499885 (full rendering ncbi.nlm.nih.gov/sites/books/, 39,022 chars as stored, captured 8 Dec 2026): 'Schoenfeld et al proposed a quantitative method for diagnosing FES. A cumulative score greater than 5 is required for the diagnosis. 5 points: Petechial rash'",
+   "z203": "StatPearls, NCBI Bookshelf: Fat Embolism; p.NBK499885"
+  },
+  {
+   "id": "s1-pat-1175",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Chronic Thromboembolic Pulmonary Hypertension, p.NBK549836 (full rendering ncbi.nlm.nih.gov/sites/books/, 44,025 chars as stored, captured 8 Dec 2026): 'This condition develops similarly to deep vein thrombosis and acute pulmonary embolism in that organized thrombus material embolizes in the pulmonary circulation, causing vascular remodeling and subsequent pulmonary arterial hypertension.'",
+   "z203": "StatPearls, NCBI Bookshelf: Chronic Thromboembolic Pulmonary Hypertension; p.NBK549836"
+  },
+  {
+   "id": "s1-pat-1176",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Histopathology of Neuro-epithelial Central Nervous System Tumors, p.NBK13150 (full rendering ncbi.nlm.nih.gov/sites/books/, 8,405 chars as stored, captured 8 Dec 2026): 'Grade I tumors, or juvenile pilocytic astrocytomas (JPAs), almost exclusively occur in the pediatric population'",
+   "z203": "StatPearls, NCBI Bookshelf: Histopathology of Neuro-epithelial Central Nervous System Tumors; p.NBK13150"
+  },
+  {
+   "id": "s1-pat-1177",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Multiple Myeloma, p.NBK534764 (full rendering ncbi.nlm.nih.gov/sites/books/, 39,984 chars as stored, captured 8 Dec 2026): 'Renal failure resulting from light chain cast nephropathy'",
+   "z203": "StatPearls, NCBI Bookshelf: Multiple Myeloma; p.NBK534764"
+  },
+  {
+   "id": "s1-pat-1178",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Deep Venous Thrombosis, p.NBK507708 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,825 chars as stored, captured 8 Dec 2026): 'DVT usually involves the lower limb venous system, with clot formation originating in a deep calf vein'",
+   "z203": "StatPearls, NCBI Bookshelf: Deep Venous Thrombosis; p.NBK507708"
+  },
+  {
+   "id": "s1-pat-1179",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Complement Deficiency, p.NBK557581 (full rendering ncbi.nlm.nih.gov/sites/books/, 28,131 chars as stored, captured 8 Dec 2026): 'Recurrent Neisseria infection indicates possible late complement deficiencies (C5-C9) and early alternative pathway (properdin) deficiency.'",
+   "z203": "StatPearls, NCBI Bookshelf: Complement Deficiency; p.NBK557581"
+  },
+  {
+   "id": "s1-pat-1180",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Pathology of Gastritis and Peptic Ulceration, p.NBK2461 (full rendering ncbi.nlm.nih.gov/sites/books/, 58,027 chars as stored, captured 8 Dec 2026): 'chronic gastritis was a common denominator linking peptic ulceration, gastric carcinoma, and lymphoma and that the histological picture encompassed chronic inflammation, atrophy, and intestinal metaplasia'",
+   "z203": "StatPearls, NCBI Bookshelf: Pathology of Gastritis and Peptic Ulceration; p.NBK2461"
+  },
+  {
+   "id": "s1-pat-1181",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Chapter 3.Squamous intraepithelial lesions: cytology-histology correlation, p.NBK568361 (full rendering ncbi.nlm.nih.gov/sites/books/, 17,942 chars as stored, captured 8 Dec 2026): 'Many low-grade lesions were associated with koilocytosis and recognized as being HPV-related.'",
+   "z203": "StatPearls, NCBI Bookshelf: Chapter 3.Squamous intraepithelial lesions: cytology-histology correlation; p.NBK568361"
+  },
+  {
+   "id": "s1-pat-1182",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Alcoholic-Associated Hepatitis, p.NBK470217 (full rendering ncbi.nlm.nih.gov/sites/books/, 36,986 chars as stored, captured 8 Dec 2026): 'Typical features of alcohol-associated steatohepatitis on liver biopsy include steatosis, hepatocyte ballooning, neutrophil infiltration, Mallory-Denk hyaline inclusions'",
+   "z203": "StatPearls, NCBI Bookshelf: Alcoholic-Associated Hepatitis; p.NBK470217"
+  },
+  {
+   "id": "s1-pat-1183",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Hepatitis C, p.NBK430897 (full rendering ncbi.nlm.nih.gov/sites/books/, 25,140 chars as stored, captured 8 Dec 2026): 'Genotype 3 infection, which is the least responsive, is associated with rapid accelerated fibrosis progression and a higher incidence of hepatocellular carcinoma.'",
+   "z203": "StatPearls, NCBI Bookshelf: Hepatitis C; p.NBK430897"
+  },
+  {
+   "id": "s1-pat-1184",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Dermatopathology Evaluation of Tumors, p.NBK614157 (full rendering ncbi.nlm.nih.gov/sites/books/, 108,745 chars as stored, captured 8 Dec 2026): 'Punch biopsy is another incisional technique that uses a cylindrical blade to obtain a full-thickness skin specimen.'",
+   "z203": "StatPearls, NCBI Bookshelf: Dermatopathology Evaluation of Tumors; p.NBK614157"
+  },
+  {
+   "id": "s1-pat-1185",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Ulcerative Colitis, p.NBK459282 (full rendering ncbi.nlm.nih.gov/sites/books/, 27,972 chars as stored, captured 8 Dec 2026): 'Typically, the disease starts in the rectum and extends proximally in a continuous manner.'",
+   "z203": "StatPearls, NCBI Bookshelf: Ulcerative Colitis; p.NBK459282"
+  },
+  {
+   "id": "s1-pat-1186",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Gastric Ulcer, p.NBK537128 (full rendering ncbi.nlm.nih.gov/sites/books/, 33,857 chars as stored, captured 8 Dec 2026): 'with NSAID use now surpassing H. pylori as the leading cause'",
+   "z203": "StatPearls, NCBI Bookshelf: Gastric Ulcer; p.NBK537128"
+  },
+  {
+   "id": "s1-pat-1187",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Pituitary Adenoma, p.NBK554451 (full rendering ncbi.nlm.nih.gov/sites/books/, 38,166 chars as stored, captured 8 Dec 2026): 'Functioning adenomas, including prolactinomas, corticotrope adenomas, and somatotrope adenomas, produce characteristic clinical syndromes such as infertility, Cushing disease, and acromegaly'",
+   "z203": "StatPearls, NCBI Bookshelf: Pituitary Adenoma; p.NBK554451"
+  },
+  {
+   "id": "s1-pat-1188",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Hepatitis B, p.NBK555945 (full rendering ncbi.nlm.nih.gov/sites/books/, 33,556 chars as stored, captured 8 Dec 2026): 'The presence of HBsAg rarely persists beyond 6 months after infection and typically precedes detectable quantities of the corresponding antibody to surface antigen (Anti-HBsAg).'",
+   "z203": "StatPearls, NCBI Bookshelf: Hepatitis B; p.NBK555945"
+  },
+  {
+   "id": "s1-pat-1189",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Amyloidosis, p.NBK470285 (full rendering ncbi.nlm.nih.gov/sites/books/, 57,757 chars as stored, captured 8 Dec 2026): 'Amyloidosis is a heterogeneous group of acquired and hereditary disorders characterized by extracellular deposition of misfolded protein fibrils that disrupt normal tissue architecture and organ function.'",
+   "z203": "StatPearls, NCBI Bookshelf: Amyloidosis; p.NBK470285"
+  },
+  {
+   "id": "s1-pat-1190",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Myocardial Infarction, p.NBK537076 (full rendering ncbi.nlm.nih.gov/sites/books/, 35,591 chars as stored, captured 8 Dec 2026): 'The necrosis spreads from sub-endocardium to sub-epicardium. The subepicardium is believed to have increased collateral circulation, which delays its death.'",
+   "z203": "StatPearls, NCBI Bookshelf: Myocardial Infarction; p.NBK537076"
+  },
+  {
+   "id": "s1-pat-1191",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Type I Hypersensitivity Reaction, p.NBK560561 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,936 chars as stored, captured 8 Dec 2026): 'Upon reexposure, the allergen cross-links bound IgE, triggering degranulation and the release of inflammatory mediators.'",
+   "z203": "StatPearls, NCBI Bookshelf: Type I Hypersensitivity Reaction; p.NBK560561"
+  },
+  {
+   "id": "s1-pat-1192",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Chronic Liver Disease, p.NBK554597 (full rendering ncbi.nlm.nih.gov/sites/books/, 36,215 chars as stored, captured 8 Dec 2026): 'Cirrhosis is a final stage of chronic liver disease that results in disruption of liver architecture, the formation of widespread nodules, vascular reorganization, neo-angiogenesis, and deposition of an extracellular matrix.'",
+   "z203": "StatPearls, NCBI Bookshelf: Chronic Liver Disease; p.NBK554597"
+  },
+  {
+   "id": "s1-pat-1193",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Pathophysiology of Edema Formation, p.NBK53445 (full rendering ncbi.nlm.nih.gov/sites/books/, 32,887 chars as stored, captured 8 Dec 2026): 'Hydrostatic edema refers to accumulation of excess interstitial fluid which results from elevated capillary hydrostatic pressure'",
+   "z203": "StatPearls, NCBI Bookshelf: Pathophysiology of Edema Formation; p.NBK53445"
+  },
+  {
+   "id": "s1-pat-1194",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Anorexia and Cachexia, p.NBK430977 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,947 chars as stored, captured 8 Dec 2026): 'Key mediators include pro-inflammatory cytokines such as tumor necrosis factor-alpha (TNF-α) and interleukin-6 (IL-6), proteolysis-inducing factor (PIF), and lipid-mobilizing factor that increase catabolism, muscle wasting, inflammation, and lipolysis, and inhibit muscle protein synthesis.'",
+   "z203": "StatPearls, NCBI Bookshelf: Anorexia and Cachexia; p.NBK430977"
+  },
+  {
+   "id": "s1-pat-1195",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Barrett Esophagus, p.NBK430979 (full rendering ncbi.nlm.nih.gov/sites/books/, 45,490 chars as stored, captured 8 Dec 2026): 'Barrett esophagus is a premalignant condition characterized by salmon-colored mucosa extending at least 1 cm proximal to the gastroesophageal junction, with biopsies showing columnar epithelium and goblet cells indicative of intestinal metaplasia.'",
+   "z203": "StatPearls, NCBI Bookshelf: Barrett Esophagus; p.NBK430979"
+  },
+  {
+   "id": "s1-pat-1196",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Astrocytoma, p.NBK559042 (full rendering ncbi.nlm.nih.gov/sites/books/, 44,107 chars as stored, captured 8 Dec 2026): '- Grade 4 (glioblastoma): nuclear atypia, mitoses, microvascular proliferation, or necrosis'",
+   "z203": "StatPearls, NCBI Bookshelf: Astrocytoma; p.NBK559042"
+  },
+  {
+   "id": "s1-pat-1197",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Pheochromocytoma, p.NBK589634 (full rendering ncbi.nlm.nih.gov/sites/books/, 26,526 chars as stored, captured 8 Dec 2026): 'Pheochromocytoma (PCC) is a rare catecholamine-secreting tumor of adrenal origin.'",
+   "z203": "StatPearls, NCBI Bookshelf: Pheochromocytoma; p.NBK589634"
+  },
+  {
+   "id": "s1-pat-1198",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Diverticular Disease, p.NBK430771 (full rendering ncbi.nlm.nih.gov/sites/books/, 22,439 chars as stored, captured 8 Dec 2026): 'Diverticulosis is a clinical condition in which multiple sac-like protrusions (diverticula) develop along the gastrointestinal tract.'",
+   "z203": "StatPearls, NCBI Bookshelf: Diverticular Disease; p.NBK430771"
+  },
+  {
+   "id": "s1-pat-1199",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Infective Endocarditis, p.NBK557641 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,946 chars as stored, captured 8 Dec 2026): 'Infective endocarditis is an inflammatory condition of the endocardium, the inner lining of the heart, including the valves that separate its 4 chambers, caused by a pathogen.'",
+   "z203": "StatPearls, NCBI Bookshelf: Infective Endocarditis; p.NBK557641"
+  },
+  {
+   "id": "s1-pat-1200",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Hashimoto Thyroiditis, p.NBK459262 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,947 chars as stored, captured 8 Dec 2026): 'Hashimoto thyroiditis is an autoimmune disease characterized by destruction of thyroid follicular cells via cell- and antibody-mediated mechanisms.'",
+   "z203": "StatPearls, NCBI Bookshelf: Hashimoto Thyroiditis; p.NBK459262"
+  },
+  {
+   "id": "s1-pat-1201",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Adrenal Hemorrhage, p.NBK555911 (full rendering ncbi.nlm.nih.gov/sites/books/, 21,917 chars as stored, captured 8 Dec 2026): 'Adrenal hemorrhage is an uncommon disorder characterized by bleeding into the suprarenal glands.'",
+   "z203": "StatPearls, NCBI Bookshelf: Adrenal Hemorrhage; p.NBK555911"
+  },
+  {
+   "id": "s1-pat-1202",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Cryoglobulinemic Vasculitis, p.NBK459470 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,947 chars as stored, captured 8 Dec 2026): 'Cryoglobulinemic vasculitis is a systemic vasculitis caused by the deposition of cryoglobulins on vessel walls.'",
+   "z203": "StatPearls, NCBI Bookshelf: Cryoglobulinemic Vasculitis; p.NBK459470"
+  },
+  {
+   "id": "s1-pat-1203",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Pemphigus Foliaceus, p.NBK560860 (full rendering ncbi.nlm.nih.gov/sites/books/, 41,712 chars as stored, captured 8 Dec 2026): 'Pemphigus foliaceus is similar to PV in the fact that it is an autoimmune blistering disease; however, similarly to IgA pemphigus, pemphigus foliaceus does not affect the oral mucosa since it is mostly due to Dsg 1 autoantibodies.'",
+   "z203": "StatPearls, NCBI Bookshelf: Pemphigus Foliaceus; p.NBK560860"
+  },
+  {
+   "id": "s1-pat-1204",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Sister Mary Joseph Nodule, p.NBK567760 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,943 chars as stored, captured 8 Dec 2026): 'Rarely is a firm umbilical or paraumbilical nodule (ie, Sister Mary Joseph nodule) palpable due to metastasis.'",
+   "z203": "StatPearls, NCBI Bookshelf: Sister Mary Joseph Nodule; p.NBK567760"
+  },
+  {
+   "id": "s1-pat-1205",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Bezold-Jarisch Reflex, p.NBK470572 (full rendering ncbi.nlm.nih.gov/sites/books/, 26,888 chars as stored, captured 8 Dec 2026): 'The Bezold-Jarisch reflex is a triad of hypotension, bradycardia, and peripheral vasodilation, often caused by an inferior wall MI.'",
+   "z203": "StatPearls, NCBI Bookshelf: Bezold-Jarisch Reflex; p.NBK470572"
+  },
+  {
+   "id": "s1-pat-1206",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Meningioma, p.NBK560538 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,958 chars as stored, captured 8 Dec 2026): 'Meningioma is a known benign central nervous system tumor commonly arising from the meninges of the brain and spinal cord.'",
+   "z203": "StatPearls, NCBI Bookshelf: Meningioma; p.NBK560538"
+  },
+  {
+   "id": "s1-pat-1207",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Bladder Urothelial Carcinoma, p.NBK536923 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,954 chars as stored, captured 8 Dec 2026): 'Urothelial carcinoma is the most frequent type of bladder cancer, constituting over 90% of cases in industrialized nations.'",
+   "z203": "StatPearls, NCBI Bookshelf: Bladder Urothelial Carcinoma; p.NBK536923"
+  },
+  {
+   "id": "s1-pat-1208",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Hyperoxaluria, p.NBK558987 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,952 chars as stored, captured 8 Dec 2026): 'Hyperoxaluria is a significant contributor to nephrolithiasis, and the causes of excess urinary oxalate can be classified based on etiology into primary and secondary hyperoxaluria.'",
+   "z203": "StatPearls, NCBI Bookshelf: Hyperoxaluria; p.NBK558987"
+  },
+  {
+   "id": "s1-pat-1209",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Chronic Bronchitis, p.NBK482437 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,950 chars as stored, captured 8 Dec 2026): 'In children, chronic bronchitis is typically referred to as protracted bacterial bronchitis (PBB) and is driven by persistent neutrophilic inflammation due to bacterial infections.'",
+   "z203": "StatPearls, NCBI Bookshelf: Chronic Bronchitis; p.NBK482437"
+  },
+  {
+   "id": "s1-pat-1210",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Carney Complex, p.NBK546580 (full rendering ncbi.nlm.nih.gov/sites/books/, 56,875 chars as stored, captured 8 Dec 2026): 'Carney complex is a rare hereditary disorder that has also been associated with adrenocortical carcinoma.'",
+   "z203": "StatPearls, NCBI Bookshelf: Carney Complex; p.NBK546580"
+  },
+  {
+   "id": "s1-pat-1211",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Retroperitoneal Fibrosis, p.NBK482409 (full rendering ncbi.nlm.nih.gov/sites/books/, 106,349 chars as stored, captured 8 Dec 2026): 'Although 70% of cases of retroperitoneal fibrosis are idiopathic, certain medications, surgeries, smoking, and asbestos exposure are recognized risk factors.'",
+   "z203": "StatPearls, NCBI Bookshelf: Retroperitoneal Fibrosis; p.NBK482409"
+  },
+  {
+   "id": "s1-pat-1212",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Diabetic Nephropathy, p.NBK534200 (full rendering ncbi.nlm.nih.gov/sites/books/, 66,761 chars as stored, captured 8 Dec 2026): 'Diabetic nephropathy is the leading cause of end-stage renal disease in developed countries, including the United States.'",
+   "z203": "StatPearls, NCBI Bookshelf: Diabetic Nephropathy; p.NBK534200"
+  },
+  {
+   "id": "s1-pat-1213",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Fibrolamellar Carcinoma, p.NBK553113 (full rendering ncbi.nlm.nih.gov/sites/books/, 62,148 chars as stored, captured 8 Dec 2026): 'Fibrolamellar carcinoma is a rare primary liver cancer of adolescents and young adults that arises in an otherwise healthy, noncirrhotic liver.'",
+   "z203": "StatPearls, NCBI Bookshelf: Fibrolamellar Carcinoma; p.NBK553113"
+  },
+  {
+   "id": "s1-pat-1214",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Dermatofibrosarcoma Protuberans, p.NBK507899 (full rendering ncbi.nlm.nih.gov/sites/books/, 18,812 chars as stored, captured 8 Dec 2026): 'Dermatofibrosarcoma protuberans is a rare, locally aggressive spindle cell tumor that arises on the trunk and proximal extremities of young adults.'",
+   "z203": "StatPearls, NCBI Bookshelf: Dermatofibrosarcoma Protuberans; p.NBK507899"
+  },
+  {
+   "id": "s1-pat-1215",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Preeclampsia, p.NBK576389 (full rendering ncbi.nlm.nih.gov/sites/books/, 46,387 chars as stored, captured 8 Dec 2026): 'Preeclampsia is a disorder that affects pregnant women, most commonly in their third trimester.'",
+   "z203": "StatPearls, NCBI Bookshelf: Preeclampsia; p.NBK576389"
+  },
+  {
+   "id": "s1-pat-1216",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Microcystic Adnexal Carcinoma, p.NBK589653 (full rendering ncbi.nlm.nih.gov/sites/books/, 31,548 chars as stored, captured 8 Dec 2026): 'Microcystic adnexal carcinoma is an indolent but locally aggressive and deeply infiltrative tumor with a predilection for the head and neck area.'",
+   "z203": "StatPearls, NCBI Bookshelf: Microcystic Adnexal Carcinoma; p.NBK589653"
+  },
+  {
+   "id": "s1-pat-1217",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Chronic Thromboembolic Pulmonary Hypertension, p.NBK549836 (full rendering ncbi.nlm.nih.gov/sites/books/, 44,025 chars as stored, captured 8 Dec 2026): 'Chronic thromboembolic pulmonary hypertension (CTEPH) is a rare but potentially curable condition characterized by progressive exercise intolerance.'",
+   "z203": "StatPearls, NCBI Bookshelf: Chronic Thromboembolic Pulmonary Hypertension; p.NBK549836"
+  },
+  {
+   "id": "s1-pat-1218",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Acute Pancreatitis, p.NBK482468 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,949 chars as stored, captured 8 Dec 2026): 'Acute pancreatitis is a common and potentially serious condition marked by abrupt inflammation of the pancreas.'",
+   "z203": "StatPearls, NCBI Bookshelf: Acute Pancreatitis; p.NBK482468"
+  },
+  {
+   "id": "s1-pat-1219",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Thyroid Eye Disease, p.NBK582134 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,949 chars as stored, captured 8 Dec 2026): 'Thyroid eye disease (TED) is a chronic, immune-mediated inflammation of the orbit and is the most common cause of unilateral and bilateral proptosis in adults.'",
+   "z203": "StatPearls, NCBI Bookshelf: Thyroid Eye Disease; p.NBK582134"
+  },
+  {
+   "id": "s1-pat-1220",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Thyrotoxicosis, p.NBK482216 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,954 chars as stored, captured 8 Dec 2026): 'Thyrotoxicosis is a clinical condition characterized by excessive thyroid hormone activity, primarily T3 and T4, regardless of the underlying cause.'",
+   "z203": "StatPearls, NCBI Bookshelf: Thyrotoxicosis; p.NBK482216"
+  },
+  {
+   "id": "s1-pat-1221",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Acute Appendicitis, p.NBK493193 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,956 chars as stored, captured 8 Dec 2026): 'Acute appendicitis is characterized by inflammation of the vermiform appendix, and patients typically present emergently within 24 hours of the onset of symptoms.'",
+   "z203": "StatPearls, NCBI Bookshelf: Acute Appendicitis; p.NBK493193"
+  },
+  {
+   "id": "s1-pat-1222",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Acute Pericarditis, p.NBK431080 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,956 chars as stored, captured 8 Dec 2026): 'Pericarditis refers to inflammation of the pericardial sac surrounding the heart and is the most common pathological condition affecting the pericardium.'",
+   "z203": "StatPearls, NCBI Bookshelf: Acute Pericarditis; p.NBK431080"
+  },
+  {
+   "id": "s1-pat-1223",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Osteomyelitis, p.NBK532250 (full rendering ncbi.nlm.nih.gov/sites/books/, 35,569 chars as stored, captured 8 Dec 2026): 'Osteomyelitis is a serious infection of the bone that can be either acute or chronic.'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteomyelitis; p.NBK532250"
+  },
+  {
+   "id": "s1-pat-1224",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Aortic Stenosis, p.NBK557628 (full rendering ncbi.nlm.nih.gov/sites/books/, 33,233 chars as stored, captured 8 Dec 2026): 'Aortic stenosis is a common valvular disorder, especially in the elderly population, causing left ventricular outflow obstruction.'",
+   "z203": "StatPearls, NCBI Bookshelf: Aortic Stenosis; p.NBK557628"
+  },
+  {
+   "id": "s1-pat-1225",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Mitral Stenosis, p.NBK430742 (full rendering ncbi.nlm.nih.gov/sites/books/, 44,117 chars as stored, captured 8 Dec 2026): 'Mitral stenosis is a valvular disorder defined by narrowing of the mitral valve orifice, leading to impaired left ventricular filling, elevated left atrial pressure, and progressive pulmonary congestion.'",
+   "z203": "StatPearls, NCBI Bookshelf: Mitral Stenosis; p.NBK430742"
+  },
+  {
+   "id": "s1-pat-1226",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Acute Myocarditis, p.NBK441847 (full rendering ncbi.nlm.nih.gov/sites/books/, 48,582 chars as stored, captured 8 Dec 2026): 'Myocarditis is classified into 4 forms—acute, fulminant, chronic active, and chronic persistent.'",
+   "z203": "StatPearls, NCBI Bookshelf: Acute Myocarditis; p.NBK441847"
+  },
+  {
+   "id": "s1-pat-1227",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Congenital Hypertrophy of the Retinal Pigment Epithelium, p.NBK576424 (full rendering ncbi.nlm.nih.gov/sites/books/, 48,481 chars as stored, captured 8 Dec 2026): 'Congenital hypertrophy of the retinal pigmented epithelium (CHRPE) is a benign ocular condition characterized by well-defined, flat, pigmented lesions primarily located in the fundus of the eye.'",
+   "z203": "StatPearls, NCBI Bookshelf: Congenital Hypertrophy of the Retinal Pigment Epithelium; p.NBK576424"
+  },
+  {
+   "id": "s1-pat-1228",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Testicular Teratoma, p.NBK567728 (full rendering ncbi.nlm.nih.gov/sites/books/, 32,347 chars as stored, captured 8 Dec 2026): 'Testicular teratoma is a germ cell-derived neoplasia composed of various somatic tissues and can arise from 1 or more germinal layers (endoderm, mesoderm, and ectoderm).'",
+   "z203": "StatPearls, NCBI Bookshelf: Testicular Teratoma; p.NBK567728"
+  },
+  {
+   "id": "s1-pat-1229",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Invasive Breast Carcinoma, p.NBK482286 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,954 chars as stored, captured 8 Dec 2026): 'Without screening, breast cancer is often detected as a palpable breast mass.'",
+   "z203": "StatPearls, NCBI Bookshelf: Invasive Breast Carcinoma; p.NBK482286"
+  },
+  {
+   "id": "s1-pat-1230",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Prostate Adenocarcinoma, p.NBK470550 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,953 chars as stored, captured 8 Dec 2026): 'Prostate cancer is the most commonly diagnosed malignancy in men globally and the fifth leading cause of cancer-related deaths in men.'",
+   "z203": "StatPearls, NCBI Bookshelf: Prostate Adenocarcinoma; p.NBK470550"
+  },
+  {
+   "id": "s1-pat-1231",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Cutaneous Melanoma, p.NBK470358 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,948 chars as stored, captured 8 Dec 2026): 'Melanoma is the third most common cutaneous malignancy after basal and squamous cell carcinoma.'",
+   "z203": "StatPearls, NCBI Bookshelf: Cutaneous Melanoma; p.NBK470358"
+  },
+  {
+   "id": "s1-pat-1232",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Type 1 Diabetes Mellitus, p.NBK507713 (full rendering ncbi.nlm.nih.gov/sites/books/, 38,257 chars as stored, captured 8 Dec 2026): 'Type 1 diabetes is a disease involving the immune-mediated destruction of insulin-producing pancreatic β-cells, leading to insulin deficiency.'",
+   "z203": "StatPearls, NCBI Bookshelf: Type 1 Diabetes Mellitus; p.NBK507713"
+  },
+  {
+   "id": "s1-pat-1233",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Osteoporosis, p.NBK470166 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,945 chars as stored, captured 8 Dec 2026): 'Osteoporosis is a disorder of bone microarchitecture resulting in increased bone fragility that can result in fractures with minimal or no trauma.'",
+   "z203": "StatPearls, NCBI Bookshelf: Osteoporosis; p.NBK470166"
+  },
+  {
+   "id": "s1-pat-1234",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Diffuse Gastric Carcinoma, p.NBK459142 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,953 chars as stored, captured 8 Dec 2026): 'Diffuse-type tumors exhibit markedly aberrant cells with little or no gland formation and occasionally contain signet ring cells'",
+   "z203": "StatPearls, NCBI Bookshelf: Diffuse Gastric Carcinoma; p.NBK459142"
+  },
+  {
+   "id": "s1-pat-1235",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Colorectal Carcinoma, p.NBK470380 (full rendering ncbi.nlm.nih.gov/sites/books/, 85,617 chars as stored, captured 8 Dec 2026): 'The CIN pathway, initially described as the classical adenoma-carcinoma sequence, is characterized by a mutation gain, resulting in an imbalance between oncogene and tumor suppressors.'",
+   "z203": "StatPearls, NCBI Bookshelf: Colorectal Carcinoma; p.NBK470380"
+  },
+  {
+   "id": "s1-pat-1236",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Clear Cell Renal Carcinoma, p.NBK563230 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,945 chars as stored, captured 8 Dec 2026): 'Clear cell renal cancer is the most common type of kidney cancer, comprising 80 percent of all malignant tumors found within the kidney.'",
+   "z203": "StatPearls, NCBI Bookshelf: Clear Cell Renal Carcinoma; p.NBK563230"
+  },
+  {
+   "id": "s1-pat-1237",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Hereditary Angioedema, p.NBK544229 (full rendering ncbi.nlm.nih.gov/sites/books/, 17,731 chars as stored, captured 8 Dec 2026): 'Hereditary angioedema is an autosomal dominant disorder due to a C1 inhibitor protein deficiency.'",
+   "z203": "StatPearls, NCBI Bookshelf: Hereditary Angioedema; p.NBK544229"
+  },
+  {
+   "id": "s1-pat-1238",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Subarachnoid Haemorrhage, p.NBK470242 (full rendering ncbi.nlm.nih.gov/sites/books/, 30,945 chars as stored, captured 8 Dec 2026): 'Non-traumatic subarachnoid hemorrhage is most commonly due to the rupture of a cerebral aneurysm.'",
+   "z203": "StatPearls, NCBI Bookshelf: Subarachnoid Haemorrhage; p.NBK470242"
+  },
+  {
+   "id": "s1-pat-1239",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Restrictive Cardiomyopathy, p.NBK537234 (full rendering ncbi.nlm.nih.gov/sites/books/, 19,919 chars as stored, captured 8 Dec 2026): 'Restrictive cardiomyopathy (RCM) is characterized by diastolic dysfunction of a non-dilated ventricle.'",
+   "z203": "StatPearls, NCBI Bookshelf: Restrictive Cardiomyopathy; p.NBK537234"
+  },
+  {
+   "id": "s1-pat-1240",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Plaque Rupture, p.NBK562234 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,938 chars as stored, captured 8 Dec 2026): 'Atherosclerotic plaque rupture, also known as plaque fissure, is characterized by a necrotic core with an eroded thin cap, followed by thrombus formation, and is the most common cause of anterior MI.'",
+   "z203": "StatPearls, NCBI Bookshelf: Plaque Rupture; p.NBK562234"
+  },
+  {
+   "id": "s1-pat-1241",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Melena, p.NBK537291 (full rendering ncbi.nlm.nih.gov/sites/books/, 20,693 chars as stored, captured 8 Dec 2026): 'Melena is dark, black, and tarry feces that typically has a strong characteristic odor caused by the digestive enzyme activity and intestinal bacteria on hemoglobin.'",
+   "z203": "StatPearls, NCBI Bookshelf: Melena; p.NBK537291"
+  },
+  {
+   "id": "s1-pat-1242",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Constrictive Pericarditis, p.NBK459314 (full rendering ncbi.nlm.nih.gov/sites/books/, 15,638 chars as stored, captured 8 Dec 2026): 'Constrictive pericarditis is a condition in which granulation tissue formation in the pericardium results in loss of pericardial elasticity, leading to restriction in the ventricular filling.'",
+   "z203": "StatPearls, NCBI Bookshelf: Constrictive Pericarditis; p.NBK459314"
+  },
+  {
+   "id": "s1-pat-1243",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Nephrotic Syndrome, p.NBK470444 (full rendering ncbi.nlm.nih.gov/sites/books/, 43,493 chars as stored, captured 8 Dec 2026): 'Nephrotic syndrome (NS) is a clinical syndrome defined by massive proteinuria responsible for hypoalbuminemia, with resulting hyperlipidemia, edema, and various complications.'",
+   "z203": "StatPearls, NCBI Bookshelf: Nephrotic Syndrome; p.NBK470444"
+  },
+  {
+   "id": "s1-pat-1244",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Pulmonary Tuberculosis, p.NBK482220 (full rendering ncbi.nlm.nih.gov/sites/books/, 28,682 chars as stored, captured 8 Dec 2026): 'Tuberculosis (TB) is a chronic granulomatous infection caused by species of mycobacteria, most commonly Mycobacterium tuberculosis (Mtb).'",
+   "z203": "StatPearls, NCBI Bookshelf: Pulmonary Tuberculosis; p.NBK482220"
+  },
+  {
+   "id": "s1-pat-1245",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Haemorrhagic Shock, p.NBK470382 (full rendering ncbi.nlm.nih.gov/sites/books/, 20,603 chars as stored, captured 8 Dec 2026): 'Hemorrhagic shock is due to the depletion of intravascular volume through blood loss to the point of being unable to match the tissues demand for oxygen.'",
+   "z203": "StatPearls, NCBI Bookshelf: Haemorrhagic Shock; p.NBK470382"
+  },
+  {
+   "id": "s1-pat-1246",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Oligodendroglioma, p.NBK559184 (full rendering ncbi.nlm.nih.gov/sites/books/, 45,514 chars as stored, captured 8 Dec 2026): 'Microscopically, OGs are characterized by sheets of uniform, small-to-medium-sized cells with spherical nuclei surrounded by a clear perinuclear halo'",
+   "z203": "StatPearls, NCBI Bookshelf: Oligodendroglioma; p.NBK559184"
+  },
+  {
+   "id": "s1-pat-1247",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Uric Acid Stones, p.NBK279069 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,954 chars as stored, captured 8 Dec 2026): 'Uric acid stones are primarily caused by an excessively acidic urine, and urinary alkalinization with medications such as potassium citrate can dissolve uric acid stones and prevent recurrent uric acid nephrolithiasis.'",
+   "z203": "StatPearls, NCBI Bookshelf: Uric Acid Stones; p.NBK279069"
+  },
+  {
+   "id": "s1-pat-1248",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Virchow Triad, p.NBK539697 (full rendering ncbi.nlm.nih.gov/sites/books/, 33,053 chars as stored, captured 8 Dec 2026): 'Fibrinolysis is reduced in pregnancy due to enhanced activity of plasminogen activator inhibitor type I and II and a decreased activity of tissue plasminogen activator.'",
+   "z203": "StatPearls, NCBI Bookshelf: Virchow Triad; p.NBK539697"
+  },
+  {
+   "id": "s1-pat-1249",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Hydatidiform Mole, p.NBK459155 (full rendering ncbi.nlm.nih.gov/sites/books/, 33,710 chars as stored, captured 8 Dec 2026): 'A complete mole arises when an empty egg is fertilized by 1 or 2 sperm, resulting in a genome with only paternal DNA.'",
+   "z203": "StatPearls, NCBI Bookshelf: Hydatidiform Mole; p.NBK459155"
+  },
+  {
+   "id": "s1-pat-1250",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Physiology, Bradykinin, p.NBK537187 (full rendering ncbi.nlm.nih.gov/sites/books/, 9,966 chars as stored, captured 8 Dec 2026): 'Hereditary angioedema is characterized by decreased complement component C4 levels because uncontrolled complement activation leads to consumption of C4.'",
+   "z203": "StatPearls, NCBI Bookshelf: Physiology, Bradykinin; p.NBK537187"
+  },
+  {
+   "id": "s1-pat-1251",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Pathophysiology of Reperfusion Injury, p.NBK534267 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,911 chars as stored, captured 8 Dec 2026): 'The second surge in NO production is largely due to cytokin-emediated up-regulation of INOS after about three hours of reperfusion.'",
+   "z203": "StatPearls, NCBI Bookshelf: Pathophysiology of Reperfusion Injury; p.NBK534267"
+  },
+  {
+   "id": "s1-pat-1252",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: p53 Pathway and Apoptosis, p.NBK526045 (full rendering ncbi.nlm.nih.gov/sites/books/, 18,841 chars as stored, captured 8 Dec 2026): 'The apoptotic pathway of P53 is turned on when the mutations are beyond repair, leading to activation of Bax.'",
+   "z203": "StatPearls, NCBI Bookshelf: p53 Pathway and Apoptosis; p.NBK526045"
+  },
+  {
+   "id": "s1-pat-1253",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Graves Disease, p.NBK448195 (full rendering ncbi.nlm.nih.gov/sites/books/, 25,657 chars as stored, captured 8 Dec 2026): 'Graves' disease is caused by thyroid stimulating immunoglobulin (TSI), also known as thyroid stimulating antibody (TSAb).'",
+   "z203": "StatPearls, NCBI Bookshelf: Graves Disease; p.NBK448195"
+  },
+  {
+   "id": "s1-pat-1254",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Crohn Disease, p.NBK436021 (full rendering ncbi.nlm.nih.gov/sites/books/, 49,955 chars as stored, captured 8 Dec 2026): 'Crohn disease is an immunologically mediated gastrointestinal disorder characterized by transmural inflammation that can involve any segment of the gastrointestinal tract.'",
+   "z203": "StatPearls, NCBI Bookshelf: Crohn Disease; p.NBK436021"
+  },
+  {
+   "id": "s1-pat-1255",
+   "chapter": "Pathology",
+   "served": "StatPearls, NCBI Bookshelf: Dilated Cardiomyopathy, p.NBK441911 (full rendering ncbi.nlm.nih.gov/sites/books/, 20,370 chars as stored, captured 8 Dec 2026): 'Reduction in systolic function is believed to be caused by myocardial remodeling that results in an increase in both end-systolic and end-diastolic volumes.'",
+   "z203": "StatPearls, NCBI Bookshelf: Dilated Cardiomyopathy; p.NBK441911"
+  },
+  {
+   "id": "s1-rep-07",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Ectopic Pregnancy, p.NBK539860 (full rendering ncbi.nlm.nih.gov/sites/books/, 35266 chars, captured 8 Dec 2026): 'However, medical treatment is less likely to succeed in cases involving larger masses, high β-hCG levels, or visible embryos.'",
+   "z203": "StatPearls, NCBI Bookshelf: Ectopic Pregnancy; p.NBK539860"
+  },
+  {
+   "id": "s1-rep-08",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Ovarian Torsion, p.NBK560675 (full rendering ncbi.nlm.nih.gov/sites/books/, 12997 chars, captured 8 Dec 2026): 'This torsion impedes venous outflow and eventually, arterial inflow.'",
+   "z203": "StatPearls, NCBI Bookshelf: Ovarian Torsion; p.NBK560675"
+  },
+  {
+   "id": "s1-rep-09",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Testicular Torsion, p.NBK448199 (full rendering ncbi.nlm.nih.gov/sites/books/, 13420 chars, captured 8 Dec 2026): 'The typical window of opportunity for surgical intervention and testicular salvage is 6 hours from the onset of pain.'",
+   "z203": "StatPearls, NCBI Bookshelf: Testicular Torsion; p.NBK448199"
+  },
+  {
+   "id": "s1-rep-10",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Acute Scrotum Pain, p.NBK470335 (full rendering ncbi.nlm.nih.gov/sites/books/, 20280 chars, captured 8 Dec 2026): 'Acute scrotal pain in children is much more likely to represent torsion of the spermatic cord or testicular appendages whereas patients older than 25 are much more likely to have epididymitis.'",
+   "z203": "StatPearls, NCBI Bookshelf: Acute Scrotum Pain; p.NBK470335"
+  },
+  {
+   "id": "s1-rep-11",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Amenorrhea, p.NBK482168 (full rendering ncbi.nlm.nih.gov/sites/books/, 39071 chars, captured 8 Dec 2026): 'The most common etiology of amenorrhea in adolescent girls is functional hypothalamic amenorrhea (FHA).'",
+   "z203": "StatPearls, NCBI Bookshelf: Amenorrhea; p.NBK482168"
+  },
+  {
+   "id": "s1-rep-12",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Endometriosis, p.NBK567777 (full rendering ncbi.nlm.nih.gov/sites/books/, 36218 chars, captured 8 Dec 2026): 'Clinical presentation varies and may include dysmenorrhea, dyspareunia, dyschezia, dysuria, and fatigue, with symptom severity often discordant with disease extent.'",
+   "z203": "StatPearls, NCBI Bookshelf: Endometriosis; p.NBK567777"
+  },
+  {
+   "id": "s1-rep-13",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Semen Analysis, p.NBK564369 (full rendering ncbi.nlm.nih.gov/sites/books/, 12950 chars, captured 8 Dec 2026): 'The semen should be collected after a minimum of 3 days and a maximum of 7 days of abstinence.'",
+   "z203": "StatPearls, NCBI Bookshelf: Semen Analysis; p.NBK564369"
+  },
+  {
+   "id": "s1-rep-14",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Abnormal Uterine Bleeding, p.NBK532913 (full rendering ncbi.nlm.nih.gov/sites/books/, 32833 chars, captured 8 Dec 2026): 'The PALM-COEIN system categorizes AUB into structural (polyp, adenomyosis, leiomyoma, malignancy/hyperplasia) and nonstructural (coagulopathy, ovulatory dysfunction, endometrial, iatrogenic, not otherwise classified) etiologies.'",
+   "z203": "StatPearls, NCBI Bookshelf: Abnormal Uterine Bleeding; p.NBK532913"
+  },
+  {
+   "id": "s1-rep-15",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Hydatidiform Mole, p.NBK459155 (full rendering ncbi.nlm.nih.gov/sites/books/, 24123 chars, captured 8 Dec 2026): 'Complete moles are diploid and androgenetic, with both sets of chromosomes derived from the paternal genome and no maternal contribution to the nuclear genome.'",
+   "z203": "StatPearls, NCBI Bookshelf: Hydatidiform Mole; p.NBK459155"
+  },
+  {
+   "id": "s1-rep-16",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Ovarian Cyst, p.NBK560541 (full rendering ncbi.nlm.nih.gov/sites/books/, 23858 chars, captured 8 Dec 2026): 'Although most ovarian cysts are benign, age is the most important independent risk factor, and post-menopausal women with any type of cyst should have proper follow-up and treatment due to a higher risk for malignancy.'",
+   "z203": "StatPearls, NCBI Bookshelf: Ovarian Cyst; p.NBK560541"
+  },
+  {
+   "id": "s1-rep-17",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Early Pregnancy Loss (Spontaneous Abortion), p.NBK560521 (full rendering ncbi.nlm.nih.gov/sites/books/, 40387 chars, captured 8 Dec 2026): 'Approximately 70% of early pregnancy losses will have complete expulsion within one month and up to 80% within 2 months.'",
+   "z203": "StatPearls, NCBI Bookshelf: Early Pregnancy Loss (Spontaneous Abortion); p.NBK560521"
+  },
+  {
+   "id": "s1-rep-18",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Tubo-Ovarian Abscess, p.NBK448125 (full rendering ncbi.nlm.nih.gov/sites/books/, 26007 chars, captured 8 Dec 2026): 'Clinical improvement is usually expected within 24 to 48 hours, after which a transition to oral therapy may be considered.'",
+   "z203": "StatPearls, NCBI Bookshelf: Tubo-Ovarian Abscess; p.NBK448125"
+  },
+  {
+   "id": "s1-rep-19",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Dysmenorrhea, p.NBK560834 (full rendering ncbi.nlm.nih.gov/sites/books/, 34612 chars, captured 8 Dec 2026): 'Prostaglandins are believed to be the main cause of dysmenorrhea.'",
+   "z203": "StatPearls, NCBI Bookshelf: Dysmenorrhea; p.NBK560834"
+  },
+  {
+   "id": "s1-rep-20",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Adenomyosis, p.NBK539868 (full rendering ncbi.nlm.nih.gov/sites/books/, 21102 chars, captured 8 Dec 2026): 'Advances in imaging have enabled noninvasive diagnosis, with transvaginal ultrasound and magnetic resonance imaging (MRI) now serving as key modalities for identifying characteristic uterine changes.'",
+   "z203": "StatPearls, NCBI Bookshelf: Adenomyosis; p.NBK539868"
+  },
+  {
+   "id": "s1-rep-21",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Postmenopausal Bleeding, p.NBK562188 (full rendering ncbi.nlm.nih.gov/sites/books/, 32250 chars, captured 8 Dec 2026): 'initial evaluation should include both transvaginal ultrasonography and endometrial sampling.'",
+   "z203": "StatPearls, NCBI Bookshelf: Postmenopausal Bleeding; p.NBK562188"
+  },
+  {
+   "id": "s1-rep-22",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Primary Ovarian Insufficiency, p.NBK589674 (full rendering ncbi.nlm.nih.gov/sites/books/, 24943 chars, captured 8 Dec 2026): 'Commonly, women present with amenorrhea for 4-6 months, low estradiol levels, and elevated follicle-stimulating hormone (FSH) level.'",
+   "z203": "StatPearls, NCBI Bookshelf: Primary Ovarian Insufficiency; p.NBK589674"
+  },
+  {
+   "id": "s1-rep-23",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Varicocele, p.NBK448113 (full rendering ncbi.nlm.nih.gov/sites/books/, 25997 chars, captured 8 Dec 2026): 'while on the left side, it joins with the relatively high-pressure left renal vein, which can impede left testicular venous drainage.'",
+   "z203": "StatPearls, NCBI Bookshelf: Varicocele; p.NBK448113"
+  },
+  {
+   "id": "s1-rep-24",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Uterine Atony, p.NBK493238 (full rendering ncbi.nlm.nih.gov/sites/books/, 12063 chars, captured 8 Dec 2026): 'Postpartum hemorrhage can occur because spiral arteries are uniquely devoid of musculature and dependent on uterine contractions to mechanically squeeze them into hemostasis.'",
+   "z203": "StatPearls, NCBI Bookshelf: Uterine Atony; p.NBK493238"
+  },
+  {
+   "id": "s1-rep-25",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Shoulder Dystocia, p.NBK470427 (full rendering ncbi.nlm.nih.gov/sites/books/, 38403 chars, captured 8 Dec 2026): 'The McRoberts maneuver: ACOG recommends this be the first maneuver performed; suprapubic pressure may be applied concurrently.'",
+   "z203": "StatPearls, NCBI Bookshelf: Shoulder Dystocia; p.NBK470427"
+  },
+  {
+   "id": "s1-rep-26",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Preeclampsia, p.NBK570611 (full rendering ncbi.nlm.nih.gov/sites/books/, 24496 chars, captured 8 Dec 2026): 'Preeclampsia, with or without severe features, is a disorder of pregnancy associated with new-onset hypertension, usually with accompanying proteinuria, which occurs most often after 20 weeks of gestation and frequently near term.'",
+   "z203": "StatPearls, NCBI Bookshelf: Preeclampsia; p.NBK570611"
+  },
+  {
+   "id": "s1-rep-27",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Cervical Insufficiency, p.NBK525954 (full rendering ncbi.nlm.nih.gov/sites/books/, 35566 chars, captured 8 Dec 2026): 'multiple professional guidelines recommend that individuals with a prior spontaneous preterm birth should be screened with serial cervical lengths in the second trimester'",
+   "z203": "StatPearls, NCBI Bookshelf: Cervical Insufficiency; p.NBK525954"
+  },
+  {
+   "id": "s1-rep-28",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Placental Abruption, p.NBK482335 (full rendering ncbi.nlm.nih.gov/sites/books/, 28807 chars, captured 8 Dec 2026): 'Placental abruption occurs when the maternal vessels tear away from the placenta, and bleeding occurs between the uterine lining and the maternal side of the placenta'",
+   "z203": "StatPearls, NCBI Bookshelf: Placental Abruption; p.NBK482335"
+  },
+  {
+   "id": "s1-rep-29",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Placenta Accreta, p.NBK563288 (full rendering ncbi.nlm.nih.gov/sites/books/, 22256 chars, captured 8 Dec 2026): 'in patients with prior uterine surgeries, the spongiosus layer of the decidualized endometrium may not be present. Therefore, the typical stop signal is absent'",
+   "z203": "StatPearls, NCBI Bookshelf: Placenta Accreta; p.NBK563288"
+  },
+  {
+   "id": "s1-rep-30",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Endometrial Polyp, p.NBK557824 (full rendering ncbi.nlm.nih.gov/sites/books/, 34922 chars, captured 8 Dec 2026): 'In individuals with postmenopausal bleeding, an endometrial thickness less than 4 mm is strongly associated with atrophy, whereas a thickness of greater than 4 mm raises concern for endometrial pathology, including polyps'",
+   "z203": "StatPearls, NCBI Bookshelf: Endometrial Polyp; p.NBK557824"
+  },
+  {
+   "id": "s1-rep-31",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Uterine Rupture, p.NBK559209 (full rendering ncbi.nlm.nih.gov/sites/books/, 34837 chars, captured 8 Dec 2026): 'Imaging is not appropriate when there is a significant rupture because of the emergent need for delivery and hemorrhage control.\n\nThe most important initial laboratory test is hemoglobin or hematocrit'",
+   "z203": "StatPearls, NCBI Bookshelf: Uterine Rupture; p.NBK559209"
+  },
+  {
+   "id": "s1-rep-32",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Abortion Complications, p.NBK430793 (full rendering ncbi.nlm.nih.gov/sites/books/, 32577 chars, captured 8 Dec 2026): 'A negative urine hCG rules out an ongoing pregnancy, including ectopic pregnancy, and significantly reduces the likelihood that the patient's presenting symptoms are due to an abortion complication'",
+   "z203": "StatPearls, NCBI Bookshelf: Abortion Complications; p.NBK430793"
+  },
+  {
+   "id": "s1-rep-33",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Induction of Labor, p.NBK459264 (full rendering ncbi.nlm.nih.gov/sites/books/, 22329 chars, captured 8 Dec 2026): 'The balloon is then inflated between 30 milliliters (mL) to 80 mL with normal saline, and the balloon exerts pressure on the internal os to help with cervical dilation'",
+   "z203": "StatPearls, NCBI Bookshelf: Induction of Labor; p.NBK459264"
+  },
+  {
+   "id": "s1-rep-34",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Postcoital Contraception, p.NBK559157 (full rendering ncbi.nlm.nih.gov/sites/books/, 23262 chars, captured 8 Dec 2026): 'Copper IUD releases copper ion that is toxic to sperm and oocytes and thereby inhibits fertilization. In addition, the inflammatory response in the endometrium due to Cu-IUD is hostile for the fertilized zygote and potentially inhibits implantation. It is the most effective of all the methods and has additional ongoing contraceptive benefits for up to 10 years after insertion'",
+   "z203": "StatPearls, NCBI Bookshelf: Postcoital Contraception; p.NBK559157"
+  },
+  {
+   "id": "s1-rep-35",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Contraception, p.NBK536949 (full rendering ncbi.nlm.nih.gov/sites/books/, 10890 chars, captured 8 Dec 2026): 'hormonal contraception had a 20% higher risk of breast cancer, regardless of the dose of estrogen, than women who never used any birth control methods'",
+   "z203": "StatPearls, NCBI Bookshelf: Contraception; p.NBK536949"
+  },
+  {
+   "id": "s1-rep-36",
+   "chapter": "Reproductive",
+   "served": "StatPearls, NCBI Bookshelf: Placenta Previa, p.NBK539818 (full rendering ncbi.nlm.nih.gov/sites/books/, 48826 chars, captured 8 Dec 2026): 'Placenta previa is defined as implantation of the placenta in the lower uterine segment such that placental tissue partially or completely covers the internal cervical os'",
+   "z203": "StatPearls, NCBI Bookshelf: Placenta Previa; p.NBK539818"
+  }
+ ]
+}

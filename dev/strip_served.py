@@ -12,8 +12,12 @@ Protected by exact key: evidence, source_page, id, n. Refuses to write if an id 
 or any gate below fails. Every gate prints its totals on the clean path.
 """
 import json, re, sys, hashlib, collections
+import internal_keys as IK
 PROTECT = {'evidence', 'source_page', 'id', 'n'}
-QUOTE = re.compile(r"p\.[^:]{1,20}:\s*'")
+QUOTE = re.compile("p\\.[^\\s:]{1,30}[^:]{0,200}:\\s*['\"\u2018\u2019\u201c\u201d]")
+OPEN = re.compile(":\\s*(['\"\u2018\u2019\u201c\u201d])")
+CLOSERS = {'"': '"', "'": "'", '\u2018': '\u2019', '\u2019': '\u2019', '\u201c': '\u201d', '\u201d': '\u201d'}
+PAGEREF = re.compile(r"\bp\.\s*[A-Za-z0-9.\-]+")
 REF = re.compile(r"(?P<ref>[^';]*?\bp\.\s*[A-Za-z0-9.\-]+)\s*:\s*'")
 TEXT_FIELDS = ('stem', 'ask', 'explanation', 'distractors', 'topic', 'evidence')
 ABBR = r"(?:e\.g|i\.e|vs|etc|Dr|approx|cf|Fig|No|St)"
@@ -32,15 +36,17 @@ NOTE_EXCLUDE = re.compile(r"^The source names")
 
 QUOTE_END = re.compile(r"\s*(?:[;,(]|-\s|:|$)")
 
-def _close_quote(src, start, lim):
-    """The apostrophe that ends the quote opened at `start`. A quoted fragment can contain an
+def _close_quote(src, start, lim, ch="'"):
+    """The mark that ends the quote opened at `start`. A single-quoted fragment can contain an
     apostrophe of its own ("Kussmaul's sign"), so the first apostrophe is not the close: take the
-    first one followed by a delimiter or the end of the reference segment."""
-    i = src.find("'", start, lim)
+    first one followed by a delimiter or the end of the reference segment. A double-quoted or curly
+    fragment closes at its own matching mark."""
+    close = CLOSERS.get(ch, ch)
+    i = src.find(close, start, lim)
     while i >= 0:
-        if QUOTE_END.match(src, i + 1):
+        if ch in ('"', '\u201c', '\u201d') or QUOTE_END.match(src, i + 1):
             return i
-        i = src.find("'", i + 1, lim)
+        i = src.find(close, i + 1, lim)
     return -1
 
 def reduce_source(src):
@@ -48,20 +54,19 @@ def reduce_source(src):
     negated-character regex: a title carrying an apostrophe ("Legionnaires' Disease") must not end the
     reference segment, and a source can cite more than one page."""
     if not QUOTE.search(src): return src, []
-    head = None; refs = []; quotes = []; pos = 0; tail = ''
+    head = None; refs = []; quotes = []; pos = 0
     while True:
-        k = src.find(": '", pos)
-        if k < 0: break
-        nk = src.find(": '", k + 3)
-        lim = nk if nk >= 0 else len(src)
-        q_end = _close_quote(src, k + 3, lim)
+        m = OPEN.search(src, pos)
+        if not m: break
+        ch = m.group(1); q_start = m.end()
+        q_end = _close_quote(src, q_start, len(src), ch)
         if q_end < 0: break
-        seg = src[pos:k]
-        m = re.search(r"\bp\.\s*[A-Za-z0-9.\-]+$", seg)
+        seg = src[pos:m.start()]
+        hits = list(PAGEREF.finditer(seg))
         if head is None:
-            head = (seg[:m.start()] if m else seg).strip()
-        if m and m.group(0) not in refs: refs.append(m.group(0))
-        quotes.append(src[k + 3:q_end])
+            head = (seg[:hits[-1].start()] if hits else seg).strip()
+        if hits and hits[-1].group(0) not in refs: refs.append(hits[-1].group(0))
+        quotes.append(src[q_start:q_end])
         pos = q_end + 1
     tail = src[pos:].strip(' ;,-')
     head = (head or '').strip(' ;,-')
@@ -139,8 +144,11 @@ def run(path, out=None, sidecar=None):
         if isinstance(y.get('option_notes'), list): y['option_notes'] = [spell(o) if isinstance(o, str) else o for o in y['option_notes']]
         if sc: side[y['id']] = sc
         new.append(y)
+    internal_before = IK.count(items)
+    internal_removed = IK.strip_all(new)
+    print('internal keys  before %s | removed %s' % (dict(internal_before), dict(internal_removed)))
     after = gates(new, 'AFTER')
-    fails = []
+    fails = list(IK.gate(new))
     if [x['id'] for x in new] != ids_before: fails.append('ids or order changed')
     if len(new) != len(items): fails.append('item count changed')
     for k in ('fact_source', 'source_quote', 'objective_note', 'spelling'):
