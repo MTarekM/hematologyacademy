@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /preview/
 
 Sitemap: https://mtarekm.github.io/hematologyacademy/sitemap.xml
