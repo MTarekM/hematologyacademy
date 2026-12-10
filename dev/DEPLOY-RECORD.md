@@ -10,6 +10,50 @@ after the push, who ran it, and the outcome.
 
 Rule on record: a deploy that cannot say which ids it changed does not run.
 
+## Licence wins over verbatim, and neither of them is the whole gate
+
+The removal decision for the 484 rows z203 removed was re-run against the rule "the quotation must appear
+verbatim on the page the item's own citation names", over the canonical page store
+pages_canonical_0f02f928.json.xz, 2,338 pages, sha256 0f02f928c4923ae7... Of the 483 still out (gyn-06 was
+restored in z204): 475 could not be decided at all because the cited page is not in the store, 7 are verbatim
+on the cited page, and 1 is not on its cited page.
+
+The 7 that are verbatim are all MSD Manual Professional: s2ck-obs-27, s2ck-obs-28, s2ck-obs-29, s2ck-obs-66,
+s2ck-obs-70, s2ck-ped-123, s2ck-ped-130. They pass provenance and fail the licence ruling of 9 December. The
+ruling: licence wins. Verbatim provenance asks whether we can trust the sentence; the licence ruling asks
+whether we may serve it, and provenance cannot grant permission. So they stay out.
+
+They do not stay out for good. The answer to an item whose only support is a commercial manual is to give the
+item a citation we can serve, so those seven are the MSD re-source worklist: find an open page that states the
+same fact, cite it, take the evidence from that page. If no open page states it, the item keeps its key and its
+own explanation and carries no quotation, which is what 475 of the 483 already do.
+
+Reach of the verbatim rule, stated so it is not read as covering the bank: 1,678 of 4,388 served items
+(38.2%) have a cited page in the store, and 281 of 286 evidence rows resolve. The other 62% can only be judged
+by the host fallback. Unresolved by host: First Aid Step 3 1,679 items, First Aid Step 2 CK 980, MSD 35,
+StatPearls 10, CDC 1, StatPearls 2026 1.
+
+The gate names the store it reads by file and sha, never by the pointer inside the item.
+
+## A pointer inside a served citation that resolves to nothing
+
+Nine served items carry a store pointer inside the `source` field, which is the citation a student reads:
+"Store reference: /downloads/w3m/verify/pages_union.json sha256 428c8668..., page id NBK448098". They name
+three distinct paths, and none of the three exists on this machine:
+
+  /downloads/w3m/verify/pages_union.json                     7 items   does not exist
+  /downloads/w3m/verify/page_NBK430960.json                  1 item    does not exist
+  /downloads/w3m/verify/pages_overlay_2026-12-09.json        1 item    does not exist
+
+The nine: s2ck-gyn-26, s2ck-gyn-44, s2ck-ped-13, s2ck-ped-46, s2ck-ped-48, s2ck-ped-87, s2ck-ped-97,
+s2ck-psy-10, s2ck-psy-42. This is the instrument-fault family: a reference that reads as evidence and resolves
+to nothing, in the one field a reader would use to check us. It also puts our file layout in a student's
+citation, the same exposure the 346 source_file paths had before z203.
+
+Fix, not a note: the served citation either carries a pointer that resolves on the machine that serves it, or
+carries no pointer at all. Nine items, three dead paths, a separate window after z204.
+
+
 ## 2026-12-10 02:55 - z204, four quotations carried back and one over-removal reversed
 
 Content push, c:ug-items only. Part ae9231fd4e4798cb.bin -> 8c1a8dcfb3a884c3.bin, 2,462,593 B.
