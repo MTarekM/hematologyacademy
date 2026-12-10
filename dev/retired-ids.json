@@ -2,8 +2,11 @@
  "why": "retired legacy ids: the answer key leaks in the served form, so the id and its number must never ship again",
  "since": "2026-12-10",
  "source": "s1-legacy-retire-122-z206.csv (authority record, 122 rows, header retire_id,bucket,replacement_item,chapter,n,note)",
- "count": 153,
+ "count": 156,
  "ids": [
+  "s1-imm-c700216",
+  "s1-imm-c700218",
+  "s1-imm-c700219",
   "s1-legacy-0001",
   "s1-legacy-0002",
   "s1-legacy-0003",
@@ -1232,6 +1235,27 @@
    "replacement_item": "s1-phsb-2040",
    "chapter": "Public Health Sciences",
    "note": ""
+  },
+  {
+   "retire_id": "s1-imm-c700216",
+   "bucket": "DUPLICATE",
+   "replacement_item": "s1-imm-c1128",
+   "chapter": "Immunology",
+   "note": "withdrawn as a duplicate of s1-imm-c1128 (same keyed text, different option position); survivor stays served. Lane file Drive 1-FoUrnBwSmkN-WUX2xnnvRaAmvLnwC_o"
+  },
+  {
+   "retire_id": "s1-imm-c700218",
+   "bucket": "DUPLICATE",
+   "replacement_item": "s1-imm-c1071",
+   "chapter": "Immunology",
+   "note": "withdrawn as a duplicate of s1-imm-c1071 (same keyed text, different option position); survivor stays served. Lane file Drive 12anAFS1w3Vm07StEwPjJAFmNJhvzliP4"
+  },
+  {
+   "retire_id": "s1-imm-c700219",
+   "bucket": "DUPLICATE",
+   "replacement_item": "s1-imm-c1083",
+   "chapter": "Immunology",
+   "note": "withdrawn as a duplicate of s1-imm-c1083 (same keyed text, different option position); survivor stays served. Lane file Drive 152Yy7SbyhE7UPnujmz_BshPJshDXUVdN"
   }
  ],
  "batches": [
@@ -1287,6 +1311,22 @@
    "reason": "14 EXACT duplicate pairs from duplicate-and-length-analysis-2026-12-10.json (sha e752ff82b12a3f17): the retired id is the bare copy with no distractors, the survivor carries the notes and the page citation. Pairs are the file own a/b pairs, not positional.",
    "source_file": "duplicate-and-length-analysis-2026-12-10.json",
    "source_sha256_16": "e752ff82b12a3f17"
+  },
+  {
+   "batch": "imm-reissue-duplicates-2026-12-10",
+   "ids": [
+    "s1-imm-c700216",
+    "s1-imm-c700218",
+    "s1-imm-c700219"
+   ],
+   "count": 3,
+   "committed_at": "2026-12-10T14:09:25Z",
+   "reason": "three re-issues (c700216/c700218/c700219) duplicate served items c1128/c1071/c1083: the keyed option text is the same sentence in each pair, only the position differs, so the survivor carries the medicine. s1-imm-c700217 is clean and stays.",
+   "source_files": {
+    "s1-imm-c700216": "1-FoUrnBwSmkN-WUX2xnnvRaAmvLnwC_o",
+    "s1-imm-c700218": "12anAFS1w3Vm07StEwPjJAFmNJhvzliP4",
+    "s1-imm-c700219": "152Yy7SbyhE7UPnujmz_BshPJshDXUVdN"
+   }
   }
  ]
 }
