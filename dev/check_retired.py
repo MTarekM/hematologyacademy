@@ -12,7 +12,9 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOC = json.load(open(os.path.join(HERE, "retired-ids.json")))
 IDS = set(DOC["ids"])
-NUM = {re.search(r"([0-9]+)$", i).group(1) for i in IDS if re.search(r"([0-9]+)$", i)}
+EXACT_ONLY = {i for b in DOC.get("batches", []) if b.get("exact_only") for i in b.get("ids", [])}
+NUM = {re.search(r"([0-9]+)$", i).group(1) for i in IDS
+       if re.search(r"([0-9]+)$", i) and i not in EXACT_ONLY}
 
 
 def rows_from(path):

@@ -2,7 +2,7 @@
  "why": "retired legacy ids: the answer key leaks in the served form, so the id and its number must never ship again",
  "since": "2026-12-10",
  "source": "s1-legacy-retire-122-z206.csv (authority record, 122 rows, header retire_id,bucket,replacement_item,chapter,n,note)",
- "count": 122,
+ "count": 139,
  "ids": [
   "s1-legacy-0001",
   "s1-legacy-0002",
@@ -125,7 +125,24 @@
   "s1-legacy-0393",
   "s1-legacy-0394",
   "s1-legacy-0401",
-  "s1-legacy-0445"
+  "s1-legacy-0445",
+  "s2ck-cv-268",
+  "s2ck-em-30",
+  "s2ck-em-98",
+  "s2ck-em-107",
+  "s2ck-em-113",
+  "s2ck-em-140",
+  "s2ck-pulm-15",
+  "s2ck-pulm-30",
+  "s2ck-pulm-32",
+  "s2ck-pulm-37",
+  "s2ck-pulm-56",
+  "s2ck-pulm-88",
+  "s2ck-pulm-96",
+  "s2ck-pulm-100",
+  "s2ck-pulm-179",
+  "s2ck-pulm-201",
+  "s2ck-pulm-218"
  ],
  "records": [
   {
@@ -1103,6 +1120,36 @@
    "chapter": "Microbiology",
    "n": "1226",
    "note": "s1-mic-1214"
+  }
+ ],
+ "batches": [
+  {
+   "batch": "s2ck-2CK-repack-z217",
+   "ids": [
+    "s2ck-cv-268",
+    "s2ck-em-30",
+    "s2ck-em-98",
+    "s2ck-em-107",
+    "s2ck-em-113",
+    "s2ck-em-140",
+    "s2ck-pulm-15",
+    "s2ck-pulm-30",
+    "s2ck-pulm-32",
+    "s2ck-pulm-37",
+    "s2ck-pulm-56",
+    "s2ck-pulm-88",
+    "s2ck-pulm-96",
+    "s2ck-pulm-100",
+    "s2ck-pulm-179",
+    "s2ck-pulm-201",
+    "s2ck-pulm-218"
+   ],
+   "count": 17,
+   "commit": "9af674c9",
+   "committed_at": "2026-12-10T02:30:28Z",
+   "reason": "c:ug-items repacked on the live 2CK base: 17 named retirements and 15 new haematology items, 4,469 -> 4,467. These ids must never ship again; their replacements are different ids.",
+   "exact_only": true,
+   "why_exact_only": "their trailing numbers (15, 30, 32, 37, 56, 88, 96, 100, 140, 179, 201, 218, 268) are common in unrelated banks, so the number-reuse rule must not read them"
   }
  ]
 }
