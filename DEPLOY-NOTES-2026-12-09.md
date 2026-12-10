@@ -29,3 +29,21 @@ payload-42-lectures-content-2026-12-09.json.gz, decompressed 60,258,182 bytes, s
 | b12folate | check | 42358 | 42323 | 10/11/12 | 10/11/12 |
 
 transfusion is the first to settle: 19 refs in the local build against 17 live is a content difference, not a copy-edit. The other nineteen differ by 16 to 378 bytes.
+
+## Chunk naming rule (10 Dec 2026)
+
+The entry chunk and the app chunk import each other, so a plain content hash cannot
+close the cycle. The rule, which is what the original Vite build did:
+
+  a chunk's name is the hash of its bytes with the cyclic import name replaced by the
+  placeholder ./__ENTRY__.js
+
+The entry's name is the plain hash of its bytes, because the app's name is fixed by
+the time the entry is written. Any readback that compares a chunk name to a byte hash
+must apply the same substitution first, or it reports a correct file as wrong.
+
+Tools: /tmp/build/fix_cycle.py performs the rename. graph_check must apply the rule.
+
+NAMED JOB, not done: move the shared vendor exports into the app chunk so the app no
+longer imports the entry at all. That removes the cycle and the need for this special
+case. It is a real rebuild, not a patch.
