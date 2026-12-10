@@ -42,8 +42,10 @@ def main():
     ap.add_argument('--write', action='store_true')
     a = ap.parse_args()
 
-    entries = open(os.path.join(WT, 'entries.json')).read()
-    entry_name = re.search(r'"current":\s*"([^"]+)"', entries).group(1)
+    # entries.json retired (main, 16:28): resolve the entry from index.html, the file the
+    # browser reads first. A stale pointer here edits a chunk the site does not serve.
+    html = open(os.path.join(WT, 'index.html'), encoding='utf-8').read()
+    entry_name = re.search(r'assets/(index-[0-9a-f]{8}\.js)', html).group(1)
     entry_path = os.path.join(ASSETS, entry_name)
     etxt = open(entry_path, encoding='utf-8').read()
     cand = sorted(set(re.findall(r'App-[0-9a-f]{8}\.js', etxt)))

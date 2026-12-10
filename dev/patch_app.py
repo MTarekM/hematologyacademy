@@ -59,8 +59,14 @@ def main():
     ROOT = a.root
     ASSETS = os.path.join(ROOT, 'assets')
 
-    entries = json.load(open(os.path.join(ROOT, 'entries.json')))
-    entry_name = entries['current']
+    # entries.json is retired (main, 16:28): it pointed at index-c90254ab.js while index.html
+    # loaded index-5541d270.js, so this tool would have edited a chunk the site does not serve
+    # and reported success. index.html is the only source of what the site actually loads.
+    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    m = re.search(r'assets/(index-[0-9a-f]{8}\.js)', html)
+    if not m:
+        raise SystemExit('index.html names no assets/index-XXXXXXXX.js entry')
+    entry_name = m.group(1)
     entry_path = os.path.join(ASSETS, entry_name)
     e = open(entry_path, 'rb').read()
     refs = sorted(set(re.findall(rb'App-[A-Za-z0-9]+', e)))

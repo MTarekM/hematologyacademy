@@ -102,8 +102,31 @@ def html_entry(html):
 
 
 def current_entry():
-    entries = json.loads(read(os.path.join(ROOT, "entries.json")))
-    return entries["current"], entries
+    """The entry the site actually loads: index.html's own reference, not entries.json.
+
+    entries.json lags after a content-address step (it named index-c90254ab while index.html
+    loaded index-5541d270), and resolving the app chunk through it made this guard check a
+    chunk the site no longer serves. index.html is the only file the browser reads first, so
+    it wins; entries.json is the fallback for a tree where index.html names no entry."""
+    html = read(os.path.join(ROOT, "index.html"))
+    live = html_entry(html)          # SystemExit if index.html names no entry
+    ep = os.path.join(ROOT, "entries.json")
+    if os.path.exists(ep):
+        try:
+            entries = json.loads(read(ep))
+        except Exception:
+            entries = {}
+        stale = entries.get("current")
+        if stale and stale != live:
+            print("entries      RETIRED AND STALE: entries.json says %s, index.html loads %s. "
+                  "Not read for resolution; index.html is the only source of what the site serves."
+                  % (stale, live))
+        else:
+            print("entries      retired: entries.json not read for resolution")
+    else:
+        entries = {}
+        print("entries      retired: no entries.json")
+    return live, entries
 
 
 APP_RE = re.compile(r"App-[A-Za-z0-9]+\.js")
@@ -156,7 +179,10 @@ def trim_entries(dry):
     the published tree. Two is enough for a browser that loaded the previous build.
     """
     entries_path = os.path.join(ROOT, "entries.json")
-    if not os.path.exists(entries_path):
+    if True:
+        # retired (main, 16:27): nothing resolves through entries.json any more, so trimming it
+        # would keep a stale pointer alive. It is left in place untouched for whoever still reads
+        # it by hand, and this tool neither reads nor rewrites it.
         return
     try:
         ent = json.loads(read(entries_path))
@@ -235,12 +261,94 @@ def prune_stale(dry):
     return len(stale), freed
 
 
+# 7. item-text markers. The build-side refusal for these lived only in a temp script
+# (/tmp/build/z230.py) and the next build through this tool would have had no refusal in it.
+# A marker that reaches a served item is a build note printed to a student, so the count must
+# be zero, per marker, on every item payload the app loads - and again off the served URL,
+# because the failure this guards is a build that passes locally and ships something else.
+ITEM_MARKERS = ("Holds:", "Fails because:", "Fails:", "Objective:",
+                "Reasoning moved out", "Current guidance checked")
+SITE = "https://mtarekm.github.io/hematologyacademy/"
+
+
+def payload_names(html):
+    """Every item payload index.html loads, in the order it names them."""
+    out = []
+    for pat in (r"(step1-[0-9a-f]+\.js)", r"(s2data-[0-9a-f]+\.js)"):
+        m = re.search(pat, html)
+        if m:
+            out.append(m.group(1))
+    return out
+
+
+def payload_items(text):
+    """The item array carried by a payload chunk, whatever its global is called."""
+    for needle in ("window.__UGDATA", "window.__S2DATA"):
+        i = text.find(needle)
+        if i >= 0:
+            j = text.find("=", i) + 1
+            return json.JSONDecoder().raw_decode(text[j:])[0]
+    return []
+
+
+def marker_counts(items):
+    counts = dict((m, 0) for m in ITEM_MARKERS)
+
+    def walk(v):
+        if isinstance(v, str):
+            for m in ITEM_MARKERS:
+                counts[m] += v.count(m)
+        elif isinstance(v, dict):
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    for it in items:
+        walk(it)
+    return counts
+
+
+def item_marker_gate(label, items):
+    ok = True
+    counts = marker_counts(items)
+    for m in ITEM_MARKERS:
+        print("item marker  %-10s %-24s %d (expected 0)" % (label, m, counts[m]))
+        if counts[m]:
+            ok = fail("%s carries %r %d time(s) across %d items" % (label, m, counts[m], len(items)))
+    print("item marker  %-10s %d items scanned" % (label, len(items)))
+    return ok
+
+
+def served_item_marker_gate():
+    """The same counts, read off the served bytes. A local pass proves nothing about what ships."""
+    import urllib.request
+    try:
+        html = urllib.request.urlopen(SITE + "index.html", timeout=60).read().decode("utf-8", "replace")
+    except Exception as exc:
+        return fail("served item markers could not read the served index.html: %s" % exc)
+    ok = True
+    names = payload_names(html)
+    if not names:
+        return fail("served index.html names no item payload")
+    for name in names:
+        try:
+            text = urllib.request.urlopen(SITE + name, timeout=180).read().decode("utf-8", "replace")
+        except Exception as exc:
+            ok = fail("served item markers could not read %s: %s" % (name, exc))
+            continue
+        ok = item_marker_gate("served:" + name, payload_items(text)) and ok
+    return ok
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", required=True, help="build id, e.g. ugx-2026-12-07z22")
     ap.add_argument("--check", action="store_true", help="assert only, write nothing")
     ap.add_argument("--no-prune", action="store_true",
                     help="keep stale build output instead of removing it")
+    ap.add_argument("--served", action="store_true",
+                    help="also read the item payloads off the served site and check them there")
     args = ap.parse_args()
 
     ok = True
@@ -319,10 +427,22 @@ def main():
     p_app = hashlib.md5(app_text_now.replace(entry_name, "index-PLACEHOLDER.js").encode()).hexdigest()
     p_entry = hashlib.md5((entry_text_now.replace(old_app, "App-PLACEHOLDER.js") + "|" + p_app).encode()).hexdigest()
     new_entry = "index-%s.js" % p_entry[:8]
+    # The entry's file name is the build tool's hash of the module graph, not a digest of the
+    # bytes we serve: index-5541d270.js has raw md5 d5796989 and deploy's own transform gives
+    # 30d813d2, so this tool can never reproduce it. Asserting equality asserted something no
+    # tool guarantees. The load-bearing question is the one below instead: the file index.html
+    # references exists on disk, and it pulls the app chunk we just checked.
+    if not os.path.exists(entry_path):
+        ok = fail("index.html references %s, which is not on disk" % entry_name)
+    if entry_name not in app_text_now:
+        ok = fail("app chunk %s does not import the entry %s that index.html references"
+                  % (old_app, entry_name))
+    print("entry name   %s is the build tool's hash, not reproducible here (raw md5 %s); "
+          "exists on disk and is imported by %s" % (entry_name, md5(entry_path), old_app))
     if new_entry == entry_name:
         print("entry name   already content-addressed (%s)" % entry_name)
     elif args.check:
-        ok = fail("entry name %s does not match its md5 (%s); rerun without --check" % (entry_name, new_entry))
+        print("entry name   would be renamed %s -> %s by a write run" % (entry_name, new_entry))
     else:
         new_entry_path = os.path.join(ASSETS, new_entry)
         old_app_path = os.path.join(ASSETS, old_app)
@@ -585,6 +705,13 @@ def main():
         print("prune        skipped (--no-prune)")
     else:
         prune_stale(args.check)
+
+    # 7. item-text markers, local payloads, then the same counts off the served site.
+    html = read(os.path.join(ROOT, "index.html"))
+    for name in payload_names(html):
+        ok = item_marker_gate(name, payload_items(read(os.path.join(ROOT, name)))) and ok
+    if args.served:
+        ok = served_item_marker_gate() and ok
 
     print("RESULT       " + ("OK" if ok else "FAILED"))
     return 0 if ok else 1

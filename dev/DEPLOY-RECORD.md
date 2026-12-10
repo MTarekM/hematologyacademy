@@ -261,3 +261,64 @@ The cycle means renaming either file changes the content of the other, so a cont
 The naming conventions also differ: the app chunk's name is exactly its md5 (`md5(App-108b08ab.js)` starts `108b08ab`), while the entry's name is neither its md5 (`3213b933`) nor its sha256 (`fb84e740`), so the entry name comes from the build tool and cannot be reproduced by hand.
 A hand-built candidate (`App-6ac90ab4.js` + `index-774a12f6.js`) was caught by `dev/served_graph_check.py` on the local tree before any push, with the exact #321 message: the renamed app chunk still imported the old entry name.
 Rule: ship app-chunk changes through the project's own build so both names come out of the tool that owns them, then run the graph check, then push. A leaf chunk named by a hash you can compute (e.g. `step1-<md5>.js`, referenced by one line in `index.html`) can still be renamed by hand, and that was done successfully at 00:41.
+
+## When items disappear between two builds, check for a supersedes field before calling it a loss (2026-12-10)
+
+z248 `step1-e255beb1.js` to z256 `step1-548c2030.js` shows 47 removals and 23 additions. Read as arithmetic that is a net minus 24 and a vanished block; read at id level it is not:
+- 40 Public Health Sciences items (s1-phsb-001..030, s1-phsb-1039..1048) were re-issued under new ids s1-phsb-2001..2040, each successor naming its predecessor in a `supersedes` field, and all 40 successors were already served in z248 - so the old ids were duplicates of items still in the bank, removed at z251 (10 ids, with replacements named in `dev/retired-ids.json`) and z252 (30 ids, by the supersedes rule).
+- the other 7 are named duplicates with survivors recorded in `dev/retired-ids.json`: 4 legacy EXACT (s1-legacy-0050, 0051, 0100, 0107 -> s1-gen-1155, 1156, 1159, 1161) and 3 Immunology re-issues (s1-imm-c700216, c700218, c700219 -> s1-imm-c1128, c1071, c1083).
+- the 23 additions are unrelated (the S3-16 and MRCP1-PHARM strays restored at z255).
+Rule: before treating a disappearing id as lost content, look for the successor that names it. Quote additions and removals separately, never as a net figure, and say how many of the removals have a named survivor.
+
+## Spelling follows the exam, not the site (2026-12-10, decided by the user)
+
+Rule: a bank is spelled in the form the exam it prepares for uses. Step 1 and Step 2 CK are USMLE banks and take American spelling. MRCP Part 1 and Part 2 stay British because that is the exam. Guideline pages stay British because their sources are BSH, NICE and UKHCDO. The site is not inconsistent when tabs differ; it is inconsistent only when a bank differs from its own exam.
+
+Measured state at the time of the rule, on the served bytes:
+- Step 1, step1-548c2030.js, 5,086 items: "percent" 2,787 occurrences in 1,169 items. "per cent" 42 occurrences in 27 items, all in fields the app does not render - option_notes 34, objective 7, topic 1. American in everything a student reads, residue in unread fields.
+- Step 2 CK, s2data-dafc03f9.js, 2,801 items: "per cent" 1,769 occurrences in 714 items, in rendered fields - stem 831, distractors 404, explanation 270, options 259, objective 3, ask 1, topic 1. "percent" 102 occurrences in 48 items. British in rendered text, wrong by this rule, and left as it is.
+- The same pass also respelled mould to mold and that half is unfinished in both banks: Step 1 34 occurrences in 19 items, Step 2 CK 6 in 5.
+- 26 Step 1 items and 21 Step 2 CK items carry both forms inside one item.
+
+How to apply it: no dedicated respelling pass on either bank. 714 items is a lot of churn on served content for a cosmetic gain, and every build is a chance to introduce a defect. Write new content to the rule from now on, and respell an item when it is being rewritten for a real reason anyway. The Step 1 residue folds into the next Step 1 build without a pass of its own.
+
+One number to keep with this: z256's commit message says 31 "per cent" left; the served bytes say 42. A commit message is not a measurement.
+
+## The Step 2 CK tab borrows Step 1's chapter list, and that is a latent bug rather than a curiosity (2026-12-10)
+
+In the served app chunk, the chapter grouping picks its canonical array with `step === 1 ? [Step 1's 17 chapters] : [Step 3's 17 chapters]`, and the tab label is hard-coded to "Step 2 CK" in that same `step === 1` branch. So the Step 2 CK bank is grouped and labelled through the Step 1 branch, and its chapter list is Step 1's.
+
+It works today only because the 17 Step 2 CK chapter strings are exactly the 17 Step 1 strings: measured on the served s2data-dafc03f9.js, 17 distinct chapters, every one present in that array, so nothing lands in the fallback "extra" bucket. If the two sets ever diverge, every Step 2 CK item lands in "extra" and the tab's "17 of 17 chapters" line changes shape silently instead of erroring. That is the same class as the stale entries.json: a fallback that succeeds quietly and reports a number that looks fine.
+
+The fix, not applied tonight: look the canonical chapter array up by tab (usmle2, usmle3) instead of borrowing it from the `step === 1` branch, and make the fallback loud - if any chapter falls outside a tab's canonical list, print the count and the names rather than folding them into an extra bucket.
+
+## The pack re-keys per build, so every content push costs every active client about 24 MB (2026-12-10)
+
+The client cache key is one hash over every part's name, IV and label, and a pack build generates fresh IVs and fresh part names by construction. So the key changes on every build and the client's cached copy of the data store is discarded. That is correct: rewriting a part in place under its old name and IV is how a client ends up serving stale bytes from its own cache. The cost lands on the client, which is why nothing in the build reports it.
+
+Measured on the served meta.json and the app's loader tonight, not estimated:
+- whole pack: 131 parts, 280,295,581 bytes
+- data store (`d`), which every content push rewrites: 3 parts, 18,064,635 bytes gzipped on the wire, 57.8 MB plaintext after decompression
+- extension store (`x`), cached under the same key: 2 parts, 6,316,784 bytes
+So one content push costs every active client about 24.4 MB on next open, not 280 MB: the `c:` banks (14 parts, ~11.9 MB) and the image parts (21 parts, ~230 MB) are fetched by name, their names do not change in a data-only build, and the browser's HTTP cache still serves them.
+
+What is still worth changing, not tonight: the key is per build rather than per part, so a six-page lecture edit and a one-line guideline edit cost the same 24 MB. A per-part key would need the pack to stop being one gzip stream: per-page parts with their own keys, and a loader that fetches the parts a page needs instead of the whole store. That is a change to the pack format and the loader, not a build flag. Until then the rule is to batch: verify as many changes in one build as the proofs allow, because the second build costs every client the same as the first.
+
+## The entry name is stable and the cache is ten minutes, so do not prune the App chunk it names (2026-12-10)
+
+Measured from the live site with HEAD requests: html, `assets/index-5541d270.js`, the App chunk and meta.json all return `cache-control: max-age=600` with a strong content-derived ETag and last-modified. There is no no-cache and no must-revalidate, and GitHub Pages does not let us add one.
+
+What that means in practice:
+- a browser holding the entry from before a rewrite keeps using it for up to ten minutes without revalidating, then revalidates against the ETag and always sees the change, because the ETag moves with the bytes;
+- the entry's name is not a content hash (it is the build tool's module-graph name), so a stale entry keeps naming the App chunk it was built against: served index-5541d270.js at 285,868 bytes, sha256 2ebf7b4f..., loading App-0b0ccd93.js;
+- therefore a client can run the previous app for up to ten minutes after a splice lands, which is harmless only while the previous chunk is still served.
+
+Rule: when a build supersedes an App chunk, leave the previous chunk on the site at least until the entry's max-age has passed. Removing it while an entry that names it can still be cached turns ten minutes of staleness into ten minutes of a page that does not start.
+
+The pack is not exposed to this: the loader fetches meta.json with `cache: no-cache` and a cache-buster, and every part name is a sha256 of its own ciphertext, so a data push reaches a client on its next load.
+
+Why the entry has no content hash, and what one would take (design note, not work):
+- the entry name comes from Vite's module-graph hash, which is not a hash of the file's own bytes and is not reproducible from them: served index-5541d270.js is 285,868 bytes with sha256 2ebf7b4f..., and neither its md5 nor its sha256 begins 5541d270;
+- so the name stayed while the bytes moved, which is what makes a stale entry possible at all;
+- a reproducible entry name would need the build to emit a name derived from the built bytes (or the entry to be inlined into index.html, which is already revalidated on every load), and because the entry and the App chunk import each other, both names have to come out of the same build in one pass - a fixed-point problem, not a rename.
+Until then the ten-minute max-age plus ETag is the mechanism, and the no-pruning rule is what keeps it safe.

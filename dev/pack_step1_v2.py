@@ -352,6 +352,21 @@ def main():
     # Before the first byte of this pack is written. Everything below this line
     # can write: the payload chunk, the registry removals, the registry itself.
     _served_guard(packed, 'pack')
+    # --- review-key alias map, before the first byte of the payload -----------
+    # A stored review record is keyed on jt(stem, ask). Every item whose stem or ask
+    # moves in this build gets a row OLD KEY -> ITEM ID, hashed from the payload the
+    # site serves today (never from rendered text: the app computes the key before Vt
+    # applies its updates). The app rewrites a stored record onto the item's current
+    # key on first sight. The emit refuses on an append-only conflict, so a text change
+    # cannot reach the site without its rows.
+    import review_alias as _ra
+    _prev_items = None
+    if PREV_AT_START:
+        _ps = open(PREV_AT_START, encoding='utf-8').read()
+        _prev_items = json.loads(_ps[_ps.index('['):_ps.rindex(']') + 1])
+    _rep = _ra.emit(_prev_items, packed)
+    print('alias map      %d item(s) change key this build | rows added %d | %d -> %d rows | %d bytes | sha256 %s'
+          % (_rep['changed_ids'], _rep['rows_added'], _rep['rows_before'], _rep['rows_after'], _rep['bytes'], _rep['sha256']))
     body = 'window.__UGDATA=' + json.dumps(packed, ensure_ascii=False, separators=(',', ':'))
     digest = hashlib.md5(body.encode()).hexdigest()
     name = 'step1-%s.js' % digest[:8]
