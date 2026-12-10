@@ -1,0 +1,17 @@
+[
+ {
+  "id": "S3-03-204",
+  "field": "extraction_note",
+  "text": "Page 33 of the page store had one split word: the source conversion joined \"symptomatic\" as \"symp tomatic\". That single word is repaired in the store (draft/verify and verify copies, store sha256 4e5e3be968bba4edd22180b8512174afda079e72f3d766ac59b4d1b636743f41 -> f959ce48c1090db988afa1e9684d35b811ca5048c2b7af94369d9bace5951e70) and nothing else on the page is changed, so this quote is verbatim from the page as printed. The repair is recorded rather than silent."
+ },
+ {
+  "id": "S3-03-208",
+  "field": "patch_note",
+  "text": "Page 37 names NSAIDs, colchicine and aspirin for viral or idiopathic pericarditis and gives no dose, no taper and no duration. The item therefore teaches only what the page carries, and the high-dose start, the one to two weeks and the taper that the 2015 ESC guideline cited in guideline_source gives are recorded there rather than in the explanation."
+ },
+ {
+  "id": "S3-03-211",
+  "field": "patch_note",
+  "text": "Page corrected on 8 December: the peripheral arterial disease section sits on p. 43, not p. 44, and the earlier fact_source read 'Diagnosed via' where the page reads 'Ankle-brachial index'. Both the page number and the quote now come from p. 43 of the Third Edition store."
+ }
+]
