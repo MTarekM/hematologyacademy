@@ -10,6 +10,99 @@ after the push, who ran it, and the outcome.
 
 Rule on record: a deploy that cannot say which ids it changed does not run.
 
+## 2026-12-10 02:55 - z204, four quotations carried back and one over-removal reversed
+
+Content push, c:ug-items only. Part ae9231fd4e4798cb.bin -> 8c1a8dcfb3a884c3.bin, 2,462,593 B.
+6 rows changed of 4,388, order preserved, every named field read back from the built part before the
+push (dev/ug_merge.py VERDICT PASS, self-test caught a reverted field).
+
+- s2ck-gyn-06: evidence restored (241 characters, the cancer.gov fact-sheet sentence) and source_book set to
+  null, because the served source is an NCI fact sheet while source_book still read First Aid 7th edition.
+  This is the one row of the 484 that z203 removed and should not have: the strip's open-source test
+  recognises only NCBI NBK ids, and this item's open source is cancer.gov.
+- s2ck-neuro-61, 63, 150, 219: evidence added from the reev bank (41ee58e1) and source_page NBK499997, the
+  only verbatim support these four items have. Source lines untouched: the served bank already carried the
+  NBK499997 lines, and it is the writer generation 4d28bf95 that carries the wrong ones.
+- s2ck-ped-58: drug_coverage reason "20 to 30 per cent" -> "percent", the residue of the z203 spelling pass.
+- Not merged: s2ck-neuro-115 (out of scope, the writer is re-aiming it), and no explanation or option lift.
+
+Reclassification of the 484 rows z203 removed, by the source line each item serves: 483 commercial
+(First Aid Step 3 259, First Aid Step 2 CK 214, MSD Manual 10), 1 open (gyn-06, restored here). Three rows
+that survived are on items citing First Aid and an NCBI page in the same citation, which the strip keeps by
+design.
+
+## 2026-12-10 01:54 - z203, the c:ug orthography and provenance pass
+
+Content push, c:ug-items only. Part e934688e57efde35.bin -> ae9231fd4e4798cb.bin, 2,462,276 B
+(-18,727), sha256 c2de2b52... Served by 23:56:01Z, 70 s after the push. No version.json bump, no app chunk
+change, and only the c:ug entry in meta.json differed.
+
+Measured on the served part: source_file 346 -> 0; evidence 765 -> 281 rows, of which 484 removed;
+"per cent"/"mould" 103 -> 0 on the covered fields; Objective note 0 -> 0; 4,388 items, same ids, same order,
+and the served array identical to the gate's own after-state.
+
+87 stems were respelled, which moves their review keys. The 87 old keys went into
+revkey-migration-map-2026-12-10.json before the push (26 -> 112 entries, sha256 42247407...), so the ak
+migration carries those records. Verified after the push: all 112 old keys are absent from the served key
+set.
+
+The pass covered five fields by name and drug_coverage was the sixth, which is where the residue came from.
+Residue named rather than rounded: s2ck-ped-58, fixed in z204.
+
+## The merge inventory: what the merge adds, drops and rewrites
+
+The "Objective:" sentence in the served banks is not written by the merge. The writers' generator adds it
+(2,683 of 2,686 items in the Step 2 CK writer file); our strips remove it (dev/ug_strip_objective.py,
+dev/ug_strip.py, dev/strip_served.py). Served: 0 of 4,057 MRCP, 0 of 4,388 c:ug, 0 of 3,838 Step 1.
+
+The near miss of 2026-12-10 was serving a writer file directly. That file carries an Objective note on 2,683
+of its 2,686 items, a /tmp/src path on many of them, and stale source lines on five neurology items. It is a
+source for lifting named fields, never a whole-bank replacement: lift through dev/ug_merge.py, which changes
+only the fields the patch names and proves the round trip.
+
+Two strip passes existed, gated clean and never applied, while the live site served 346 internal build paths
+and 484 evidence rows. A pass that has only ever returned PASS is untested; applying one is the test.
+
+## A strip pass enumerates the fields it covers from the data, not from a list
+
+The z203 orthography pass covered stem, explanation, options, distractors and source. drug_coverage was the
+sixth field, and s2ck-ped-58 is the reason this rule exists.
+
+The handbook already requires half of it: a pass that edits an item in place declares its fields and refuses
+to write outside them. That half was satisfied and the residue survived, because the declaration was a
+remembered list. The missing half: derive the declaration from the data, and after the pass walk every field
+of every item with a word-boundary pattern, printing each occurrence with its id and field name rather than
+counting a known set. That walk is what turned "103 -> 0" into "103 -> 0 on the covered fields, and here is
+the one string that survived".
+
+## A commercial test reads the citation the item serves, not a book field that may lag it
+
+z203 classified 484 evidence rows by joining source, source_book, source_url, source_file and source_page,
+and its open-source test recognises only NCBI NBK ids. Two consequences, both measured:
+
+- s2ck-gyn-06 cites an NCI cancer.gov fact sheet and was removed, because source_book still read First Aid.
+  One row of 484, restored in z204. The open test needs the open publishers the bank actually cites, not one
+  pattern.
+- Three rows survived on items citing First Aid and an NCBI page together (s2ck-en-38 NBK513253, s2ck-en-39
+  NBK278938, s2ck-ped-13 NBK470330). That is the strip's documented rule, not a defect: an item cited to a
+  commercial book and to something open keeps its evidence.
+
+## One field, two names, and a third name that belongs to a different field
+
+The quotation behind an item is evidence in the served bank and fact_source in the licence ruling and in the
+reev bank. One field, two names. Measured on the served part 8c1a8dcfb3a884c3: evidence holds the quoted
+sentence; 0 of 4,388 served items carry fact_source, because it is kept out of served items.
+
+source is a different field and holds the citation line. The writer generation 4d28bf95 reads the same way:
+2,686 of 2,686 source values are citation lines and evidence carries the quoted sentence on 360 items.
+
+## When two readings of a field disagree, name the file and its sha, not the field name
+
+The reading can differ by generation; the field name is the only thing that does not move. Settle it by
+printing the values from a named file at a named sha, side by side. The five neurology source lines are the
+case in point: the served bank already carried the NBK499997 lines and the writer generation carried the
+NBK560510 ones, so a lift naming source from that writer file would have undone the correct page.
+
 ## Finding, 2026-12-09 17:50 - review state is keyed to the item's text, not to its id
 
 Not a push. Recorded because it changes what a content edit means.

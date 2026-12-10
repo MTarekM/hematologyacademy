@@ -62,6 +62,9 @@ def main():
     ap.add_argument('--patch', action='append', required=True)
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--self-test', action='store_true')
+    # A field the part's schema carries but this row does not may only be added by
+    # naming it here. fact_source stays branch-only whatever is passed.
+    ap.add_argument('--allow-add', action='append', default=[], metavar='FIELD')
     a = ap.parse_args()
     key = base64.b64decode(open(KEY).read().strip())
     meta, row, served, ct = fetch_served(key)
@@ -79,10 +82,13 @@ def main():
     for iid, ch in ops:
         s = by.get(iid)
         if s is None: continue
-        applied = {f: v for f, v in ch.items() if f not in BRANCH_ONLY and f in s}
+        allowed = set(a.allow_add) - BRANCH_ONLY
+        applied = {f: v for f, v in ch.items() if f not in BRANCH_ONLY and (f in s or f in allowed)}
+        adds = sorted(f for f in applied if f not in s)
         dropped = sorted(f for f in ch if f not in applied)
         plan.append((iid, applied, dropped))
-        print('  %-18s applies %d: %s' % (iid, len(applied), ', '.join(sorted(applied)) or 'none'))
+        print('  %-18s applies %d: %s%s' % (iid, len(applied), ', '.join(sorted(applied)) or 'none',
+                                            '   ADDS (named in --allow-add): %s' % ', '.join(adds) if adds else ''))
         if dropped:
             print('  %-18s not carried by this part: %s' % ('', ', '.join(dropped)))
     print('  items that would change nothing served: %d' % sum(1 for _, p_, _ in plan if not p_))
@@ -139,8 +145,11 @@ def main():
             if pick: break
         iid, f = pick
         bad = [dict(x) for x in out]
+        srv = served[[y['id'] for y in served].index(iid)]
         for x in bad:
-            if x['id'] == iid: x[f] = served[[y['id'] for y in served].index(iid)][f]
+            if x['id'] == iid:
+                if f in srv: x[f] = srv[f]
+                else: x.pop(f, None)   # an added field dropped entirely, as a silent drop leaves it
         bb = json.loads(gzip.decompress(AESGCM(key).decrypt(iv, AESGCM(key).encrypt(iv, gzip.compress(dumps(bad), 6, mtime=0), None), None)))
         caught = [x for x in bb if x['id'] == iid][0].get(f) != plan[[p_[0] for p_ in plan].index(iid)][1][f]
         print('  reverting %s.%s is caught by the read-back: %s' % (iid, f, caught))
