@@ -1,0 +1,769 @@
+{
+ "why": "every id the MSD re-sourcing work owns; state moves only on a payload that covers it",
+ "source": "msd-127-to-resource.csv, measured on the live c:ug-items part 2026-12-10T03:25",
+ "total": 127,
+ "ids": {
+  "s2ck-gyn-66": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-67": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-68": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-69": {
+   "chapter": "Gynecology",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-gyn-70": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-71": {
+   "chapter": "Gynecology",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-gyn-72": {
+   "chapter": "Gynecology",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-gyn-73": {
+   "chapter": "Gynecology",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-gyn-74": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-75": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-76": {
+   "chapter": "Gynecology",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-gyn-77": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-78": {
+   "chapter": "Gynecology",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-gyn-79": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-80": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-81": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-82": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-83": {
+   "chapter": "Gynecology",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-gyn-84": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-85": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-86": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-87": {
+   "chapter": "Gynecology",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-gyn-88": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-89": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-90": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-91": {
+   "chapter": "Gynecology",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-gyn-92": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-93": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-94": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-gyn-95": {
+   "chapter": "Gynecology",
+   "state": "re-sourced",
+   "payload": "Gynecology delta 3d10c0f4",
+   "payload_sha256": "0e470cd70ff18e970c0216cfb648bc2e4d153f315b15a312c3f38c56be51db81"
+  },
+  "s2ck-obs-14": {
+   "chapter": "Obstetrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-obs-27": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-28": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-29": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-61": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics amend 3d10c0f4",
+   "payload_sha256": "bc119e8aff88862f7e5d29a3ad8ba22b3bf431f7f3b983c8978938b32193156b"
+  },
+  "s2ck-obs-62": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-63": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-64": {
+   "chapter": "Obstetrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-obs-65": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-66": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-67": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-68": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-69": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-70": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-71": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-72": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-73": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-74": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-75": {
+   "chapter": "Obstetrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-obs-76": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-77": {
+   "chapter": "Obstetrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-obs-78": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-79": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-80": {
+   "chapter": "Obstetrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-obs-81": {
+   "chapter": "Obstetrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-obs-82": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-83": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-84": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-85": {
+   "chapter": "Obstetrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-obs-86": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-obs-87": {
+   "chapter": "Obstetrics",
+   "state": "re-sourced",
+   "payload": "Obstetrics delta 3d10c0f4",
+   "payload_sha256": "31fb5ff7e08b66c28c76865102d1417b2e38f2ba89517f32c7fbf89aab9d23ca"
+  },
+  "s2ck-ped-111": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-112": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-113": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-114": {
+   "chapter": "Pediatrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-ped-115": {
+   "chapter": "Pediatrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-ped-116": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-117": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-118": {
+   "chapter": "Pediatrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-ped-119": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-120": {
+   "chapter": "Pediatrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-ped-121": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-122": {
+   "chapter": "Pediatrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-ped-123": {
+   "chapter": "Pediatrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-ped-124": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-125": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-126": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-127": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-128": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics amend 3d10c0f4",
+   "payload_sha256": "931393e3570398d3f61715374e64b841bc9026f853c4cdbef05bdbcba7638671"
+  },
+  "s2ck-ped-129": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-130": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-131": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-132": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-133": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-134": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-135": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-136": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-137": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-138": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-139": {
+   "chapter": "Pediatrics",
+   "state": "re-sourced",
+   "payload": "Pediatrics delta 3d10c0f4",
+   "payload_sha256": "f24197b43898cc68ebddf5249b7a62b839a2776420d83a2919a412e087ffa5cd"
+  },
+  "s2ck-ped-140": {
+   "chapter": "Pediatrics",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-psy-194": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-280": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-288": {
+   "chapter": "Psychiatry",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-psy-289": {
+   "chapter": "Psychiatry",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-psy-290": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-291": {
+   "chapter": "Psychiatry",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-psy-292": {
+   "chapter": "Psychiatry",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-psy-293": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-294": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-295": {
+   "chapter": "Psychiatry",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-psy-296": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-297": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-298": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry amend 3d10c0f4",
+   "payload_sha256": "6a8b4956c35d315c0dc1b362a6d33e0817c3d44994d29be71860c26768939373"
+  },
+  "s2ck-psy-299": {
+   "chapter": "Psychiatry",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-psy-300": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-301": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-302": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-303": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-304": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-305": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-306": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-307": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-308": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-309": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-310": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-311": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-312": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-313": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-314": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-315": {
+   "chapter": "Psychiatry",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-psy-316": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-317": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-42": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-66": {
+   "chapter": "Psychiatry",
+   "state": "re-sourced",
+   "payload": "Psychiatry delta 3d10c0f4",
+   "payload_sha256": "2d4b4a1d1094cd360a352c900ca8673f90303d3e668dc06b7f3c462695285965"
+  },
+  "s2ck-psy-71": {
+   "chapter": "Psychiatry",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  },
+  "s2ck-psy-72": {
+   "chapter": "Psychiatry",
+   "state": "outstanding",
+   "payload": null,
+   "payload_sha256": null
+  }
+ }
+}
