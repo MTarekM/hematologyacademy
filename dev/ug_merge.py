@@ -91,7 +91,10 @@ def main():
                                             '   ADDS (named in --allow-add): %s' % ', '.join(adds) if adds else ''))
         if dropped:
             print('  %-18s not carried by this part: %s' % ('', ', '.join(dropped)))
+    add_fields = sorted({f for iid, ap_, _ in plan for f in ap_ if f not in by.get(iid, {})})
+    add_rows = sum(1 for iid, ap_, _ in plan if any(f not in by.get(iid, {}) for f in ap_))
     print('  items that would change nothing served: %d' % sum(1 for _, p_, _ in plan if not p_))
+    print('  widened: %d row(s)%s' % (add_rows, (', fields added: ' + ', '.join(add_fields)) if add_rows else ' (no field added)'))
 
     out = [dict(x) for x in served]
     oidx = {x['id']: x for x in out}

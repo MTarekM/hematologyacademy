@@ -63,6 +63,17 @@ only the fields the patch names and proves the round trip.
 Two strip passes existed, gated clean and never applied, while the live site served 346 internal build paths
 and 484 evidence rows. A pass that has only ever returned PASS is untested; applying one is the test.
 
+## fact_source stays branch-only, and a merge says what it widened
+
+The quotation field is evidence in the served bank and fact_source in the licence ruling and the reev bank.
+fact_source is kept out of served items: 0 of 4,388 served rows carry it. dev/ug_merge.py refuses to carry it
+whatever a patch names, and dev/ug_strip.py pops it into the sidecar if it ever appears. Do not try to carry
+it into the bank under its own name; carry the text into evidence.
+
+The merge can add a field a row does not carry, but only when the field is named on the command line with
+--allow-add FIELD, and it prints on every run how many rows it widened and with which fields, so a widening
+is never silent. In z204 that was evidence and source_page on four neurology rows and evidence on gyn-06.
+
 ## A strip pass enumerates the fields it covers from the data, not from a list
 
 The z203 orthography pass covered stem, explanation, options, distractors and source. drug_coverage was the
