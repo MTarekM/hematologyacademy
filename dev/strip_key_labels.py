@@ -43,10 +43,17 @@ SOFT_LABEL = re.compile(r'(?i)^\s*(' + SOFT + r')\b\s*[:.,;\-\u2014\u2013]\s*')
 INLINE = re.compile(r'([:;]\s*)(?i:' + HARD + r')\b\s*[:.,;\-\u2014\u2013]?\s*')
 
 
+OPENERS = '"\'\u201c\u2018([\u2014-'
 def cap(s):
+    """Capitalise the note's first LETTER only when the note actually starts with a letter.
+    A note that starts with a digit must not have the word after the number capitalised:
+    that produced "90 Days", "80 Percent", "5 Mm" and "130/80 Is" on 79 notes (main, 16:03)."""
     for i, ch in enumerate(s):
+        if ch.isspace() or ch in OPENERS:
+            continue
         if ch.isalpha():
             return s[:i] + ch.upper() + s[i + 1:]
+        return s
     return s
 
 

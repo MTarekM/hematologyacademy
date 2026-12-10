@@ -2,7 +2,7 @@
  "why": "retired legacy ids: the answer key leaks in the served form, so the id and its number must never ship again",
  "since": "2026-12-10",
  "source": "s1-legacy-retire-122-z206.csv (authority record, 122 rows, header retire_id,bucket,replacement_item,chapter,n,note)",
- "count": 139,
+ "count": 153,
  "ids": [
   "s1-legacy-0001",
   "s1-legacy-0002",
@@ -45,14 +45,18 @@
   "s1-legacy-0042",
   "s1-legacy-0043",
   "s1-legacy-0044",
+  "s1-legacy-0050",
+  "s1-legacy-0051",
   "s1-legacy-0056",
   "s1-legacy-0065",
   "s1-legacy-0069",
   "s1-legacy-0077",
   "s1-legacy-0079",
   "s1-legacy-0080",
+  "s1-legacy-0100",
   "s1-legacy-0101",
   "s1-legacy-0105",
+  "s1-legacy-0107",
   "s1-legacy-0108",
   "s1-legacy-0112",
   "s1-legacy-0113",
@@ -126,23 +130,33 @@
   "s1-legacy-0394",
   "s1-legacy-0401",
   "s1-legacy-0445",
+  "s1-phsb-1039",
+  "s1-phsb-1040",
+  "s1-phsb-1041",
+  "s1-phsb-1042",
+  "s1-phsb-1043",
+  "s1-phsb-1044",
+  "s1-phsb-1045",
+  "s1-phsb-1046",
+  "s1-phsb-1047",
+  "s1-phsb-1048",
   "s2ck-cv-268",
-  "s2ck-em-30",
-  "s2ck-em-98",
   "s2ck-em-107",
   "s2ck-em-113",
   "s2ck-em-140",
+  "s2ck-em-30",
+  "s2ck-em-98",
+  "s2ck-pulm-100",
   "s2ck-pulm-15",
+  "s2ck-pulm-179",
+  "s2ck-pulm-201",
+  "s2ck-pulm-218",
   "s2ck-pulm-30",
   "s2ck-pulm-32",
   "s2ck-pulm-37",
   "s2ck-pulm-56",
   "s2ck-pulm-88",
-  "s2ck-pulm-96",
-  "s2ck-pulm-100",
-  "s2ck-pulm-179",
-  "s2ck-pulm-201",
-  "s2ck-pulm-218"
+  "s2ck-pulm-96"
  ],
  "records": [
   {
@@ -1120,6 +1134,104 @@
    "chapter": "Microbiology",
    "n": "1226",
    "note": "s1-mic-1214"
+  },
+  {
+   "retire_id": "s1-legacy-0050",
+   "bucket": "EXACT",
+   "replacement_item": "s1-gen-1155",
+   "chapter": "Genetics",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-legacy-0051",
+   "bucket": "EXACT",
+   "replacement_item": "s1-gen-1156",
+   "chapter": "Genetics",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-legacy-0100",
+   "bucket": "EXACT",
+   "replacement_item": "s1-gen-1159",
+   "chapter": "Genetics",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-legacy-0107",
+   "bucket": "EXACT",
+   "replacement_item": "s1-gen-1161",
+   "chapter": "Genetics",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-phsb-1039",
+   "bucket": "EXACT",
+   "replacement_item": "s1-phsb-2031",
+   "chapter": "Public Health Sciences",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-phsb-1040",
+   "bucket": "EXACT",
+   "replacement_item": "s1-phsb-2032",
+   "chapter": "Public Health Sciences",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-phsb-1041",
+   "bucket": "EXACT",
+   "replacement_item": "s1-phsb-2033",
+   "chapter": "Public Health Sciences",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-phsb-1042",
+   "bucket": "EXACT",
+   "replacement_item": "s1-phsb-2034",
+   "chapter": "Public Health Sciences",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-phsb-1043",
+   "bucket": "EXACT",
+   "replacement_item": "s1-phsb-2035",
+   "chapter": "Public Health Sciences",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-phsb-1044",
+   "bucket": "EXACT",
+   "replacement_item": "s1-phsb-2036",
+   "chapter": "Public Health Sciences",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-phsb-1045",
+   "bucket": "EXACT",
+   "replacement_item": "s1-phsb-2037",
+   "chapter": "Public Health Sciences",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-phsb-1046",
+   "bucket": "EXACT",
+   "replacement_item": "s1-phsb-2038",
+   "chapter": "Public Health Sciences",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-phsb-1047",
+   "bucket": "EXACT",
+   "replacement_item": "s1-phsb-2039",
+   "chapter": "Public Health Sciences",
+   "note": ""
+  },
+  {
+   "retire_id": "s1-phsb-1048",
+   "bucket": "EXACT",
+   "replacement_item": "s1-phsb-2040",
+   "chapter": "Public Health Sciences",
+   "note": ""
   }
  ],
  "batches": [
@@ -1150,6 +1262,31 @@
    "reason": "c:ug-items repacked on the live 2CK base: 17 named retirements and 15 new haematology items, 4,469 -> 4,467. These ids must never ship again; their replacements are different ids.",
    "exact_only": true,
    "why_exact_only": "their trailing numbers (15, 30, 32, 37, 56, 88, 96, 100, 140, 179, 201, 218, 268) are common in unrelated banks, so the number-reuse rule must not read them"
+  },
+  {
+   "batch": "duplicate-and-length-analysis-2026-12-10 EXACT-14",
+   "ids": [
+    "s1-legacy-0050",
+    "s1-legacy-0051",
+    "s1-legacy-0100",
+    "s1-legacy-0107",
+    "s1-phsb-1039",
+    "s1-phsb-1040",
+    "s1-phsb-1041",
+    "s1-phsb-1042",
+    "s1-phsb-1043",
+    "s1-phsb-1044",
+    "s1-phsb-1045",
+    "s1-phsb-1046",
+    "s1-phsb-1047",
+    "s1-phsb-1048"
+   ],
+   "count": 14,
+   "commit": "pending (this commit)",
+   "committed_at": "2026-12-10T14:04:40Z",
+   "reason": "14 EXACT duplicate pairs from duplicate-and-length-analysis-2026-12-10.json (sha e752ff82b12a3f17): the retired id is the bare copy with no distractors, the survivor carries the notes and the page citation. Pairs are the file own a/b pairs, not positional.",
+   "source_file": "duplicate-and-length-analysis-2026-12-10.json",
+   "source_sha256_16": "e752ff82b12a3f17"
   }
  ]
 }
