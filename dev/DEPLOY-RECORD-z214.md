@@ -53,4 +53,51 @@ Ruling: no shuffle pass. 66 items at half a percent, spread across five letters,
 
 The 52-file merge re-introduced two retired answer-key-leak ids, s1-legacy-0043 and s1-legacy-0044, both carried by s1-rebuilds-block-12-2026-12-10.json. The z213 build had dropped them by id; the z214 merge did not apply that filter. They were found by checking the built chunk against the retirement list before the push and dropped: the push candidate is 4,513 items, not 4,515.
 
-The filter now runs on every build: s1-legacy-0043, 0044, 0101, 0113, 0139, 0221, 0226, 0337 never ship. The 59-item legacy block that arrived later carries three of them (0043, 0044, 0113) and they are excluded from the next build too.
+The retirement list is now the authority record, not the eight ids first caught: dev/retired-ids.json holds all 122 retired ids from s1-legacy-retire-122-z206.csv (header retire_id,bucket,replacement_item,chapter,n,note; buckets 120 D, 2 D_ugA), with the reason (the served form leaks the answer key), the date and the source. Those 122 ids and the 122 numbers they end in never ship again.
+
+dev/check_retired.py enforces it at both ends, because a filter that runs only on the built chunk is a backstop and not a gate:
+
+- `check` refuses a payload or a packed chunk that carries a retired id, and also refuses a new item whose id reuses any of the 122 retired numbers (same trailing number, different id).
+- `filter` drops retired items from a payload before the merge sees them.
+
+Measured on the actual files, 2026-12-10 03:24:
+
+| file | retired ids | numbers reused |
+| --- | --- | --- |
+| step1-17ce6e2b.js (push candidate, 4,513) | 0 | 0 |
+| step1-d62c1413.js (served z213 chunk) | 0 | 0 |
+| s1-rebuilds-block-12b-SERVED-2026-12-10.json (56) | 0 | 0 |
+| rep_new_items_v2_shipped-served-2026-12-10.json (10) | 0 | 0 |
+| rep_new_items_v3_shipped-served-2026-12-10.json (10) | 0 | 0 |
+| block21_placental_pathology-v2-served-2026-12-10.json (3) | 0 | 0 |
+| s1-rebuilds-block-12-2026-12-10.json (59, superseded) | 3 | 0 |
+
+The superseded 59-item block carries s1-legacy-0043, 0044 and 0113; the filter drops all three (kept 56, dropped 3), and the served replacement block 12b carries none of the 122. The push candidate carries none of the 114 ids beyond the original eight either, so nothing about the retirement list changes what pushes.
+
+## Block 23 and block 24, and the MSD gate
+
+Block 24 arrived twice. The first file, 1iiW0_LJbBKXPIbnzQMW0sTVI_ypeScJu (sha256 65bc90cf532402490b118443e285345a72670b615a4d646c4ea92d25742617ca, 3 items), carries s1-w9-1065 cited to the MSD Manual Professional Edition, preeclampsia page, in both `source` and `source_page`. MSD is excluded by standing rule, so that file is superseded and is not merged. The replacement, 1jBQ6EQFkRtCyKl1x6Znw0dI2xd0hmKpQ (sha256 712e2d28bf04afef70f68316a4b3b5de28f4a59bb870c09dbc8924f7168f414a, 3 items, s1-w9-1065 to 1067), cites StatPearls NBK570611, NBK539818 and NBK560675. Block 23, 1OaxkATzyrbXWbyCKXkwpSGz3Ze-V987W (sha256 ca04f3c0bb381ebb4e15275aede6ef093fb118e16b5f52c69e4a6ce91f5091a9, 3 items, s1-w9-1062 to 1064), cites StatPearls NBK470427 and NBK459355. Both carry no fact_source, no verdict labels that survive the strip, none of the 122 retired ids and none of their numbers.
+
+Next build: 4,513 + 9 added (the six w9 items and s1-w9-1056 to 1058) = 4,522 items, 12 replaced (ugA-254, ugA-275, s1-legacy-0102, 0151, 0155, 0158, s1-met-100, s1-legacy-0053, 0063, 0066, 0067, 0096), 64 payload items identical to what is served, 85 items relabelled.
+
+### The MSD rule had no gate behind it
+
+Nothing in the pipeline rejected an MSD-cited item. The only MSD-aware code was dev/ug_strip.py, whose COMMERCIAL tuple drops the `evidence` text for First Aid, MSD and JAMA citations, and which runs once over a served part. It leaves the item, and it leaves the citation in `source`, `source_page` and `source_url`, which are served fields.
+
+Measured on the live parts, 2026-12-10 03:25:
+
+| surface | items | MSD-cited |
+| --- | --- | --- |
+| step1-17ce6e2b.js | 4,513 | 0 |
+| c:ug-items (Step 2 CK + Step 3) | 4,469 | 127 |
+| c:mrcp-items | 4,137 | 0 |
+
+The 127 are all Step 2 CK: Psychiatry 36, Obstetrics 31, Gynecology 30, Pediatrics 30. Every one cites MSD only, none cites a StatPearls page alongside, and none carries an `evidence` field, so what is served is the question with an MSD citation and no supporting text.
+
+dev/check_sources.py is the gate: `check` refuses a payload or packed chunk carrying an MSD-cited item, `filter` drops them from a merge input, `report` counts them by chapter. It runs on the merge input in the next build alongside the retirement filter, and it runs on the packed chunk before the push.
+
+Removing the 127 from the served bank is a content decision for main, not a build step: it is a served-text change in a part this build does not touch.
+
+## Page store
+
+Store head moved to 19422157 at 03:23 (2,472 pages, sha256 19422157e468b3855d0f4678cc3abd593794471deca04bb842f5aa3c29808d62, reader 101o0eS2_69U8cgPFB5JJcdXNVngjCzqX). Neither this push nor the next build reads pages from the store: both are built from the served content parts plus the payload files, so no build is pinned to a store revision mid-rebuild and no page text is regenerated here. The head is recorded so a later page-bearing build starts from a known revision.

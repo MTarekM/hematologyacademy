@@ -1,0 +1,1108 @@
+{
+ "why": "retired legacy ids: the answer key leaks in the served form, so the id and its number must never ship again",
+ "since": "2026-12-10",
+ "source": "s1-legacy-retire-122-z206.csv (authority record, 122 rows, header retire_id,bucket,replacement_item,chapter,n,note)",
+ "count": 122,
+ "ids": [
+  "s1-legacy-0001",
+  "s1-legacy-0002",
+  "s1-legacy-0003",
+  "s1-legacy-0004",
+  "s1-legacy-0005",
+  "s1-legacy-0006",
+  "s1-legacy-0007",
+  "s1-legacy-0008",
+  "s1-legacy-0009",
+  "s1-legacy-0010",
+  "s1-legacy-0011",
+  "s1-legacy-0012",
+  "s1-legacy-0013",
+  "s1-legacy-0014",
+  "s1-legacy-0015",
+  "s1-legacy-0016",
+  "s1-legacy-0017",
+  "s1-legacy-0018",
+  "s1-legacy-0019",
+  "s1-legacy-0020",
+  "s1-legacy-0021",
+  "s1-legacy-0022",
+  "s1-legacy-0023",
+  "s1-legacy-0024",
+  "s1-legacy-0025",
+  "s1-legacy-0026",
+  "s1-legacy-0027",
+  "s1-legacy-0028",
+  "s1-legacy-0029",
+  "s1-legacy-0030",
+  "s1-legacy-0033",
+  "s1-legacy-0034",
+  "s1-legacy-0035",
+  "s1-legacy-0036",
+  "s1-legacy-0037",
+  "s1-legacy-0038",
+  "s1-legacy-0039",
+  "s1-legacy-0040",
+  "s1-legacy-0042",
+  "s1-legacy-0043",
+  "s1-legacy-0044",
+  "s1-legacy-0056",
+  "s1-legacy-0065",
+  "s1-legacy-0069",
+  "s1-legacy-0077",
+  "s1-legacy-0079",
+  "s1-legacy-0080",
+  "s1-legacy-0101",
+  "s1-legacy-0105",
+  "s1-legacy-0108",
+  "s1-legacy-0112",
+  "s1-legacy-0113",
+  "s1-legacy-0119",
+  "s1-legacy-0120",
+  "s1-legacy-0139",
+  "s1-legacy-0154",
+  "s1-legacy-0164",
+  "s1-legacy-0165",
+  "s1-legacy-0166",
+  "s1-legacy-0171",
+  "s1-legacy-0173",
+  "s1-legacy-0196",
+  "s1-legacy-0197",
+  "s1-legacy-0198",
+  "s1-legacy-0200",
+  "s1-legacy-0201",
+  "s1-legacy-0202",
+  "s1-legacy-0203",
+  "s1-legacy-0204",
+  "s1-legacy-0205",
+  "s1-legacy-0217",
+  "s1-legacy-0218",
+  "s1-legacy-0221",
+  "s1-legacy-0226",
+  "s1-legacy-0230",
+  "s1-legacy-0237",
+  "s1-legacy-0250",
+  "s1-legacy-0272",
+  "s1-legacy-0278",
+  "s1-legacy-0304",
+  "s1-legacy-0306",
+  "s1-legacy-0311",
+  "s1-legacy-0312",
+  "s1-legacy-0313",
+  "s1-legacy-0314",
+  "s1-legacy-0315",
+  "s1-legacy-0316",
+  "s1-legacy-0317",
+  "s1-legacy-0318",
+  "s1-legacy-0319",
+  "s1-legacy-0320",
+  "s1-legacy-0321",
+  "s1-legacy-0322",
+  "s1-legacy-0323",
+  "s1-legacy-0324",
+  "s1-legacy-0325",
+  "s1-legacy-0326",
+  "s1-legacy-0327",
+  "s1-legacy-0328",
+  "s1-legacy-0329",
+  "s1-legacy-0331",
+  "s1-legacy-0332",
+  "s1-legacy-0333",
+  "s1-legacy-0334",
+  "s1-legacy-0337",
+  "s1-legacy-0342",
+  "s1-legacy-0343",
+  "s1-legacy-0344",
+  "s1-legacy-0345",
+  "s1-legacy-0352",
+  "s1-legacy-0355",
+  "s1-legacy-0360",
+  "s1-legacy-0370",
+  "s1-legacy-0373",
+  "s1-legacy-0381",
+  "s1-legacy-0387",
+  "s1-legacy-0389",
+  "s1-legacy-0390",
+  "s1-legacy-0393",
+  "s1-legacy-0394",
+  "s1-legacy-0401",
+  "s1-legacy-0445"
+ ],
+ "records": [
+  {
+   "retire_id": "s1-legacy-0001",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c1",
+   "chapter": "Immunology",
+   "n": "302",
+   "note": "s1-imm-c1"
+  },
+  {
+   "retire_id": "s1-legacy-0002",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c2",
+   "chapter": "Immunology",
+   "n": "303",
+   "note": "s1-imm-c2"
+  },
+  {
+   "retire_id": "s1-legacy-0003",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c3",
+   "chapter": "Immunology",
+   "n": "304",
+   "note": "s1-imm-c3"
+  },
+  {
+   "retire_id": "s1-legacy-0004",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c4",
+   "chapter": "Immunology",
+   "n": "305",
+   "note": "s1-imm-c4"
+  },
+  {
+   "retire_id": "s1-legacy-0005",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c5",
+   "chapter": "Immunology",
+   "n": "306",
+   "note": "s1-imm-c5"
+  },
+  {
+   "retire_id": "s1-legacy-0006",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c6",
+   "chapter": "Immunology",
+   "n": "307",
+   "note": "s1-imm-c6"
+  },
+  {
+   "retire_id": "s1-legacy-0007",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c7",
+   "chapter": "Immunology",
+   "n": "308",
+   "note": "s1-imm-c7"
+  },
+  {
+   "retire_id": "s1-legacy-0008",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c8",
+   "chapter": "Immunology",
+   "n": "309",
+   "note": "s1-imm-c8"
+  },
+  {
+   "retire_id": "s1-legacy-0009",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c9",
+   "chapter": "Immunology",
+   "n": "310",
+   "note": "s1-imm-c9"
+  },
+  {
+   "retire_id": "s1-legacy-0010",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c10",
+   "chapter": "Immunology",
+   "n": "311",
+   "note": "s1-imm-c10"
+  },
+  {
+   "retire_id": "s1-legacy-0011",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c11",
+   "chapter": "Immunology",
+   "n": "312",
+   "note": "s1-imm-c11"
+  },
+  {
+   "retire_id": "s1-legacy-0012",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c12",
+   "chapter": "Immunology",
+   "n": "313",
+   "note": "s1-imm-c12"
+  },
+  {
+   "retire_id": "s1-legacy-0013",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c13",
+   "chapter": "Immunology",
+   "n": "314",
+   "note": "s1-imm-c13"
+  },
+  {
+   "retire_id": "s1-legacy-0014",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c14",
+   "chapter": "Immunology",
+   "n": "315",
+   "note": "s1-imm-c14"
+  },
+  {
+   "retire_id": "s1-legacy-0015",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c15",
+   "chapter": "Immunology",
+   "n": "316",
+   "note": "s1-imm-c15"
+  },
+  {
+   "retire_id": "s1-legacy-0016",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c16",
+   "chapter": "Immunology",
+   "n": "317",
+   "note": "s1-imm-c16"
+  },
+  {
+   "retire_id": "s1-legacy-0017",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c17",
+   "chapter": "Immunology",
+   "n": "318",
+   "note": "s1-imm-c17"
+  },
+  {
+   "retire_id": "s1-legacy-0018",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c18",
+   "chapter": "Immunology",
+   "n": "319",
+   "note": "s1-imm-c18"
+  },
+  {
+   "retire_id": "s1-legacy-0019",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c19",
+   "chapter": "Immunology",
+   "n": "320",
+   "note": "s1-imm-c19"
+  },
+  {
+   "retire_id": "s1-legacy-0020",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c20",
+   "chapter": "Endocrine",
+   "n": "694",
+   "note": "s1-imm-c20"
+  },
+  {
+   "retire_id": "s1-legacy-0021",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c21",
+   "chapter": "Endocrine",
+   "n": "695",
+   "note": "s1-imm-c21"
+  },
+  {
+   "retire_id": "s1-legacy-0022",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c22",
+   "chapter": "Neurology and Special Senses",
+   "n": "706",
+   "note": "s1-imm-c22"
+  },
+  {
+   "retire_id": "s1-legacy-0023",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c23",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "n": "754",
+   "note": "s1-imm-c23"
+  },
+  {
+   "retire_id": "s1-legacy-0024",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c24",
+   "chapter": "Immunology",
+   "n": "321",
+   "note": "s1-imm-c24"
+  },
+  {
+   "retire_id": "s1-legacy-0025",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c25",
+   "chapter": "Immunology",
+   "n": "322",
+   "note": "s1-imm-c25"
+  },
+  {
+   "retire_id": "s1-legacy-0026",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c26",
+   "chapter": "Immunology",
+   "n": "323",
+   "note": "s1-imm-c26"
+  },
+  {
+   "retire_id": "s1-legacy-0027",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c27",
+   "chapter": "Immunology",
+   "n": "324",
+   "note": "s1-imm-c27"
+  },
+  {
+   "retire_id": "s1-legacy-0028",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c28",
+   "chapter": "Immunology",
+   "n": "325",
+   "note": "s1-imm-c28"
+  },
+  {
+   "retire_id": "s1-legacy-0029",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c29",
+   "chapter": "Immunology",
+   "n": "326",
+   "note": "s1-imm-c29"
+  },
+  {
+   "retire_id": "s1-legacy-0030",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c30",
+   "chapter": "Immunology",
+   "n": "327",
+   "note": "s1-imm-c30"
+  },
+  {
+   "retire_id": "s1-legacy-0033",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c33",
+   "chapter": "Gastrointestinal",
+   "n": "1809",
+   "note": "s1-imm-c33"
+  },
+  {
+   "retire_id": "s1-legacy-0034",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c34",
+   "chapter": "Endocrine",
+   "n": "696",
+   "note": "s1-imm-c34"
+  },
+  {
+   "retire_id": "s1-legacy-0035",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c35",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "n": "755",
+   "note": "s1-imm-c35"
+  },
+  {
+   "retire_id": "s1-legacy-0036",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c36",
+   "chapter": "Immunology",
+   "n": "328",
+   "note": "s1-imm-c36"
+  },
+  {
+   "retire_id": "s1-legacy-0037",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c37",
+   "chapter": "Immunology",
+   "n": "329",
+   "note": "s1-imm-c37"
+  },
+  {
+   "retire_id": "s1-legacy-0038",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c38",
+   "chapter": "Immunology",
+   "n": "330",
+   "note": "s1-imm-c38"
+  },
+  {
+   "retire_id": "s1-legacy-0039",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c39",
+   "chapter": "Immunology",
+   "n": "331",
+   "note": "s1-imm-c39"
+  },
+  {
+   "retire_id": "s1-legacy-0040",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c40",
+   "chapter": "Immunology",
+   "n": "332",
+   "note": "s1-imm-c40"
+  },
+  {
+   "retire_id": "s1-legacy-0042",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c42",
+   "chapter": "Immunology",
+   "n": "334",
+   "note": "s1-imm-c42"
+  },
+  {
+   "retire_id": "s1-legacy-0043",
+   "bucket": "D",
+   "replacement_item": "s1-met-42",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "n": "1811",
+   "note": "s1-met-42"
+  },
+  {
+   "retire_id": "s1-legacy-0044",
+   "bucket": "D",
+   "replacement_item": "s1-met-43",
+   "chapter": "Biochemistry, Metabolism and Nutrition",
+   "n": "1812",
+   "note": "s1-met-43"
+  },
+  {
+   "retire_id": "s1-legacy-0056",
+   "bucket": "D",
+   "replacement_item": "s1-car-1112",
+   "chapter": "Pathology",
+   "n": "2176",
+   "note": "s1-car-1112 reperfusion ROS (cross-chapter)"
+  },
+  {
+   "retire_id": "s1-legacy-0065",
+   "bucket": "D",
+   "replacement_item": "s1-pat-1007 s1-pat-1053",
+   "chapter": "Pathology",
+   "n": "2185",
+   "note": "pat-1007+pat-1053 split"
+  },
+  {
+   "retire_id": "s1-legacy-0069",
+   "bucket": "D",
+   "replacement_item": "s1-pat-1016",
+   "chapter": "Pathology",
+   "n": "2189",
+   "note": "s1-pat-1016"
+  },
+  {
+   "retire_id": "s1-legacy-0077",
+   "bucket": "D",
+   "replacement_item": "s1-pat-1194",
+   "chapter": "Pathology",
+   "n": "2197",
+   "note": "s1-pat-1194"
+  },
+  {
+   "retire_id": "s1-legacy-0079",
+   "bucket": "D",
+   "replacement_item": "s1-pat-1017",
+   "chapter": "Pathology",
+   "n": "2199",
+   "note": "s1-pat-1017"
+  },
+  {
+   "retire_id": "s1-legacy-0080",
+   "bucket": "D",
+   "replacement_item": "s1-pat-1064",
+   "chapter": "Pathology",
+   "n": "2200",
+   "note": "s1-pat-1064"
+  },
+  {
+   "retire_id": "s1-legacy-0101",
+   "bucket": "D",
+   "replacement_item": "s1-msk-040",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "n": "756",
+   "note": "s1-msk-040"
+  },
+  {
+   "retire_id": "s1-legacy-0105",
+   "bucket": "D",
+   "replacement_item": "s1-gen-1004",
+   "chapter": "Genetics",
+   "n": "2163",
+   "note": "s1-gen-1004"
+  },
+  {
+   "retire_id": "s1-legacy-0108",
+   "bucket": "D",
+   "replacement_item": "s1-gen-1014",
+   "chapter": "Genetics",
+   "n": "2165",
+   "note": "s1-gen-1014 paternal genes"
+  },
+  {
+   "retire_id": "s1-legacy-0112",
+   "bucket": "D",
+   "replacement_item": "s1-git-1051",
+   "chapter": "Pharmacology",
+   "n": "2576",
+   "note": "s1-git-1051"
+  },
+  {
+   "retire_id": "s1-legacy-0113",
+   "bucket": "D_ugA",
+   "replacement_item": "ugA-254",
+   "chapter": "Hematology and Oncology",
+   "n": "2537",
+   "note": "ugA-254 vitamin K; chapter has no warfarin item"
+  },
+  {
+   "retire_id": "s1-legacy-0119",
+   "bucket": "D",
+   "replacement_item": "s1-car-1210",
+   "chapter": "Pharmacology",
+   "n": "2577",
+   "note": "s1-car-1210"
+  },
+  {
+   "retire_id": "s1-legacy-0120",
+   "bucket": "D",
+   "replacement_item": "s1-mul-1086 s1-car-1222",
+   "chapter": "Cardiovascular",
+   "n": "3031",
+   "note": "s1-mul-1086 + car-1222"
+  },
+  {
+   "retire_id": "s1-legacy-0139",
+   "bucket": "D",
+   "replacement_item": "s1-psy-20",
+   "chapter": "Psychiatry",
+   "n": "2510",
+   "note": "s1-psy-20"
+  },
+  {
+   "retire_id": "s1-legacy-0154",
+   "bucket": "D",
+   "replacement_item": "s1-end-1162",
+   "chapter": "Endocrine",
+   "n": "699",
+   "note": "s1-end-1162"
+  },
+  {
+   "retire_id": "s1-legacy-0164",
+   "bucket": "D",
+   "replacement_item": "s1-car-1203",
+   "chapter": "Cardiovascular",
+   "n": "3036",
+   "note": "s1-car-1203"
+  },
+  {
+   "retire_id": "s1-legacy-0165",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1316",
+   "chapter": "Microbiology",
+   "n": "1053",
+   "note": "s1-mic-1316"
+  },
+  {
+   "retire_id": "s1-legacy-0166",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1070",
+   "chapter": "Microbiology",
+   "n": "1054",
+   "note": "s1-mic-1070"
+  },
+  {
+   "retire_id": "s1-legacy-0171",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700206",
+   "chapter": "Hematology and Oncology",
+   "n": "2540",
+   "note": "s1-imm-c700206"
+  },
+  {
+   "retire_id": "s1-legacy-0173",
+   "bucket": "D",
+   "replacement_item": "s1-res-1081",
+   "chapter": "Hematology and Oncology",
+   "n": "2542",
+   "note": "s1-res-1081"
+  },
+  {
+   "retire_id": "s1-legacy-0196",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700025",
+   "chapter": "Immunology",
+   "n": "335",
+   "note": "s1-imm-c700025"
+  },
+  {
+   "retire_id": "s1-legacy-0197",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700026",
+   "chapter": "Immunology",
+   "n": "336",
+   "note": "s1-imm-c700026"
+  },
+  {
+   "retire_id": "s1-legacy-0198",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700027",
+   "chapter": "Immunology",
+   "n": "337",
+   "note": "s1-imm-c700027"
+  },
+  {
+   "retire_id": "s1-legacy-0200",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700029",
+   "chapter": "Immunology",
+   "n": "339",
+   "note": "s1-imm-c700029"
+  },
+  {
+   "retire_id": "s1-legacy-0201",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700030",
+   "chapter": "Immunology",
+   "n": "340",
+   "note": "s1-imm-c700030"
+  },
+  {
+   "retire_id": "s1-legacy-0202",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700031",
+   "chapter": "Immunology",
+   "n": "341",
+   "note": "s1-imm-c700031"
+  },
+  {
+   "retire_id": "s1-legacy-0203",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700032",
+   "chapter": "Immunology",
+   "n": "342",
+   "note": "s1-imm-c700032"
+  },
+  {
+   "retire_id": "s1-legacy-0204",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700033",
+   "chapter": "Immunology",
+   "n": "343",
+   "note": "s1-imm-c700033"
+  },
+  {
+   "retire_id": "s1-legacy-0205",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700034",
+   "chapter": "Immunology",
+   "n": "344",
+   "note": "s1-imm-c700034"
+  },
+  {
+   "retire_id": "s1-legacy-0217",
+   "bucket": "D",
+   "replacement_item": "s1-car-1081",
+   "chapter": "Cardiovascular",
+   "n": "3039",
+   "note": "s1-car-1081"
+  },
+  {
+   "retire_id": "s1-legacy-0218",
+   "bucket": "D",
+   "replacement_item": "s1-car-1141",
+   "chapter": "Cardiovascular",
+   "n": "3040",
+   "note": "s1-car-1141"
+  },
+  {
+   "retire_id": "s1-legacy-0221",
+   "bucket": "D",
+   "replacement_item": "s1-msk-126",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "n": "759",
+   "note": "s1-msk-126"
+  },
+  {
+   "retire_id": "s1-legacy-0226",
+   "bucket": "D",
+   "replacement_item": "s1-msk-134",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "n": "764",
+   "note": "s1-msk-134"
+  },
+  {
+   "retire_id": "s1-legacy-0230",
+   "bucket": "D",
+   "replacement_item": "s1-pat-1040",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "n": "768",
+   "note": "s1-pat-1040"
+  },
+  {
+   "retire_id": "s1-legacy-0237",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1101",
+   "chapter": "Musculoskeletal, Skin and Connective Tissue",
+   "n": "770",
+   "note": "s1-mic-1101"
+  },
+  {
+   "retire_id": "s1-legacy-0250",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c1008",
+   "chapter": "Microbiology",
+   "n": "1070",
+   "note": "s1-imm-c1008"
+  },
+  {
+   "retire_id": "s1-legacy-0272",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1309",
+   "chapter": "Microbiology",
+   "n": "1092",
+   "note": "s1-mic-1309"
+  },
+  {
+   "retire_id": "s1-legacy-0278",
+   "bucket": "D",
+   "replacement_item": "s1-gen-1045",
+   "chapter": "Microbiology",
+   "n": "1098",
+   "note": "s1-gen-1045"
+  },
+  {
+   "retire_id": "s1-legacy-0304",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1239",
+   "chapter": "Microbiology",
+   "n": "1124",
+   "note": "s1-mic-1239"
+  },
+  {
+   "retire_id": "s1-legacy-0306",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1006",
+   "chapter": "Microbiology",
+   "n": "1126",
+   "note": "s1-mic-1006"
+  },
+  {
+   "retire_id": "s1-legacy-0311",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700140",
+   "chapter": "Immunology",
+   "n": "345",
+   "note": "s1-imm-c700140"
+  },
+  {
+   "retire_id": "s1-legacy-0312",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700141",
+   "chapter": "Immunology",
+   "n": "346",
+   "note": "s1-imm-c700141"
+  },
+  {
+   "retire_id": "s1-legacy-0313",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700142",
+   "chapter": "Immunology",
+   "n": "347",
+   "note": "s1-imm-c700142"
+  },
+  {
+   "retire_id": "s1-legacy-0314",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700143",
+   "chapter": "Immunology",
+   "n": "348",
+   "note": "s1-imm-c700143"
+  },
+  {
+   "retire_id": "s1-legacy-0315",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700144",
+   "chapter": "Immunology",
+   "n": "349",
+   "note": "s1-imm-c700144"
+  },
+  {
+   "retire_id": "s1-legacy-0316",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700145",
+   "chapter": "Immunology",
+   "n": "350",
+   "note": "s1-imm-c700145"
+  },
+  {
+   "retire_id": "s1-legacy-0317",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700146",
+   "chapter": "Immunology",
+   "n": "351",
+   "note": "s1-imm-c700146"
+  },
+  {
+   "retire_id": "s1-legacy-0318",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700147",
+   "chapter": "Immunology",
+   "n": "352",
+   "note": "s1-imm-c700147"
+  },
+  {
+   "retire_id": "s1-legacy-0319",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700148",
+   "chapter": "Immunology",
+   "n": "353",
+   "note": "s1-imm-c700148"
+  },
+  {
+   "retire_id": "s1-legacy-0320",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700149",
+   "chapter": "Immunology",
+   "n": "354",
+   "note": "s1-imm-c700149"
+  },
+  {
+   "retire_id": "s1-legacy-0321",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700150",
+   "chapter": "Immunology",
+   "n": "355",
+   "note": "s1-imm-c700150"
+  },
+  {
+   "retire_id": "s1-legacy-0322",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700151",
+   "chapter": "Immunology",
+   "n": "356",
+   "note": "s1-imm-c700151"
+  },
+  {
+   "retire_id": "s1-legacy-0323",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700152",
+   "chapter": "Immunology",
+   "n": "357",
+   "note": "s1-imm-c700152"
+  },
+  {
+   "retire_id": "s1-legacy-0324",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700153",
+   "chapter": "Immunology",
+   "n": "358",
+   "note": "s1-imm-c700153"
+  },
+  {
+   "retire_id": "s1-legacy-0325",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700154",
+   "chapter": "Immunology",
+   "n": "359",
+   "note": "s1-imm-c700154"
+  },
+  {
+   "retire_id": "s1-legacy-0326",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700155",
+   "chapter": "Immunology",
+   "n": "360",
+   "note": "s1-imm-c700155"
+  },
+  {
+   "retire_id": "s1-legacy-0327",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700156",
+   "chapter": "Immunology",
+   "n": "361",
+   "note": "s1-imm-c700156"
+  },
+  {
+   "retire_id": "s1-legacy-0328",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700157",
+   "chapter": "Immunology",
+   "n": "362",
+   "note": "s1-imm-c700157"
+  },
+  {
+   "retire_id": "s1-legacy-0329",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700158",
+   "chapter": "Immunology",
+   "n": "363",
+   "note": "s1-imm-c700158"
+  },
+  {
+   "retire_id": "s1-legacy-0331",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700165",
+   "chapter": "Pathology",
+   "n": "2206",
+   "note": "s1-imm-c700165"
+  },
+  {
+   "retire_id": "s1-legacy-0332",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700161",
+   "chapter": "Immunology",
+   "n": "364",
+   "note": "s1-imm-c700161"
+  },
+  {
+   "retire_id": "s1-legacy-0333",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700162",
+   "chapter": "Immunology",
+   "n": "365",
+   "note": "s1-imm-c700162"
+  },
+  {
+   "retire_id": "s1-legacy-0334",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700163",
+   "chapter": "Immunology",
+   "n": "366",
+   "note": "s1-imm-c700163"
+  },
+  {
+   "retire_id": "s1-legacy-0337",
+   "bucket": "D_ugA",
+   "replacement_item": "ugA-275",
+   "chapter": "Pathology",
+   "n": "2207",
+   "note": "ugA-275 leukotrienes"
+  },
+  {
+   "retire_id": "s1-legacy-0342",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c1041",
+   "chapter": "Hematology and Oncology",
+   "n": "2568",
+   "note": "s1-imm-c1041"
+  },
+  {
+   "retire_id": "s1-legacy-0343",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700172",
+   "chapter": "Hematology and Oncology",
+   "n": "2569",
+   "note": "s1-imm-c700172"
+  },
+  {
+   "retire_id": "s1-legacy-0344",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700163",
+   "chapter": "Hematology and Oncology",
+   "n": "2570",
+   "note": "s1-imm-c700163"
+  },
+  {
+   "retire_id": "s1-legacy-0345",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c1049",
+   "chapter": "Hematology and Oncology",
+   "n": "2571",
+   "note": "s1-imm-c1049"
+  },
+  {
+   "retire_id": "s1-legacy-0352",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1016",
+   "chapter": "Microbiology",
+   "n": "1137",
+   "note": "s1-mic-1016"
+  },
+  {
+   "retire_id": "s1-legacy-0355",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1100",
+   "chapter": "Microbiology",
+   "n": "1140",
+   "note": "s1-mic-1100"
+  },
+  {
+   "retire_id": "s1-legacy-0360",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1176",
+   "chapter": "Microbiology",
+   "n": "1145",
+   "note": "s1-mic-1176"
+  },
+  {
+   "retire_id": "s1-legacy-0370",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1099",
+   "chapter": "Microbiology",
+   "n": "1155",
+   "note": "s1-mic-1099"
+  },
+  {
+   "retire_id": "s1-legacy-0373",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1298",
+   "chapter": "Microbiology",
+   "n": "1158",
+   "note": "s1-mic-1298"
+  },
+  {
+   "retire_id": "s1-legacy-0381",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1188",
+   "chapter": "Microbiology",
+   "n": "1166",
+   "note": "s1-mic-1188"
+  },
+  {
+   "retire_id": "s1-legacy-0387",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1186",
+   "chapter": "Microbiology",
+   "n": "1172",
+   "note": "s1-mic-1186"
+  },
+  {
+   "retire_id": "s1-legacy-0389",
+   "bucket": "D",
+   "replacement_item": "s1-imm-c700200",
+   "chapter": "Microbiology",
+   "n": "1174",
+   "note": "s1-imm-c700200"
+  },
+  {
+   "retire_id": "s1-legacy-0390",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1211",
+   "chapter": "Microbiology",
+   "n": "1175",
+   "note": "s1-mic-1211"
+  },
+  {
+   "retire_id": "s1-legacy-0393",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1240",
+   "chapter": "Microbiology",
+   "n": "1178",
+   "note": "s1-mic-1240"
+  },
+  {
+   "retire_id": "s1-legacy-0394",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1256",
+   "chapter": "Microbiology",
+   "n": "1179",
+   "note": "s1-mic-1256"
+  },
+  {
+   "retire_id": "s1-legacy-0401",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1115",
+   "chapter": "Microbiology",
+   "n": "1183",
+   "note": "s1-mic-1115"
+  },
+  {
+   "retire_id": "s1-legacy-0445",
+   "bucket": "D",
+   "replacement_item": "s1-mic-1214",
+   "chapter": "Microbiology",
+   "n": "1226",
+   "note": "s1-mic-1214"
+  }
+ ]
+}
