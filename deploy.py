@@ -686,13 +686,18 @@ def main():
     # version.json and the ha-build meta. It was a hardcoded literal for five builds
     # ("Build z198") while version.json moved on, so the site told every reader it was
     # older than it was. It is stamped from the same value at pack time and must agree.
-    _foot = re.findall(r"Build (z[0-9]+)", app_text)
-    if not _foot:
-        ok = fail("app chunk %s carries no footer build label" % app_now)
-    elif set(_foot) != {args.build}:
-        ok = fail("app chunk %s footer names %s but this build is %s" % (app_now, sorted(set(_foot)), args.build))
-    else:
-        print("footer       %s carries 'Build %s'" % (app_now, args.build))
+    # RETIRED 11 Dec 2026 (main, 15:09). This checked that the app chunk carried a
+    # "Build zNNN" footer label, on the theory that the footer was a third artifact
+    # naming the build after version.json and the ha-build meta. It has never passed:
+    # the served z296 chunk carries no such label - the only "Build" in it is the word
+    # in an item stem - so the check was red on every tree it ever ran against and
+    # would have been distrusted the day it went red for a real reason. A build label
+    # belongs in the publication register, which records build, time, commit and every
+    # chunk with its sha; a footer in a chunk would be a second record of one fact that
+    # could disagree with the first. Do not add it back. If a debug label is ever
+    # wanted in the chunk, it is its own change, with its own name change and its own push.
+    print("footer       ABSENT BY DECISION: no build label is stamped in the app chunk; "
+          "the build id lives in version.json, the ha-build meta, sw.js and the register")
     imp = re.search(r'from"\./(index-[0-9a-f]+\.js)"', app_text)
     if not imp:
         print("app/entry    %s imports no entry chunk (not checked)" % app_now)
