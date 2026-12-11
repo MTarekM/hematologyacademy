@@ -95,9 +95,16 @@ def draw_dedupe_gate():
 def html_entry(html):
     """The entry index.html actually loads. version.json must name this, not entries.json current:
     a manual stub retarget after the content-address step moves index.html and leaves entries.json behind."""
-    m = re.search(r'assets/(index-[0-9a-f]{8}\.js)', html)
+    # Read the pointer the site itself uses, then fall back to any script tag.
+    # This used to require an md5-hex entry name (index-[0-9a-f]{8}.js), which
+    # every build until 11 Dec 2026 happened to have; the first tool-hashed
+    # entry (index-DSsTPa3t.js) was refused as if index.html named nothing.
+    m = re.search(r'name="ha-entry"\s+content="\.?/?([^"]+)"', html)
+    if m:
+        return m.group(1).split('/')[-1]
+    m = re.search(r'assets/([A-Za-z0-9._-]+\.js)', html)
     if not m:
-        raise SystemExit("index.html names no assets/index-XXXXXXXX.js entry")
+        raise SystemExit("index.html names no entry: no meta ha-entry and no assets/<name>.js script")
     return m.group(1)
 
 
@@ -130,19 +137,80 @@ def current_entry():
 
 
 APP_RE = re.compile(r"App-[A-Za-z0-9]+\.js")
+LAZY_RE = re.compile(r"import\(\s*[`\"']\./([A-Za-z0-9._-]+\.js)[`\"']")
+STATIC_RE = re.compile(r'from\s*"\./([A-Za-z0-9._-]+\.js)"')
 
 
 def app_chunk_from_entry(entry_name):
-    """The app chunk is the one App-*.js the current entry pulls in.
+    """The app chunk is the chunk the current entry loads lazily.
 
-    The entry names it twice: once in the __vite__mapDeps preload list and once
-    in the dynamic import(). Both spellings are found by the bare filename.
+    This used to match the spelling App-<hash>.js, which was true of every
+    build until 11 Dec 2026 and false of the first build that used the tool's
+    own naming (app-<hash>.js). The guard then refused a chunk that was
+    perfectly well referenced, because it was recognising a name instead of
+    asking the entry which chunk it loads. Ask the entry:
+
+      * every ./x.js the entry lazy-imports is a candidate,
+      * minus anything it imports statically (that is a dependency, not the app),
+      * minus itself,
+      * and if more than one survives, the largest is the app chunk.
+
+    A naming convention is not a fact about the graph; the import is.
     """
     path = os.path.join(ASSETS, entry_name)
-    names = sorted(set(n for n in APP_RE.findall(read(path)) if os.path.exists(os.path.join(ASSETS, n))))
-    if len(names) != 1:
-        raise SystemExit("entry %s names %d App chunks on disk: %r" % (entry_name, len(names), names))
-    return names[0]
+    text = read(path)
+    lazy = sorted(set(LAZY_RE.findall(text)))
+    static = set(STATIC_RE.findall(text))
+    cands = [n for n in lazy if n not in static and n != entry_name
+             and os.path.exists(os.path.join(ASSETS, n))]
+    if not cands:
+        raise SystemExit(
+            "entry %s lazy-imports no chunk besides its dependencies "
+            "(lazy %r, static %r)" % (entry_name, lazy, sorted(static)))
+    cands.sort(key=lambda n: os.path.getsize(os.path.join(ASSETS, n)), reverse=True)
+    return cands[0]
+
+
+def lazy_refs(app_name):
+    """Every chunk the given app chunk lazy-imports, by bare name."""
+    path = os.path.join(ASSETS, app_name)
+    if not os.path.exists(path):
+        return []
+    return sorted(set(LAZY_RE.findall(read(path))))
+
+
+def export_form(path):
+    """'function' when the module's export is a function, 'const' when it is a
+    value captured at module evaluation, 'unknown' otherwise.
+
+    Why this exists: on 11 Dec 2026 a rebuild of lhimg-*.js was 121 B against
+    the served 99 B, and the difference was exactly this - the served chunk
+    exported a function that reads the payload on every call, the rebuild
+    exported a constant captured once. The consumer retries for 1500 ms when
+    the payload is present but the image list is not yet filled, and against a
+    constant that retry can never fire. Nothing in the graph audit noticed,
+    because both chunks resolve. A chunk whose exported FORM changed shape is
+    a regression the graph should catch, so this compares the form of every
+    lazily-loaded chunk the new app imports with the form of the chunk of the
+    same stem that the previously served app imports.
+    """
+    if not os.path.exists(path):
+        return 'unknown'
+    t = read(path)
+    if re.search(r'export\s+(async\s+)?function\s', t):
+        return 'function'
+    m = re.search(r'export\s*\{([^}]*)\}', t)
+    if m:
+        for part in m.group(1).split(','):
+            local = part.split(' as ')[0].strip()
+            if not local:
+                continue
+            if re.search(r'function\s+' + re.escape(local) + r'\b', t):
+                return 'function'
+            if re.search(r'(?:var|let|const)\s+' + re.escape(local) + r'\s*=\s*(async\s+)?(function|\()', t):
+                return 'function'
+        return 'const'
+    return 'unknown'
 
 
 def importers_of(old_name):
@@ -461,12 +529,43 @@ def main():
         print("RESULT       FAILED")
         return 1
 
+    # every lazily-loaded chunk must keep the exported FORM it had when served
+    _new_app = None
+    try:
+        _new_app = app_chunk_from_entry(current_entry()[0])
+    except SystemExit:
+        _new_app = None
+    if _new_app:
+        # The previously served app chunk, under either spelling: App-<hash>
+        # or the tool's own app-<hash>. Without the second pattern this check
+        # would quietly do nothing from the next build onwards - a guard that
+        # degrades to no guard is worse than no guard.
+        served_apps = [n for n in sorted(os.listdir(ASSETS))
+                       if n != _new_app and re.match(r'^(?:App|app)-[A-Za-z0-9_-]+\.js$', n)
+                       and os.path.exists(os.path.join(ASSETS, n))]
+        served_apps.sort(key=lambda n: os.path.getmtime(os.path.join(ASSETS, n)), reverse=True)
+        new_forms = {n.split('-')[0]: (n, export_form(os.path.join(ASSETS, n)))
+                     for n in lazy_refs(_new_app) if os.path.exists(os.path.join(ASSETS, n))}
+        for served_app in served_apps[:1]:
+            for n in lazy_refs(served_app):
+                stem = n.split('-')[0]
+                if stem in new_forms and os.path.exists(os.path.join(ASSETS, n)):
+                    new_name, new_form = new_forms[stem]
+                    old_form = export_form(os.path.join(ASSETS, n))
+                    if old_form != new_form and 'unknown' not in (old_form, new_form):
+                        fail("lazy chunk %s exports a %s, but the served %s exported a %s. "
+                             "A constant where a function was is a retry that can never fire."
+                             % (new_name, new_form, n, old_form))
+                    else:
+                        print("export form  %s is %s (served %s was %s)" % (new_name, new_form, n, old_form))
+
     trim_entries(args.check)
     entry_name, entries = current_entry()
     old_app = app_chunk_from_entry(entry_name)
     old_path = os.path.join(ASSETS, old_app)
     digest = md5(old_path)
     want = "App-%s.js" % digest[:8]
+    _m = re.search(r"-([0-9a-f]{8})\.js$", old_app)
 
     print("entry        %s" % entry_name)
     print("app chunk    %s  md5 %s  %d bytes" % (old_app, digest, os.path.getsize(old_path)))
@@ -490,15 +589,25 @@ def main():
     # raised by the guard that exists to prevent it (seen at 14:06 on this tree).
     # A guard that repairs the thing it guards is not a guard. The fix belongs at
     # source: rebuild the chunk under a name derived from its new bytes.
-    if want != old_app:
+    # The md5 rule can only be applied to a chunk whose name carries an md5.
+    # A build tool that hashes with base64 (app-B57fsAvO.js) names its output
+    # from a hash we cannot recompute here, so the honest check is: an
+    # md5-shaped name must match its bytes, and any other name must at least be
+    # the chunk the entry actually loads - which app_chunk_from_entry() has
+    # already established, and which the graph audit re-checks for every file.
+    if _m and _m.group(1) == digest[:8]:
+        print("name         %s matches its md5 %s" % (old_app, digest[:8]))
+    elif _m:
         ok = fail(
-            "REFUSED: %s holds md5 %s, so its name must be %s. Rebuild the chunk from "
-            "source under a name derived from its bytes, and repoint the pointer, the "
-            "entry and index.html in one commit. This tool will not rename it for you."
-            % (old_app, digest, want)
+            "REFUSED: %s carries an md5-shaped name that does not match its bytes "
+            "(md5 %s, name claims %s). The live chunk was overwritten in place, or the "
+            "name was invented. Rebuild the chunk from source under a name derived from "
+            "its bytes and repoint the pointer, the entry and index.html in one commit. "
+            "This tool will not rename it for you." % (old_app, digest, _m.group(1))
         )
     else:
-        print("name         %s matches its md5 %s" % (old_app, digest[:8]))
+        print("name         %s is a tool-hashed name, not md5-verifiable here; "
+              "it is the chunk the entry loads and the graph audit resolves it" % old_app)
 
     # 1b. content-address the entry, so a new build never reuses a cached entry URL.
     # The entry and the app chunk import each other, so a true content hash of both

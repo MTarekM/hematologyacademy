@@ -15,6 +15,15 @@
  * first N items silently carry double weight in every mock again. Nothing
  * throws. That is the failure this test is here to make loud.
  *
+ * SHAPE, NOT SPELLING (changed 11 Dec 2026). Every pattern below used to name
+ * a minifier's identifiers - App-<hash>.js, m.slice(0,P), new Set(m),
+ * pred:t=>e.has(t). A rebuild with a different bundler emitted app-<hash>.js
+ * and renamed m to b, G to t, and the guard went red on a build whose dedupe
+ * was intact: it was reporting on its own vocabulary rather than on the thing
+ * it checks. Each assertion now matches the shape and treats identifiers as
+ * wildcards, and each one is proved able to fail by the broken-chunk check
+ * described in the commit that changed it.
+ *
  * Usage:
  *   node tests/draw-dedupe.test.mjs                 # test the live chunk
  *   node tests/draw-dedupe.test.mjs --chunk FILE    # test a specific chunk
@@ -44,12 +53,12 @@ function argValue(flag) {
   return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : null;
 }
 
+// The app chunk is the one the entry loads lazily. Find it by asking the entry
+// which chunk it dynamic-imports, not by recognising a filename convention:
+// both App-<hash>.js and app-<hash>.js are the same thing to this test, and so
+// is any future spelling. A statically imported file is a dependency (the
+// vendor chunk), not the app.
 function liveChunkPath() {
-  // index.html is the only record of the entry that matters: it is the file the
-  // browser loads and what the loader's version check compares against. entries.json
-  // was retired and deleted on 11 Dec 2026 - a second record of one fact that had
-  // drifted (it read index-7ee7b1da while index.html loaded index-7f027c14) and that
-  // nothing resolved through. Reading it here made gate 0 depend on a deleted file.
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
   const meta = html.match(/name="ha-entry"\s+content="\.?\/?(?:assets\/)?([^"]+)"/);
   const cur = meta ? meta[1].split('/').pop() : null;
@@ -57,11 +66,22 @@ function liveChunkPath() {
   const entryPath = join(ROOT, 'assets', cur);
   if (!existsSync(entryPath)) throw new Error('entry file missing: ' + entryPath);
   const text = readFileSync(entryPath, 'utf8');
-  const m = text.match(/App-[A-Za-z0-9]+\.js/);
-  if (!m) throw new Error('entry names no app chunk: ' + cur);
-  const chunkPath = join(ROOT, 'assets', m[0]);
-  if (!existsSync(chunkPath)) throw new Error('app chunk missing: ' + chunkPath);
-  return chunkPath;
+
+  const lazy = [...new Set(
+    [...text.matchAll(/import\(\s*[`"']\.\/([A-Za-z0-9._-]+\.js)[`"']/g)].map((m) => m[1])
+  )];
+  const staticImports = new Set(
+    [...text.matchAll(/from\s*"\.\/([A-Za-z0-9._-]+\.js)"/g)].map((m) => m[1])
+  );
+  const candidates = lazy.filter((n) => !staticImports.has(n) && n !== cur && existsSync(join(ROOT, 'assets', n)));
+  if (!candidates.length) {
+    throw new Error('entry lazy-imports no chunk besides its own dependencies: ' + cur +
+      '\n      lazy imports found: ' + JSON.stringify(lazy) +
+      '\n      static imports found: ' + JSON.stringify([...staticImports]));
+  }
+  // More than one lazy chunk is legal; the app chunk is the largest of them.
+  candidates.sort((a, b) => readFileSync(join(ROOT, 'assets', b)).length - readFileSync(join(ROOT, 'assets', a)).length);
+  return join(ROOT, 'assets', candidates[0]);
 }
 
 // ---------------------------------------------------------------- source shape
@@ -70,9 +90,7 @@ const chunkPath = argValue('--chunk') ? resolve(argValue('--chunk')) : liveChunk
 const src = readFileSync(chunkPath, 'utf8');
 console.log('chunk ' + chunkPath);
 
-// 1. The hub must hand over a slice of the same array, not a copy.
-//    Any map/spread/clone here breaks identity dedupe without an error.
-// Capture each `items:` value up to the next comma or brace at paren depth 0,
+// Capture each `key:` value up to the next comma or brace at paren depth 0,
 // so m.slice(0,P) survives its own comma.
 function keyValues(text, key) {
   const out = [];
@@ -91,24 +109,36 @@ function keyValues(text, key) {
   }
   return out;
 }
+
+// 1. The hub must be handed a slice of the same array, not a copy.
+//    Any map/spread/clone here breaks identity dedupe without an error.
+//    Shape: <pool>.slice(0, <count>) as the hub's items value.
 const allItems = keyValues(src, 'items:');
-const hubExprs = allItems.filter((e) => /slice\(|\.map\(|\[\.\.\./.test(e));
-const hubSlice = allItems.filter((e) => /^m\.slice\(0,P\)$/.test(e));
-const hubCopy = allItems.filter((e) => /^m\.slice\(0,P\)\s*\./.test(e) || /^\[\.\.\.m\b/.test(e));
+const SLICE = /^([A-Za-z_$][\w$]*)\.slice\(\s*0\s*,\s*[A-Za-z_$][\w$]*\s*\)$/;
+const slices = allItems.map((e) => ({ expr: e, m: SLICE.exec(e) })).filter((x) => x.m);
+const poolIdent = slices.length ? slices[0].m[1] : null;
+// A copy is any items value that spreads, maps or post-processes THE SAME array
+// the slice was taken from. Expressions over other arrays are somebody else's
+// list and none of this test's business - scoping it this way is what keeps the
+// assertion about the hub instead of about every map() in a 9 MB bundle.
+const esc = (x) => x.replace(/\$/g, '\\$');
+const copies = poolIdent
+  ? allItems.filter((e) =>
+      new RegExp('^\\[\\.\\.\\.\\s*' + esc(poolIdent) + '\\b').test(e) ||
+      new RegExp('^' + esc(poolIdent) + '\\.slice\\(.*\\)\\s*\\.').test(e) ||
+      new RegExp('^' + esc(poolIdent) + '\\.map\\(').test(e))
+  : [];
 ok(
-  hubSlice.length > 0 && hubCopy.length === 0,
-  'the hub still passes items:m.slice(0,P) (same objects as the pool)',
-  (hubCopy.length
-    ? 'the hub now builds its list with: ' + JSON.stringify(hubCopy)
-    : 'no bare m.slice(0,P) found') +
-    '\n      Hub item expressions found: ' + JSON.stringify(hubExprs) +
-    '\n      If the names changed, update this assertion. If the expression now maps or spreads the items, the identity dedupe has silently stopped working and the first N items are double-weighted again.'
+  slices.length > 0 && copies.length === 0,
+  'the hub still passes a slice of the pool array (same objects as the pool)',
+  (copies.length
+    ? 'the hub now builds its list with: ' + JSON.stringify(copies)
+    : 'no <pool>.slice(0,<count>) found') +
+    '\n      pool identifier: ' + poolIdent +
+    '\n      A spread, map or post-processing step on that array hands the hub its own objects, so the identity Set cannot dedupe them.'
 );
 
 // 1b. The hub must be handed the builder's own array, not a derived copy.
-//     Everything downstream preserves references (l = base.filter(...),
-//     m = l.filter(...), items = m.slice(0,P)), so this call site is the only
-//     place in the chain where a copy could break identity dedupe.
 const poolValues = keyValues(src, '{pool:');
 const poolDerived = poolValues.filter((e) => !/^[A-Za-z_$][\w$]*$/.test(e) && !/^\(\)=>[A-Za-z_$][\w$]*$/.test(e));
 ok(
@@ -119,21 +149,45 @@ ok(
 );
 
 // 2. The draw must wrap the union in a Set, in every branch that builds it.
-const unions = [...src.matchAll(/\[\.\.\.[A-Za-z_$][\w$]*,\s*\.\.\.\(([A-Za-z_$][\w$]*)&&\1\.items\?\1\.items:\[\]\)\]/g)];
-const wrapped = [...src.matchAll(/new Set\(\[\.\.\.[A-Za-z_$][\w$]*,\s*\.\.\.\(([A-Za-z_$][\w$]*)&&\1\.items\?\1\.items:\[\]\)\]\)/g)];
+//    Shape: [...<pool>, ...<hub> && <hub>.items ? <hub>.items : []], optionally
+//    parenthesised (a minifier may drop the parens), and it must sit inside
+//    new Set(...).
+const UNION = /\[\.\.\.([A-Za-z_$][\w$]*),\s*\.\.\.\(?([A-Za-z_$][\w$]*)&&\2\.items\?\2\.items:\[\]\)?\]/g;
+const unions = [...src.matchAll(UNION)];
+const wrapped = unions.filter((m) => {
+  const before = src.slice(Math.max(0, m.index - 12), m.index);
+  return /new Set\(\s*$/.test(before);
+});
 ok(
   unions.length >= 1 && wrapped.length === unions.length,
   'every pool+hub union is wrapped in new Set(...)',
   'unions: ' + unions.length + ', wrapped: ' + wrapped.length +
+    (unions.length && wrapped.length !== unions.length
+      ? '\n      unwrapped at: ' + JSON.stringify(unions.filter((m) => !wrapped.includes(m)).map((m) => m[0]))
+      : '') +
     '\n      An unwrapped union concatenates the hub list onto the pool, so those items are drawn twice.'
 );
 
-// 3. The predicate must be membership in the same array the slice came from,
-//    which is what makes the slice overlap the pool.
-const predHas = /pred:t=>e\.has\(t\)/.test(src);
-const predSet = /new Set\(m\)/.test(src);
-ok(predHas && predSet, 'the draw predicate tests membership of the same array (e=new Set(m), pred:t=>e.has(t))',
-  'pred:t=>e.has(t): ' + predHas + ', e=new Set(m): ' + predSet);
+// 3. The draw predicate must test membership of a Set built from the same array
+//    the slice came from, which is what makes the slice overlap the pool.
+//    Shape: <set>=new Set(<pool>), items:<pool>.slice(0,<n>), pred:<x>=><set>.has(<x>).
+const setOfPool = poolIdent
+  ? [...src.matchAll(new RegExp('([A-Za-z_$][\\w$]*)\\s*=\\s*new Set\\(\\s*' + poolIdent.replace(/\$/g, '\\$') + '\\s*\\)', 'g'))]
+      .map((m) => m[1])
+  : [];
+const predOk = setOfPool.some((setVar) => {
+  const sliceOk = new RegExp('items:\\s*' + poolIdent.replace(/\$/g, '\\$') + '\\.slice\\(\\s*0\\s*,').test(src);
+  const hasOk = new RegExp('pred:\\s*([A-Za-z_$][\\w$]*)\\s*=>\\s*' + setVar.replace(/\$/g, '\\$') + '\\.has\\(\\s*\\1\\s*\\)').test(src);
+  return sliceOk && hasOk;
+});
+ok(
+  predOk,
+  'the draw predicate tests membership of a set built from the sliced array',
+  'pool identifier: ' + poolIdent +
+    ', sets built from it: ' + JSON.stringify(setOfPool) +
+    ', predicate match: ' + predOk +
+    '\n      Without this, the slice and the Set can be built from different arrays and the overlap silently survives as double weight.'
+);
 
 // ------------------------------------------------------------- draw arithmetic
 
