@@ -13,3 +13,6 @@ registry-2a178f96.js  # the registry served until z308; a page cached before 19:
 step1-76b0b789.js     # the Step 1 bank served until z308; a page cached before 19:2x names it
 step1-059c88c2.js     # the Step 1 bank served as z308; a page cached between 19:32 and 19:3x names it
 registry-70deecc1.js  # the registry served as z308; same cached-page reason
+fa1534b289550986.bin  # the d part served as z309; a page cached before z310 holds the old meta.json and must still resolve it
+5636b64e2b7387a0.bin  # second d part served as z309; same cached-meta reason
+8a228ba36aedba84.bin  # third d part served as z309; same cached-meta reason
