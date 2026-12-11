@@ -1,0 +1,118 @@
+{
+ "register": "publication-register",
+ "append_only": true,
+ "rule": "one row per publish, derived from the served bytes; a wrong row gets a correcting row that names it, never an edit",
+ "rows": [
+  {
+   "build": "z296",
+   "commit": "5e904d0",
+   "at": "2026-12-11T12:18:08Z",
+   "source": "reconstructed",
+   "entry": "assets/index-7f027c14.js",
+   "version_json": {
+    "build": "z296",
+    "entry": "assets/index-7f027c14.js",
+    "at": "2026-12-11T12:18:08Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-fa89b0e2.js",
+     "md5": "fa89b0e2",
+     "bytes": 1309
+    },
+    {
+     "file": "step1-1c102ec6.js",
+     "md5": "1c102ec6",
+     "bytes": 16754275
+    },
+    {
+     "file": "s2data-ad1c6385.js",
+     "md5": "ad1c6385",
+     "bytes": 7675919
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-7f027c14.js",
+     "md5": "7f027c14",
+     "bytes": 286242
+    },
+    {
+     "file": "assets/App-1f2d258c.js",
+     "md5": "2d3402b4",
+     "bytes": 10992045
+    },
+    {
+     "file": "assets/index-0d81f346.js",
+     "md5": "c4a6678c",
+     "bytes": 33,
+     "note": "the 33-byte shim; its own name never matched its bytes"
+    }
+   ],
+   "note": "RECONSTRUCTED after the fact, and it cannot carry sha256: these bytes stopped being served when z298 landed at 13:09:42Z, so only the md5s and byte counts recorded in the read-backs between 12:18Z and 13:08Z survive. Marked reconstructed rather than deploy because no row was written at the time. entry.js did not exist in this build.",
+   "items": {
+    "note": "not recorded at publish time; the hand counts on this build were Step 1 5,192 / Step 2 2,801, taken by scan rather than by a gate"
+   }
+  },
+  {
+   "build": "z299",
+   "commit": "62f2bc9",
+   "at": "2026-12-11T13:38:32Z",
+   "source": "deploy",
+   "entry": "assets/index-8ad2a414.js",
+   "version_json": {
+    "build": "z299",
+    "entry": "assets/index-8ad2a414.js",
+    "at": "2026-12-11T13:10:00Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-d9fde356.js",
+     "sha256": "e6caa757d6e66e6f17cbbc5509dab22c778fa13c42fe45ea2227367257c9404c",
+     "bytes": 1309
+    },
+    {
+     "file": "step1-62481224.js",
+     "sha256": "6a3ea3ea6d088f881d749ac40f85aaeec7b6acad518cdf02a374b7895839af3c",
+     "bytes": 16754055
+    },
+    {
+     "file": "s2data-ef61d98c.js",
+     "sha256": "bf93f807c28a5dec4635334ac735601121b9e20cccedc065a3c0ddecbd956fe6",
+     "bytes": 7675728
+    },
+    {
+     "file": "admin-config.js",
+     "sha256": "b6aea871bb8cdf57ca72d63e2d489c89e9c660f7d9566dcf459dfca0f6bb424e",
+     "bytes": 426
+    },
+    {
+     "file": "presence.js",
+     "sha256": "a8e9d905608549a111b3d2fead0c6884e9dd3386e01e7e3980bdcd89df945c02",
+     "bytes": 1904
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-8ad2a414.js",
+     "sha256": "aec2764df71a2c9e5c705436d4a5e0b3b176053b3b1294ab3468d2acd03eca82",
+     "bytes": 286242
+    },
+    {
+     "file": "assets/App-5980dcc9.js",
+     "sha256": "b171cafb9ccb065b4e4cf17a139b6f4f359e6d367b6a8641220944862afdd46d",
+     "bytes": 10992036
+    },
+    {
+     "file": "assets/entry.js",
+     "sha256": "55f859d88c1aba83eba0d28348fc2578e0721364bb94003a6a71251b67aa72fa",
+     "bytes": 33,
+     "body": "export*from\"./index-8ad2a414.js\";"
+    }
+   ],
+   "items": {
+    "note": "item counts are per chunk and are not derivable from a hash; a row records them only where a gate measured them in the same run"
+   }
+  }
+ ]
+}
