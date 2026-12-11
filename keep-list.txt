@@ -11,3 +11,5 @@ assets/index-7cd4d246.js    # the entry chunk that was served until 17:4x: rollb
 assets/index-7c6bc978.js    # the entry chunk carrying the pack-18 multi-part fix; the pointer names it
 registry-2a178f96.js  # the registry served until z308; a page cached before 19:2x names it
 step1-76b0b789.js     # the Step 1 bank served until z308; a page cached before 19:2x names it
+step1-059c88c2.js     # the Step 1 bank served as z308; a page cached between 19:32 and 19:3x names it
+registry-70deecc1.js  # the registry served as z308; same cached-page reason
