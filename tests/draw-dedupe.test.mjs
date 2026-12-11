@@ -45,11 +45,15 @@ function argValue(flag) {
 }
 
 function liveChunkPath() {
-  const entries = JSON.parse(readFileSync(join(ROOT, 'entries.json'), 'utf8'));
-  // entries.json carries the assets/ prefix (57cf51d: "current must carry the assets/
-  // prefix the other two pointers use"), so joining it under assets/ again produced
-  // assets/assets/... and threw before any assertion ran. Strip the prefix.
-  const cur = String(entries.current || '').replace(/^assets\//, '');
+  // index.html is the only record of the entry that matters: it is the file the
+  // browser loads and what the loader's version check compares against. entries.json
+  // was retired and deleted on 11 Dec 2026 - a second record of one fact that had
+  // drifted (it read index-7ee7b1da while index.html loaded index-7f027c14) and that
+  // nothing resolved through. Reading it here made gate 0 depend on a deleted file.
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const meta = html.match(/name="ha-entry"\s+content="\.?\/?(?:assets\/)?([^"]+)"/);
+  const cur = meta ? meta[1].split('/').pop() : null;
+  if (!cur) throw new Error('index.html names no entry (meta ha-entry)');
   const entryPath = join(ROOT, 'assets', cur);
   if (!existsSync(entryPath)) throw new Error('entry file missing: ' + entryPath);
   const text = readFileSync(entryPath, 'utf8');

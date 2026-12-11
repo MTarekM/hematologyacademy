@@ -341,6 +341,71 @@ def served_item_marker_gate():
     return ok
 
 
+def graph_audit():
+    """Every name the page actually loads must hold the bytes its name claims.
+
+    Scoped to the LIVE GRAPH, not the folder. Ten unreferenced hashed files in
+    assets/ have names that do not match their bytes (App-137a1935, App-67ed0f97,
+    App-f57766b8, App-ac2114cf, App-f9c5d7b6, index-5541d270, index-7193ae56,
+    index-916302ab, index-a983a2bb, index-d498fe50, index-fd084b0e, and the mangled
+    ashindex-7193ae56 at the time of writing), so a folder-wide refusal could never
+    pass and would be switched off within a day. A defect in something we serve is a
+    refusal; a leftover in a folder is a cleaning job. The two must not print the same
+    word, so leftovers print PRUNABLE with their name, claimed name and real md5.
+    """
+    ok = True
+    html = read(os.path.join(ROOT, "index.html"))
+    seeds = set(re.findall(r'(?:src|href)="\.?/?([A-Za-z0-9._-]+\.(?:js|css))"', html))
+    seeds |= set(re.findall(r'ha-entry"\s+content="\.?/?([^"]+)"', html))
+    seen, queue, dangling = set(), list(seeds), []
+    while queue:
+        f = os.path.normpath(queue.pop())
+        if f in seen:
+            continue
+        seen.add(f)
+        path = os.path.join(ROOT, f)
+        if not os.path.exists(path):
+            dangling.append(f)
+            continue
+        for ref in re.findall(r'"(\./[A-Za-z0-9._-]+\.(?:js|css))"', read(path)):
+            queue.append(os.path.normpath(os.path.join(os.path.dirname(f), ref)))
+    if dangling:
+        ok = fail("live graph references files that are not on disk: %s" % ", ".join(sorted(dangling)))
+    named = 0
+    for f in sorted(seen):
+        path = os.path.join(ROOT, f)
+        if not os.path.exists(path):
+            continue
+        m = re.match(r'^(.*?)-([a-f0-9]{8})\.(js|css)$', os.path.basename(f))
+        if not m:
+            continue
+        named += 1
+        got = md5(path)
+        if got[:8] != m.group(2):
+            ok = fail("REFUSED: %s is loaded by the page and holds md5 %s, so its name must be %s-%s%s"
+                      % (f, got, m.group(1), got[:8], os.path.splitext(f)[1]))
+    print("graph        %d files loaded, %d content-hashed, %s"
+          % (len(seen), named, "all matching their md5" if ok else "MISMATCH ABOVE"))
+    leftovers = []
+    for base in (ROOT, ASSETS):
+        for name in sorted(os.listdir(base)):
+            rel = os.path.relpath(os.path.join(base, name), ROOT)
+            if rel in seen or not os.path.isfile(os.path.join(base, name)):
+                continue
+            m = re.match(r'^(.*?)-([a-f0-9]{8})\.(js|css)$', name)
+            if not m:
+                continue
+            got = md5(os.path.join(base, name))
+            if got[:8] != m.group(2):
+                leftovers.append((rel, m.group(2), got))
+    for rel, claimed, got in leftovers:
+        print("PRUNABLE     %s claims %s, holds %s - not loaded by the page, prune it"
+              % (rel, claimed, got))
+    print("prunable     %d unreferenced file%s whose name does not match its bytes"
+          % (len(leftovers), "" if len(leftovers) == 1 else "s"))
+    return ok
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", required=True, help="build id, e.g. ugx-2026-12-07z22")
@@ -355,6 +420,11 @@ def main():
 
     # 0. the draw dedupe, before anything is written
     if not draw_dedupe_gate():
+        print("RESULT       FAILED")
+        return 1
+
+    # 0b. every name the page loads must hold the bytes it claims (live graph only)
+    if not graph_audit():
         print("RESULT       FAILED")
         return 1
 
@@ -379,36 +449,23 @@ def main():
             "overwritten in place. Restore it from git before deploying." % (old_app, digest)
         )
 
-    # 1. content-addressed name
+    # 1. content-addressed name: a mismatch is a REFUSAL, never a repair.
+    # This used to copy the chunk to a name matching its bytes and re-point every
+    # importer. That rewrites the entry, which changes the entry's bytes, which
+    # renames the entry in the same run - and the re-pointed chunk still imports the
+    # previous entry while index.html loads the new one: the z124 two-React fault,
+    # raised by the guard that exists to prevent it (seen at 14:06 on this tree).
+    # A guard that repairs the thing it guards is not a guard. The fix belongs at
+    # source: rebuild the chunk under a name derived from its new bytes.
     if want != old_app:
-        new_path = os.path.join(ASSETS, want)
-        if os.path.exists(new_path) and md5(new_path) != digest:
-            ok = fail("%s already exists with different content" % want)
-        if args.check:
-            ok = fail("app chunk name %s does not match its md5 (%s); rerun without --check" % (old_app, want))
-        else:
-            shutil.copyfile(old_path, new_path)
-            print("copied       %s -> %s (old file kept for cached entries)" % (old_app, want))
-            touched = importers_of(old_app)
-            for p in touched:
-                text = read(p)
-                n = text.count(old_app)
-                text = text.replace(old_app, want)
-                write(p, text)
-                print("re-pointed   %s (%d reference%s) -> %s" % (os.path.relpath(p, ROOT), n, "" if n == 1 else "s", want))
-            if not touched:
-                ok = fail("nothing imported %s, so the rename has no re-point" % old_app)
-            ck = os.path.join(ROOT, ".chunkkeep.json")
-            if os.path.exists(ck):
-                keep = json.loads(read(ck))
-                if want not in keep:
-                    keep.append(want)
-                    write(ck, json.dumps(keep))
-                    print("chunkkeep    + %s" % want)
-            # re-read from disk: the entry now points at the new name
-            old_app = app_chunk_from_entry(entry_name)
+        ok = fail(
+            "REFUSED: %s holds md5 %s, so its name must be %s. Rebuild the chunk from "
+            "source under a name derived from its bytes, and repoint the pointer, the "
+            "entry and index.html in one commit. This tool will not rename it for you."
+            % (old_app, digest, want)
+        )
     else:
-        print("name         already content-addressed, nothing to rename")
+        print("name         %s matches its md5 %s" % (old_app, digest[:8]))
 
     # 1b. content-address the entry, so a new build never reuses a cached entry URL.
     # The entry and the app chunk import each other, so a true content hash of both
@@ -427,6 +484,15 @@ def main():
     p_app = hashlib.md5(app_text_now.replace(entry_name, "index-PLACEHOLDER.js").encode()).hexdigest()
     p_entry = hashlib.md5((entry_text_now.replace(old_app, "App-PLACEHOLDER.js") + "|" + p_app).encode()).hexdigest()
     new_entry = "index-%s.js" % p_entry[:8]
+    # If the entry's own name is already the md5 of the bytes we serve, it is
+    # content-addressed by the same rule as the app chunk and there is nothing to
+    # derive: the placeholder transform above assumes the app chunk imports the
+    # entry by name, and with a stable pointer it does not, so the transform would
+    # propose a rename of a correctly-named file. Refuse to act on that premise.
+    _raw_entry = md5(entry_path)
+    if entry_name == "index-%s.js" % _raw_entry[:8]:
+        print("entry name   already content-addressed: %s is md5 %s" % (entry_name, _raw_entry))
+        new_entry = entry_name
     # The entry's file name is the build tool's hash of the module graph, not a digest of the
     # bytes we serve: index-5541d270.js has raw md5 d5796989 and deploy's own transform gives
     # 30d813d2, so this tool can never reproduce it. Asserting equality asserted something no
@@ -434,16 +500,34 @@ def main():
     # references exists on disk, and it pulls the app chunk we just checked.
     if not os.path.exists(entry_path):
         ok = fail("index.html references %s, which is not on disk" % entry_name)
-    if entry_name not in app_text_now:
-        ok = fail("app chunk %s does not import the entry %s that index.html references"
-                  % (old_app, entry_name))
+    # The app chunk no longer imports the entry by its hashed name: it imports a
+    # stable pointer, and the pointer names the entry. A pointer's name must never
+    # be content-hashed, because the app chunk and the entry name each other and a
+    # hash on either side is a cycle with no fixed point - which is what produced
+    # the 33-byte in-place shim. So resolve the edge and refuse if it is broken.
+    pointer = os.path.join(ASSETS, "entry.js")
+    if not entry_name in app_text_now:
+        if not os.path.exists(pointer):
+            ok = fail("app chunk %s imports no entry name and there is no pointer %s"
+                      % (old_app, os.path.relpath(pointer, ROOT)))
+        ptr = read(pointer)
+        if entry_name not in ptr:
+            ok = fail("REFUSED: pointer %s does not name the entry index.html references (%s)"
+                      % (os.path.relpath(pointer, ROOT), entry_name))
+        print("pointer      %s -> %s  (the app chunk imports the pointer, not the entry)"
+              % (os.path.relpath(pointer, ROOT), entry_name))
     print("entry name   %s is the build tool's hash, not reproducible here (raw md5 %s); "
           "exists on disk and is imported by %s" % (entry_name, md5(entry_path), old_app))
     if new_entry == entry_name:
         print("entry name   already content-addressed (%s)" % entry_name)
-    elif args.check:
-        print("entry name   would be renamed %s -> %s by a write run" % (entry_name, new_entry))
     else:
+        ok = fail(
+            "REFUSED: this tool's transform would rename the entry %s -> %s and mint "
+            "another app chunk. That is the repair-by-rename this tool no longer does; "
+            "the entry is named from the bytes we serve and a rename is a source change."
+            % (entry_name, new_entry)
+        )
+    if False:
         new_entry_path = os.path.join(ASSETS, new_entry)
         old_app_path = os.path.join(ASSETS, old_app)
         app_text = app_text_now
