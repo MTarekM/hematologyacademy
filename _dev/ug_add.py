@@ -24,7 +24,21 @@ import note_coherence
 BASE = "https://mtarekm.github.io/hematologyacademy/"
 KEY = "/home/sandbox/.vault/hap-academy-content-key-v2-rotated-content-key-b64-930269/password"
 WT = "/tmp/w164"
-REQUIRED = ["id", "stem", "ask", "options", "answer", "explanation", "topic", "source", "tag", "step", "chapter"]
+# The required set is derived from the served part itself, never hardcoded: a bank is asked for the fields
+# its own items carry. A hardcoded list is how two packers came to disagree about what a served item may
+# carry; deriving it means the tool cannot be wrong about a bank it has never seen.
+HARD_REQUIRED = ["id", "stem", "ask", "options", "answer", "explanation"]
+
+
+def required_for(items):
+    keys = collections.Counter()
+    for it in items:
+        for k in it:
+            keys[k] += 1
+    n = len(items) or 1
+    # a field counts as required when essentially every served item carries it
+    derived = sorted(k for k, c in keys.items() if c / n >= 0.95)
+    return sorted(set(HARD_REQUIRED) | set(derived))
 
 def ser(items):
     return json.dumps(items, separators=(",", ":"), ensure_ascii=False).encode()
@@ -54,13 +68,19 @@ def spread(rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--chapter", action="append", required=True, help="path to a chapter file")
+    ap.add_argument("--part", default="c:ug-items",
+                    help="served part to append to, e.g. c:ug-items or c:mrcp-items (default c:ug-items)")
     ap.add_argument("--build", default="ugx-2026-12-09z190")
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
 
     key = base64.b64decode(open(KEY).read().strip())
     meta_live = json.load(urllib.request.urlopen(BASE + "meta.json", timeout=60))
-    ent = [x for x in meta_live["files"] if x["k"] == "c:ug-items"][0]
+    ent = [x for x in meta_live["files"] if x["k"] == a.part]
+    if not ent:
+        print(f"STOP: no served part with k = {a.part!r}; nothing written")
+        return 3
+    ent = ent[0]
     raw = urllib.request.urlopen(BASE + ent["n"], timeout=180).read()
     h = hashlib.sha256(raw).hexdigest()
     print(f"served part {ent['n']} {len(raw)} bytes sha256 {h[:16]}...")
@@ -84,7 +104,9 @@ def main():
     for path in a.chapter:
         rows = json.load(open(path))
         print(f"\n{os.path.basename(path)}: {len(rows)} rows")
-        gaps = [(r.get("id"), [k for k in REQUIRED if not r.get(k) and r.get(k) != 0]) for r in rows]
+        req = required_for(items)
+        print(f"required fields for {a.part}: {req}")
+        gaps = [(r.get("id"), [k for k in req if not r.get(k) and r.get(k) != 0]) for r in rows]
         gaps = [(i, f) for i, f in gaps if f]
         if gaps:
             print(f"STOP: {len(gaps)} items do not carry a required field; nothing written")
@@ -144,7 +166,7 @@ def main():
     meta_repo = json.loads(open(meta_path, "rb").read())
     assert meta_repo == meta_live, "worktree meta.json is not the served meta.json"
     for x in meta_repo["files"]:
-        if x["k"] == "c:ug-items":
+        if x["k"] == a.part:
             x["n"], x["sz"], x["h"], x["iv"] = name, len(ct), newhash, base64.b64encode(iv).decode()
     open(meta_path, "wb").write(json.dumps(meta_repo, separators=(",", ":")).encode())
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
