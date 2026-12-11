@@ -1,0 +1,9 @@
+# Names the prune must never delete, with the reason each is kept.
+# One per line: <path>  # <why>
+# The prune REFUSES to run if this file is missing or empty, because a guard that
+# degrades to no guard when its input is absent is how the fallback set was deleted
+# on 11 Dec 2026 (commit 9a7253b, restored in f73080e).
+assets/App-1f2d258c.js      # pre-z298 app chunk: the fallback a client holding a pre-pointer page still imports
+assets/index-0d81f346.js    # the 33-byte shim that page imports; its own name never matched its bytes
+assets/index-7f027c14.js    # the pre-z298 entry: every page cached before 13:09:42Z names this file
+assets/entry.js             # the stable pointer the app chunk imports; unhashed by design

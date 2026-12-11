@@ -201,6 +201,10 @@ def trim_entries(dry):
                  "dry run" if dry else "written"))
 
 
+def path_join(*a):
+    return os.path.join(*a)
+
+
 def prune_stale(dry):
     """Delete build output the current build does not point at.
 
@@ -215,6 +219,32 @@ def prune_stale(dry):
     nowhere in the reachable set, so the failure mode is keeping too much, never deleting
     something the app loads.
     """
+    # 0. the named keep-list, which reachability can never produce.
+    # The fallback set exists precisely because nothing reachable names it: a client
+    # holding an older page imports those files and no current build references them.
+    # A keep-set computed from the register's window therefore CANNOT contain them, and
+    # on 11 Dec 2026 a prune built that way deleted all three (9a7253b, restored f73080e).
+    # So this list is a hard input: absent or empty, the prune refuses rather than
+    # proceeding with reachability alone.
+    kl_path = os.path.join(ROOT, "keep-list.txt")
+    if not os.path.exists(kl_path):
+        print("prune        REFUSED: keep-list.txt is absent, so the fallback set cannot be protected")
+        return -1, 0
+    named = []
+    for line in read(kl_path).splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            named.append(line)
+    if not named:
+        print("prune        REFUSED: keep-list.txt names nothing, so the fallback set cannot be protected")
+        return -1, 0
+    missing = [n for n in named if not os.path.exists(os.path.join(ROOT, n))]
+    if missing:
+        print("prune        REFUSED: keep-list names files that are not on disk: %s" % ", ".join(missing))
+        return -1, 0
+    print("prune        keep-list protects %d named file(s): %s"
+          % (len(named), ", ".join(os.path.basename(n) for n in named)))
+
     roots = [os.path.join(ROOT, rel) for rel in ("index.html", "meta.json", ".packkeep.json",
                                                  "entries.json")]
     keep, seen = set(), set()
@@ -242,6 +272,8 @@ def prune_stale(dry):
             continue
         for name in os.listdir(base):
             if not pattern.fullmatch(name) or name in keep:
+                continue
+            if os.path.relpath(path_join(base, name), ROOT).replace(os.sep, "/") in named:
                 continue
             if name.rsplit(".", 1)[0] in keep:
                 continue
@@ -423,6 +455,7 @@ def main():
         print("RESULT       FAILED")
         return 1
 
+    # 0a. the keep-list must exist before anything can be pruned (checked inside prune_stale)
     # 0b. every name the page loads must hold the bytes it claims (live graph only)
     if not graph_audit():
         print("RESULT       FAILED")
@@ -793,7 +826,13 @@ def main():
     if args.no_prune:
         print("prune        skipped (--no-prune)")
     else:
-        prune_stale(args.check)
+        # a refusal is a failure of the run, not a zero: -1 means the keep-list could
+        # not protect the fallback set, and a deploy that prints REFUSED and then says
+        # RESULT OK is the guard degrading into a log line.
+        _n, _freed = prune_stale(args.check)
+        if _n < 0:
+            ok = fail("the prune refused: the keep-list is absent or empty, so the "
+                      "fallback set is unprotected")
 
     # 7. item-text markers, local payloads, then the same counts off the served site.
     html = read(os.path.join(ROOT, "index.html"))
