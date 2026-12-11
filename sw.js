@@ -7,9 +7,20 @@
 // from the server side: a phone running a document that named a bundle we had
 // already replaced. A blank browser error is the honest outcome of being offline.
 //
-// Every request, including navigations, is left to the browser. There is no
-// respondWith anywhere in this file.
+// The one thing this worker does to a request: a navigation to the site root that
+// carries no ?v= build marker is redirected once, to the same root with ?v=<BUILD>.
+// That is the rescue for a shell that predates the in-page build check. Such a shell
+// never fetches version.json and so can never move itself; sw.js is the only URL it
+// re-requests on every navigation. The redirect cannot loop: the target carries ?v=,
+// and a request that carries ?v= is passed straight through. It touches nothing else:
+// deep paths, other origins, subresources and every request that already carries a
+// build marker are left to the browser exactly as before.
+//
+// BUILD is baked in at publish and must equal the build in version.json.
 const CACHE_PREFIX = 'ha-';
+const BUILD = 'z263';
+const ROOT = new URL(self.registration.scope).pathname;
+const BARE = ROOT.replace(/\/$/, '');
 
 self.addEventListener('install', () => { self.skipWaiting(); });
 
@@ -21,4 +32,20 @@ self.addEventListener('activate', (event) => {
     await Promise.all(names.filter((n) => n.startsWith(CACHE_PREFIX)).map((n) => caches.delete(n)));
     await self.clients.claim();
   })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.mode !== 'navigate' || req.method !== 'GET') return;
+  let u;
+  try { u = new URL(req.url); } catch (e) { return; }
+  if (u.origin !== self.location.origin) return;
+  if (u.searchParams.has('v')) return;
+  const atRoot = u.pathname === ROOT || u.pathname === ROOT + 'index.html' || u.pathname === BARE;
+  if (!atRoot) return;
+  const target = u.pathname + '?v=' + encodeURIComponent(BUILD) + (u.hash || '');
+  event.respondWith(new Response(null, {
+    status: 302,
+    headers: { Location: target, 'Cache-Control': 'no-store' }
+  }));
 });
