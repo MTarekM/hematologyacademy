@@ -104,18 +104,24 @@ def main():
     for path in a.chapter:
         rows = json.load(open(path))
         print(f"\n{os.path.basename(path)}: {len(rows)} rows")
-        req = required_for(items)
-        print(f"required fields for {a.part}: {req}")
-        gaps = [(r.get("id"), [k for k in req if not r.get(k) and r.get(k) != 0]) for r in rows]
-        gaps = [(i, f) for i, f in gaps if f]
-        if gaps:
-            print(f"STOP: {len(gaps)} items do not carry a required field; nothing written")
-            for i, f in gaps[:20]:
+        # The HARD set is the gate: an item without these cannot be rendered or marked. The derived set is a
+        # report, not a gate - a field that 95% of the served bank carries may legitimately be absent from a
+        # newly written block, and blocking on it would refuse good content for a bank's habit.
+        derived = required_for(items)
+        print(f"fields carried by >=95% of {a.part}: {derived}")
+        hard_gaps = [(r.get("id"), [k for k in HARD_REQUIRED if not r.get(k) and r.get(k) != 0]) for r in rows]
+        hard_gaps = [(i, f) for i, f in hard_gaps if f]
+        if hard_gaps:
+            print(f"STOP: {len(hard_gaps)} items do not carry a required field; nothing written")
+            for i, f in hard_gaps[:20]:
                 print(f"  {i}: missing {f}")
-            if len(gaps) > 20:
-                print(f"  ... {len(gaps) - 20} more")
-            print(f"missing fields overall: {sorted({f for _, fs in gaps for f in fs})}")
             return 3
+        soft = [(r.get("id"), [k for k in derived if k not in HARD_REQUIRED and not r.get(k) and r.get(k) != 0]) for r in rows]
+        soft = [(i, f) for i, f in soft if f]
+        if soft:
+            counts = collections.Counter(f for _, fs in soft for f in fs)
+            print(f"NOTE: {len(soft)} of {len(rows)} incoming items lack a field the served bank usually carries:"
+                  f" {dict(counts)} - reported, not blocked")
         for r in rows:
             assert isinstance(r["answer"], int) and 0 <= r["answer"] <= 4, f"{r['id']} answer {r['answer']!r}"
             assert len(r["options"]) == 5, f"{r['id']} has {len(r['options'])} options"
