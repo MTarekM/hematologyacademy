@@ -46,11 +46,15 @@ function argValue(flag) {
 
 function liveChunkPath() {
   const entries = JSON.parse(readFileSync(join(ROOT, 'entries.json'), 'utf8'));
-  const entryPath = join(ROOT, 'assets', entries.current);
+  // entries.json carries the assets/ prefix (57cf51d: "current must carry the assets/
+  // prefix the other two pointers use"), so joining it under assets/ again produced
+  // assets/assets/... and threw before any assertion ran. Strip the prefix.
+  const cur = String(entries.current || '').replace(/^assets\//, '');
+  const entryPath = join(ROOT, 'assets', cur);
   if (!existsSync(entryPath)) throw new Error('entry file missing: ' + entryPath);
   const text = readFileSync(entryPath, 'utf8');
   const m = text.match(/App-[A-Za-z0-9]+\.js/);
-  if (!m) throw new Error('entry names no app chunk: ' + entries.current);
+  if (!m) throw new Error('entry names no app chunk: ' + cur);
   const chunkPath = join(ROOT, 'assets', m[0]);
   if (!existsSync(chunkPath)) throw new Error('app chunk missing: ' + chunkPath);
   return chunkPath;
