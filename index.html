@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>window.__errs=[];window.addEventListener('error',function(e){var d=document.createElement('pre');d.className='__e';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap';d.textContent='Startup error: '+(e.message||'')+' @ '+(e.filename||'')+':'+(e.lineno||'');document.body.appendChild(d)});window.addEventListener('unhandledrejection',function(e){var d=document.createElement('pre');d.className='__e';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap';d.textContent='Startup error: '+((e.reason&&(e.reason.stack||e.reason.message))||e.reason);document.body.appendChild(d)});</script><meta charset="utf-8"/><meta name="ha-build" content="z280"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<html lang="en"><head><script>window.__errs=[];window.addEventListener('error',function(e){var d=document.createElement('pre');d.className='__e';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap';d.textContent='Startup error: '+(e.message||'')+' @ '+(e.filename||'')+':'+(e.lineno||'');document.body.appendChild(d)});window.addEventListener('unhandledrejection',function(e){var d=document.createElement('pre');d.className='__e';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap';d.textContent='Startup error: '+((e.reason&&(e.reason.stack||e.reason.message))||e.reason);document.body.appendChild(d)});</script><meta charset="utf-8"/><meta name="ha-build" content="z281"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Hematology Academy | Haematology question bank and lecture library</title>
 <meta name="description" content="an educational study site in haematology and coagulation: a question bank of explained single best answer questions with sources, and a lecture library with figures, for trainees, consultants and laboratory scientists preparing for exams."/>
 <meta name="keywords" content="haematology, hematology, medical education, question bank, FRCPath, haematology revision, coagulation, transfusion medicine, haematology lectures"/>
@@ -37,13 +37,18 @@ if(!v)return;
 var target=String(v.build||'');
 if(mine&&target){if(target===mine){note();return;}}
 else{var cur=String(v.entry||'').split('/').pop();if(!cur||cur===self){note();return;}target=target||cur;}
+var entryPath=String(v.entry||'');
+if(!entryPath){note();return;}
+fetch('./'+entryPath.replace(/^\.?\//,'')+'?_='+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(r){
+if(!r||!r.ok){note();return;}
 try{if(sessionStorage.getItem(KEY)===target)return;sessionStorage.setItem(KEY,target)}catch(e){}
 location.replace(location.pathname+'?v='+encodeURIComponent(target)+location.hash);
+}).catch(function(){note();});
 }).catch(function(){});
 }
 check();
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check();});
-setInterval(function(){if(document.visibilityState==='hidden')check();},600000);
+setInterval(function(){if(document.visibilityState==='visible')check();},600000);
 }catch(e){}})();</script>
   <link rel="stylesheet" crossorigin href="./assets/index-b394be8d.css">
 </head>
