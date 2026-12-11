@@ -55,6 +55,56 @@
    }
   },
   {
+   "build": "z298",
+   "commit": "9944536",
+   "at": "2026-12-11T13:09:42Z",
+   "source": "reconstructed",
+   "entry": "assets/index-8ad2a414.js",
+   "version_json": {
+    "build": "z298",
+    "entry": "assets/index-8ad2a414.js",
+    "at": "2026-12-11T12:18:08Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-fa89b0e2.js",
+     "md5": "fa89b0e2",
+     "bytes": 1309
+    },
+    {
+     "file": "step1-1c102ec6.js",
+     "md5": "1c102ec6",
+     "bytes": 16754275
+    },
+    {
+     "file": "s2data-ad1c6385.js",
+     "md5": "ad1c6385",
+     "bytes": 7675919
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-8ad2a414.js",
+     "md5": "8ad2a414",
+     "bytes": 286242
+    },
+    {
+     "file": "assets/App-5980dcc9.js",
+     "md5": "5980dcc9",
+     "bytes": 10992036
+    },
+    {
+     "file": "assets/entry.js",
+     "md5": "86693b5b",
+     "bytes": 33
+    }
+   ],
+   "note": "RECONSTRUCTED from the read-back at 13:09:42Z, the moment the site first served z298. md5 and byte counts only: these bytes stopped being served when z299 landed at 13:38Z, so no sha256 can be taken from the origin. It carries the pointer build, the first one with assets/entry.js.",
+   "items": {
+    "note": "not recorded at publish time"
+   }
+  },
+  {
    "build": "z299",
    "commit": "62f2bc9",
    "at": "2026-12-11T13:38:32Z",
@@ -108,6 +158,66 @@
      "sha256": "55f859d88c1aba83eba0d28348fc2578e0721364bb94003a6a71251b67aa72fa",
      "bytes": 33,
      "body": "export*from\"./index-8ad2a414.js\";"
+    }
+   ],
+   "items": {
+    "note": "item counts are per chunk and are not derivable from a hash; a row records them only where a gate measured them in the same run"
+   }
+  },
+  {
+   "build": "z300",
+   "commit": "1e6cb9b",
+   "at": "2026-12-11T14:43:00Z",
+   "source": "deploy",
+   "entry": "assets/index-7cd4d246.js",
+   "version_json": {
+    "build": "z300",
+    "entry": "assets/index-7cd4d246.js",
+    "at": "2026-12-11T13:10:00Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-d9fde356.js",
+     "sha256": "e6caa757d6e66e6f17cbbc5509dab22c778fa13c42fe45ea2227367257c9404c",
+     "bytes": 1309
+    },
+    {
+     "file": "step1-62481224.js",
+     "sha256": "6a3ea3ea6d088f881d749ac40f85aaeec7b6acad518cdf02a374b7895839af3c",
+     "bytes": 16754055
+    },
+    {
+     "file": "s2data-ef61d98c.js",
+     "sha256": "bf93f807c28a5dec4635334ac735601121b9e20cccedc065a3c0ddecbd956fe6",
+     "bytes": 7675728
+    },
+    {
+     "file": "admin-config.js",
+     "sha256": "b6aea871bb8cdf57ca72d63e2d489c89e9c660f7d9566dcf459dfca0f6bb424e",
+     "bytes": 426
+    },
+    {
+     "file": "presence.js",
+     "sha256": "a8e9d905608549a111b3d2fead0c6884e9dd3386e01e7e3980bdcd89df945c02",
+     "bytes": 1904
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-7cd4d246.js",
+     "sha256": "60878a43f357e33395a19f4e6d792e92ba659b0afe9b63ff32109b3822140a47",
+     "bytes": 286242
+    },
+    {
+     "file": "assets/App-b89c6fec.js",
+     "sha256": "7a1ed6fd02248e09e04ba5912eab8a78d80bda35dd132fbfbececba0ab31d4a5",
+     "bytes": 10992094
+    },
+    {
+     "file": "assets/entry.js",
+     "sha256": "d19ba490f037675b48cbdf1b8e19633f47ebc53155b7493338f4dc906a209d57",
+     "bytes": 33,
+     "body": "export*from\"./index-7cd4d246.js\";"
     }
    ],
    "items": {
