@@ -72,9 +72,11 @@ def main():
     assert ser(items) == body, "re-serialisation does not reproduce the served plaintext"
     print(f"items before {len(items)}; served plaintext reproduced byte for byte from the parse")
     print(f"existing items carrying an n: {sum(1 for it in items if 'n' in it)} of {len(items)}")
+    # Group by (step, chapter), not by chapter alone: a Step 3 add into a chapter that also exists in
+    # Step 2 CK would otherwise be reported as one merged bucket - a number about the tool, not the bank.
     served_by_chapter = collections.defaultdict(list)
     for it in items:
-        served_by_chapter[it.get("chapter")].append(it)
+        served_by_chapter[(it.get("step"), it.get("chapter"))].append(it)
 
     served_ids = [it["id"] for it in items]
     known = set(served_ids)
@@ -98,17 +100,18 @@ def main():
             assert r["id"] not in known, f"{r['id']} is already served"
             assert not any(r["id"] == x["id"] for x in incoming), f"{r['id']} appears twice"
             incoming.append(dict(r))
-        ch = collections.Counter(r["chapter"] for r in rows)
-        for name, n in ch.items():
-            print(f"  incoming chapter {name!r}: {n} items, keys {spread([r for r in rows if r['chapter'] == name])}")
-            old = served_by_chapter.get(name) or []
+        ch = collections.Counter((r.get("step"), r["chapter"]) for r in rows)
+        for (step, name), n in ch.items():
+            inc = [r for r in rows if r["chapter"] == name and r.get("step") == step]
+            print(f"  incoming step {step!r} chapter {name!r}: {n} items, keys {spread(inc)}")
+            old = served_by_chapter.get((step, name)) or []
             if old:
-                print(f"    served already holds {len(old)} in this chapter, keys {spread(old)}")
-                print(f"    after the add: keys {spread(old + [r for r in rows if r['chapter'] == name])}")
+                print(f"    served already holds {len(old)} in this step and chapter, keys {spread(old)}")
+                print(f"    after the add: keys {spread(old + inc)}")
 
     print("\nserved chapters, keys:")
-    for name, rows in sorted(served_by_chapter.items(), key=lambda kv: -len(kv[1])):
-        print(f"  ug part / {name!r}: {len(rows)} items, keys {spread(rows)}")
+    for (step, name), rows in sorted(served_by_chapter.items(), key=lambda kv: -len(kv[1])):
+        print(f"  ug part / step {step!r} / {name!r}: {len(rows)} items, keys {spread(rows)}")
 
     before = [json.loads(json.dumps(it)) for it in items]
     items.extend(incoming)

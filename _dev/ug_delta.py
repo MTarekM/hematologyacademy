@@ -61,6 +61,33 @@ def main():
     assert not same, f"delta would not change these ids: {same}"
     print(f"census: {len(delta)} ids, all present in served, none already equal")
 
+    # OPTIONS GUARD. A student's saved answer is a letter index into options, held in their own browser.
+    # Nothing here can remap it. So an options delta is allowed only when it edits text in place: same
+    # length, and no reordering. A reorder keeps the review key intact and silently re-points every saved
+    # answer at a different option, which is worse than a reset because it is invisible.
+    for i, fields in delta.items():
+        if "options" not in fields:
+            continue
+        old_o, new_o = byid[i]["options"], fields["options"]
+        if len(new_o) != len(old_o):
+            sys.exit(f"STOP: {i} options change {len(old_o)} -> {len(new_o)}: an insert or delete cannot be "
+                     f"remapped in a student's browser, and leaving it would re-point saved answers")
+        if sorted(map(str, old_o)) == sorted(map(str, new_o)) and list(map(str, old_o)) != list(map(str, new_o)):
+            sys.exit(f"STOP: {i} options are a reordering of the same text: the review key would not move, so "
+                     f"every saved answer would survive pointing at a different option")
+    # WHOLE-STRING SETS: report what disappears, not only that the field changed. At z186 a whole-field
+    # explanation replace deleted an objective line the writers had written on purpose, and a guard that
+    # said "twelve explanations changed and nothing else" was true and useless.
+    for i, fields in delta.items():
+        for k, v in fields.items():
+            if isinstance(v, str) and isinstance(byid[i].get(k), str):
+                old_s, new_s = byid[i][k], v
+                gone = [w for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9'\-]*", old_s)
+                        if w.lower() not in set(x.lower() for x in re.findall(r"[A-Za-z0-9][A-Za-z0-9'\-]*", new_s))]
+                if gone:
+                    print(f"  DISAPPEARS {i}.{k}: {len(gone)} word(s) not present in the replacement: {' '.join(gone[:12])}"
+                          + (" ..." if len(gone) > 12 else ""))
+
     before = json.loads(body)
     for i, fields in delta.items():
         for k, v in fields.items():
