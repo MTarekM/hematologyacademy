@@ -9,3 +9,5 @@ assets/index-7f027c14.js    # the pre-z298 entry: every page cached before 13:09
 assets/entry.js             # the stable pointer the app chunk imports; unhashed by design
 assets/index-7cd4d246.js    # the entry chunk that was served until 17:4x: rollback is a one-line change to assets/entry.js
 assets/index-7c6bc978.js    # the entry chunk carrying the pack-18 multi-part fix; the pointer names it
+registry-2a178f96.js  # the registry served until z308; a page cached before 19:2x names it
+step1-76b0b789.js     # the Step 1 bank served until z308; a page cached before 19:2x names it
