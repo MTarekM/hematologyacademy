@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>window.__errs=[];window.addEventListener('error',function(e){var d=document.createElement('pre');d.className='__e';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap';d.textContent='Startup error: '+(e.message||'')+' @ '+(e.filename||'')+':'+(e.lineno||'');document.body.appendChild(d)});window.addEventListener('unhandledrejection',function(e){var d=document.createElement('pre');d.className='__e';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap';d.textContent='Startup error: '+((e.reason&&(e.reason.stack||e.reason.message))||e.reason);document.body.appendChild(d)});</script><meta charset="utf-8"/><meta name="ha-build" content="z287"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<html lang="en"><head><script>window.__errs=[];window.addEventListener('error',function(e){var d=document.createElement('pre');d.className='__e';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap';d.textContent='Startup error: '+(e.message||'')+' @ '+(e.filename||'')+':'+(e.lineno||'');document.body.appendChild(d)});window.addEventListener('unhandledrejection',function(e){var d=document.createElement('pre');d.className='__e';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap';d.textContent='Startup error: '+((e.reason&&(e.reason.stack||e.reason.message))||e.reason);document.body.appendChild(d)});</script><meta charset="utf-8"/><meta name="ha-build" content="z288"/><meta name="ha-entry" content="./assets/index-7f027c14.js"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Hematology Academy | Haematology question bank and lecture library</title>
 <meta name="description" content="an educational study site in haematology and coagulation: a question bank of explained single best answer questions with sources, and a lecture library with figures, for trainees, consultants and laboratory scientists preparing for exams."/>
 <meta name="keywords" content="haematology, hematology, medical education, question bank, FRCPath, haematology revision, coagulation, transfusion medicine, haematology lectures"/>
@@ -25,29 +25,35 @@
   <script defer src="./registry-5c1135f6.js"></script>
   <script defer src="./step1-05ff65c1.js"></script>
     <script defer src="./s2data-dafc03f9.js"></script>
-    <script type="module" crossorigin src="./assets/index-916302ab.js"></script>
 <script>(function(){try{
-var m=document.querySelector('meta[name=ha-build]'),mine=m?String(m.getAttribute('content')||''):'';
-var s=document.querySelector('script[type=module]'),self=(s&&s.getAttribute('src')||'').split('/').pop();
-var KEY='ha-su';
+var KEY='ha-su',BOOTED=false;
+var em=document.querySelector('meta[name=ha-entry]'),local=em?String(em.getAttribute('content')||''):'';
+if(!local)return;
+var self=local.split('/').pop();
 function note(){try{sessionStorage.removeItem(KEY)}catch(e){}}
+function boot(){if(BOOTED)return;BOOTED=true;
+var s=document.createElement('script');s.type='module';s.crossOrigin='anonymous';s.src=local;document.head.appendChild(s);}
+function whenReady(fn){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fn,{once:true})}else{fn()}}
+function go(){whenReady(boot)}
 function check(){
+var done=false;
+function settle(fn){if(done)return;done=true;fn()}
 fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){
-if(!v)return;
+if(!v){settle(go);return}
 var raw=String(v.entry||''),target=raw.split('/').pop();
-if(!target)return;
-if(target===self){note();return;}
-try{if(sessionStorage.getItem(KEY)===target)return}catch(e){}
+if(!target||target===self){note();settle(go);return}
+try{if(sessionStorage.getItem(KEY)===target){settle(go);return}}catch(e){}
 fetch('./'+raw.replace(/^\.?\//,'')+'?_='+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(r){
-if(!r||!r.ok)return;
+if(!r||!r.ok){settle(go);return}
 try{sessionStorage.setItem(KEY,target)}catch(e){}
-location.replace(location.pathname+'?v='+encodeURIComponent(String(v.build||''))+location.hash);
-}).catch(function(){});
-}).catch(function(){});
+settle(function(){location.replace(location.pathname+'?v='+encodeURIComponent(String(v.build||''))+location.hash)});
+}).catch(function(){settle(go)});
+}).catch(function(){settle(go)});
+setTimeout(function(){settle(go)},3000);
 }
 check();
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check();});
-setInterval(function(){if(document.visibilityState==='visible')check();},600000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+setInterval(function(){if(document.visibilityState==='visible')check()},600000);
 }catch(e){}})();</script>
   <link rel="stylesheet" crossorigin href="./assets/index-b394be8d.css">
 </head>
