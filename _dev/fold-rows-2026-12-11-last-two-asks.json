@@ -1,0 +1,43 @@
+{
+ "written_at": "2026-12-11T16:57:00Z",
+ "target_chunk": "step1-a6482c98.js",
+ "new_chunk": "step1-76b0b789.js",
+ "rows": [
+  {
+   "name": "res-1017-askonly-2026-12-11.json",
+   "byte_size": 3206,
+   "sha256": "c9493ebd42da9e6191c63409839033834dfc848c26defac0c1b2b6dd36a3453a",
+   "item_count": 1,
+   "items": [
+    "s1-res-1017"
+   ],
+   "disposition": "repair-ask-only",
+   "built_against_chunk": "step1-a6482c98.js",
+   "applied_fields": [
+    "ask"
+   ],
+   "reason": "narration removed from the ask"
+  },
+  {
+   "name": "(inline) s1-ren-1080 register fix",
+   "byte_size": null,
+   "sha256": null,
+   "item_count": 1,
+   "items": [
+    "s1-ren-1080"
+   ],
+   "disposition": "repair-ask-only",
+   "built_against_chunk": "step1-a6482c98.js",
+   "applied_fields": [
+    "ask"
+   ],
+   "reason": "register not narration: figure of 1.3 -> value of 1.3, ruled by main"
+  }
+ ],
+ "document_asks_after_instrument": [
+  "s1-car-1035",
+  "s1-end-1060",
+  "s1-msk-023",
+  "s1-mul-3127"
+ ]
+}
