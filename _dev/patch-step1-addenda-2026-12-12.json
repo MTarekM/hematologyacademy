@@ -1,0 +1,55 @@
+[
+ {
+  "id": "s1-met-126",
+  "field": "options",
+  "index": 0,
+  "before": "Lipoprotein lipase activity is high in uncontrolled diabetes, which is why triglyceride is cleared quickly and LDL rises instead in the plasma.",
+  "after": "Lipoprotein lipase activity is high in uncontrolled diabetes, so triglyceride is cleared quickly and LDL rises instead in the plasma.",
+  "payload": "fold-payload-addendum3-2026-12-12.json"
+ },
+ {
+  "id": "s1-w9-1015",
+  "field": "options",
+  "index": 1,
+  "before": "Most tubal ectopics sit in the narrow isthmic segment, which is why they rupture early and present with collapse rather than with pain, and the operation note in this case records where the gestation sat.",
+  "after": "Most tubal ectopics sit in the narrow isthmic segment, so they rupture early and present with collapse rather than pain, and the operation note records where it sat.",
+  "payload": "fold-payload-addendum3-2026-12-12.json"
+ },
+ {
+  "id": "s1-w9-1015",
+  "field": "options",
+  "index": 4,
+  "before": "Most ectopics are interstitial, within the part of the tube that crosses the uterine wall, which is why they present latest of all.",
+  "after": "Most ectopics are interstitial, within the part of the tube that crosses the uterine wall, so they present later than any other site.",
+  "payload": "fold-payload-addendum3-2026-12-12.json"
+ },
+ {
+  "id": "s1-endo-3022",
+  "field": "options",
+  "index": 0,
+  "before": "It is sensitive for non-secreting tumors and useful for tracking progression, but it is not specific.",
+  "after": "Between sixty and ninety per cent do not secrete a hormone, and the rest present with mass effect.",
+  "payload": "fold-payload-addendum4-2026-12-12.json"
+ },
+ {
+  "id": "s1-hem-2114",
+  "field": "distractors",
+  "before": "A: Holds: the assay detects all three immunoglobulin classes, and only immunoglobulin G drives the disease, so a positive result has to be confirmed by a test that shows the platelets are actually being activated. B: Fails: warfarin is held back in this condition until the count has recovered, and starting it during the acute fall is the step that causes venous limb gangrene. C: Fails: the assay is sensitive rather than specific, which is why a positive result needs a functional test and why the clinical score carries the decision. D: Fails: the platelet count is low because the platelets are being activated and consumed in clot, so giving more of them feeds the thrombosis rather than correcting it. E: Fails: the antibody can persist for weeks to months, so a fixed interval of three days does not make re-exposure safe.",
+  "after": "A: the assay detects all three immunoglobulin classes, and only immunoglobulin G drives the disease, so a positive result has to be confirmed by a test that shows the platelets are actually being activated. B: warfarin is held back in this condition until the count has recovered, and starting it during the acute fall is the step that causes venous limb gangrene. C: the assay is sensitive rather than specific, which is why a positive result needs a functional test and why the clinical score carries the decision. D: the platelet count is low because the platelets are being activated and consumed in clot, so giving more of them feeds the thrombosis rather than correcting it. E: the antibody can persist for weeks to months, so a fixed interval of three days does not make re-exposure safe.",
+  "payload": "s1-hem-label-in-distractors-repair-2026-12-12.json"
+ },
+ {
+  "id": "s1-hem-2115",
+  "field": "distractors",
+  "before": "A: Holds: imatinib is indicated in the aggressive form only when this mutation is absent, and her disease is indolent and controlled on antihistamines, so no targeted drug is due. B: Fails: the mutation she carries is the resistant one, so the drug would not work against the clone that is driving her disease. C: Fails: this agent belongs to advanced disease with organ damage, and she has none, so the burden in the marrow is not by itself an indication. D: Fails: cytoreduction is reserved for advanced or symptomatic disease that antihistamines cannot control, and hers is controlled. E: Fails: there is no single agent that works across every subtype, and this one is not first line in indolent disease.",
+  "after": "A: imatinib is indicated in the aggressive form only when this mutation is absent, and her disease is indolent and controlled on antihistamines, so no targeted drug is due. B: the mutation she carries is the resistant one, so the drug would not work against the clone that is driving her disease. C: this agent belongs to advanced disease with organ damage, and she has none, so the burden in the marrow is not by itself an indication. D: cytoreduction is reserved for advanced or symptomatic disease that antihistamines cannot control, and hers is controlled. E: there is no single agent that works across every subtype, and this one is not first line in indolent disease.",
+  "payload": "s1-hem-label-in-distractors-repair-2026-12-12.json"
+ },
+ {
+  "id": "s1-hem-2116",
+  "field": "distractors",
+  "before": "A: Holds: vaccination is the measure that applies to every asplenic patient whatever the cause and whatever the age, and routine penicillin is reserved for children, who are given it until about five years of age. B: Fails: daily penicillin is not part of routine care for an adult who has no other immunodeficiency, and his risk is managed by vaccination and by acting on a fever. C: Fails: the reason for the splenectomy does not restore splenic function, so the risk of overwhelming infection is present whatever the cause. D: Fails: the age threshold is what decides the antibiotic, and the period after the operation is not the way the guidance is written. E: Fails: live vaccines are not withheld on account of asplenia, and the vaccines he needs are the ones against the encapsulated organisms.",
+  "after": "A: vaccination is the measure that applies to every asplenic patient whatever the cause and whatever the age, and routine penicillin is reserved for children, who are given it until about five years of age. B: daily penicillin is not part of routine care for an adult who has no other immunodeficiency, and his risk is managed by vaccination and by acting on a fever. C: the reason for the splenectomy does not restore splenic function, so the risk of overwhelming infection is present whatever the cause. D: the age threshold is what decides the antibiotic, and the period after the operation is not the way the guidance is written. E: live vaccines are not withheld on account of asplenia, and the vaccines he needs are the ones against the encapsulated organisms.",
+  "payload": "s1-hem-label-in-distractors-repair-2026-12-12.json"
+ }
+]
