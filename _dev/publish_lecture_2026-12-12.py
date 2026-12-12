@@ -37,7 +37,7 @@ def main():
         rec = rec[0]
     if rec.get('key') != KEY:
         raise SystemExit('STOP: record declares key %r' % rec.get('key'))
-    print('record        key %s, %d sections, title %r' % (KEY, len(rec.get('sections') or []), rec.get('title')[:50]))
+    print('record        key %s, %d sections, title %r' % (KEY, len(rec.get('sections') or []), (rec.get('title') or rec.get('name') or '')[:50]))
     pdf = open(PDF, 'rb').read()
     if not pdf.startswith(b'%PDF-'):
         raise SystemExit('STOP: print is not a PDF')
