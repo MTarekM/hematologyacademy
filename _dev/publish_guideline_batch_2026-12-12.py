@@ -24,6 +24,14 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
+def tree_missing(rows, what):
+    """Every part and every dl: artefact meta.json names must exist in the tree."""
+    missing = [f['n'] for f in rows if f['k'] == 'd' and not os.path.exists(os.path.join(ROOT, f['n']))]
+    missing += [f['k'] for f in rows if f['k'].startswith('dl:') and not os.path.exists(os.path.join(ROOT, f['n']))]
+    if missing:
+        raise SystemExit('STOP: %s names files that are not in the tree: %s' % (what, missing))
+
+
 def pages(p):
     out = subprocess.run(['pdfinfo', p], capture_output=True, text=True).stdout
     return int(out.split('Pages:')[1].split()[0])
@@ -134,17 +142,18 @@ def main():
     files2 = [f for f in files if f['k'] != 'd'] + d_rows + [r['_row'] for r in rows]
     print('parts         %d %s' % (len(chunks), [r['n'] for r in d_rows]))
     print('meta          %d rows -> %d' % (len(files), len(files2)))
-    # ARTEFACT GUARD: every part and every dl: artefact meta names must exist in the tree
-    missing = [f['n'] for f in files2 if f['k'] == 'd' and not os.path.exists(os.path.join(ROOT, f['n']))]
-    missing += [f['k'] for f in files2 if f['k'].startswith('dl:') and not os.path.exists(os.path.join(ROOT, f['n']))]
-    if missing:
-        raise SystemExit('STOP: meta.json names files that are not in the tree: %s' % missing)
-    print('guard         every part and artefact meta.json names is in the tree')
+    # BEFORE THE WRITE: the tree we are adding to must already be whole.
+    tree_missing(files, 'the current meta.json')
+    print('guard         the tree as it stands is whole (%d rows)' % len(files))
     if not WRITE:
+        print('would write   %d parts + %d artefacts + meta.json + manifest' % (len(d_bins), len(artefacts)))
         print('DRY RUN')
         return
     for n, c in d_bins + artefacts:
         open(os.path.join(ROOT, n), 'wb').write(c)
+    # ARTEFACT GUARD: every part and every dl: artefact the new meta will name must exist in the tree.
+    tree_missing(files2, 'the new meta.json')
+    print('guard         every part and artefact meta.json names is in the tree')
     json.dump({'v': meta.get('v'), 'files': files2}, open(os.path.join(ROOT, 'meta.json'), 'w'),
               ensure_ascii=False, separators=(',', ':'))
     json.dump(manifest, open(os.path.join(ROOT, '_dev', 'guideline-batch-2026-12-12.json'), 'w'), indent=1)

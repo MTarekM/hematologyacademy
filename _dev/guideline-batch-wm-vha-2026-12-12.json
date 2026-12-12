@@ -1,0 +1,28 @@
+[
+ {
+  "key": "gl-wm",
+  "subg": "Lymphomas",
+  "dl_key": "dl:gl-wm.pdf",
+  "record_bytes": 35985,
+  "record_sha256": "9598b17cca37dabcfa038649a51639c7b3398dbe2bf21095321226a8eb56c557",
+  "print_file": "print-gl-wm-525b71d5.pdf",
+  "print_pages": 9,
+  "print_bytes": 869898,
+  "print_sha256": "c47a338f984ce4625a63b6386329363a6a47587c75bd9d82e79c9cb6e2a6be90",
+  "builder": "mkprint-2026-12-12-v8.py",
+  "builder_sha256": "b74f625eb4325b250e6f4b8c2fe457a2aedb702493ac6af264ff027461f50b58"
+ },
+ {
+  "key": "gl-vha",
+  "subg": "Thrombosis and haemostasis",
+  "dl_key": "dl:gl-vha.pdf",
+  "record_bytes": 50599,
+  "record_sha256": "c726020b01119f123bb56e4ff32abf8f2c299deacfa3321b7ae78b78c07bd6ab",
+  "print_file": "print-gl-vha-788ede45.pdf",
+  "print_pages": 12,
+  "print_bytes": 1233151,
+  "print_sha256": "d31706c8ee1b955a5c6fc3a2172ebe8d3fecc1b3b70d35b1c44de689e651ebbb",
+  "builder": "mkprint-2026-12-12-v8.py",
+  "builder_sha256": "b74f625eb4325b250e6f4b8c2fe457a2aedb702493ac6af264ff027461f50b58"
+ }
+]
