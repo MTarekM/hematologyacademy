@@ -77,7 +77,8 @@ def main():
             if set(rec) != GUIDELINE:
                 raise SystemExit('STOP: %s carries %s, not the guideline shape' % (k, sorted(rec)))
         else:
-            if set(rec) not in (LECTURE, LECTURE | {'grp', 'subg'}):
+            ok_shapes = (LECTURE, LECTURE | {'grp', 'subg'}, LECTURE | {'version'}, LECTURE | {'grp', 'subg', 'version'})
+            if set(rec) not in ok_shapes:
                 raise SystemExit('STOP: %s carries %s, not the lecture shape' % (k, sorted(rec)))
             if 'grp' in rec and (rec['grp'], rec['subg']) != (r['grp'], r['subg']):
                 raise SystemExit('STOP: %s declares %r / %r, the row says %r / %r'
