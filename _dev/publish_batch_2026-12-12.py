@@ -89,6 +89,10 @@ def main():
         # TABLE COUNT GATE: the count lives on the printed page, not in the record, so the row must
         # carry it and the three numbers must agree. The publisher refuses rather than guessing.
         need = ('tables_in_record', 'tables_captioned', 'tables_with_source_beneath')
+        if not (r.get('print_file') or '').strip():
+            # no print means no page to count captions on: the record's own count is the only fact,
+            # and claiming a captioned count would be claiming a page nobody printed
+            need = ('tables_in_record',)
         missing = [c for c in need if not (r.get(c) or '').strip()]
         if missing:
             raise SystemExit('STOP: %s does not carry the table count (%s); a publish needs all three, '
@@ -112,13 +116,21 @@ def main():
                 print('              note: %s replaces the page and introduces a new print (%s); the stub had none' % (k, r['dl_key']))
         else:
             raise SystemExit('STOP: %s has mode %r' % (k, mode))
-        pp = '/downloads/' + r['print_file']
-        if sha(open(pp, 'rb').read()) != r['print_sha256']:
-            raise SystemExit('STOP: %s print sha does not match the row' % k)
-        pg = pages(pp)
-        if pg != int(r['print_pages']) or os.path.getsize(pp) != int(r['print_bytes']):
-            raise SystemExit('STOP: %s print is %d pages %d B, row says %s %s'
-                             % (k, pg, os.path.getsize(pp), r['print_pages'], r['print_bytes']))
+        # A print is an artefact of a lecture, not a precondition for it. A row may carry no print at
+        # all; then no dl: row is written and no artefact is minted. The page only offers a download
+        # where its dl: row exists, so an absent print renders as no button, never a broken link.
+        has_print = bool((r.get('print_file') or '').strip())
+        pp, pg = None, None
+        if has_print:
+            pp = '/downloads/' + r['print_file']
+            if sha(open(pp, 'rb').read()) != r['print_sha256']:
+                raise SystemExit('STOP: %s print sha does not match the row' % k)
+            pg = pages(pp)
+            if pg != int(r['print_pages']) or os.path.getsize(pp) != int(r['print_bytes']):
+                raise SystemExit('STOP: %s print is %d pages %d B, row says %s %s'
+                                 % (k, pg, os.path.getsize(pp), r['print_pages'], r['print_bytes']))
+        elif r['dl_key'] in have:
+            raise SystemExit('STOP: %s carries no print but its dl: key already exists' % k)
 
         e = dict(rec)
         if shape == 'guideline':
@@ -129,24 +141,30 @@ def main():
             e['subg'] = r['subg']
         if r.get('title_override'):
             e['title'] = r['title_override']
-        print('%-26s %-8s %-9s %6d B, %2d sections | print %-46s %2d pp | %s / %s'
-              % (k, mode, shape, len(raw), len(secs), os.path.basename(pp), pg, r['grp'], r['subg']))
+        print('%-26s %-8s %-9s %6d B, %2d sections | print %-46s %s | %s / %s'
+              % (k, mode, shape, len(raw), len(secs),
+                 os.path.basename(pp) if has_print else 'NONE (no download offered)',
+                 ('%2d pp' % pg) if has_print else '     ', r['grp'], r['subg']))
         if mode == 'replace':
             replaced[served[k]] = e
         else:
             new_entries.append(e)
 
-        pdf = open(pp, 'rb').read()
-        iv = os.urandom(12)
-        ct = AESGCM(key).encrypt(iv, pdf, None)
-        artefacts.append((sha(ct)[:16] + '.bin', ct))
-        manifest.append({'key': k, 'mode': mode, 'shape': shape, 'grp': r['grp'], 'subg': r['subg'],
-                         'dl_key': r['dl_key'], 'title_shipped': e.get('title') or e.get('name'),
-                         'record_file': r['record_file'], 'record_bytes': len(raw), 'record_sha256': sha(raw),
-                         'print_file': r['print_file'], 'print_pages': pg, 'print_bytes': len(pdf),
-                         'print_sha256': sha(pdf), 'canon': r.get('canon', '')})
-        r['_row'] = {'k': r['dl_key'], 'n': artefacts[-1][0], 'iv': base64.b64encode(iv).decode(),
-                     'sz': len(ct), 'h': sha(ct)[:20]}
+        mrow = {'key': k, 'mode': mode, 'shape': shape, 'grp': r['grp'], 'subg': r['subg'],
+                'dl_key': r['dl_key'], 'title_shipped': e.get('title') or e.get('name'),
+                'record_file': r['record_file'], 'record_bytes': len(raw), 'record_sha256': sha(raw),
+                'print_file': None, 'print_pages': None, 'print_bytes': None,
+                'print_sha256': None, 'canon': r.get('canon', '')}
+        if has_print:
+            pdf = open(pp, 'rb').read()
+            iv = os.urandom(12)
+            ct = AESGCM(key).encrypt(iv, pdf, None)
+            artefacts.append((sha(ct)[:16] + '.bin', ct))
+            mrow.update({'print_file': r['print_file'], 'print_pages': pg, 'print_bytes': len(pdf),
+                         'print_sha256': sha(pdf)})
+            r['_row'] = {'k': r['dl_key'], 'n': artefacts[-1][0], 'iv': base64.b64encode(iv).decode(),
+                         'sz': len(ct), 'h': sha(ct)[:20]}
+        manifest.append(mrow)
 
     # build the new list: replacements in place, additions appended, removals dropped
     out = []
@@ -207,7 +225,7 @@ def main():
         d_bins.append((n, ct))
     files2 = [f for f in files if f['k'] != 'd']
     # dl rows: replace the blob on a replacement, append a new row on an addition
-    dlmap = {r['_row']['k']: r['_row'] for r in rows}
+    dlmap = {r['_row']['k']: r['_row'] for r in rows if '_row' in r}
     kept = []
     for f in files2:
         if f['k'] in dlmap:
