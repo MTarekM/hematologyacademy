@@ -39,7 +39,7 @@ A1_NEW = ('p=!l,d=p?qa.filter(y=>y.grp===c):l||qa,'
           '_HA_C=["Adult haematology","Paediatric haematology"],'
           '[_HA_P,_HA_Q]=(0,m.useState)(""),[_HA_G,_HA_R]=(0,m.useState)(""),'
           '_HA_D=d.reduce((y,g)=>{(g.subs||[]).forEach(u=>{y.indexOf(u.name)<0&&y.push(u.name)});return y},[]),'
-          '_HA_T=_HA_C.indexOf(c)>=0?_HA_S:(c==="Guidelines"?_HA_D:(c==="PACES"?[..._HA_D].sort((y,g)=>{const N=n=>{const i=["Respiratory","Neurological","Cardiovascular","Abdominal"].indexOf(n);return i<0?99:i};return N(y)-N(g)}):[])),'
+          '_HA_T=_HA_C.indexOf(c)>=0?_HA_S:(c==="Guidelines"?_HA_D:(c==="PACES"?[..._HA_D].sort((y,g)=>{const N=n=>{const i=["Respiratory examination","Neurological examination","Cardiovascular examination","Abdominal examination"].indexOf(n);return i<0?99:i};return N(y)-N(g)}):[])),'
           '_HA_V=_HA_T.length>0,'
           '_HA_A=_HA_V?(_HA_G===c&&_HA_T.indexOf(_HA_P)>=0?_HA_P:(_HA_T.find(n=>d.some(y=>(y.subs||[]).some(g=>g.name===n&&g.topics.length)))||_HA_T[0])):"",'
           '_HA_F=d.map(y=>({grp:y.grp,subs:[...y.subs].sort((p,q)=>{const R=n=>{const i=_HA_S.indexOf(n);return i<0?99:i};'
@@ -84,11 +84,15 @@ A7_OLD = ('(0,e.jsx)("div",{style:{margin:"4px 0 0",fontSize:12.5,fontWeight:600
 A7_NEW = ('_HA_A?null:(0,e.jsx)("div",{style:{margin:"4px 0 0",fontSize:12.5,fontWeight:600,opacity:.75},'
           'children:(0,e.jsx)(le,{v:g.name})})')
 
+A8_OLD = 'sub:r.audience||r.sub||"",'
+A8_NEW = 'sub:r.sub||r.audience||"",'
+
 pairs = [(A0_OLD, A0_NEW, 'top row one line'),
          (A1_OLD, A1_NEW, 'declarations'), (A2_OLD, A2_NEW, 'second row'),
          (A3_OLD, A3_NEW, 'count and empty sentence'), (A4_OLD, A4_NEW, 'body source'),
          (A5_OLD, A5_NEW, 'subgroup map'),
-         (A6_OLD, A6_NEW, 'group heading'), (A7_OLD, A7_NEW, 'subgroup heading')]
+         (A6_OLD, A6_NEW, 'group heading'), (A7_OLD, A7_NEW, 'subgroup heading'),
+         (A8_OLD, A8_NEW, 'card sub line')]
 s2 = s
 for old, new, label in pairs:
     n = s2.count(old)
