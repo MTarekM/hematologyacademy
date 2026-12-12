@@ -370,15 +370,10 @@ def main():
     body = 'window.__UGDATA=' + json.dumps(packed, ensure_ascii=False, separators=(',', ':'))
     digest = hashlib.md5(body.encode()).hexdigest()
     name = 'step1-%s.js' % digest[:8]
-    # temp-then-rename. A killed process must leave the previous chunk intact, not a
-    # truncated file that index.html already names. os.replace is atomic on the same
-    # filesystem, so the worst case is the old chunk surviving rather than half a new one.
-    _tmp = name + '.tmp'
-    with open(_tmp, 'w', encoding='utf-8') as _fh:
-        _fh.write(body)
-        _fh.flush()
-        _o.fsync(_fh.fileno())
-    _o.replace(_tmp, name)
+    # THE WRITE MOVED BELOW THE LICENCE AND COHERENCE GATES. The served guard already ran
+    # before this point; the two content gates that can also refuse used to run AFTER the
+    # chunk was on disk, so a pack that failed the licence check still left an unnamed
+    # step1-*.js behind. Nothing between here and those gates writes anything.
     with_notes = sum(1 for r in packed if r.get('distractors'))
     print('items          %d' % len(packed))
     print('with notes     %d' % with_notes)
@@ -399,11 +394,16 @@ def main():
         # A stopped run must not leave that file where the next run reads it as
         # "served today" - that is a guard comparing against its own output.
         # Rename, never delete.
-        try:
-            _o.replace(name, name + '.rejected')
-            print('       %s marked rejected; the next pack will not read it as served' % (name + '.rejected'))
-        except OSError as e:
-            print('       could not mark %s rejected (%s) - remove it before the next pack' % (name, e))
+        if not _o.path.exists(name):
+            # the write now sits below the gates, so a refusal usually lands before any file
+            # exists: nothing to mark, and nothing left in the tree for the next manifest
+            print('       nothing written yet, so nothing to mark rejected')
+        else:
+            try:
+                _o.replace(name, name + '.rejected')
+                print('       %s marked rejected; the next pack will not read it as served' % (name + '.rejected'))
+            except OSError as e:
+                print('       could not mark %s rejected (%s) - remove it before the next pack' % (name, e))
         print(msg)
         sys.exit(1)
 
@@ -467,6 +467,16 @@ def main():
             print('       %s: %s' % (iid, why))
         _stop('STOP: %d items carry a contradiction between the answer index and the options; a pack that ships one marks a student wrong for the right answer.' % len(coh_fail))
     print('coherence      PASS')
+
+    # temp-then-rename, and only now that every gate that can refuse has passed. A killed process must leave the previous chunk intact, not a
+    # truncated file that index.html already names. os.replace is atomic on the same
+    # filesystem, so the worst case is the old chunk surviving rather than half a new one.
+    _tmp = name + '.tmp'
+    with open(_tmp, 'w', encoding='utf-8') as _fh:
+        _fh.write(body)
+        _fh.flush()
+        _o.fsync(_fh.fileno())
+    _o.replace(_tmp, name)
 
     seg = [r for r in packed if r.get('distractors')][0]['distractors']
     # The registry is an artifact of this pack, not a hand-kept list: the only
