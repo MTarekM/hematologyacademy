@@ -1,0 +1,1218 @@
+{
+ "rows": [
+  {
+   "id": "65835",
+   "bank": "data/imgsbaAsh13",
+   "phrase": "Barr body",
+   "old": [
+    "Barr body",
+    "Barr Bodies",
+    "Mitosis",
+    "Dohle Bodies",
+    "Döhle bodies"
+   ],
+   "new": [
+    "Barr body",
+    "Barr Bodies",
+    "Mitosis",
+    "Dohle Bodies"
+   ],
+   "drop": [
+    "Döhle bodies"
+   ],
+   "kept": [
+    "Dohle Bodies"
+   ]
+  },
+  {
+   "id": "61301",
+   "bank": "data/imgsbaAsh14",
+   "phrase": "Haemoglobin",
+   "old": [
+    "Haemoglobin",
+    "Atypical HUS",
+    "Hemoglobin",
+    "Figure 2a",
+    "Figure 2b"
+   ],
+   "new": [
+    "Haemoglobin",
+    "Atypical HUS",
+    "Figure 2a",
+    "Figure 2b"
+   ],
+   "drop": [
+    "Hemoglobin"
+   ],
+   "kept": [
+    "Haemoglobin"
+   ]
+  },
+  {
+   "id": "3215",
+   "bank": "data/imgsbaAsh15",
+   "phrase": "Barr Bodies",
+   "old": [
+    "Barr Bodies",
+    "Cabot ring",
+    "Dohle Bodies",
+    "Döhle bodies",
+    "Döhle Body"
+   ],
+   "new": [
+    "Barr Bodies",
+    "Cabot ring",
+    "Dohle Bodies",
+    "Döhle Body"
+   ],
+   "drop": [
+    "Döhle bodies"
+   ],
+   "kept": [
+    "Dohle Bodies"
+   ]
+  },
+  {
+   "id": "1931",
+   "bank": "data/imgsbaAsh15",
+   "phrase": "Sezary Syndrome",
+   "old": [
+    "Sezary Syndrome",
+    "Sézary Syndrome",
+    "Adult T-cell Leukemia",
+    "Flower cells of leukemia",
+    "T-prolymphocytic leukemia"
+   ],
+   "new": [
+    "Sezary Syndrome",
+    "Adult T-cell Leukemia",
+    "Flower cells of leukemia",
+    "T-prolymphocytic leukemia"
+   ],
+   "drop": [
+    "Sézary Syndrome"
+   ],
+   "kept": [
+    "Sezary Syndrome"
+   ]
+  },
+  {
+   "id": "2866",
+   "bank": "data/imgsbaAsh15",
+   "phrase": "Sézary Syndrome",
+   "old": [
+    "Sézary Syndrome",
+    "Sezary Syndrome",
+    "Adult T-cell Leukemia",
+    "Flower cells of leukemia",
+    "T-prolymphocytic leukemia"
+   ],
+   "new": [
+    "Sézary Syndrome",
+    "Adult T-cell Leukemia",
+    "Flower cells of leukemia",
+    "T-prolymphocytic leukemia"
+   ],
+   "drop": [
+    "Sezary Syndrome"
+   ],
+   "kept": [
+    "Sézary Syndrome"
+   ]
+  },
+  {
+   "id": "2740",
+   "bank": "data/imgsbaAsh16",
+   "phrase": "T-cell Prolymphocytic Leukemia",
+   "old": [
+    "T-cell Prolymphocytic Leukemia",
+    "Anaplastic large cell lymphoma in bone marrow",
+    "Sezary Syndrome",
+    "Systemic EBV+ T-cell Lymphoma: Flow Cytometry",
+    "Sézary Syndrome"
+   ],
+   "new": [
+    "T-cell Prolymphocytic Leukemia",
+    "Anaplastic large cell lymphoma in bone marrow",
+    "Sezary Syndrome",
+    "Systemic EBV+ T-cell Lymphoma: Flow Cytometry"
+   ],
+   "drop": [
+    "Sézary Syndrome"
+   ],
+   "kept": [
+    "Sezary Syndrome"
+   ]
+  },
+  {
+   "id": "61678",
+   "bank": "data/imgsbaAsh16",
+   "phrase": "T-Prolymphocytic leukemia",
+   "old": [
+    "T-Prolymphocytic leukemia",
+    "Sezary syndrome - peripheral smear",
+    "Systemic EBV+ T-cell Lymphoma: H&E",
+    "Sezary Syndrome",
+    "Sézary Syndrome"
+   ],
+   "new": [
+    "T-Prolymphocytic leukemia",
+    "Sezary syndrome - peripheral smear",
+    "Systemic EBV+ T-cell Lymphoma: H&E",
+    "Sezary Syndrome"
+   ],
+   "drop": [
+    "Sézary Syndrome"
+   ],
+   "kept": [
+    "Sezary Syndrome"
+   ]
+  },
+  {
+   "id": "60113",
+   "bank": "data/imgsbaAsh18",
+   "phrase": "Myeloid leukemia associated with Down syndrome",
+   "old": [
+    "Myeloid leukemia associated with Down syndrome",
+    "Pseudo-Gaucher cell in Chronic Myeloid Leukemia",
+    "Pseudogaucher cell in Chronic Myeloid Leukaemia",
+    "Refractory anemia with excess blasts-2 (RAEB-2)",
+    "Acute Myeloid Leukemia with t(8;21)(q22;q22)"
+   ],
+   "new": [
+    "Myeloid leukemia associated with Down syndrome",
+    "Pseudo-Gaucher cell in Chronic Myeloid Leukemia",
+    "Refractory anemia with excess blasts-2 (RAEB-2)",
+    "Acute Myeloid Leukemia with t(8;21)(q22;q22)"
+   ],
+   "drop": [
+    "Pseudogaucher cell in Chronic Myeloid Leukaemia"
+   ],
+   "kept": [
+    "Pseudo-Gaucher cell in Chronic Myeloid Leukemia"
+   ]
+  },
+  {
+   "id": "61019",
+   "bank": "data/imgsbaAsh18",
+   "phrase": "Pappenheimer bodies",
+   "old": [
+    "Pappenheimer bodies",
+    "Dohle Bodies",
+    "Döhle bodies",
+    "Barr Bodies",
+    "H&E Staining Sulfur granule"
+   ],
+   "new": [
+    "Pappenheimer bodies",
+    "Dohle Bodies",
+    "Barr Bodies",
+    "H&E Staining Sulfur granule"
+   ],
+   "drop": [
+    "Döhle bodies"
+   ],
+   "kept": [
+    "Dohle Bodies"
+   ]
+  },
+  {
+   "id": "60190",
+   "bank": "data/imgsbaAsh19",
+   "phrase": "Refractory anemia with excess blasts-2 (RAEB-2)",
+   "old": [
+    "Refractory anemia with excess blasts-2 (RAEB-2)",
+    "Pseudo-Gaucher cell in Chronic Myeloid Leukemia",
+    "Pseudogaucher cell in Chronic Myeloid Leukaemia",
+    "5Q Syndrome- deletion 5q as a sole abnormality",
+    "Acute Megakaryoblastic Leukemia Flow Cytometry"
+   ],
+   "new": [
+    "Refractory anemia with excess blasts-2 (RAEB-2)",
+    "Pseudo-Gaucher cell in Chronic Myeloid Leukemia",
+    "5Q Syndrome- deletion 5q as a sole abnormality",
+    "Acute Megakaryoblastic Leukemia Flow Cytometry"
+   ],
+   "drop": [
+    "Pseudogaucher cell in Chronic Myeloid Leukaemia"
+   ],
+   "kept": [
+    "Pseudo-Gaucher cell in Chronic Myeloid Leukemia"
+   ]
+  },
+  {
+   "id": "1664",
+   "bank": "data/imgsbaAsh19",
+   "phrase": "Iron stain",
+   "old": [
+    "Iron stain",
+    "Dohle Bodies",
+    "Döhle bodies",
+    "Rouleaux",
+    "Mitosis"
+   ],
+   "new": [
+    "Iron stain",
+    "Dohle Bodies",
+    "Rouleaux",
+    "Mitosis"
+   ],
+   "drop": [
+    "Döhle bodies"
+   ],
+   "kept": [
+    "Dohle Bodies"
+   ]
+  },
+  {
+   "id": "3917",
+   "bank": "data/imgsbaAsh19",
+   "phrase": "Mitosis",
+   "old": [
+    "Mitosis",
+    "Iron stain",
+    "Barr Bodies",
+    "Dohle Bodies",
+    "Döhle bodies"
+   ],
+   "new": [
+    "Mitosis",
+    "Iron stain",
+    "Barr Bodies",
+    "Dohle Bodies"
+   ],
+   "drop": [
+    "Döhle bodies"
+   ],
+   "kept": [
+    "Dohle Bodies"
+   ]
+  },
+  {
+   "id": "63583",
+   "bank": "data/imgsbaAsh2",
+   "phrase": "Leg ulcer",
+   "old": [
+    "Leg ulcer",
+    "Giant Band",
+    "Hemoglobin",
+    "P. Vivax",
+    "Haemoglobin"
+   ],
+   "new": [
+    "Leg ulcer",
+    "Giant Band",
+    "Hemoglobin",
+    "P. Vivax"
+   ],
+   "drop": [
+    "Haemoglobin"
+   ],
+   "kept": [
+    "Hemoglobin"
+   ]
+  },
+  {
+   "id": "1212",
+   "bank": "data/imgsbaAsh20",
+   "phrase": "Hairy cell leukemia",
+   "old": [
+    "Hairy cell leukemia",
+    "CLL - Smudge cells",
+    "CLL-H&E High Power",
+    "Cutaneous myeloma-Ki",
+    "Hairy cell leukaemia"
+   ],
+   "new": [
+    "Hairy cell leukemia",
+    "CLL - Smudge cells",
+    "CLL-H&E High Power",
+    "Cutaneous myeloma-Ki"
+   ],
+   "drop": [
+    "Hairy cell leukaemia"
+   ],
+   "kept": [
+    "Hairy cell leukemia"
+   ]
+  },
+  {
+   "id": "61300",
+   "bank": "data/imgsbaAsh4",
+   "phrase": "Haemoglobin",
+   "old": [
+    "Haemoglobin",
+    "Atypical HUS",
+    "Hemoglobin",
+    "Leg ulcer",
+    "Osteosclerosis"
+   ],
+   "new": [
+    "Haemoglobin",
+    "Atypical HUS",
+    "Leg ulcer",
+    "Osteosclerosis"
+   ],
+   "drop": [
+    "Hemoglobin"
+   ],
+   "kept": [
+    "Haemoglobin"
+   ]
+  },
+  {
+   "id": "62831",
+   "bank": "data/imgsbaAsh4",
+   "phrase": "Hemoglobin",
+   "old": [
+    "Hemoglobin",
+    "Haemoglobin",
+    "Leg ulcer",
+    "Atypical HUS",
+    "P. Vivax"
+   ],
+   "new": [
+    "Hemoglobin",
+    "Leg ulcer",
+    "Atypical HUS",
+    "P. Vivax"
+   ],
+   "drop": [
+    "Haemoglobin"
+   ],
+   "kept": [
+    "Hemoglobin"
+   ]
+  },
+  {
+   "id": "1187",
+   "bank": "data/imgsbaAsh5",
+   "phrase": "NRBC’s",
+   "old": [
+    "NRBC’s",
+    "P. Vivax",
+    "Leg ulcer",
+    "Hemoglobin",
+    "Haemoglobin"
+   ],
+   "new": [
+    "NRBC’s",
+    "P. Vivax",
+    "Leg ulcer",
+    "Hemoglobin"
+   ],
+   "drop": [
+    "Haemoglobin"
+   ],
+   "kept": [
+    "Hemoglobin"
+   ]
+  },
+  {
+   "id": "62118",
+   "bank": "data/imgsbaAsh5",
+   "phrase": "Atypical HUS",
+   "old": [
+    "Atypical HUS",
+    "Haemoglobin",
+    "Hemoglobin",
+    "Osteosclerosis",
+    "RUSH for G6PD!"
+   ],
+   "new": [
+    "Atypical HUS",
+    "Haemoglobin",
+    "Osteosclerosis",
+    "RUSH for G6PD!"
+   ],
+   "drop": [
+    "Hemoglobin"
+   ],
+   "kept": [
+    "Haemoglobin"
+   ]
+  },
+  {
+   "id": "1930",
+   "bank": "data/imgsbaAsh5",
+   "phrase": "Sezary Syndrome",
+   "old": [
+    "Sezary Syndrome",
+    "Sézary Syndrome",
+    "Adult T-cell Leukemia",
+    "Flower cells of leukemia",
+    "T-prolymphocytic leukemia"
+   ],
+   "new": [
+    "Sezary Syndrome",
+    "Adult T-cell Leukemia",
+    "Flower cells of leukemia",
+    "T-prolymphocytic leukemia"
+   ],
+   "drop": [
+    "Sézary Syndrome"
+   ],
+   "kept": [
+    "Sezary Syndrome"
+   ]
+  },
+  {
+   "id": "2865",
+   "bank": "data/imgsbaAsh5",
+   "phrase": "Sézary Syndrome",
+   "old": [
+    "Sézary Syndrome",
+    "Sezary Syndrome",
+    "Adult T-cell Leukemia",
+    "Flower cells of leukemia",
+    "T-prolymphocytic leukemia"
+   ],
+   "new": [
+    "Sézary Syndrome",
+    "Adult T-cell Leukemia",
+    "Flower cells of leukemia",
+    "T-prolymphocytic leukemia"
+   ],
+   "drop": [
+    "Sezary Syndrome"
+   ],
+   "kept": [
+    "Sézary Syndrome"
+   ]
+  },
+  {
+   "id": "24846",
+   "bank": "data/imgsbaAsh5",
+   "phrase": "P. Vivax",
+   "old": [
+    "P. Vivax",
+    "Leg ulcer",
+    "Hemoglobin",
+    "NRBC’s",
+    "Haemoglobin"
+   ],
+   "new": [
+    "P. Vivax",
+    "Leg ulcer",
+    "Hemoglobin",
+    "NRBC’s"
+   ],
+   "drop": [
+    "Haemoglobin"
+   ],
+   "kept": [
+    "Hemoglobin"
+   ]
+  },
+  {
+   "id": "3214",
+   "bank": "data/imgsbaAsh6",
+   "phrase": "Barr Bodies",
+   "old": [
+    "Barr Bodies",
+    "Cabot ring",
+    "Dohle Bodies",
+    "Döhle bodies",
+    "Döhle Body"
+   ],
+   "new": [
+    "Barr Bodies",
+    "Cabot ring",
+    "Dohle Bodies",
+    "Döhle Body"
+   ],
+   "drop": [
+    "Döhle bodies"
+   ],
+   "kept": [
+    "Dohle Bodies"
+   ]
+  },
+  {
+   "id": "2104",
+   "bank": "data/imgsbaAsh7",
+   "phrase": "Dohle Bodies",
+   "old": [
+    "Dohle Bodies",
+    "Döhle bodies",
+    "Barr Bodies",
+    "Polychromasia",
+    "Cabot ring"
+   ],
+   "new": [
+    "Dohle Bodies",
+    "Barr Bodies",
+    "Polychromasia",
+    "Cabot ring"
+   ],
+   "drop": [
+    "Döhle bodies"
+   ],
+   "kept": [
+    "Dohle Bodies"
+   ]
+  },
+  {
+   "id": "65573",
+   "bank": "data/imgsbaAsh8",
+   "phrase": "Polychromasia",
+   "old": [
+    "Polychromasia",
+    "Dohle Bodies",
+    "Döhle bodies",
+    "Poikilocytosis",
+    "Toxic granules"
+   ],
+   "new": [
+    "Polychromasia",
+    "Dohle Bodies",
+    "Poikilocytosis",
+    "Toxic granules"
+   ],
+   "drop": [
+    "Döhle bodies"
+   ],
+   "kept": [
+    "Dohle Bodies"
+   ]
+  },
+  {
+   "id": "2701",
+   "bank": "data/imgsbaAsh12",
+   "phrase": "Idiopathic Hypereosinophilic Syndrome",
+   "old": [
+    "Idiopathic Hypereosinophilic Syndrome",
+    "Kostmann's Syndrome",
+    "Pelger-Huet Anomoly",
+    "Pelger–Huët anomaly",
+    "Pelger-Huet anomly"
+   ],
+   "new": [
+    "Idiopathic Hypereosinophilic Syndrome",
+    "Kostmann's Syndrome",
+    "Pelger-Huet Anomoly",
+    "Pelger–Huët anomaly"
+   ],
+   "drop": [
+    "Pelger-Huet anomly"
+   ],
+   "kept": "Pelger-Huet Anomoly"
+  },
+  {
+   "id": "1823",
+   "bank": "data/imgsbaAsh12",
+   "phrase": "Pseudothrombocytopenia",
+   "old": [
+    "Pseudothrombocytopenia",
+    "May-Hegglin anomaly",
+    "May-Hegglin anomoly",
+    "ITP - bone marrow aspirate",
+    "HIV-Related Thrombocytopenia"
+   ],
+   "new": [
+    "Pseudothrombocytopenia",
+    "May-Hegglin anomaly",
+    "ITP - bone marrow aspirate",
+    "HIV-Related Thrombocytopenia"
+   ],
+   "drop": [
+    "May-Hegglin anomoly"
+   ],
+   "kept": "May-Hegglin anomaly"
+  },
+  {
+   "id": "60570",
+   "bank": "data/imgsbaAsh12",
+   "phrase": "Reed Sternberg Cells",
+   "old": [
+    "Reed Sternberg Cells",
+    "A plasma cell ribbon",
+    "Reed-Steernberg cells",
+    "Acute promyelocytic leukaemia with t(15;17)",
+    "HL - Lacunar HRS cells"
+   ],
+   "new": [
+    "Reed Sternberg Cells",
+    "A plasma cell ribbon",
+    "Acute promyelocytic leukaemia with t(15;17)",
+    "HL - Lacunar HRS cells"
+   ],
+   "drop": [
+    "Reed-Steernberg cells"
+   ],
+   "kept": "Reed Sternberg Cells"
+  },
+  {
+   "id": "2964",
+   "bank": "data/imgsbaAsh12",
+   "phrase": "Kostmann's Syndrome",
+   "old": [
+    "Kostmann's Syndrome",
+    "Pelger-Huet Anomoly",
+    "Pelger–Huët anomaly",
+    "Niemann–Pick disease",
+    "Pelger-Huet anomly"
+   ],
+   "new": [
+    "Kostmann's Syndrome",
+    "Pelger-Huet Anomoly",
+    "Pelger–Huët anomaly",
+    "Niemann–Pick disease"
+   ],
+   "drop": [
+    "Pelger-Huet anomly"
+   ],
+   "kept": "Pelger-Huet Anomoly"
+  },
+  {
+   "id": "3565",
+   "bank": "data/imgsbaAsh13",
+   "phrase": "May-Hegglin anomoly",
+   "old": [
+    "May-Hegglin anomoly",
+    "May-Hegglin anomaly",
+    "Gray platelet syndrome",
+    "Hairy Cell Leukemia",
+    "Pseudothrombocytopenia"
+   ],
+   "new": [
+    "May-Hegglin anomoly",
+    "Gray platelet syndrome",
+    "Hairy Cell Leukemia",
+    "Pseudothrombocytopenia"
+   ],
+   "drop": [
+    "May-Hegglin anomaly"
+   ],
+   "kept": "May-Hegglin anomoly"
+  },
+  {
+   "id": "12694",
+   "bank": "data/imgsbaAsh13",
+   "phrase": "May-Hegglin anomaly",
+   "old": [
+    "May-Hegglin anomaly",
+    "May-Hegglin anomoly",
+    "Gray platelet syndrome",
+    "Kostmann's Syndrome",
+    "Pseudothrombocytopenia"
+   ],
+   "new": [
+    "May-Hegglin anomaly",
+    "Gray platelet syndrome",
+    "Kostmann's Syndrome",
+    "Pseudothrombocytopenia"
+   ],
+   "drop": [
+    "May-Hegglin anomoly"
+   ],
+   "kept": "May-Hegglin anomaly"
+  },
+  {
+   "id": "2973",
+   "bank": "data/imgsbaAsh13",
+   "phrase": "Hemophagocytic Syndrome",
+   "old": [
+    "Hemophagocytic Syndrome",
+    "Pelger-Huet anmoly variants",
+    "Pelger-Huet Anomoly",
+    "Pelger–Huët anomaly",
+    "Pelger-Huet anomly"
+   ],
+   "new": [
+    "Hemophagocytic Syndrome",
+    "Pelger-Huet anmoly variants",
+    "Pelger-Huet Anomoly",
+    "Pelger–Huët anomaly"
+   ],
+   "drop": [
+    "Pelger-Huet anomly"
+   ],
+   "kept": "Pelger-Huet Anomoly"
+  },
+  {
+   "id": "2024",
+   "bank": "data/imgsbaAsh14",
+   "phrase": "Gaucher Disease",
+   "old": [
+    "Gaucher Disease",
+    "Pelger-Huet anomly",
+    "Kostmann's Syndrome",
+    "Pelger-Huet Anomoly",
+    "Pelger–Huët anomaly"
+   ],
+   "new": [
+    "Gaucher Disease",
+    "Kostmann's Syndrome",
+    "Pelger-Huet Anomoly",
+    "Pelger–Huët anomaly"
+   ],
+   "drop": [
+    "Pelger-Huet anomly"
+   ],
+   "kept": "Pelger-Huet Anomoly"
+  },
+  {
+   "id": "2694",
+   "bank": "data/imgsbaAsh15",
+   "phrase": "Pelger-Huet Anomoly",
+   "old": [
+    "Pelger-Huet Anomoly",
+    "Kostmann's Syndrome",
+    "Pelger–Huët anomaly",
+    "Niemann–Pick disease",
+    "Pelger-Huet anomly"
+   ],
+   "new": [
+    "Pelger-Huet Anomoly",
+    "Kostmann's Syndrome",
+    "Pelger–Huët anomaly",
+    "Niemann–Pick disease"
+   ],
+   "drop": [
+    "Pelger-Huet anomly"
+   ],
+   "kept": "Pelger-Huet Anomoly"
+  },
+  {
+   "id": "60127",
+   "bank": "data/imgsbaAsh15",
+   "phrase": "Pelger–Huët anomaly",
+   "old": [
+    "Pelger–Huët anomaly",
+    "Kostmann's Syndrome",
+    "Pelger-Huet Anomoly",
+    "Niemann–Pick disease",
+    "Pelger-Huet anomly"
+   ],
+   "new": [
+    "Pelger–Huët anomaly",
+    "Kostmann's Syndrome",
+    "Pelger-Huet Anomoly",
+    "Niemann–Pick disease"
+   ],
+   "drop": [
+    "Pelger-Huet anomly"
+   ],
+   "kept": "Pelger-Huet Anomoly"
+  },
+  {
+   "id": "3505",
+   "bank": "data/imgsbaAsh15",
+   "phrase": "RBC aggluntination",
+   "old": [
+    "RBC aggluntination",
+    "Haemoglobin D (CBC)",
+    "Hemoglobin S/HPFH",
+    "RBC agglutination",
+    "Bone Marrow Oxalosis"
+   ],
+   "new": [
+    "RBC aggluntination",
+    "Haemoglobin D (CBC)",
+    "Hemoglobin S/HPFH",
+    "Bone Marrow Oxalosis"
+   ],
+   "drop": [
+    "RBC agglutination"
+   ],
+   "kept": "RBC aggluntination"
+  },
+  {
+   "id": "61131",
+   "bank": "data/imgsbaAsh16",
+   "phrase": "Pneumocystis in BAL",
+   "old": [
+    "Pneumocystis in BAL",
+    "Microfilaria larvae",
+    "Pneumocystic in BAL",
+    "A clandestine worm",
+    "BONE MARROW BIOPSY"
+   ],
+   "new": [
+    "Pneumocystis in BAL",
+    "Microfilaria larvae",
+    "A clandestine worm",
+    "BONE MARROW BIOPSY"
+   ],
+   "drop": [
+    "Pneumocystic in BAL"
+   ],
+   "kept": "Pneumocystis in BAL"
+  },
+  {
+   "id": "61840",
+   "bank": "data/imgsbaAsh16",
+   "phrase": "Pneumocystic in BAL",
+   "old": [
+    "Pneumocystic in BAL",
+    "Microfilaria larvae",
+    "Pneumocystis in BAL",
+    "A clandestine worm",
+    "BONE MARROW BIOPSY"
+   ],
+   "new": [
+    "Pneumocystic in BAL",
+    "Microfilaria larvae",
+    "A clandestine worm",
+    "BONE MARROW BIOPSY"
+   ],
+   "drop": [
+    "Pneumocystis in BAL"
+   ],
+   "kept": "Pneumocystic in BAL"
+  },
+  {
+   "id": "64888",
+   "bank": "data/imgsbaAsh16",
+   "phrase": "Microfilaria larvae",
+   "old": [
+    "Microfilaria larvae",
+    "Pneumocystic in BAL",
+    "Pneumocystis in BAL",
+    "A clandestine worm",
+    "BONE MARROW BIOPSY"
+   ],
+   "new": [
+    "Microfilaria larvae",
+    "Pneumocystis in BAL",
+    "A clandestine worm",
+    "BONE MARROW BIOPSY"
+   ],
+   "drop": [
+    "Pneumocystic in BAL"
+   ],
+   "kept": "Pneumocystis in BAL"
+  },
+  {
+   "id": "2198",
+   "bank": "data/imgsbaAsh17",
+   "phrase": "Toxoplasmosis",
+   "old": [
+    "Toxoplasmosis",
+    "Pneumocystic in BAL",
+    "Pneumocystis in BAL",
+    "Falciparum-merozoites",
+    "Mosquito-borne enigma"
+   ],
+   "new": [
+    "Toxoplasmosis",
+    "Pneumocystis in BAL",
+    "Falciparum-merozoites",
+    "Mosquito-borne enigma"
+   ],
+   "drop": [
+    "Pneumocystic in BAL"
+   ],
+   "kept": "Pneumocystis in BAL"
+  },
+  {
+   "id": "61130",
+   "bank": "data/imgsbaAsh17",
+   "phrase": "Infectious mononucleosis",
+   "old": [
+    "Infectious mononucleosis",
+    "Pneumocystic in BAL",
+    "Pneumocystis in BAL",
+    "The Parvovirus in Bone Marrow",
+    "A clandestine worm"
+   ],
+   "new": [
+    "Infectious mononucleosis",
+    "Pneumocystis in BAL",
+    "The Parvovirus in Bone Marrow",
+    "A clandestine worm"
+   ],
+   "drop": [
+    "Pneumocystic in BAL"
+   ],
+   "kept": "Pneumocystis in BAL"
+  },
+  {
+   "id": "1253",
+   "bank": "data/imgsbaAsh18",
+   "phrase": "Heavily granulated myeloma cells; some granules are Auer rod-like",
+   "old": [
+    "Heavily granulated myeloma cells; some granules are Auer rod-like",
+    "Figure 2 a,b & c: Bone marrow aspirate involvement by amyloidosis",
+    "Large Cell Transformation of CLL: Peripheral Blood Smear Findings",
+    "Splenic B-cell Lymphoma/Leukaemia with Prominent Nucleoli (SBLPN)",
+    "Figure 2 a,b& c: Bone marrow aspirate involvement by amyloidisis"
+   ],
+   "new": [
+    "Heavily granulated myeloma cells; some granules are Auer rod-like",
+    "Figure 2 a,b & c: Bone marrow aspirate involvement by amyloidosis",
+    "Large Cell Transformation of CLL: Peripheral Blood Smear Findings",
+    "Splenic B-cell Lymphoma/Leukaemia with Prominent Nucleoli (SBLPN)"
+   ],
+   "drop": [
+    "Figure 2 a,b& c: Bone marrow aspirate involvement by amyloidisis"
+   ],
+   "kept": "Figure 2 a,b & c: Bone marrow aspirate involvement by amyloidosis"
+  },
+  {
+   "id": "4055",
+   "bank": "data/imgsbaAsh19",
+   "phrase": "Systemic mastocytosis",
+   "old": [
+    "Systemic mastocytosis",
+    "JMML-Myeloperoxidase",
+    "Myeloid Sarcoma, H&E",
+    "No pain, white gain?",
+    "Systemic mastocystosis"
+   ],
+   "new": [
+    "Systemic mastocytosis",
+    "JMML-Myeloperoxidase",
+    "Myeloid Sarcoma, H&E",
+    "No pain, white gain?"
+   ],
+   "drop": [
+    "Systemic mastocystosis"
+   ],
+   "kept": "Systemic mastocytosis"
+  },
+  {
+   "id": "60663",
+   "bank": "data/imgsbaAsh2",
+   "phrase": "A plasma cell ribbon",
+   "old": [
+    "A plasma cell ribbon",
+    "Reed Sternberg Cells",
+    "Reed-Steernberg cells",
+    "Castleman disease",
+    "HL - Lacunar HRS cells"
+   ],
+   "new": [
+    "A plasma cell ribbon",
+    "Reed Sternberg Cells",
+    "Castleman disease",
+    "HL - Lacunar HRS cells"
+   ],
+   "drop": [
+    "Reed-Steernberg cells"
+   ],
+   "kept": "Reed Sternberg Cells"
+  },
+  {
+   "id": "61238",
+   "bank": "data/imgsbaAsh2",
+   "phrase": "Reed-Steernberg cells",
+   "old": [
+    "Reed-Steernberg cells",
+    "A plasma cell ribbon",
+    "HL - Lacunar HRS cells",
+    "Reed Sternberg Cells",
+    "Castleman disease"
+   ],
+   "new": [
+    "Reed-Steernberg cells",
+    "A plasma cell ribbon",
+    "HL - Lacunar HRS cells",
+    "Castleman disease"
+   ],
+   "drop": [
+    "Reed Sternberg Cells"
+   ],
+   "kept": "Reed-Steernberg cells"
+  },
+  {
+   "id": "4185",
+   "bank": "data/imgsbaAsh21",
+   "phrase": "Systemic mastocystosis",
+   "old": [
+    "Systemic mastocystosis",
+    "Mastocytosis High Power",
+    "Myeloid sarcoma t(8;21)",
+    "Osteosclerosis in PMF",
+    "Systemic mastocytosis"
+   ],
+   "new": [
+    "Systemic mastocystosis",
+    "Mastocytosis High Power",
+    "Myeloid sarcoma t(8;21)",
+    "Osteosclerosis in PMF"
+   ],
+   "drop": [
+    "Systemic mastocytosis"
+   ],
+   "kept": "Systemic mastocystosis"
+  },
+  {
+   "id": "61838",
+   "bank": "data/imgsbaAsh3",
+   "phrase": "CD30 Reed-Sternberg cell",
+   "old": [
+    "CD30 Reed-Sternberg cell",
+    "Reed-Steernberg cells",
+    "A plasma cell ribbon",
+    "Reed Sternberg Cells",
+    "Classical Reed-Sternberg cell"
+   ],
+   "new": [
+    "CD30 Reed-Sternberg cell",
+    "A plasma cell ribbon",
+    "Reed Sternberg Cells",
+    "Classical Reed-Sternberg cell"
+   ],
+   "drop": [
+    "Reed-Steernberg cells"
+   ],
+   "kept": "Reed Sternberg Cells"
+  },
+  {
+   "id": "3564",
+   "bank": "data/imgsbaAsh3",
+   "phrase": "May-Hegglin anomoly",
+   "old": [
+    "May-Hegglin anomoly",
+    "May-Hegglin anomaly",
+    "Gray platelet syndrome",
+    "Hairy cell leukemia",
+    "Pseudothrombocytopenia"
+   ],
+   "new": [
+    "May-Hegglin anomoly",
+    "Gray platelet syndrome",
+    "Hairy cell leukemia",
+    "Pseudothrombocytopenia"
+   ],
+   "drop": [
+    "May-Hegglin anomaly"
+   ],
+   "kept": "May-Hegglin anomoly"
+  },
+  {
+   "id": "60569",
+   "bank": "data/imgsbaAsh3",
+   "phrase": "Reed Sternberg Cells",
+   "old": [
+    "Reed Sternberg Cells",
+    "A plasma cell ribbon",
+    "Reed-Steernberg cells",
+    "Unicentric Castleman Disease- Twinning",
+    "HL - Popcorn cells"
+   ],
+   "new": [
+    "Reed Sternberg Cells",
+    "A plasma cell ribbon",
+    "Unicentric Castleman Disease- Twinning",
+    "HL - Popcorn cells"
+   ],
+   "drop": [
+    "Reed-Steernberg cells"
+   ],
+   "kept": "Reed Sternberg Cells"
+  },
+  {
+   "id": "61388",
+   "bank": "data/imgsbaAsh3",
+   "phrase": "A clandestine worm",
+   "old": [
+    "A clandestine worm",
+    "Microfilaria larvae",
+    "Mucicarmine 1000x",
+    "Pneumocystic in BAL",
+    "Pneumocystis in BAL"
+   ],
+   "new": [
+    "A clandestine worm",
+    "Microfilaria larvae",
+    "Mucicarmine 1000x",
+    "Pneumocystis in BAL"
+   ],
+   "drop": [
+    "Pneumocystic in BAL"
+   ],
+   "kept": "Pneumocystis in BAL"
+  },
+  {
+   "id": "64887",
+   "bank": "data/imgsbaAsh3",
+   "phrase": "Microfilaria larvae",
+   "old": [
+    "Microfilaria larvae",
+    "Pneumocystic in BAL",
+    "Pneumocystis in BAL",
+    "A clandestine worm",
+    "Falciparum-merozoites"
+   ],
+   "new": [
+    "Microfilaria larvae",
+    "Pneumocystis in BAL",
+    "A clandestine worm",
+    "Falciparum-merozoites"
+   ],
+   "drop": [
+    "Pneumocystic in BAL"
+   ],
+   "kept": "Pneumocystis in BAL"
+  },
+  {
+   "id": "16991",
+   "bank": "data/imgsbaAsh3",
+   "phrase": "ITP smear",
+   "old": [
+    "ITP smear",
+    "May-Hegglin anomaly",
+    "May-Hegglin anomoly",
+    "Gray platelet syndrome",
+    "Pertussis"
+   ],
+   "new": [
+    "ITP smear",
+    "May-Hegglin anomaly",
+    "Gray platelet syndrome",
+    "Pertussis"
+   ],
+   "drop": [
+    "May-Hegglin anomoly"
+   ],
+   "kept": "May-Hegglin anomaly"
+  },
+  {
+   "id": "60126",
+   "bank": "data/imgsbaAsh4",
+   "phrase": "Pelger–Huët anomaly",
+   "old": [
+    "Pelger–Huët anomaly",
+    "Kostmann's Syndrome",
+    "Pelger-Huet Anomoly",
+    "Niemann–Pick disease",
+    "Pelger-Huet anomly"
+   ],
+   "new": [
+    "Pelger–Huët anomaly",
+    "Kostmann's Syndrome",
+    "Pelger-Huet Anomoly",
+    "Niemann–Pick disease"
+   ],
+   "drop": [
+    "Pelger-Huet anomly"
+   ],
+   "kept": "Pelger-Huet Anomoly"
+  },
+  {
+   "id": "63469",
+   "bank": "data/imgsbaAsh4",
+   "phrase": "Pelger-Huet anomly",
+   "old": [
+    "Pelger-Huet anomly",
+    "Gaucher's Disease",
+    "Mast cell leukemia",
+    "Kostmann's Syndrome",
+    "Pelger-Huet Anomoly"
+   ],
+   "new": [
+    "Pelger-Huet anomly",
+    "Gaucher's Disease",
+    "Mast cell leukemia",
+    "Kostmann's Syndrome"
+   ],
+   "drop": [
+    "Pelger-Huet Anomoly"
+   ],
+   "kept": "Pelger-Huet anomly"
+  }
+ ]
+}
