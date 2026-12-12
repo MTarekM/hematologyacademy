@@ -116,7 +116,11 @@ def main():
         open(os.path.join(ROOT, n), 'wb').write(c)
     json.dump({'v': meta.get('v'), 'files': files2}, open(os.path.join(ROOT, 'meta.json'), 'w'),
               ensure_ascii=False, separators=(',', ':'))
+    missing = [f['n'] for f in files2 if f['k'] == 'd' and not os.path.exists(os.path.join(ROOT, f['n']))]
+    if missing:
+        raise SystemExit('STOP: meta.json names parts that are not in the tree: %s' % missing)
     print('written       %d parts + 1 artefact + meta.json' % len(d_bins))
+    print('STAGE         git add -A meta.json %s' % ' '.join(sorted({f['n'] for f in files2 if f['k'] == 'd'} | {n for n, _ in [(r['k'], None) for r in []]})))
 
 
 if __name__ == '__main__':
