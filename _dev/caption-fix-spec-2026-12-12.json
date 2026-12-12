@@ -1,0 +1,1370 @@
+{
+ "records": [
+  {
+   "key": "hctintro",
+   "title": "Introduction to transplant",
+   "audience": "Haematology trainees and fellows starting on a transplant unit, MRCP and FRCPath candidates revising transplant medicine, the ward doctor meeting a transplant inpatient for the first time, and the referring haematologist who has to decide when a patient should be sent for a transplant assessment.",
+   "current": "Written 12 December 2026. The pre-transplant assessment, the disease risk index, the EBMT risk score and the definitions of chimerism are taken from the EBMT Handbook 8th edition (2024), chapters 11 and 21, read in full. Transplant activity figures are from the 2023 EBMT activity survey report (Bone Marrow Transplant, 2025), whose abstract, activity table and centre appendix were read. The topic list this lecture answers to is the 2025 ASTCT Fundamentals of HCT syllabus, read in full. Where a number is a range rather than a figure from one of those documents, it is given as a range and not attributed to a single paper. No figure on this page is attributed to a document that was not opened.",
+   "deck": {
+    "subtitle": "Four decisions decide every transplant before a cell is given: autologous or allogeneic, which source, which donor, how intense. Everything on the ward follows from them.",
+    "exec": [
+     "Autologous and allogeneic transplant share a name and almost nothing else: one is high-dose therapy with stem cell rescue, the other is a living graft that attacks the host.",
+     "The four decisions are made before day 0 and they set the risks the patient will meet: autologous or allogeneic, the stem cell source, the donor, and the intensity of conditioning.",
+     "A transplant is offered when the disease outcome is better with it than without it and the patient can survive the procedure; both halves have to be true.",
+     "Three scores do most of the prognostic work: the disease risk index for the disease, the EBMT risk score for the patient and donor, and the HCT comorbidity index for the organs.",
+     "Engraftment is a number, not an impression: neutrophils above 0.5 for three days and platelets above 20 without transfusion, with chimerism measured separately.",
+     "The first hundred days have a schedule of complications, and the day of the transplant tells you which one to look for.",
+     "Relapse is the commonest reason a transplant fails, and infection and graft-versus-host disease are the commonest reasons a patient dies without relapsing.",
+     "After day 100 the work changes rather than ends: chronic graft-versus-host disease, vaccination, endocrine and renal late effects, and secondary malignancy."
+    ],
+    "fig_titles": [
+     "Four Decisions",
+     "Two Treatments, One Name",
+     "What the Graft Does",
+     "Who It Is For",
+     "The Three Scores",
+     "The Timeline",
+     "Engraftment and Chimerism",
+     "Complications by Day"
+    ]
+   },
+   "props": [
+    "An autologous transplant is dose escalation with a cell rescue; an allogeneic transplant is an immune intervention that carries a graft-versus-tumour effect and a graft-versus-host risk. Treating them as one procedure is the commonest conceptual error in transplant medicine.",
+    "The decision to transplant is a comparison of two futures for one patient, and it is made with the disease risk, the patient's comorbidity and the donor in front of you, not with the diagnosis alone.",
+    "Engraftment, chimerism and graft function are three different measurements, and a patient can have the first two and still have a failing graft.",
+    "The complications of the first hundred days are predictable by day, which is why the day number belongs in the first sentence of every handover.",
+    "Relapse and non-relapse mortality are the two ways a transplant fails, they trade against each other, and any change in the transplant platform moves patients from one column to the other."
+   ],
+   "objectives": [
+    "Distinguish autologous from allogeneic transplant by what each is for, what each costs, and which diseases each is used in.",
+    "Name the four decisions made before day 0 and say what each one changes for the patient.",
+    "Explain what the graft does in a malignant and in a non-malignant disease, and give the evidence for a graft-versus-tumour effect.",
+    "Describe the pre-transplant assessment and what the disease risk index, the EBMT risk score and the HCT comorbidity index each predict.",
+    "Define engraftment and chimerism, and separate primary graft failure from poor graft function and from relapse.",
+    "Place the common complications of the first hundred days on a timeline, and say what the day number makes you look for.",
+    "State the numbers a trainee is expected to know about activity, outcomes and the causes of failure."
+   ],
+   "sections": [
+    {
+     "k": "what",
+     "no": "1",
+     "title": "What a transplant is, and the four decisions made before day 0",
+     "lead": "The infusion on day 0 takes minutes. Everything that decides the patient's year happens before it.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A haemopoietic cell transplant is the intravenous infusion of stem cells that will rebuild marrow function. In an autologous transplant the cells are the patient's own, collected before high-dose treatment and given back afterwards; the transplant rescues the marrow from the treatment rather than treating the disease itself. In an allogeneic transplant the cells come from another person, they engraft permanently, and they bring their own immune system with them. Those two procedures share a name, a ward and much of their nursing care, and they share almost nothing else."
+      },
+      {
+       "t": "p",
+       "x": "Four decisions are made before any cell is given, and each one sets a risk the patient will meet later. The first is autologous or allogeneic. The second is the stem cell source: peripheral blood, bone marrow or cord blood. The third is the donor, in an allogeneic transplant: a matched sibling, a matched unrelated volunteer, a haploidentical relative or a cord unit. The fourth is the intensity of conditioning, myeloablative or reduced intensity. A trainee who can state those four for any patient on the ward already understands why that patient is neutropenic on day 12, why the liver is being watched, and why the immunosuppression is or is not being tapered."
+      },
+      {
+       "t": "p",
+       "x": "The single most useful sentence to hold on to is that the graft is a tissue, not a drug. It can be rejected, it can fail to function, it can attack the host, and it can be attacked by the host. That is why transplant medicine has a vocabulary that no other branch of haematology needs: engraftment, chimerism, graft failure, graft-versus-host disease, graft-versus-tumour effect, and donor lymphocyte infusion."
+      },
+      {
+       "t": "key",
+       "title": "Key point",
+       "items": [
+        {
+         "n": "Take away",
+         "l": "Autologous transplant is high-dose treatment with a cell rescue. Allogeneic transplant is an immune intervention with a living graft. The four decisions, autologous or allogeneic, source, donor and intensity, are made before day 0 and they explain almost everything that happens after it."
+        }
+       ]
+      }
+     ],
+     "summary": [
+      "A transplant is an infusion of stem cells; in the autologous form it rescues the marrow from high-dose treatment, and in the allogeneic form it replaces the marrow and brings a new immune system.",
+      "Four decisions made before day 0 set the risks: autologous or allogeneic, source, donor and conditioning intensity.",
+      "The graft behaves like a tissue: it can fail, be rejected, attack the host, or be attacked by the host."
+     ]
+    },
+    {
+     "k": "types",
+     "no": "2",
+     "title": "Autologous and allogeneic: two treatments that share a name",
+     "lead": "One is a dose of treatment the marrow could not survive. The other is a transplant in the sense that a lay person means.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "In an autologous transplant the dose-limiting toxicity is not the disease but the marrow. Melphalan at 200 milligrams per square metre, or carmustine, etoposide, cytarabine and melphalan, would leave a patient neutropenic for weeks with no recovery, so the stem cells are collected beforehand and returned after the drug has cleared. There is no graft-versus-tumour effect, because the graft is the patient. There is no graft-versus-host disease, for the same reason. Transplant-related mortality is low, single figures in most modern series, and the price is paid in relapse."
+      },
+      {
+       "t": "p",
+       "x": "In an allogeneic transplant the graft is immunologically active. Donor T cells recognise recipient antigens presented on recipient tissues and, in the right setting, on residual tumour cells. That is the graft-versus-tumour effect, and it is why an allograft can cure a disease that high-dose chemotherapy alone does not. The same recognition, aimed at skin, gut and liver, is graft-versus-host disease. Every advance in allogeneic transplant is a manipulation of that balance: more immunosuppression buys less GVHD and more relapse, and less buys the reverse."
+      },
+      {
+       "t": "figd",
+       "kind": "table",
+       "data": {
+        "head": [
+         "Procedure",
+         "What it is",
+         "What it buys",
+         "What it costs"
+        ],
+        "rows": [
+         [
+          "Autologous",
+          "The patient's own cells, collected and returned after high-dose treatment",
+          "Dose escalation beyond marrow tolerance; low procedural mortality; no GVHD; repeatable",
+          "No graft-versus-tumour effect; stem cell quality limits it; marrow may be contaminated in some diseases"
+         ],
+         [
+          "Allogeneic, matched sibling",
+          "A graft from an HLA-identical brother or sister",
+          "Replacement of the marrow plus a graft-versus-tumour effect; the benchmark donor",
+          "GVHD, infection, infertility, chronic immunosuppression; a quarter to a third of patients have such a donor"
+         ],
+         [
+          "Allogeneic, matched unrelated",
+          "A graft from a volunteer registry donor matched at 10 of 10 loci",
+          "Outcomes close to matched sibling transplant in modern series",
+          "Longer search time, more HLA disparity in practice, similar GVHD risk"
+         ],
+         [
+          "Allogeneic, haploidentical",
+          "A graft from a parent, child or half-matched sibling, usually with post-transplant cyclophosphamide",
+          "A donor for almost everyone, immediately",
+          "Historically high graft failure and GVHD; modern platforms have narrowed the gap"
+         ],
+         [
+          "Cord blood",
+          "A stored unit from a cord blood bank",
+          "Immediate availability, tolerance of HLA mismatch, less chronic GVHD",
+          "Cell dose ceiling, slower engraftment, no donor for lymphocyte infusion"
+         ],
+         [
+          "Syngeneic",
+          "An identical twin",
+          "No GVHD and no graft-versus-tumour effect: a pure replacement",
+          "Rare; relapse risk is the highest of any allograft because there is no immune effect"
+         ]
+        ]
+       },
+       "s": "EBMT Handbook 2024, chapters 12 and 14, for donor types and sources; the comparative claims are the handbook's summaries of the trial literature, not a single trial.",
+       "cap": "Table 1. The transplant procedures and donor types, what each buys and what each costs."
+      },
+      {
+       "t": "p",
+       "x": "The cell dose is part of the choice, and it is measured in CD34-positive cells per kilogram. A peripheral blood collection yields about three times the CD34 content of a marrow harvest, roughly 7.3 million per kilogram against 2.4 million, and about fourteen times the T cell content, roughly 701 million CD3-positive cells per kilogram against 49 million. Those two ratios explain almost every difference between the sources: faster engraftment from the larger CD34 dose, and more chronic graft-versus-host disease from the larger T cell dose. The cell dose also has a floor. A marrow harvest below about 2 times 10 to the 8 nucleated cells per kilogram, or a CD34 dose below about 2 to 3 million per kilogram, is associated with slower engraftment and a higher risk of graft failure, which is why the collection is counted before the patient is conditioned rather than after."
+      },
+      {
+       "t": "p",
+       "x": "The word transplant is used for both because both involve stem cells given intravenously, and the confusion that follows is not trivial. A patient told they are having a transplant, and then told they will not need immunosuppression afterwards, has been told two true things that sound contradictory. It is worth saying to the patient, in the consent conversation, which of the two they are having and what it means for the year ahead."
+      }
+     ],
+     "summary": [
+      "Autologous transplant is dose escalation with a cell rescue: no GVHD, no graft-versus-tumour effect, low procedural mortality, relapse the main enemy.",
+      "Allogeneic transplant replaces the marrow and brings an immune effect, paid for with GVHD, infection and chronic immunosuppression.",
+      "The donor types and sources differ in availability, GVHD risk, engraftment speed and cell dose, and the choice is a trade between them."
+     ]
+    },
+    {
+     "k": "why",
+     "no": "3",
+     "title": "What the graft does: rescue, replacement and graft-versus-tumour",
+     "lead": "In a malignant disease the immune effect is the point. In a non-malignant disease it is the liability.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The evidence for a graft-versus-tumour effect is indirect but consistent, and it comes from three directions. Patients who develop chronic graft-versus-host disease have lower relapse rates than those who do not, in every large registry analysis. Withdrawal of immunosuppression, and donor lymphocyte infusion, can produce remissions in patients relapsing after allograft, most convincingly in chronic myeloid leukaemia and in relapsed acute leukaemia. And T cell depletion of the graft, which prevents GVHD, raises relapse. None of those is a randomised trial of the effect itself, and together they are why the effect is accepted."
+      },
+      {
+       "t": "p",
+       "x": "In a non-malignant disease the arithmetic inverts. Thalassaemia, sickle cell disease, severe aplastic anaemia, inherited marrow failure and primary immunodeficiency are cured by replacing the marrow, and there is no tumour for the immune effect to act on. HLA disparity and GVHD are therefore pure harm, which is why marrow rather than peripheral blood is the preferred source in these patients, why matched siblings are preferred so strongly, and why the intensity of conditioning is reduced to what is needed for engraftment rather than for disease control."
+      },
+      {
+       "t": "p",
+       "x": "The third thing the graft does is reconstitute immunity, and it does so slowly and incompletely. Neutrophils return within weeks, but T cell reconstitution takes months, and naive T cells are generated by the thymus, which is involuted in adults and damaged by conditioning and by GVHD. That is why the infection risk after day 100 is dominated by viruses and encapsulated bacteria rather than by the organisms that cause neutropenic sepsis, and why vaccination after transplant is a schedule rather than a single act."
+      },
+      {
+       "t": "key",
+       "title": "Key point",
+       "items": [
+        {
+         "n": "Take away",
+         "l": "The graft-versus-tumour effect is the reason an allograft can cure a disease that chemotherapy cannot, and graft-versus-host disease is the same mechanism aimed at normal tissue. In a non-malignant disease there is no tumour to gain from, so the immune effect is only a risk."
+        }
+       ]
+      }
+     ],
+     "summary": [
+      "Graft-versus-tumour evidence comes from lower relapse with chronic GVHD, responses to donor lymphocyte infusion and higher relapse after T cell depletion.",
+      "In non-malignant disease the graft's job is replacement, so GVHD is pure harm and matched marrow is preferred.",
+      "Immune reconstitution lags engraftment, which is why the late infection pattern differs from the neutropenic one."
+     ]
+    },
+    {
+     "k": "who",
+     "no": "4",
+     "title": "Who it is for, and the two questions that decide a referral",
+     "lead": "The indication list is long. The decision for one patient is short.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Autologous transplant is established in multiple myeloma, in relapsed or high-risk lymphoma, and in relapsed germ cell tumours, and it has a role in acute myeloid leukaemia in some risk groups and in selected autoimmune disease. Allogeneic transplant is established in acute myeloid and acute lymphoblastic leukaemia by risk, in myelodysplastic syndrome and myelofibrosis, in chronic myeloid leukaemia where tyrosine kinase inhibitors have failed, in severe aplastic anaemia, in inherited marrow failure and haemoglobinopathies, in primary immunodeficiency, and in selected relapsed lymphoma and myeloma. The list is not the decision."
+      },
+      {
+       "t": "p",
+       "x": "The decision is two questions asked in order. First, does this patient's disease outcome improve with a transplant compared with the best non-transplant treatment, at the stage the disease has reached? Second, can this patient survive the procedure and live with its consequences? A transplant offered because the disease is frightening, without the first question answered, produces a procedure that is worse than the disease. A transplant refused because the patient is 68, without the second question asked properly, denies a reduced intensity allograft to someone who would have tolerated it."
+      },
+      {
+       "t": "p",
+       "x": "The consent conversation is part of the clinical work, not an administrative step after it. The EBMT handbook's list of what a patient must be told is a good checklist for the conversation itself: the reason for the transplant and the alternatives, the conditioning and its immediate effects, the expected admission and its length, the early complications including mucositis, infection, sinusoidal obstruction syndrome and acute graft-versus-host disease, the late ones including chronic graft-versus-host disease, infertility, endocrine failure, cataracts, secondary malignancy and relapse, the possibility of intensive care and death, the chance of readmission, and who will look after them at home. A patient who has heard the list and still consents has consented to something; a patient who has heard only the diagnosis has consented to a word."
+      },
+      {
+       "t": "p",
+       "x": "The first question is answered by disease-specific evidence: remission status at the time of transplant, cytogenetics and molecular markers, measurable residual disease, and the number of prior lines. The second is answered by performance status, comorbidity, organ function, infection history, psychosocial support and the donor. Both halves belong in the same conversation, and both belong in the referral letter, because a transplant centre that receives a referral saying only the diagnosis will have to repeat the whole assessment."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Refer when the disease is one in which transplant changes the outcome, and refer at the point the decision can still be made: a patient referred in second relapse has lost options that were available in first remission.",
+        "Refer early enough for a donor search: an unrelated donor search takes weeks to months, and a haploidentical donor is available in days, which changes the timing calculus in aggressive disease.",
+        "Say in the referral what the patient understands and wants. A patient who does not want a transplant is not a failed referral, and the transplant team should not be the first to find out."
+       ]
+      }
+     ],
+     "summary": [
+      "Autologous transplant is established in myeloma, lymphoma and germ cell tumours; allogeneic transplant in high-risk leukaemia, myelodysplasia, marrow failure, haemoglobinopathies and immunodeficiency.",
+      "The decision is whether the disease outcome improves with transplant and whether this patient can survive it and live with its consequences.",
+      "Referral timing is part of the decision: donor search time is a clinical variable, not an administrative one."
+     ]
+    },
+    {
+     "k": "assess",
+     "no": "5",
+     "title": "The pre-transplant assessment, and the three scores that predict the outcome",
+     "lead": "The assessment answers one question: what will kill this patient if we transplant them?",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The pre-transplant work-up is a search for the things that will make the procedure lethal or the disease recur. It includes blood counts and biochemistry with ferritin, blood group and antibodies, immunoglobulin levels, serology for cytomegalovirus, Epstein-Barr virus, herpes simplex, varicella zoster, toxoplasma, syphilis, hepatitis B and C and HIV, a pregnancy test where relevant, chest imaging, lung function with transfer factor, an electrocardiogram and an echocardiogram, a dental assessment, and a repeat HLA typing. Most of it is done within thirty days of the transplant, with disease status reassessed within one to two weeks and a pregnancy test within a week."
+      },
+      {
+       "t": "p",
+       "x": "Three scores do most of the prognostic work, and they answer different questions. The disease risk index classifies the disease and its status at transplant into four groups and predicts overall survival, progression-free survival, relapse and non-relapse mortality; it does not know the patient's age or comorbidity. The EBMT risk score adds the patient and the donor: age, disease status, interval from diagnosis, donor type and female-to-male sex mismatch. The HCT comorbidity index counts organ comorbidity and predicts non-relapse mortality and survival independently of age and disease."
+      },
+      {
+       "t": "figd",
+       "kind": "table",
+       "data": {
+        "head": [
+         "Score",
+         "What goes into it",
+         "What it predicts",
+         "What it does not capture"
+        ],
+        "rows": [
+         [
+          "Disease risk index",
+          "Disease type and status at transplant, in four risk groups",
+          "Overall and progression-free survival, relapse, non-relapse mortality",
+          "Age, comorbidity, donor"
+         ],
+         [
+          "EBMT risk score",
+          "Age (under 20, 20 to 40, over 40), disease status (early, intermediate, advanced), interval from diagnosis, donor type, female donor to male recipient",
+          "Transplant outcome across donor types and eras",
+          "Detailed organ comorbidity, molecular risk"
+         ],
+         [
+          "HCT comorbidity index",
+          "Organ comorbidity: cardiac, pulmonary, hepatic, renal, diabetes, prior tumour, infection, obesity, psychiatric",
+          "Non-relapse mortality and survival, independently of age and disease",
+          "Disease risk, graft source, measurable residual disease"
+         ],
+         [
+          "Performance status",
+          "Karnofsky or ECOG",
+          "Tolerance of the procedure and of complications",
+          "It is a single number and it moves"
+         ]
+        ]
+       },
+       "s": "EBMT Handbook 2024, chapter 11, tables 11.1 and 11.2 (disease risk index, Armand et al. 2012 and 2014; EBMT risk score, Gratwohl et al. 2009); the comorbidity index is Sorror et al. 2005, summarised in the same chapter.",
+       "cap": "Table 2. The three prognostic scores, what goes into each, what it predicts and what it does not capture."
+      },
+      {
+       "t": "p",
+       "x": "What none of the scores captures is the thing that decides many transplants: measurable residual disease. Two patients with acute myeloid leukaemia in first remission, identical by the disease risk index, one with a negative and one with a positive measurable residual disease test, do not have the same disease. The scores are a floor for the discussion, not a ceiling, and a modern assessment puts the molecular result in front of the patient before it puts a score there."
+      }
+     ],
+     "summary": [
+      "The work-up looks for what will kill the patient: organ function, infection, comorbidity, and disease status close to the transplant.",
+      "The disease risk index predicts disease behaviour, the EBMT risk score adds patient and donor, and the HCT comorbidity index predicts non-relapse mortality.",
+      "Measurable residual disease carries information that none of the scores holds."
+     ]
+    },
+    {
+     "k": "timeline",
+     "no": "6",
+     "title": "The timeline from assessment to day 100, and what each phase is for",
+     "lead": "The day number is a coordinate. It tells you what to look for before you have examined the patient.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "After the decision comes consent, then donor work-up or stem cell collection, then a short admission for the conditioning, then day 0, which is the day the cells are infused. Day 0 is a bookkeeping convention, not a physiological event: the patient usually feels nothing, and the toxicity of the preceding week is already established. The days before day 0 are numbered backwards, so conditioning runs from about day minus 7 to day minus 1."
+      },
+      {
+       "t": "figd",
+       "kind": "table",
+       "data": {
+        "head": [
+         "Phase",
+         "Days",
+         "What is happening",
+         "What you are watching for"
+        ],
+        "rows": [
+         [
+          "Assessment and consent",
+          "Weeks to months before",
+          "Disease status, comorbidity, donor search, fertility and psychosocial discussion",
+          "A reason not to proceed, and a patient who understands the plan"
+         ],
+         [
+          "Collection",
+          "Days minus 30 to minus 5",
+          "Mobilisation and apheresis, or marrow harvest, or cord unit selection",
+          "Adequate cell dose; donor safety"
+         ],
+         [
+          "Conditioning",
+          "Days minus 7 to minus 1",
+          "Chemotherapy with or without total body irradiation; immunosuppression started",
+          "Mucositis, organ toxicity, seizures with busulfan, cardiac toxicity with cyclophosphamide"
+         ],
+         [
+          "Day 0",
+          "Day 0",
+          "Cells infused; dimethyl sulfoxide reactions with cryopreserved products",
+          "Infusion reactions, fluid load, haemoglobinuria with ABO-mismatched grafts"
+         ],
+         [
+          "Aplasia",
+          "Days 1 to about 14 to 21",
+          "Neutropenia, mucositis, no graft function yet",
+          "Bacterial sepsis, fungal infection, mucositis pain and nutrition, engraftment syndrome"
+         ],
+         [
+          "Early post-engraftment",
+          "Days 14 to 100",
+          "Graft function returning, immunosuppression continuing",
+          "Acute GVHD, sinusoidal obstruction syndrome, transplant-associated microangiopathy, cytomegalovirus and other viral reactivation"
+         ],
+         [
+          "Day 100 onward",
+          "Day 100 to 1 to 2 years",
+          "Immunosuppression tapering, immune reconstitution",
+          "Chronic GVHD, late viral and encapsulated bacterial infection, relapse, secondary malignancy"
+         ]
+        ]
+       },
+       "s": "EBMT Handbook 2024, chapter 22 (short- and long-term controls after HCT), for the phase structure; day ranges are the ranges seen in practice rather than a single published table.",
+       "cap": "Table 3. The phases from assessment to day 100, and what you are watching for in each."
+      },
+      {
+       "t": "p",
+       "x": "Two things about the timeline are worth learning as habits. The first is that the day number goes in the first line of the handover, because a fever on day 5 and a fever on day 60 have different differentials, different first investigations and different first antibiotics. The second is that day 100 is a landmark rather than an endpoint: the patient who leaves the ward at day 30 with a working graft has not finished, and the most common serious event after day 100 is chronic graft-versus-host disease."
+      }
+     ],
+     "summary": [
+      "Day 0 is a bookkeeping convention; the conditioning runs from about day minus 7 and the risks are set before the cells arrive.",
+      "The phases are assessment, collection, conditioning, aplasia, early post-engraftment and the period after day 100, and each has its own differential.",
+      "The day number belongs in the first line of a handover because it narrows the differential before the examination."
+     ]
+    },
+    {
+     "k": "unit",
+     "no": "7",
+     "title": "The unit, the team and the accreditation behind the numbers",
+     "lead": "A transplant is delivered by a system, and the system is audited for a reason.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A transplant programme is accredited against standards, in Europe by JACIE, the Joint Accreditation Committee of the International Society for Cell and Gene Therapy and the EBMT, and in North America by the Foundation for the Accreditation of Cellular Therapy. The standards cover the clinical programme, the collection facility, the processing laboratory and the quality system, and they exist because the outcome of a transplant depends on things that are not in any single doctor's hands: how the graft is collected and cryopreserved, how the cell dose is counted, how the patient is selected, how complications are audited, and whether the unit learns from its own deaths."
+      },
+      {
+       "t": "p",
+       "x": "That is why the EBMT risk models include the experience of the centre as a variable, and why a unit's own outcome data are part of the assessment of a patient. It is also why a trainee should know who does what: the transplant physician, the collection team, the laboratory that processes and cryopreserves, the apheresis nurses, the transplant coordinators who run the donor search, the pharmacists who manage the interactions, the dietitians, the physiotherapists and the psychologists. A transplant is one of the few treatments in medicine where a failure in any one of those roles shows up as a patient outcome."
+      },
+      {
+       "t": "key",
+       "title": "Key point",
+       "items": [
+        {
+         "n": "Take away",
+         "l": "The outcome of a transplant is a property of the programme, not only of the physician. Accreditation, cell dose counting, donor search coordination and audit are clinical variables."
+        }
+       ]
+      }
+     ],
+     "summary": [
+      "Transplant programmes are accredited against JACIE or FACT standards covering the clinical service, collection, processing and quality.",
+      "Centre experience is a recognised prognostic variable, which is why a unit's own outcomes belong in the assessment.",
+      "The team around the physician decides outcomes as much as the regimen does."
+     ]
+    },
+    {
+     "k": "engraft",
+     "no": "8",
+     "title": "Engraftment, chimerism and graft failure: three different measurements",
+     "lead": "A patient can have engrafted, be a complete chimera, and still have a failing graft.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Engraftment is defined by counts: neutrophils above 0.5 times ten to the nine per litre for three consecutive days, and platelets above 20 times ten to the nine per litre without transfusion for seven days. With peripheral blood stem cells neutrophils usually recover in the second or third week, with marrow and with cord blood later, and cord blood can take a month or more. Engraftment is a statement about the marrow's output, not about whose marrow it is."
+      },
+      {
+       "t": "p",
+       "x": "ABO incompatibility and graft manipulation belong in the same conversation because they change what happens on the day and in the weeks after. A major ABO mismatch, where the recipient's plasma contains antibodies against donor red cells, risks acute haemolysis at infusion and delayed red cell engraftment; a minor mismatch risks haemolysis from donor plasma against recipient red cells some days later. Neither is a reason not to transplant, but both change the processing, the transfusion support and the monitoring. T cell depletion, whether by CD34 selection, anti-thymocyte globulin in the bag or alpha-beta T cell depletion, reduces graft-versus-host disease and raises the risk of infection and relapse, and the counts that matter after such a graft are different."
+      },
+      {
+       "t": "p",
+       "x": "Chimerism is a statement about origin. Complete donor chimerism is more than 95 per cent donor cells in both the myeloid and the lymphoid compartment; mixed chimerism is 5 to 95 per cent; absent donor chimerism is under 5 per cent. Split chimerism means the myeloid and lymphoid compartments differ, which is common after reduced intensity conditioning and after cord blood transplant, and it is not the same as failing."
+      },
+      {
+       "t": "p",
+       "x": "Graft failure is a clinical diagnosis with three forms. Primary graft failure is no engraftment by the expected day, and it is an emergency: the patient has no neutrophil recovery, is at risk of sepsis, and may need a second graft or a stem cell boost. Secondary graft failure is loss of function after engraftment, which is often immune-mediated in aplastic anaemia and often the first sign of relapse in a malignant disease. Poor graft function is cytopenia with donor chimerism and a hypocellular marrow, and it is treated differently again, with donor lymphocyte infusion, a CD34-selected boost, or a second transplant depending on the cause."
+      },
+      {
+       "t": "trap",
+       "items": [
+        "Calling a falling count on day 20 graft failure when the patient has a cytomegalovirus reactivation, a drug-induced marrow suppression or a sepsis-driven suppression.",
+        "Reading chimerism as engraftment. A patient can be 100 per cent donor and neutropenic.",
+        "Missing relapse behind secondary graft failure in a malignant disease, and treating it as a graft problem for a fortnight."
+       ]
+      }
+     ],
+     "summary": [
+      "Engraftment is defined by neutrophils above 0.5 for three days and platelets above 20 without transfusion.",
+      "Complete donor chimerism is over 95 per cent donor cells in both compartments; mixed is 5 to 95 per cent; split chimerism is common and not failure.",
+      "Graft failure has three forms, primary, secondary and poor graft function, with different causes and different treatments."
+     ]
+    },
+    {
+     "k": "complications",
+     "no": "9",
+     "title": "The complications by day, and the one that is killing the patient",
+     "lead": "The differential for a transplant inpatient is written by the day number, then narrowed by the examination.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "In the aplastic phase the killer is bacterial sepsis, and the first move is cultures and broad-spectrum antibiotics within the hour, with attention to the gut as a source because mucositis is a portal. Fungal disease follows the duration of neutropenia and the intensity of immunosuppression. In the second and third week the liver becomes the organ of interest, with sinusoidal obstruction syndrome presenting as weight gain, tender hepatomegaly and a rising bilirubin before the liver fails, and transplant-associated microangiopathy presenting with schistocytes, a rising lactate dehydrogenase, proteinuria and hypertension."
+      },
+      {
+       "t": "p",
+       "x": "From about the third week, graft-versus-host disease enters the differential for every rash, every diarrhoea and every rising bilirubin, and cytomegalovirus reactivation enters it for every fever and every cytopenia. After day 100, chronic graft-versus-host disease becomes the commonest serious problem, and it presents in skin, mouth, eyes, liver, lungs, joints and fascia rather than in the classic triad of the acute form."
+      },
+      {
+       "t": "figd",
+       "kind": "table",
+       "data": {
+        "head": [
+         "Day",
+         "What to fear first",
+         "The first move"
+        ],
+        "rows": [
+         [
+          "0 to 14",
+          "Bacterial sepsis through mucositis; infusion reactions on day 0",
+          "Cultures and broad-spectrum antibiotics within the hour; examine the mouth and the line"
+         ],
+         [
+          "14 to 30",
+          "Sinusoidal obstruction syndrome, engraftment syndrome, fungal infection",
+          "Daily weight and liver tests; Doppler imaging if the liver is tender; grade the syndrome formally"
+         ],
+         [
+          "20 to 60",
+          "Acute graft-versus-host disease, transplant-associated microangiopathy, cytomegalovirus",
+          "Schistocytes, lactate dehydrogenase, urine protein to creatinine ratio; viral load; biopsy the organ that is involved"
+         ],
+         [
+          "60 to 100",
+          "Cytomegalovirus and other viral reactivation, late acute GVHD, relapse",
+          "Viral monitoring, immunosuppression review, disease reassessment at the marrow"
+         ],
+         [
+          "After 100",
+          "Chronic GVHD, encapsulated bacterial infection, relapse, secondary malignancy",
+          "NIH organ scoring, vaccination schedule, age-appropriate cancer screening"
+         ]
+        ]
+       },
+       "s": "EBMT Handbook 2024, chapters 22, 41, 49 and 51, for the phase structure and the syndromes named; the day windows are the ranges in practice, not a single published table.",
+       "cap": "Table 4. The complications by day after transplant, and the first move for each."
+      },
+      {
+       "t": "p",
+       "x": "The discipline that makes this useful is not memorising the table but using it in the first thirty seconds of a review: day number, then the two or three things that day makes likely, then the examination that separates them. A transplant patient with a fever on day 8 and one with a fever on day 70 need different questions asked before either is examined."
+      }
+     ],
+     "summary": [
+      "Bacterial sepsis dominates the aplastic phase, sinusoidal obstruction syndrome and microangiopathy the second and third week, acute GVHD and cytomegalovirus the second month, chronic GVHD the period after day 100.",
+      "The day number narrows the differential before the examination and belongs in the first line of the handover.",
+      "Each phase has a first move that should not wait for a confirmed diagnosis."
+     ]
+    },
+    {
+     "k": "numbers",
+     "no": "10",
+     "title": "Numbers to remember",
+     "lead": "The figures a trainee is expected to be able to give without looking them up.",
+     "blocks": [
+      {
+       "t": "figd",
+       "kind": "table",
+       "data": {
+        "head": [
+         "Number",
+         "What it is"
+        ],
+        "rows": [
+         [
+          "47,731",
+          "Transplants reported to EBMT in 2023, in 43,902 patients, from 696 European centres"
+         ],
+         [
+          "42.9 per cent",
+          "Share of those that were allogeneic: 20,485 allogeneic against 27,246 autologous"
+         ],
+         [
+          "4,888",
+          "CAR-T treatments reported in the same survey, part of 6,042 advanced cellular therapies"
+         ],
+         [
+          "0.5 and 20",
+          "Neutrophil and platelet thresholds, times ten to the nine per litre, that define engraftment"
+         ],
+         [
+          "95 per cent",
+          "The donor fraction in both compartments that defines complete donor chimerism"
+         ],
+         [
+          "Day 14 to 21",
+          "Typical neutrophil engraftment with peripheral blood stem cells; later with marrow and cord blood"
+         ],
+         [
+          "Day 100",
+          "The conventional landmark between early and late complications, not the end of risk"
+         ],
+         [
+          "Under a third",
+          "Proportion of patients with an HLA-identical sibling donor"
+         ],
+         [
+          "Four",
+          "Risk groups in the disease risk index; the score does not include age or comorbidity"
+         ],
+         [
+          "Two",
+          "Questions in the decision to transplant: does the outcome improve, and can this patient survive it"
+         ]
+        ]
+       },
+       "s": "Activity figures from the 2023 EBMT activity survey report (Bone Marrow Transplant 2025). Engraftment and chimerism definitions from EBMT Handbook 2024, chapter 21. Risk index structure from chapter 11.",
+       "cap": "Table 5. The numbers to remember about activity, engraftment, chimerism and the decision to transplant."
+      },
+      {
+       "t": "key",
+       "title": "Key point",
+       "items": [
+        {
+         "n": "Take away",
+         "l": "Four numbers carry most of the daily work: the neutrophil and platelet thresholds that define engraftment, the 95 per cent that defines complete chimerism, and the day number, which tells you what to look for."
+        }
+       ]
+      }
+     ],
+     "summary": [
+      "Around 47,700 transplants were reported to EBMT in 2023, 42.9 per cent allogeneic.",
+      "Engraftment is neutrophils above 0.5 for three days and platelets above 20 without transfusion; complete chimerism is over 95 per cent donor in both compartments.",
+      "Day 100 is a landmark, not an endpoint."
+     ]
+    },
+    {
+     "k": "traps",
+     "no": "11",
+     "title": "Common traps",
+     "lead": "The errors that are made by people who know the medicine.",
+     "blocks": [
+      {
+       "t": "trap",
+       "items": [
+        "Treating autologous and allogeneic transplant as one procedure. The consent conversation, the infection risk, the immunosuppression and the late effects are all different.",
+        "Offering a transplant because the diagnosis is frightening, without the comparison to the best non-transplant treatment at the stage the disease has reached.",
+        "Refusing a reduced intensity allograft because of a number on the date of birth, without a comorbidity assessment that would actually predict the risk.",
+        "Reading a chimerism result as engraftment, or a falling count as graft failure, without excluding infection, drugs and relapse.",
+        "Waiting for a confirmed diagnosis before treating the emergencies of the first month: sepsis, sinusoidal obstruction syndrome and acute GVHD all have a first move that precedes confirmation.",
+        "Forgetting that the patient in front of you has a donor search, a fertility discussion and a psychosocial assessment in their past, and that each of those can be the reason a transplant should not happen."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The last trap is the one that costs most and is hardest to see on a ward round. A transplant is a procedure offered to a person with a life beyond it, and the parts of the assessment that are not about the disease, fertility, support at home, work, mental health and what the patient actually wants, are the parts that decide whether the year after the transplant is a life or an existence. They belong in the first conversation, not the last."
+      }
+     ],
+     "summary": [
+      "The commonest errors are conceptual: conflating the two procedures, skipping the comparison with non-transplant treatment, and reading counts as graft function.",
+      "Emergencies in the first month need a first move before confirmation.",
+      "The non-disease parts of the assessment decide the quality of the year that follows."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "A 58-year-old woman with newly diagnosed multiple myeloma, fit, with normal renal function, asks why she is being offered a transplant that uses her own cells rather than one from her brother. What do you tell her, and what does each option buy?",
+     "a": "An autologous transplant is high-dose melphalan with her own stem cells returned afterwards: it deepens the response and prolongs progression-free survival, it carries no graft-versus-host disease, and its procedural mortality is in single figures. Her brother's cells would bring a graft-versus-tumour effect, but allogeneic transplant in myeloma carries a treatment-related mortality of roughly ten to twenty per cent and is reserved for selected high-risk or relapsed patients in specialist practice. For her, the autologous procedure is the standard, and the allograft is not the better version of it."
+    },
+    {
+     "q": "A 24-year-old man with severe aplastic anaemia has an HLA-identical sister. Which source do you choose and why does the usual adult answer not apply?",
+     "a": "Bone marrow. In a non-malignant disease there is no tumour for a graft-versus-tumour effect to act on, so the only immune consequence of peripheral blood stem cells is more chronic graft-versus-host disease. Marrow gives a lower risk of chronic GVHD at the cost of slightly slower engraftment, and in a young patient with a matched sibling the survival difference favours marrow."
+    },
+    {
+     "q": "On day 12 after a peripheral blood allograft, a patient has a temperature of 38.6, a neutrophil count of 0.1 and an ulcerated mouth. What is the first move, and what are you looking for on examination?",
+     "a": "Cultures from blood, urine and any line, then broad-spectrum antibiotics active against Gram-negative organisms within the hour; do not wait for the result. On examination look at the mouth for mucositis and at the line site, the perianal area and the skin for a source, and ask about abdominal pain and diarrhoea, because neutropenic enterocolitis is a diagnosis made on the story and the examination rather than the radiograph."
+    },
+    {
+     "q": "A patient is 100 per cent donor on chimerism at day 30 and has a neutrophil count of 0.3. Has the graft failed?",
+     "a": "Not on that information. Chimerism tells you whose cells are there; engraftment tells you whether the marrow is producing. A patient can be fully donor and cytopenic because of infection, drugs, graft-versus-host disease or a poor graft function syndrome. The next steps are a marrow examination with cytogenetics and virology, a drug review, and a decision about whether this is poor graft function, which may respond to a CD34-selected boost, or a primary failure that needs a second graft."
+    },
+    {
+     "q": "A 66-year-old with acute myeloid leukaemia in first remission has a cardiac history, a creatinine of 140 micromoles per litre and a Karnofsky score of 80. Which score do you use to decide, and what does it tell you?",
+     "a": "The HCT comorbidity index, because the question is whether he can survive the procedure, and that index predicts non-relapse mortality from organ comorbidity independently of age and disease. The disease risk index answers the other half, whether the leukaemia needs a transplant. A raised comorbidity score does not by itself exclude a reduced intensity allograft; it shifts the conversation to which intensity and which platform."
+    },
+    {
+     "q": "Why does a patient with chronic graft-versus-host disease have a lower relapse rate, and why is that not a reason to induce it?",
+     "a": "Chronic GVHD is a marker of an active donor immune response against host antigens, and the same response that attacks skin and gut attacks residual tumour, which is the graft-versus-tumour effect. It is not a reason to induce it because GVHD itself causes substantial non-relapse mortality, morbidity and prolonged immunosuppression, and the association is between GVHD occurring and relapse falling, not between inducing GVHD and survival improving. The therapeutic aim is to separate the two effects, which is what post-transplant cyclophosphamide, T cell depletion platforms and maintenance strategies are all attempting."
+    },
+    {
+     "q": "A referring haematologist asks how urgently to refer a 45-year-old with relapsed diffuse large B cell lymphoma for consideration of transplant. What determines the answer?",
+     "a": "Chemosensitivity and the plan for salvage. A patient whose disease responds to second-line chemotherapy should be referred before further lines, because the autologous transplant is built on a response and the window closes as lines accumulate. The referral should state the response to salvage, the comorbidity and the performance status, so the transplant centre can assess fitness rather than repeat the work-up from the beginning."
+    },
+    {
+     "q": "What is the difference between mixed chimerism and graft failure, and why does it matter after reduced intensity conditioning?",
+     "a": "Mixed chimerism is the coexistence of donor and recipient haemopoiesis, defined as 5 to 95 per cent donor cells; it is expected after reduced intensity conditioning and can be stable for years. Graft failure is a loss of marrow function, with cytopenias and often a hypocellular marrow. After reduced intensity conditioning, increasing recipient chimerism can be the first sign of graft rejection or of relapse, and it is the trend rather than the single value that matters; falling donor chimerism may prompt withdrawal of immunosuppression or a donor lymphocyte infusion."
+    },
+    {
+     "q": "A patient on day 18 has gained three kilograms in three days, has a tender liver and a bilirubin of 40 micromoles per litre. What is the diagnosis you are working to, and what is the immediate management?",
+     "a": "Sinusoidal obstruction syndrome until excluded. Daily weight on the same scale, fluid balance, liver tests, coagulation and a Doppler ultrasound of the portal and hepatic veins; review every drug for hepatotoxicity including azoles and calcineurin inhibitors; grade the severity formally with the EBMT criteria and reassess daily. Defibrotide is the licensed treatment for moderate to severe disease, and the decision should not wait for a bilirubin above the older threshold, which is what the revised criteria exist to prevent."
+    },
+    {
+     "q": "What does the disease risk index not tell you, and what do you add to it?",
+     "a": "It does not include age, comorbidity, donor type or measurable residual disease. It classifies disease type and status into four groups and predicts survival, relapse and non-relapse mortality for that disease state. Add the EBMT risk score for patient and donor factors, the HCT comorbidity index for organ reserve, and the measurable residual disease result, which can separate two patients the index calls identical."
+    },
+    {
+     "q": "A patient asks whether they will need immunosuppression after their transplant. How does the answer depend on the four decisions?",
+     "a": "If the transplant is autologous, no: there is no graft-versus-host disease and no long-term immunosuppression. If it is allogeneic, yes, at least for months: prophylaxis against graft-versus-host disease with a calcineurin inhibitor and either methotrexate, mycophenolate or post-transplant cyclophosphamide, then a taper governed by whether GVHD appears. The source and donor change the duration and the risk, and the intensity changes the infection profile, but the need for immunosuppression follows from the allogeneic decision."
+    },
+    {
+     "q": "Why is day 100 a landmark rather than an endpoint, and what is the commonest serious problem after it?",
+     "a": "Because the risks change rather than stop: immune reconstitution is incomplete for a year or more, and the complications after day 100 are dominated by chronic graft-versus-host disease, late viral and encapsulated bacterial infection, relapse and secondary malignancy. Chronic GVHD is the commonest serious problem, it affects skin, mouth, eyes, liver, lungs, joints and fascia, and it is scored by the NIH criteria rather than by the acute triad."
+    }
+   ],
+   "refs": [
+    {
+     "id": "1",
+     "text": "Barba P, Rambaldi A. Evaluation and counseling of candidates. In: Sureda A, Corbacioglu S, Greco R, Carreras E, Kröger N, eds. The EBMT Handbook: Hematopoietic Cell Transplantation and Cellular Therapies. 8th ed. Cham: Springer; 2024. Chapter 11. doi:10.1007/978-3-031-44080-9_11."
+    },
+    {
+     "id": "2",
+     "text": "Bader P, Kreyenberg H, Bacigalupo A. Documentation of engraftment and chimerism after HCT. In: The EBMT Handbook, 8th ed. 2024. Chapter 21. doi:10.1007/978-3-031-44080-9_21."
+    },
+    {
+     "id": "3",
+     "text": "Ayuk F, Balduzzi A, Worel N. Donor selection for adults and pediatrics. In: The EBMT Handbook, 8th ed. 2024. Chapter 12. doi:10.1007/978-3-031-44080-9_12."
+    },
+    {
+     "id": "4",
+     "text": "Horgan C, Valcarcel D. Selection of stem cell source. In: The EBMT Handbook, 8th ed. 2024. Chapter 14. doi:10.1007/978-3-031-44080-9_14."
+    },
+    {
+     "id": "5",
+     "text": "Suárez-Lledó M, Rovira M. Short- and long-term controls after HCT. In: The EBMT Handbook, 8th ed. 2024. Chapter 22. doi:10.1007/978-3-031-44080-9_22."
+    },
+    {
+     "id": "6",
+     "text": "Passweg JR, Baldomero H, Chabannon C, et al. The 2023 EBMT report on hematopoietic cell transplantation and cellular therapies: increased use of allogeneic HCT for myeloid malignancies and of CAR-T at the expense of autologous HCT. Bone Marrow Transplant. 2025. doi:10.1038/s41409-025-02524-2."
+    },
+    {
+     "id": "7",
+     "text": "Armand P, Gibson CJ, Cutler C, et al. A disease risk index for patients undergoing allogeneic stem cell transplantation. Blood. 2012;120(4):905-913. doi:10.1182/blood-2012-03-418202."
+    },
+    {
+     "id": "8",
+     "text": "Armand P, Kim HT, Logan BR, et al. Validation and refinement of the disease risk index for allogeneic stem cell transplantation. Blood. 2014;123(23):3664-3671. doi:10.1182/blood-2014-01-552984."
+    },
+    {
+     "id": "9",
+     "text": "Gratwohl A. The EBMT risk score. Bone Marrow Transplant. 2012;47(6):749-756. doi:10.1038/bmt.2011.110."
+    },
+    {
+     "id": "10",
+     "text": "Sorror ML, Maris MB, Storb R, et al. Hematopoietic cell transplantation (HCT)-specific comorbidity index: a new tool for risk assessment before allogeneic HCT. Blood. 2005;106(8):2912-2919. doi:10.1182/blood-2005-05-2004."
+    },
+    {
+     "id": "11",
+     "text": "American Society for Transplantation and Cellular Therapy. 2025 ASTCT Fundamentals of HCT Virtual Training Course syllabus. France Foundation and ASTCT; 2025. https://www.astct.org/"
+    }
+   ],
+   "grp": "Adult haematology",
+   "subg": "Transplant",
+   "sub": "What a transplant is, the four decisions made before day 0, engraftment and chimerism, and how the first hundred days run."
+  },
+  {
+   "key": "tatma",
+   "title": "Transplant-associated microangiopathy",
+   "audience": "Haematology trainees and transplant fellows looking after inpatients in the first hundred days, MRCP and FRCPath candidates, and laboratory staff who report the schistocyte count that starts the whole pathway.",
+   "current": "Written 12 December 2026. The diagnostic criteria, the definitions of anaemia and thrombocytopenia and the risk stratification are taken from the 2022 harmonisation consensus of EBMT, ASTCT, APBMT and CIBMTR (Schoettler et al, Transplantation and Cellular Therapy 2023), whose abstract, diagnostic criteria section and risk stratification section were read directly. The incidence figures, the clinical manifestation frequencies, the comparison of competing criteria and the treatment evidence tables come from the 2024 review by Li and Sartain, read for those sections. Definitions and the criteria table were cross-checked against EBMT Handbook 8th edition (2024) chapter 42, read directly. Where the evidence is a small single-arm study it is labelled as one; no number here is attributed to a document that was not opened.",
+   "deck": {
+    "subtitle": "A disease of the endothelium that looks like GVHD, like veno-occlusive disease, like sepsis and like relapse, and is diagnosed by a set of seven features rather than by any one test.",
+    "exec": [
+     "Transplant-associated microangiopathy is a complement-mediated endothelial injury, not a large-vessel thrombosis, and that is why anticoagulation is not the treatment.",
+     "The 2022 four-society consensus defines it as at least four of seven features present twice within fourteen days: anaemia, thrombocytopenia, raised lactate dehydrogenase, schistocytes, hypertension, raised sC5b-9 and a random urine protein to creatinine ratio of at least 1.",
+     "Schistocytes are no longer required, which raises sensitivity and lowers specificity; the criteria now diagnose 36 to 47 per cent of recipients in some cohorts against 3 per cent by clinical judgement.",
+     "Risk stratification, not the diagnosis alone, decides who is treated: high-risk disease carries raised sC5b-9, a protein to creatinine ratio of at least 1, lactate dehydrogenase twice normal, organ dysfunction, grade II to IV acute GVHD or infection.",
+     "Stop and treat the trigger, but do not withdraw the calcineurin inhibitor reflexively and do not use plasma exchange: neither is supported by the evidence.",
+     "Complement blockade is the treatment with the most evidence, all of it single-arm: eculizumab responses of 48 to 71 per cent, with a randomised ravulizumab trial running.",
+     "Screen weekly for the first hundred days in every allogeneic recipient and in children having an autologous transplant for neuroblastoma, because the disease is silent until the kidney or the lung is involved."
+    ],
+    "fig_titles": [
+     "The Seven Features",
+     "Who Is At Risk",
+     "Diagnosis in Practice",
+     "Standard and High Risk",
+     "The Differentials",
+     "The Treatment Evidence",
+     "What To Measure Weekly",
+     "The Traps"
+    ]
+   },
+   "props": [
+    "Transplant-associated microangiopathy is a disease of the endothelium caused by several injuries at once, of which complement dysregulation is one; the complement is the part we can treat, not the whole mechanism.",
+    "It is diagnosed by a pattern of seven features present twice within fourteen days, not by any single test, and no biomarker is pathognomonic.",
+    "The diagnosis alone does not decide treatment; the risk stratification does, and it is the difference between observing a patient and starting complement blockade.",
+    "Two interventions that feel right are wrong: plasma exchange has no supporting evidence, and withdrawing the calcineurin inhibitor on suspicion alone does not improve outcome and removes the control of GVHD.",
+    "The disease is under-recognised because it hides inside the complications that surround it: acute GVHD, veno-occlusive disease, infection and renal injury from drugs."
+   ],
+   "objectives": [
+    "Define transplant-associated microangiopathy and state why it is a thrombotic microangiopathy of the small vessels rather than a large-vessel thrombosis.",
+    "Name the injuries that combine to cause it and the part complement dysregulation plays in that combination.",
+    "Apply the 2022 harmonised diagnostic criteria to a patient, including the definitions of anaemia and thrombocytopenia.",
+    "Stratify a patient as standard or high risk and explain what changes at that boundary.",
+    "Separate it from thrombotic thrombocytopenic purpura, disseminated intravascular coagulation, veno-occlusive disease, drug-induced injury, infection and relapse.",
+    "Describe the evidence for complement blockade, including its limits, and state what is not supported.",
+    "Set up the monitoring that finds it early, and say which patients are screened and how often."
+   ],
+   "sections": [
+    {
+     "k": "what",
+     "no": "1",
+     "title": "What transplant-associated microangiopathy is",
+     "lead": "Small vessels, injured endothelium, and a fragmenting red cell: the whole disease follows from those three facts.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Transplant-associated thrombotic microangiopathy is a disorder of the small vessels in which endothelial injury leads to platelet clumping and fibrin deposition in the microcirculation, so that red cells are fragmented as they pass and organs downstream are starved of blood. The laboratory signature is a microangiopathic haemolytic anaemia with schistocytes, a raised lactate dehydrogenase, a low haptoglobin and a negative direct antiglobulin test, together with thrombocytopenia that is out of proportion to the marrow's output. The clinical signature is a kidney that is failing, a blood pressure that is rising and a patient who is proteinuric, often with nothing else to show for it."
+      },
+      {
+       "t": "p",
+       "x": "The name matters because it steers the treatment. This is not thrombotic thrombocytopenic purpura, where a severe deficiency of ADAMTS13 leaves ultralarge von Willebrand factor multimers in circulation and plasma exchange is life-saving. It is not a large-vessel thrombosis, so anticoagulation is not the answer. It is an endothelial disease, which is why the treatments that have been tried are the ones that protect or block the endothelium, and why the one with the most evidence blocks the terminal complement pathway."
+      },
+      {
+       "t": "p",
+       "x": "The incidence depends almost entirely on which criteria are applied, and that is the most important practical fact about the disease. In a systematic review and meta-analysis of 21 cohorts, the pooled incidence in the first year was 12 per cent, with a 95 per cent confidence interval of 9 to 16 per cent. Split by criteria, the pooled incidence was 17 per cent with modified Jodele criteria, 13 per cent with modified Cho, 10 per cent with the BMT-CTN criteria and 7 per cent with the International Working Group criteria. In a CIBMTR cohort of 23,665 allogeneic recipients transplanted between 2008 and 2016, clinically diagnosed disease was recorded in 2 per cent at one year. Those numbers are not in conflict about biology; they are in conflict about the threshold for calling it."
+      },
+      {
+       "t": "key",
+       "title": "Key point",
+       "items": [
+        {
+         "n": "Take away",
+         "l": "Transplant-associated microangiopathy is endothelial injury in the small vessels, producing a microangiopathic haemolytic anaemia, thrombocytopenia and organ injury. It is not TTP and it is not a large-vessel thrombosis, so neither plasma exchange nor anticoagulation is the treatment."
+        }
+       ]
+      }
+     ],
+     "summary": [
+      "It is a small-vessel disease of injured endothelium with red cell fragmentation, a raised lactate dehydrogenase, a low haptoglobin and thrombocytopenia.",
+      "It is not TTP and not large-vessel thrombosis, which is why plasma exchange and anticoagulation are not the treatments.",
+      "Reported incidence runs from 2 per cent by clinical diagnosis to 17 per cent by modified Jodele criteria in the same era, so the criteria decide the number."
+     ]
+    },
+    {
+     "k": "why",
+     "no": "2",
+     "title": "Why it happens: several injuries at once, with complement in the middle",
+     "lead": "No single cause. The conditioning, the drugs, the infection and the alloreactivity all damage the same cell.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The endothelium is injured from several directions in the transplant patient. The conditioning is directly toxic to endothelial cells. Calcineurin inhibitors and mammalian target of rapamycin inhibitors cause endothelial injury and are themselves associated with microangiopathy. Infection, in particular cytomegalovirus and other viraemias, and graft-versus-host disease, both drive endothelial activation through cytokines and complement. The result is a prothrombotic, pro-inflammatory surface on which platelets adhere and microthrombi form."
+      },
+      {
+       "t": "p",
+       "x": "Complement sits at the centre of that picture. Damaged endothelium activates the classical and the alternative pathway, and the membrane attack complex, measurable as soluble C5b-9, deposits on endothelial cells and injures them further. In children and young adults with transplant-associated microangiopathy, rare variants in complement genes were found in 65 per cent against 9 per cent of transplant controls, which was the observation that made complement blockade a rational treatment. In adults the genetic signal is much weaker: a whole-exome study of 100 adults with the disease against 98 transplant controls found at least one rare functional variant in complement genes in 29 per cent against 33 per cent, with no difference between the groups."
+      },
+      {
+       "t": "p",
+       "x": "That asymmetry is worth holding on to, because it explains both why complement blockade works in some patients and why it does not work in all of them. A three-hit model fits the data better than a single-gene model: a predisposing endothelial or complement state, a toxic conditioning regimen, and then a trigger such as infection, GVHD or a drug. The complement is the treatable part of the mechanism, not the whole mechanism, and a patient whose disease is driven mainly by uncontrolled GVHD or by a viraemia will not be rescued by complement blockade alone."
+      },
+      {
+       "t": "p",
+       "x": "The practical consequence is that the work-up is a search for the second and third hits at the same time as the diagnosis is being made. A patient who meets the criteria while carrying cytomegalovirus, grade III gut GVHD and a supratherapeutic tacrolimus level has three treatable contributors, and treating only one of them is how a patient is lost while the complement inhibitor is being arranged."
+      }
+     ],
+     "summary": [
+      "Conditioning, calcineurin and mTOR inhibitors, infection and GVHD all injure the endothelium at once.",
+      "Complement activation with membrane attack complex deposition is central, and complement gene variants are strong in children but not demonstrated in adults.",
+      "A three-hit model, predisposition plus conditioning plus a trigger, explains why complement blockade helps some patients and not others."
+     ]
+    },
+    {
+     "k": "who",
+     "no": "3",
+     "title": "Who gets it, and who should be screened",
+     "lead": "The patients at highest risk are the ones already having the worst month.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The risk factors are the familiar ones from the rest of transplant medicine, which is why the disease is easy to miss: unrelated or mismatched donor, older recipient, myeloablative conditioning, calcineurin inhibitors and sirolimus, prior or concurrent acute GVHD, cytomegalovirus or other viral infection, and iron overload. In cord blood transplant the incidence is higher again, with reported rates of 20 to 70 per cent in some series, and graft-versus-host disease and early bacterial infection are the associated factors."
+      },
+      {
+       "t": "p",
+       "x": "The consensus recommendation is explicit about screening: all allogeneic recipients, and children receiving an autologous transplant for neuroblastoma, should be screened weekly during the first hundred days. The reason is that the disease is silent until it is not. The median time to onset is 30 to 60 days, and by the time a patient is oliguric the process has been running for weeks. Weekly screening means a blood count, a smear, a lactate dehydrogenase, a blood pressure, a urine protein to creatinine ratio and, where available, a soluble C5b-9."
+      },
+      {
+       "t": "p",
+       "x": "In the cohorts that describe the presentation, kidney involvement dominates: acute kidney injury in 41 to 61 per cent, proteinuria above 30 milligrams per decilitre in 68 to 76 per cent, and hypertension in about a third of adults. Neurological involvement, encephalopathy, confusion or seizure, occurs in about a quarter. Acute GVHD precedes or accompanies it in 38 to 49 per cent, and diffuse alveolar haemorrhage occurs in 9 to 17 per cent within two weeks of onset. Pulmonary hypertension and pericardial effusion are described mainly in children."
+      },
+      {
+       "t": "figd",
+       "kind": "table",
+       "data": {
+        "head": [
+         "Feature",
+         "Frequency at or near onset"
+        ],
+        "rows": [
+         [
+          "Acute kidney injury",
+          "41 to 61 per cent"
+         ],
+         [
+          "Proteinuria above 30 milligrams per decilitre",
+          "68 to 76 per cent"
+         ],
+         [
+          "Hypertension",
+          "About a third of adults"
+         ],
+         [
+          "Encephalopathy, confusion or seizure",
+          "About 25 per cent"
+         ],
+         [
+          "Preceding or concurrent acute GVHD",
+          "38 to 49 per cent"
+         ],
+         [
+          "Diffuse alveolar haemorrhage",
+          "9 to 17 per cent"
+         ],
+         [
+          "Gastrointestinal bleeding",
+          "8 to 25 per cent"
+         ]
+        ]
+       },
+       "s": "Li and Sartain 2024, table 1, pooling retrospective adult and paediatric cohorts and prospective studies since 2014.",
+       "cap": "Table 1. How transplant-associated microangiopathy presents: the frequency of each feature at or near onset."
+      }
+     ],
+     "summary": [
+      "Risk tracks the severity of everything else: mismatched or unrelated donor, myeloablative conditioning, calcineurin and mTOR inhibitors, acute GVHD and viral infection.",
+      "All allogeneic recipients and children having autologous transplant for neuroblastoma should be screened weekly for the first hundred days.",
+      "Kidney injury and proteinuria dominate the presentation, with neurological involvement in about a quarter and diffuse alveolar haemorrhage in up to one in six."
+     ]
+    },
+    {
+     "k": "dx",
+     "no": "4",
+     "title": "Diagnosis: the seven features, twice, within fourteen days",
+     "lead": "The criteria are a pattern, not a test, and the definitions of anaemia and thrombocytopenia are part of them.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The 2022 consensus of the European Society for Blood and Marrow Transplantation, the American Society for Transplantation and Cellular Therapy, the Asia-Pacific Blood and Marrow Transplantation Group and the Center for International Blood and Marrow Transplant Research replaced five competing definitions with one. The diagnosis is made either on biopsy of an affected organ or clinically, when at least four of seven features are present at two consecutive time points within fourteen days. No single feature is required, and schistocytes, which every earlier adult definition mandated, are no longer necessary."
+      },
+      {
+       "t": "figd",
+       "kind": "table",
+       "data": {
+        "head": [
+         "Feature",
+         "Definition"
+        ],
+        "rows": [
+         [
+          "Anaemia",
+          "Failure to achieve transfusion independence despite neutrophil engraftment, or a haemoglobin fall of at least 1 gram per decilitre from baseline, or new transfusion dependence, with other causes excluded"
+         ],
+         [
+          "Thrombocytopenia",
+          "Failure to achieve platelet engraftment, higher than expected transfusion need, refractoriness to platelet transfusion, or a 50 per cent fall from the post-engraftment baseline"
+         ],
+         [
+          "Raised lactate dehydrogenase",
+          "Above the upper limit of normal for age"
+         ],
+         [
+          "Schistocytes",
+          "Present on the blood film, no longer mandatory for the diagnosis"
+         ],
+         [
+          "Hypertension",
+          "Above the 99th percentile for age under 18, or systolic at least 140 or diastolic at least 90 millimetres of mercury at 18 and over"
+         ],
+         [
+          "Raised soluble C5b-9",
+          "Above the upper limit of normal, where the assay is available"
+         ],
+         [
+          "Proteinuria",
+          "Random urine protein to creatinine ratio of at least 1 milligram per milligram"
+         ]
+        ]
+       },
+       "s": "Schoettler et al, Transplantation and Cellular Therapy 2023, consensus diagnostic criteria; the same table appears in EBMT Handbook 2024, chapter 42.",
+       "cap": "Table 2. The 2022 harmonised diagnostic criteria: the seven features and the definition of each."
+      },
+      {
+       "t": "p",
+       "x": "Three details in that table are the ones that change decisions. Anaemia and thrombocytopenia must be defined after engraftment, or as a failure to reach it, because every transplant patient is anaemic and thrombocytopenic in the first month and a definition that ignores engraftment diagnoses everyone. Proteinuria must be a urine protein to creatinine ratio, not a dipstick, because dipstick protein is falsely positive with haematuria, mucus and concentrated urine. And the hypertension threshold dropped from needing two antihypertensives to a single blood pressure measurement, which is more sensitive and much less specific."
+      },
+      {
+       "t": "p",
+       "x": "Biopsy is the gold standard and is almost never done. The consensus accepts biopsy of kidney or gastrointestinal tissue as diagnostic on its own, and in practice a renal biopsy in a thrombocytopenic patient three weeks after transplant carries a bleeding risk that few units will take, and a gut biopsy in a patient with diarrhoea is as likely to show graft-versus-host disease as microangiopathy. When a biopsy is taken, what is looked for is arteriolar or capillary fibrin thrombi, endothelial swelling and detachment, and fragmented red cells in the vessel wall; the finding that matters is that the lesion is in the small vessels and not in a large one. The clinical criteria exist because that biopsy is rarely available, not because it is inferior."
+      },
+      {
+       "t": "p",
+       "x": "The cost of that sensitivity is visible in the cohorts. In the same paediatric cohort, clinical judgement diagnosed 3 per cent, modified Cho criteria 20 per cent and the new consensus criteria 36 per cent; in a prospective adult cohort, clinical diagnosis gave 10 per cent and the consensus criteria 47 per cent. A definition that captures half of allograft recipients is a screening tool rather than a diagnosis, which is precisely why the consensus pairs it with risk stratification: the criteria find the patients, and the risk features decide which of them are treated."
+      },
+      {
+       "t": "trap",
+       "items": [
+        "Diagnosing it on a single time point. The criteria require the features at two consecutive time points within fourteen days.",
+        "Using a dipstick for proteinuria instead of a urine protein to creatinine ratio.",
+        "Counting thrombocytopenia that predates engraftment as a criterion, which turns every aplastic patient into a case.",
+        "Forgetting to exclude autoimmune haemolysis and ABO-related haemolysis, both of which are common and both of which change the management."
+       ]
+      }
+     ],
+     "summary": [
+      "The diagnosis is biopsy, or at least four of seven features at two consecutive time points within fourteen days.",
+      "Anaemia and thrombocytopenia are defined against engraftment, proteinuria is a ratio rather than a dipstick, and schistocytes are no longer required.",
+      "The criteria are sensitive enough to capture 36 to 47 per cent of recipients, so risk stratification rather than diagnosis decides treatment."
+     ]
+    },
+    {
+     "k": "severity",
+     "no": "5",
+     "title": "Standard risk and high risk: the line that decides treatment",
+     "lead": "The diagnosis tells you what the patient has. The risk features tell you what to do.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A patient meeting the diagnostic criteria is high risk if any one of the following is present: soluble C5b-9 above the upper limit of normal, a random urine protein to creatinine ratio of at least 1 milligram per milligram, lactate dehydrogenase at least twice the upper limit of normal, multiorgan dysfunction, concurrent grade II to IV acute GVHD, or a bacterial or viral infection. In the absence of all of them the disease is standard risk, and standard-risk patients can be observed closely while the trigger is treated."
+      },
+      {
+       "t": "p",
+       "x": "The distinction exists because the natural history splits along it. In a small prospective paediatric cohort, nearly all patients meeting standard risk also met high risk, and the patients meeting both the older clinical definition and the new high-risk features had a six-month survival of 60 per cent, while those meeting only the new high-risk features had 100 per cent survival at six months. Those are very small numbers and they are quoted as a signal rather than as an estimate. The larger point is that the disease has a self-resolving end and a fatal end, and the risk features are the best available way to tell which end a patient is at."
+      },
+      {
+       "t": "p",
+       "x": "The consensus also recommends that high-risk patients be offered participation in a trial of targeted therapy where one exists, and that is not a bureaucratic suggestion: every piece of evidence for complement blockade in this disease is single-arm, and a registry or trial entry is how the next patient gets a better answer than this one did."
+      }
+     ],
+     "summary": [
+      "High risk means any one of raised sC5b-9, proteinuria at least 1, lactate dehydrogenase twice normal, multiorgan dysfunction, grade II to IV acute GVHD or infection.",
+      "Standard-risk disease can be observed while the trigger is treated; high-risk disease is where targeted therapy is considered.",
+      "The evidence for targeted therapy is single-arm, so trial entry is part of good practice rather than an afterthought."
+     ]
+    },
+    {
+     "k": "differential",
+     "no": "6",
+     "title": "What else looks like it",
+     "lead": "The differential is the list of everything else that happens in the second month after a transplant.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Thrombotic thrombocytopenic purpura is the diagnosis not to miss, because it is fatal within days if untreated and the treatment is entirely different. A severe deficiency of ADAMTS13, below 10 per cent, makes it; a normal or mildly reduced level does not exclude transplant-associated disease, because ADAMTS13 falls in inflammation and after transplant anyway. Where the picture is dominated by neurological features, a very low platelet count and no clear trigger, send the ADAMTS13 and start plasma exchange while waiting."
+      },
+      {
+       "t": "p",
+       "x": "Disseminated intravascular coagulation is separated by the coagulation screen: a prolonged prothrombin time, a low fibrinogen and a raised D-dimer point to it, and the treatment is the underlying sepsis. Drug-induced microangiopathy from calcineurin inhibitors, sirolimus, gemcitabine, mitomycin and vascular endothelial growth factor inhibitors is common and is treated by stopping or reducing the drug where that is safe. Infection, particularly cytomegalovirus, adenovirus and other viraemias, produces the same picture and is treated by treating the virus. Relapse of the underlying malignancy can present with a microangiopathic film and a falling count, and a marrow is the answer."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Send ADAMTS13 when the picture could be TTP; do not wait for it before starting exchange if the presentation is typical.",
+        "Send a coagulation screen, fibrinogen and D-dimer in every case: it takes an hour and it separates DIC.",
+        "Send a direct antiglobulin test and an antibody screen: ABO-mismatched grafts produce haemolysis that looks similar and is managed differently.",
+        "Send viral polymerase chain reaction tests for cytomegalovirus, adenovirus, Epstein-Barr virus and human herpesvirus 6 in the context of fever or cytopenia.",
+        "Consider a marrow when cytopenias are the dominant feature and relapse is possible."
+       ],
+       "s": "Li and Sartain 2024, table 2, diagnostic workup; EBMT Handbook 2024, chapter 42, differential diagnosis."
+      },
+      {
+       "t": "p",
+       "x": "Two of these can coexist with the disease rather than exclude it, and that is the trap. A patient with grade III gut GVHD and cytomegalovirus reactivation can also have transplant-associated microangiopathy, and the presence of the first two does not mean the third is not there. The criteria are designed to be applied in exactly that situation, which is why they do not require a negative Coombs test and do not require organ dysfunction."
+      }
+     ],
+     "summary": [
+      "TTP is the fatal alternative: send ADAMTS13 and start exchange if the picture fits.",
+      "DIC, drug injury, viral infection and relapse all produce the same film and are separated by the coagulation screen, the drug history, viral PCR and the marrow.",
+      "GVHD, infection and microangiopathy coexist, so the presence of one does not exclude another."
+     ]
+    },
+    {
+     "k": "treatment",
+     "no": "7",
+     "title": "Treatment: treat the trigger, then consider complement blockade",
+     "lead": "Two things that feel right are wrong, and the drug with the most evidence has no randomised trial behind it.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The first step is always the same: identify and treat the second and third hits. Treat the infection, treat the GVHD, review every drug that can cause it, control the blood pressure, and support the kidney. What the evidence does not support is the reflex that many units still have. Therapeutic plasma exchange has no supporting evidence in this disease: the consensus and the reviews are explicit that it is not recommended. And withdrawing the calcineurin inhibitor on suspicion alone does not improve outcome, with one cohort of 199 patients showing no benefit from immunosuppressant withdrawal; the drug should be changed only for a documented reason, because it is also the control on the GVHD that is driving the disease."
+      },
+      {
+       "t": "figd",
+       "kind": "table",
+       "data": {
+        "head": [
+         "Agent",
+         "Evidence",
+         "Result",
+         "Status"
+        ],
+        "rows": [
+         [
+          "Eculizumab",
+          "Retrospective, single institution, 64 children and young adults with high-risk disease",
+          "64 per cent response, 56 per cent complete response, 77 per cent survival at 6 months",
+          "Off-label; used in high-risk disease"
+         ],
+         [
+          "Eculizumab",
+          "Prospective single-arm, multi-institution, 21 patients (NCT03518203)",
+          "67 per cent response, 48 per cent complete response, 71 per cent survival at 6 months",
+          "The strongest prospective evidence available"
+         ],
+         [
+          "Eculizumab",
+          "Systematic review of retrospective series, 116 patients",
+          "71 per cent response, 52 per cent survival at last follow-up",
+          "Supports the same direction"
+         ],
+         [
+          "Narsoplimab",
+          "Prospective single-arm, 28 adults with persistent disease (NCT02222545)",
+          "61 per cent response, 68 per cent survival at 100 days",
+          "Not approved"
+         ],
+         [
+          "Ravulizumab",
+          "Randomised, double-blind, placebo-controlled, about 106 patients (NCT04543591)",
+          "Response at 26 weeks is the primary endpoint",
+          "Running; the trial the field needs"
+         ],
+         [
+          "Pegcetacoplan",
+          "Prospective single-arm, 12 adults (NCT05148299)",
+          "Response at 12 and 24 weeks",
+          "Running"
+         ],
+         [
+          "Defibrotide",
+          "Retrospective series only",
+          "Reported responses of 65 to 77 per cent",
+          "Not established for this indication"
+         ]
+        ]
+       },
+       "s": "Li and Sartain 2024, table 5, with trial identifiers as given there.",
+       "cap": "Table 3. The evidence for each treatment in transplant-associated microangiopathy, with its limits."
+      },
+      {
+       "t": "p",
+       "x": "Read that table with its weakness in front of you. Every completed study is single-arm, in a disease with a self-resolving end and a high background mortality, so a response rate is not a treatment effect. The prospective eculizumab study of 21 patients is the best evidence there is, and it is 21 patients. That does not make the drug wrong, and in a high-risk patient with proteinuria, a raised soluble C5b-9 and a rising lactate dehydrogenase it is a reasonable thing to do under a clear plan; it means the decision should be made explicitly, recorded, and ideally made inside a trial."
+      },
+      {
+       "t": "p",
+       "x": "Practical points that decide whether the drug works. Meningococcal prophylaxis and vaccination are mandatory, and in a transplant patient who has often already lost vaccine responses this means antibiotics, not a certificate of vaccination. Complement blockade is not a short course: it is continued until the disease has resolved clinically and biochemically, then withdrawn with monitoring, because stopping early is followed by recurrence. And it does not replace the treatment of GVHD or infection, which in many patients is the larger contributor."
+      },
+      {
+       "t": "p",
+       "x": "When complement blockade is not available, which is the position in most units in the world, the plan does not collapse; it changes. Treat the trigger aggressively, control the blood pressure with agents that act on the endothelium rather than only on the number, keep the patient euvolaemic, avoid nephrotoxins, and review every drug that can be removed. Report the patient to a registry if one exists, because the field's weakest point is that its evidence is a set of small single-arm series. And write down explicitly that the patient is high risk and that complement blockade was considered and was not available, so that the decision can be reviewed by the next clinician rather than rediscovered at the next admission."
+      }
+     ],
+     "summary": [
+      "Treat the trigger first: infection, GVHD, offending drugs and blood pressure.",
+      "Plasma exchange is not supported, and withdrawing the calcineurin inhibitor on suspicion alone does not improve outcome.",
+      "Complement blockade has consistent single-arm evidence and no randomised trial; it belongs in high-risk disease under a clear, recorded plan."
+     ]
+    },
+    {
+     "k": "monitor",
+     "no": "8",
+     "title": "Monitoring: what to measure, and how often",
+     "lead": "The disease is found by looking for it weekly, not by recognising it late.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The screening set is small and cheap: full blood count, blood film for schistocytes, lactate dehydrogenase, haptoglobin, blood pressure, urine protein to creatinine ratio, and creatinine. Where soluble C5b-9 is available it is added, with the caveat that the sample has to be handled properly or complement activates in the tube and the result is falsely high. Screening is weekly for the first hundred days in all allogeneic recipients, and the same schedule applies to children having an autologous transplant for neuroblastoma."
+      },
+      {
+       "t": "p",
+       "x": "Once a diagnosis is made, the monitoring changes from screening to staging: the same set becomes daily or every other day, with attention to the trend rather than the value. A protein to creatinine ratio that has gone from 0.3 to 1.2 in a week is the event, not the absolute number. The blood pressure trend is worth more than any single reading, and a patient whose antihypertensive requirement is climbing has a disease that is not controlled."
+      },
+      {
+       "t": "p",
+       "x": "The other thing to monitor is the patient's other diseases, because they are the ones that will kill them. In the cohorts, the patients who die of this disease usually die of it in the company of GVHD, infection or organ failure, and the disease is a marker of a patient whose endothelium is failing under several loads at once. That is why the weekly screen belongs beside the GVHD assessment and the viral monitoring rather than in a separate clinic."
+      }
+     ],
+     "summary": [
+      "Weekly for the first hundred days: blood count, film, lactate dehydrogenase, haptoglobin, blood pressure, urine protein to creatinine ratio and creatinine.",
+      "After diagnosis the same measures become daily and the trend, not the value, is the finding.",
+      "The disease usually kills in the company of GVHD, infection or organ failure, so screening belongs with those assessments."
+     ]
+    },
+    {
+     "k": "child",
+     "no": "9",
+     "title": "The paediatric differences",
+     "lead": "The same disease with a different organ pattern, and the cohort in which most of the evidence was generated.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Almost all of the evidence for complement blockade in this disease comes from children and young adults, which is worth knowing when applying it to a 60-year-old. The paediatric presentation is more often cardiopulmonary: pericardial effusion in up to 18 per cent and pulmonary hypertension in about 7 per cent in the cohorts reviewed, both of which are rare in adults and both of which are easy to attribute to fluid overload or to infection. Hypertension is defined against the 99th percentile for age rather than against 140 over 90, and a child's blood pressure that looks acceptable to an adult physician can be well above that threshold."
+      },
+      {
+       "t": "p",
+       "x": "The other paediatric point is that the disease is described after autologous transplant for neuroblastoma, which is why that group is written into the screening recommendation. A child having high-dose chemotherapy with stem cell rescue for neuroblastoma does not otherwise get the microangiopathy work-up, and the presentation can be dominated by pulmonary or pericardial disease rather than by the kidney. A unit that screens only allogeneic recipients will miss those children."
+      },
+      {
+       "t": "p",
+       "x": "The genetic signal is also strongest in children, with complement gene variants in 65 per cent of paediatric cases against 9 per cent of transplant controls, and it weakens with age. That is a difference in mechanism as well as in reporting, and it is one reason why a paediatric case and an adult case with the same criteria met are not necessarily the same disease."
+      }
+     ],
+     "summary": [
+      "Paediatric disease more often involves the pericardium and the pulmonary circulation, and hypertension is defined against age-specific percentiles.",
+      "Children having autologous transplant for neuroblastoma are a screened group because the disease is well described there.",
+      "Complement gene variants are far more frequent in children, which is where the treatment evidence also comes from."
+     ]
+    },
+    {
+     "k": "numbers",
+     "no": "10",
+     "title": "Numbers to remember",
+     "lead": "The figures that come up in a viva and at the bedside.",
+     "blocks": [
+      {
+       "t": "figd",
+       "kind": "table",
+       "data": {
+        "head": [
+         "Number",
+         "What it is"
+        ],
+        "rows": [
+         [
+          "12 per cent",
+          "Pooled incidence in the first year, 95 per cent confidence interval 9 to 16, across 21 cohorts"
+         ],
+         [
+          "2 per cent against 17 per cent",
+          "Incidence by clinical diagnosis in a CIBMTR cohort against modified Jodele criteria in pooled studies"
+         ],
+         [
+          "30 to 50 per cent",
+          "Reported case fatality"
+         ],
+         [
+          "30 to 60 days",
+          "Median time to onset after transplant"
+         ],
+         [
+          "4 of 7",
+          "Features required, at two consecutive time points within 14 days"
+         ],
+         [
+          "1 milligram per milligram",
+          "Urine protein to creatinine ratio that is both a diagnostic criterion and a high-risk feature"
+         ],
+         [
+          "Twice normal",
+          "Lactate dehydrogenase threshold that defines high risk"
+         ],
+         [
+          "40 to 60 per cent",
+          "Acute kidney injury at presentation"
+         ],
+         [
+          "65 against 9 per cent",
+          "Complement gene variants in paediatric cases against transplant controls; in adults, 29 against 33 per cent, no difference"
+         ],
+         [
+          "48 to 71 per cent",
+          "Response rates reported for eculizumab in single-arm studies"
+         ]
+        ]
+       },
+       "s": "Incidence, case fatality, timing, presentation and response rates from Li and Sartain 2024; criteria and thresholds from Schoettler et al 2023; the genetic figures from the studies those two papers summarise.",
+       "cap": "Table 4. The numbers to remember: incidence, timing, thresholds and response rates."
+      }
+     ],
+     "summary": [
+      "Incidence is 12 per cent pooled, and the criteria used change it more than the era does.",
+      "Four of seven features, twice, within fourteen days; proteinuria at 1 milligram per milligram and lactate dehydrogenase at twice normal are the thresholds to remember.",
+      "Case fatality is 30 to 50 per cent, and complement blockade responses in single-arm studies run from 48 to 71 per cent."
+     ]
+    },
+    {
+     "k": "traps",
+     "no": "11",
+     "title": "Common traps",
+     "lead": "The errors that cost patients in this disease are errors of recognition and of reflex.",
+     "blocks": [
+      {
+       "t": "trap",
+       "items": [
+        "Attributing the whole picture to GVHD or to sepsis and never sending the film, the lactate dehydrogenase and the urine protein to creatinine ratio.",
+        "Starting plasma exchange because the film shows schistocytes. In this disease it has no supporting evidence and it delays the treatments that matter.",
+        "Stopping the calcineurin inhibitor on suspicion alone, which removes control of the GVHD driving the disease and has not been shown to help.",
+        "Diagnosing on one time point, or counting pre-engraftment cytopenias, which turns a screening definition into a diagnosis for half the ward.",
+        "Treating the complement and not the cytomegalovirus, the GVHD or the supratherapeutic tacrolimus level beside it.",
+        "Starting eculizumab without a meningococcal plan that works in a patient who may have no vaccine response, and without a defined duration and stop rule.",
+        "Missing it in the patient who is oliguric on day 40 because the platelet count is expected to be low after transplant."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The single habit that prevents most of these is a weekly screen with a named owner. A transplant unit that has decided who looks at the urine protein to creatinine ratio every Monday, and what happens when it is above 1, will find this disease while it is still treatable. A unit that waits for the kidney to fail will find it at the point where the evidence is weakest and the patient is sickest."
+      }
+     ],
+     "summary": [
+      "The costliest errors are not recognising the disease at all, and treating it with interventions that have no evidence.",
+      "Treat every contributor, not just the complement.",
+      "A weekly screen with a named owner is the intervention with the best evidence in this lecture."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "A 52-year-old woman on day 42 after a matched unrelated allograft has a haemoglobin of 78 grams per litre, a platelet count of 18, schistocytes on the film, a lactate dehydrogenase of 640, a blood pressure of 156 over 94 on no previous antihypertensives, and a urine protein to creatinine ratio of 1.4. Her creatinine has risen from 70 to 118 micromoles per litre. Does she meet the criteria, and what is her risk?",
+     "a": "Yes. She has anaemia with a haemoglobin fall and transfusion dependence, thrombocytopenia, a raised lactate dehydrogenase, schistocytes and hypertension, which is at least four of seven at this time point, and it needs to be confirmed at a second time point within fourteen days. She is high risk on two counts: a protein to creatinine ratio above 1 and organ dysfunction in the kidney. High risk means treating the trigger and considering complement blockade, not observation."
+    },
+    {
+     "q": "Why is plasma exchange not the treatment, when it is the treatment for TTP?",
+     "a": "Because the mechanism is different. TTP is caused by a severe deficiency of ADAMTS13, which leaves ultralarge von Willebrand factor multimers in the circulation, and exchange removes them and replaces the enzyme. Transplant-associated microangiopathy is endothelial injury with complement activation and no consistent severe ADAMTS13 deficiency, so exchange removes neither the cause nor the driver. The consensus and the reviews state that it is not supported, and using it delays the treatment of the infection or GVHD that is usually driving the disease."
+    },
+    {
+     "q": "A patient meets the diagnostic criteria and has grade III gut GVHD with a cytomegalovirus viral load of 12,000 copies per millilitre. What do you do first?",
+     "a": "Treat the two things that are certainly driving the endothelium: start or escalate anti-cytomegalovirus therapy and treat the GVHD, while doing the microangiopathy work-up properly. The patient is high risk by the criteria, because GVHD and infection are both high-risk features, so complement blockade is on the table, but it is not instead of those treatments. The order is: treat what is killing the endothelium, then decide about the complement."
+    },
+    {
+     "q": "What changed in 2022 about schistocytes, and what did that do to the number of patients diagnosed?",
+     "a": "Schistocytes stopped being mandatory. Every earlier adult definition required them, and the harmonised criteria do not, because schistocytosis can be absent or intermittent and because reporting is inconsistent between laboratories. The effect was a large rise in the proportion of patients meeting criteria: 36 to 47 per cent in cohorts where clinical diagnosis gave 3 to 13 per cent. That is why the consensus pairs the criteria with risk stratification."
+    },
+    {
+     "q": "Why must proteinuria be a urine protein to creatinine ratio rather than a dipstick?",
+     "a": "Because a dipstick is falsely positive in the presence of haematuria, mucus, or concentrated or very dilute urine, all of which are common after transplant, and it is not quantitative, so it cannot separate 0.3 from 1.4. The ratio is both a diagnostic criterion and a high-risk feature at 1 milligram per milligram, and a decision about complement blockade rests on it."
+    },
+    {
+     "q": "A patient on day 30 has a microangiopathic film, a prolonged prothrombin time, a fibrinogen of 1.1 grams per litre and a D-dimer of 8,000, with a temperature of 39 and hypotension. Which diagnosis comes first?",
+     "a": "Disseminated intravascular coagulation from sepsis. The prolonged prothrombin time, low fibrinogen and very high D-dimer point to consumption rather than to a microangiopathy of endothelial injury, and the treatment is the sepsis. Transplant-associated microangiopathy can follow, and the weekly screen will show whether the protein to creatinine ratio and the blood pressure are rising after the sepsis is controlled."
+    },
+    {
+     "q": "What is the evidence for eculizumab, stated honestly?",
+     "a": "Single-arm studies only. The largest retrospective series of 64 children and young adults reported 64 per cent response and 77 per cent survival at six months; a prospective single-arm multi-institution study of 21 patients reported 67 per cent response and 71 per cent survival at six months; a systematic review of 116 patients reported 71 per cent response. There is no randomised trial, and in a disease that can resolve on its own a response rate is not a treatment effect. A randomised ravulizumab trial is running."
+    },
+    {
+     "q": "Why should the calcineurin inhibitor not be stopped reflexively?",
+     "a": "Because a cohort of 199 patients showed no benefit from immunosuppressant withdrawal, and because the calcineurin inhibitor is controlling the GVHD that is often driving the endothelial injury. Stopping it trades a hypothetical benefit for a real risk of uncontrolled GVHD. Change it only for a documented reason, such as a toxic level or a clear drug-induced picture, and treat the GVHD deliberately rather than by removing its treatment."
+    },
+    {
+     "q": "A patient asks what monitoring they will have after discharge at day 35. What do you tell them?",
+     "a": "Weekly blood count with a film, lactate dehydrogenase, haptoglobin, blood pressure, urine protein to creatinine ratio and creatinine until day 100, alongside the GVHD assessment and viral monitoring. The purpose is to find microangiopathy, and the same schedule finds cytopenias, haemolysis and rising blood pressure from other causes. If any of those become abnormal the frequency increases."
+    },
+    {
+     "q": "Which patients should be screened weekly, and why does the recommendation include a group having an autologous transplant?",
+     "a": "All allogeneic recipients, and children receiving an autologous transplant for neuroblastoma. The autologous group is included because the disease is well described in that population and because the presentation in children can be dominated by pulmonary and pericardial involvement rather than by the kidney, which makes clinical recognition even less reliable."
+    },
+    {
+     "q": "What does the three-hit model add to the single-gene complement story?",
+     "a": "It explains why complement variants are strong in children and not demonstrable in adults. A predisposing endothelial or complement state, a toxic conditioning regimen and a trigger such as infection, GVHD or a drug are needed together. Complement blockade therefore treats one hit, and the patients who do not respond are often the ones whose other hits are uncontrolled."
+    },
+    {
+     "q": "A patient with standard-risk disease has a protein to creatinine ratio of 0.4, a normal lactate dehydrogenase, no GVHD and no infection. What is the plan?",
+     "a": "Observe closely while treating whatever triggered the picture, and keep screening weekly. Standard risk means the disease may resolve, and the evidence for complement blockade is in high-risk patients. The plan must include a defined threshold at which the classification changes: a ratio reaching 1, lactate dehydrogenase reaching twice normal, new organ dysfunction, or new GVHD or infection, any of which moves the patient to high risk and reopens the treatment decision."
+    }
+   ],
+   "refs": [
+    {
+     "id": "1",
+     "text": "Schoettler ML, Carreras E, Cho B, et al. Harmonizing definitions for diagnostic criteria and prognostic assessment of transplantation-associated thrombotic microangiopathy: a report on behalf of the European Society for Blood and Marrow Transplantation, American Society for Transplantation and Cellular Therapy, Asia-Pacific Blood and Marrow Transplantation Group, and Center for International Blood and Marrow Transplant Research. Transplant Cell Ther. 2023;29(3):151-163. doi:10.1016/j.jtct.2022.11.015. PMID 36442770."
+    },
+    {
+     "id": "2",
+     "text": "Li A, Sartain SE. Transplant-associated TMA: the conundrum of diagnosis and treatment. 2024. PMCID PMC11665579."
+    },
+    {
+     "id": "3",
+     "text": "Early complications of endothelial origin. In: Sureda A, Corbacioglu S, Greco R, Carreras E, Kröger N, eds. The EBMT Handbook: Hematopoietic Cell Transplantation and Cellular Therapies. 8th ed. Cham: Springer; 2024. Chapter 42. doi:10.1007/978-3-031-44080-9_42."
+    },
+    {
+     "id": "4",
+     "text": "Jodele S, Davies SM, Lane A, et al. Diagnostic and risk criteria for HSCT-associated thrombotic microangiopathy: a study in children and young adults. Blood. 2014;124(4):645-653."
+    },
+    {
+     "id": "5",
+     "text": "Jodele S, Zhang K, Zou F, et al. The genetic fingerprint of susceptibility for transplant-associated thrombotic microangiopathy. Blood. 2016;127(8):989-996."
+    },
+    {
+     "id": "6",
+     "text": "Van Benschoten V, Roy C, Gupta R, et al. Incidence and risk factors of transplantation-associated thrombotic microangiopathy: a systematic review and meta-analysis. Transplant Cell Ther. 2022;28(5):266.e1-266.e8."
+    },
+    {
+     "id": "7",
+     "text": "Li A, Wu Q, Davis C, et al. Transplant-associated thrombotic microangiopathy is a multifactorial disease unresponsive to immunosuppressant withdrawal. Biol Blood Marrow Transplant. 2019;25(3):570-576."
+    },
+    {
+     "id": "8",
+     "text": "Epperla N, Li A, Logan B, et al. Incidence, risk factors for and outcomes of transplant-associated thrombotic microangiopathy. Br J Haematol. 2020;189(6):1171-1181."
+    },
+    {
+     "id": "9",
+     "text": "Dandoy CE, Rotz S, Alonso PB, et al. A pragmatic multi-institutional approach to understanding transplant-associated thrombotic microangiopathy after stem cell transplant. Blood Adv. 2021;5(1):1-11."
+    },
+    {
+     "id": "10",
+     "text": "Jodele S, Laskin BL, Dandoy CE, et al. A new paradigm: diagnosis and management of HSCT-associated thrombotic microangiopathy as multi-system endothelial injury. Blood Rev. 2015;29(3):191-204."
+    },
+    {
+     "id": "11",
+     "text": "Agarwal S, Cortes-Santiago N, Scheurer ME, et al. Diffuse alveolar hemorrhage: an underreported complication of transplant associated thrombotic microangiopathy. Bone Marrow Transplant. 2022;57(6):889-895."
+    }
+   ],
+   "grp": "Adult haematology",
+   "subg": "Transplant",
+   "sub": "The seven harmonised criteria, standard and high risk, and the complement blockade evidence."
+  }
+ ]
+}
