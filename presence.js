@@ -29,7 +29,7 @@
   }
 
   import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm').then(function (mod) {
-    var client = mod.createClient(cfg.url, cfg.anonKey);
+    var client = mod.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "ha-presence" } });
     var ch = client.channel('academy-presence', { config: { presence: { key: uid } } });
     var timer = null;
     function beat() {
