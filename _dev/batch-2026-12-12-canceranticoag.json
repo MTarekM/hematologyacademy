@@ -1,0 +1,19 @@
+[
+ {
+  "key": "gl-cancer-anticoag",
+  "mode": "add",
+  "shape": "guideline",
+  "grp": "Guidelines",
+  "subg": "Thrombosis and haemostasis",
+  "dl_key": "dl:gl-cancer-anticoag.pdf",
+  "title_shipped": "Anticoagulation in cancer: treat the thrombosis, grade the prophylaxis, and two guidelines that weigh the drug choice differently",
+  "record_file": "gl-cancer-anticoag-2026-12-12-v1-089109dd.json",
+  "record_bytes": 14980,
+  "record_sha256": "86c5d720e8b1c26e92a08b514149245a42e96a95aa4c0bbdf69ad40af065258f",
+  "print_file": "print-gl-cancer-anticoag-e91e3f24.pdf",
+  "print_pages": 4,
+  "print_bytes": 365142,
+  "print_sha256": "67888a1099f6088c5635234c0da953db8ed2ab955243bdeb809ef469377bd98d",
+  "canon": "f68557c68e15e8689ee8ed900341e32978b16e0355ca1f67c14934de692e3021"
+ }
+]
