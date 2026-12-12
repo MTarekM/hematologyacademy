@@ -1,0 +1,19 @@
+[
+ {
+  "key": "gl-paediatric-aa",
+  "mode": "add",
+  "shape": "guideline",
+  "grp": "Guidelines",
+  "subg": "Bone marrow failure",
+  "dl_key": "dl:gl-paediatric-aa.pdf",
+  "title_shipped": "Aplastic anaemia in a child: the donor decides first, horse antithymocyte globulin second, and no routine eltrombopag",
+  "record_file": "gl-paediatric-aa-2026-12-12-v1-a7d82baf.json",
+  "record_bytes": 20981,
+  "record_sha256": "2a5f630bd33185d28b3b0976e249397788832385596c0cfbd37ede10b03888c8",
+  "print_file": "print-gl-paediatric-aa-3e8edf8b.pdf",
+  "print_pages": 6,
+  "print_bytes": 476694,
+  "print_sha256": "8c20d3915598ce9b424c2327d130b74ca61311031bd3a358d4e042f796146c74",
+  "canon": "121c0c1a766a12a643c6aa73c07e88e2771544699529ca2a616f9aa2d0ec091a"
+ }
+]
