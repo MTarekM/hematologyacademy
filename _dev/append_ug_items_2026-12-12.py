@@ -5,7 +5,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ROOT = '/downloads/z299'
 KEYFILE = '/home/sandbox/.vault/hap-academy-content-key-v2-rotated-content-key-b64-930269/password'
-KEY = 'c:ug-items'
+KEY = sys.argv[sys.argv.index('--key') + 1] if '--key' in sys.argv else 'c:ug-items'
 WRITE = '--write' in sys.argv
 ROWS = sys.argv[sys.argv.index('--rows') + 1]
 sha = lambda b: hashlib.sha256(b).hexdigest()
