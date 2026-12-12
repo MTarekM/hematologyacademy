@@ -66,15 +66,33 @@ def main():
     new_entries, replaced, artefacts, manifest = [], {}, [], []
     for r in rows:
         k, mode, shape = r['key'], r['mode'], r['shape']
-        raw = open('/downloads/' + r['record_file'], 'rb').read()
-        if len(raw) != int(r['record_bytes']) or sha(raw) != r['record_sha256']:
+        # A print-only row: the record is NOT changing, only the download artefact moves. It carries
+        # print fields and nothing else, and the table gate must not re-assert counts for a record it
+        # is not touching - a check that reports on a population it did not read is the fault we are
+        # fixing, not a safeguard against it.
+        print_only = not (r.get('record_file') or '').strip()
+        if print_only:
+            if mode != 'replace':
+                raise SystemExit('STOP: %s names no record, so it can only replace a served key' % k)
+            if k not in served:
+                raise SystemExit('STOP: %s names no record and is not served; nothing to replace' % k)
+            if not (r.get('print_file') or '').strip():
+                raise SystemExit('STOP: %s names neither a record nor a print' % k)
+            rec = dict(L[served[k]])
+            raw = json.dumps(rec, ensure_ascii=False, separators=(',', ':')).encode()
+            print('%-26s print-only: record taken from the served payload, %d B' % (k, len(raw)))
+        else:
+            raw = open('/downloads/' + r['record_file'], 'rb').read()
+        if not print_only and (len(raw) != int(r.get('record_bytes') or -1) or sha(raw) != r.get('record_sha256')):
             raise SystemExit('STOP: %s record is %d B sha %s, not the row' % (k, len(raw), sha(raw)[:16]))
         rec = json.loads(raw)
         if isinstance(rec, list):
             rec = rec[0]
         if rec.get('key') != k:
             raise SystemExit('STOP: %s declares key %r' % (k, rec.get('key')))
-        if shape == 'guideline':
+        if print_only:
+            pass  # the record is the served one; its shape is whatever the site already serves
+        elif shape == 'guideline':
             if set(rec) not in (GUIDELINE, GUIDELINE | {'figs', 'figsNote'}):
                 raise SystemExit('STOP: %s carries %s, not the guideline shape' % (k, sorted(rec)))
         else:
@@ -89,17 +107,21 @@ def main():
             raise SystemExit('STOP: %s has an empty section' % k)
         # TABLE COUNT GATE: the count lives on the printed page, not in the record, so the row must
         # carry it and the three numbers must agree. The publisher refuses rather than guessing.
-        need = ('tables_in_record', 'tables_captioned', 'tables_with_source_beneath')
+        if print_only:
+            need = ()
+            print('tables        %-24s not asserted: the record is unchanged by this row' % k)
+        else:
+            need = ('tables_in_record', 'tables_captioned', 'tables_with_source_beneath')
         if not (r.get('print_file') or '').strip():
             # no print means no page to count captions on: the record's own count is the only fact,
             # and claiming a captioned count would be claiming a page nobody printed
             need = ('tables_in_record',)
-        missing = [c for c in need if not (r.get(c) or '').strip()]
+        missing = [c for c in need if not (r.get(c) or '').strip()] if need else []
         if missing:
             raise SystemExit('STOP: %s does not carry the table count (%s); a publish needs all three, '
                              'equal, from the printing lane' % (k, ', '.join(missing)))
         try:
-            tnums = [int(r[c]) for c in need]
+            tnums = [int(r[c]) for c in need] if need else []
         except ValueError:
             raise SystemExit('STOP: %s table count is not numeric: %s' % (k, {c: r[c] for c in need}))
         # The three numbers are printed side by side, never made to agree. A record may hold tables it
@@ -107,6 +129,8 @@ def main():
         # not the invariant. The invariants are: no row may claim more captions or sources than the
         # record holds tables, and a table with no source line beneath it must be NAMED in the row note
         # rather than passed over.
+        if not need:
+            tnums = [0, 0, 0]
         rec_n = tnums[0]
         cap_n = tnums[1] if len(tnums) > 1 else None
         src_n = tnums[2] if len(tnums) > 2 else None
@@ -150,7 +174,11 @@ def main():
             raise SystemExit('STOP: %s carries no print but its dl: key already exists' % k)
 
         e = dict(rec)
-        if shape == 'guideline':
+        if print_only:
+            if (rec.get('grp'), rec.get('subg')) != (r['grp'], r['subg']):
+                print('              note: the row files it %r / %r, the served record says %r / %r - left as served'
+                      % (r['grp'], r['subg'], rec.get('grp'), rec.get('subg')))
+        elif shape == 'guideline':
             e['grp'] = 'Guidelines'
             e['subg'] = r['subg']
         else:
@@ -212,8 +240,11 @@ def main():
     payload2 = dict(payload)
     payload2['data/lectures'] = dict(payload['data/lectures'])
     payload2['data/lectures']['LECTURES'] = out
-    if [k for k in payload if payload2[k] != payload[k]] != ['data/lectures']:
-        raise SystemExit('STOP: more than data/lectures would change')
+    # A print-only batch changes no payload key at all: the record is the served one and only the
+    # download artefact moves. So the permitted sets are exactly ['data/lectures'] and [].
+    changed_keys = [k for k in payload if payload2[k] != payload[k]]
+    if changed_keys not in ([], ['data/lectures']):
+        raise SystemExit('STOP: more than data/lectures would change: %s' % changed_keys)
     # containment: undo everything and the served array comes back byte for byte
     # rebuild the served array from the new one, in served order: put the removed records back,
     # put the replaced records back, and take everything else from the new array in order
