@@ -12,6 +12,7 @@ import argparse, collections, datetime, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from version_write import write_version, next_build
 from step_guard import guard_step1
+import ak_mint
 
 ROOT = '/downloads/z299'
 
@@ -46,6 +47,8 @@ def main():
         if x.get('ch') and x['ch'] != x['chapter']:
             raise SystemExit('STOP: %s ch disagrees with chapter' % x['id'])
         x['ch'] = x['chapter']
+    # every appended row carries ak, so a later text change cannot move its stored record's key
+    new = ak_mint.stamp(new, taken=['aq'+str(x['id']) for x in items])
     out = items + new
     enc = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
     if enc(out[:len(items)]) != enc(items):

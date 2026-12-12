@@ -12,6 +12,7 @@ import argparse, collections, datetime, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from version_write import write_version, next_build
 from step_guard import guard_step1
+import ak_mint
 
 ROOT = '/downloads/z299'
 
@@ -39,6 +40,8 @@ def main():
             raise SystemExit('STOP: %s ch %r disagrees with chapter %r' % (x['id'], x['ch'], x['chapter']))
         x['ch'] = x['chapter']
         print('  %-14s ch %r derived from chapter | step %r' % (x['id'], x['ch'], x.get('step')))
+    # every appended row carries ak, so a later text change cannot move its stored record's key
+    new = ak_mint.stamp(new, taken=['aq'+str(x['id']) for x in items])
     out = items + new
     if len(out) != len(items) + len(new):
         raise SystemExit('STOP: count')
