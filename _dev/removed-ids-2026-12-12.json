@@ -1,0 +1,11 @@
+{
+ "what": "carve reconciliation: ids removed from the served Step 1 chunk",
+ "ids": [
+  "s1-pat-4138",
+  "s1-pat-4142",
+  "s1-pat-4144",
+  "s1-pat-4147"
+ ],
+ "reason": "the newer carve (s1-pat-unserved-222-fold-v3, sha 72dfd8af) excludes them for a key-position run, so they were served for one build only by superseding payload v2",
+ "at": "2026-12-12T09:01:11Z"
+}
