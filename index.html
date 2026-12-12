@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>window.__errs=[];window.__haStartupError=function(msg,where){if(!msg)return;var r=document.getElementById("root");var mounted=!!(r&&r.childElementCount>0);if(mounted)return;var d=document.createElement("pre");d.className="__e";d.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap";d.textContent="Startup error: "+msg+(where?" @ "+where:"");document.body.appendChild(d)};window.addEventListener("error",function(e){var m=(e&&e.message)||"";var w=((e&&e.filename)||"")+":"+((e&&e.lineno)||"");window.__errs.push((m||"error")+" @ "+w);window.__haStartupError(m,w)});window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;var m=((r&&(r.stack||r.message))||String(r||""))||"";window.__errs.push(m);window.__haStartupError(m,"")})</script><meta charset="utf-8"/><meta name="ha-build" content="z406"/><meta name="ha-entry" content="./assets/entry.js"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<html lang="en"><head><script>window.__errs=[];window.__haStartupError=function(msg,where){if(!msg)return;var r=document.getElementById("root");var mounted=!!(r&&r.childElementCount>0);if(mounted)return;var d=document.createElement("pre");d.className="__e";d.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap";d.textContent="Startup error: "+msg+(where?" @ "+where:"");document.body.appendChild(d)};window.addEventListener("error",function(e){var m=(e&&e.message)||"";var w=((e&&e.filename)||"")+":"+((e&&e.lineno)||"");window.__errs.push((m||"error")+" @ "+w);window.__haStartupError(m,w)});window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;var m=((r&&(r.stack||r.message))||String(r||""))||"";window.__errs.push(m);window.__haStartupError(m,"")})</script><meta charset="utf-8"/><meta name="ha-build" content="z407"/><meta name="ha-entry" content="./assets/entry-4ce9ba657d8b.js"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Hematology Academy | Haematology question bank and lecture library</title>
 <meta name="description" content="an educational study site in haematology and coagulation: a question bank of explained single best answer questions with sources, and a lecture library with figures, for trainees, consultants and laboratory scientists preparing for exams."/>
 <meta name="keywords" content="haematology, hematology, medical education, question bank, FRCPath, haematology revision, coagulation, transfusion medicine, haematology lectures"/>
@@ -29,7 +29,7 @@
 var KEY='ha-su',BOOTED=false;
 var em=document.querySelector('meta[name=ha-entry]'),local=em?String(em.getAttribute('content')||''):'';
 if(!local)return;
-var self=local.split('/').pop();
+var self=local.split('/').pop(),bm=document.querySelector('meta[name=ha-build]'),pageBuild=bm?String(bm.getAttribute('content')||''):'';
 function note(){try{sessionStorage.removeItem(KEY)}catch(e){}}
 function boot(){if(BOOTED)return;BOOTED=true;
 var s=document.createElement('script');s.type='module';s.crossOrigin='anonymous';s.src=local;document.head.appendChild(s);}
@@ -41,12 +41,14 @@ function settle(fn){if(done)return;done=true;fn()}
 fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){
 if(!v){settle(go);return}
 var raw=String(v.entry||''),target=raw.split('/').pop();
-if(!target||target===self){note();settle(go);return}
-try{if(sessionStorage.getItem(KEY)===target){settle(go);return}}catch(e){}
+var vb=String(v.build||''),z=/^z(\d+)$/,p=z.exec(pageBuild),q=z.exec(vb);
+if(!target||(target===self&&(!vb||!pageBuild||vb===pageBuild))||(p&&q&&Number(q[1])<Number(p[1]))){note();settle(go);return}
+var marker=vb+'|'+target;
+try{if(sessionStorage.getItem(KEY)===marker){settle(go);return}}catch(e){}
 fetch('./'+raw.replace(/^\.?\//,'')+'?_='+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(r){
 if(!r||!r.ok){settle(go);return}
-try{sessionStorage.setItem(KEY,target)}catch(e){}
-settle(function(){location.replace(location.pathname+'?v='+encodeURIComponent(String(v.build||''))+location.hash)});
+try{sessionStorage.setItem(KEY,marker)}catch(e){}
+settle(function(){var u=new URL(location.href);u.searchParams.set('v',vb);location.replace(u.href)});
 }).catch(function(){settle(go)});
 }).catch(function(){settle(go)});
 setTimeout(function(){settle(go)},3000);
