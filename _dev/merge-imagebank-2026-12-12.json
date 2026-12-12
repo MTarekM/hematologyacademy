@@ -1,0 +1,375 @@
+{
+ "what": "fifteen image-bank option merges (a duplicate option removed per row)",
+ "rows": [
+  {
+   "id": "1190",
+   "phrase": "Castleman disease",
+   "old": [
+    "Castleman disease",
+    "Pseudo Pelger-Huet Cell",
+    "Pseudo Pelger Huet cells",
+    "Pseudo Pelger Huet Cells (II)",
+    "Leukocyte Phagocytosis of Platelets"
+   ],
+   "new": [
+    "Castleman disease",
+    "Pseudo Pelger-Huet Cell",
+    "Leukocyte Phagocytosis of Platelets"
+   ],
+   "drop": [
+    "Pseudo Pelger Huet cells",
+    "Pseudo Pelger Huet Cells (II)"
+   ],
+   "kept": [
+    "Pseudo Pelger-Huet Cell"
+   ]
+  },
+  {
+   "id": "1365",
+   "phrase": "Chronic Lymphocytic Leukemia: Thrombocytopenia",
+   "old": [
+    "Chronic Lymphocytic Leukemia: Thrombocytopenia",
+    "Gray platelet syndrome",
+    "Gray-Platelet syndrome",
+    "Pseudothrombocytopenia",
+    "Gray platelet syndrome: macrothrombocytopenia with deficient a-granules"
+   ],
+   "new": [
+    "Chronic Lymphocytic Leukemia: Thrombocytopenia",
+    "Gray platelet syndrome",
+    "Pseudothrombocytopenia",
+    "Gray platelet syndrome: macrothrombocytopenia with deficient a-granules"
+   ],
+   "drop": [
+    "Gray-Platelet syndrome"
+   ],
+   "kept": [
+    "Gray platelet syndrome"
+   ]
+  },
+  {
+   "id": "2671",
+   "phrase": "Pseudo Pelger-Huet Cell",
+   "old": [
+    "Pseudo Pelger-Huet Cell",
+    "PAGET'S DISEASE OF BONE",
+    "Pseudo Pelger Huet cells",
+    "Pseudo Pelger Huet Cells (II)",
+    "Hemolytic Anemia"
+   ],
+   "new": [
+    "Pseudo Pelger-Huet Cell",
+    "PAGET'S DISEASE OF BONE",
+    "Hemolytic Anemia"
+   ],
+   "drop": [
+    "Pseudo Pelger Huet cells",
+    "Pseudo Pelger Huet Cells (II)"
+   ],
+   "kept": [
+    "Pseudo Pelger-Huet Cell"
+   ]
+  },
+  {
+   "id": "3036",
+   "phrase": "Infectious Mononucleosis",
+   "old": [
+    "Infectious Mononucleosis",
+    "Microfilaria larvae",
+    "Panel D: low-level Babesiosis",
+    "Plasmodium vivax trophozoites",
+    "Plasmodium vivax: Trophozoite"
+   ],
+   "new": [
+    "Infectious Mononucleosis",
+    "Microfilaria larvae",
+    "Panel D: low-level Babesiosis",
+    "Plasmodium vivax trophozoites"
+   ],
+   "drop": [
+    "Plasmodium vivax: Trophozoite"
+   ],
+   "kept": [
+    "Plasmodium vivax trophozoites"
+   ]
+  },
+  {
+   "id": "3620",
+   "phrase": "Plasmodium falciparum infection",
+   "old": [
+    "Plasmodium falciparum infection",
+    "Panel D: low-level Babesiosis",
+    "Plasmodium vivax trophozoites",
+    "Plasmodium vivax: Trophozoite",
+    "Syphilitic (Luetic) Lymphadenitis"
+   ],
+   "new": [
+    "Plasmodium falciparum infection",
+    "Panel D: low-level Babesiosis",
+    "Plasmodium vivax trophozoites",
+    "Syphilitic (Luetic) Lymphadenitis"
+   ],
+   "drop": [
+    "Plasmodium vivax: Trophozoite"
+   ],
+   "kept": [
+    "Plasmodium vivax trophozoites"
+   ]
+  },
+  {
+   "id": "3793",
+   "phrase": "Hematophagocytic lymphohistiocytosis (HLH) in a patient with CLL",
+   "old": [
+    "Hematophagocytic lymphohistiocytosis (HLH) in a patient with CLL",
+    "Leukocyte Phagocytosis of Platelets",
+    "Pseudo Pelger Huet Cells (II)",
+    "Pseudo Pelger Huet cells",
+    "PAGET'S DISEASE OF BONE"
+   ],
+   "new": [
+    "Hematophagocytic lymphohistiocytosis (HLH) in a patient with CLL",
+    "Leukocyte Phagocytosis of Platelets",
+    "Pseudo Pelger Huet cells",
+    "PAGET'S DISEASE OF BONE"
+   ],
+   "drop": [
+    "Pseudo Pelger Huet Cells (II)"
+   ],
+   "kept": [
+    "Pseudo Pelger Huet cells"
+   ]
+  },
+  {
+   "id": "9492",
+   "phrase": "The Parvovirus in Bone Marrow",
+   "old": [
+    "The Parvovirus in Bone Marrow",
+    "Plasmodium vivax trophozoites",
+    "Plasmodium vivax: Trophozoite",
+    "IgG4 related lymphadenopathy",
+    "Peripheral blood candidiasis"
+   ],
+   "new": [
+    "The Parvovirus in Bone Marrow",
+    "Plasmodium vivax trophozoites",
+    "IgG4 related lymphadenopathy",
+    "Peripheral blood candidiasis"
+   ],
+   "drop": [
+    "Plasmodium vivax: Trophozoite"
+   ],
+   "kept": [
+    "Plasmodium vivax trophozoites"
+   ]
+  },
+  {
+   "id": "60523",
+   "phrase": "IgG4 related lymphadenopathy",
+   "old": [
+    "IgG4 related lymphadenopathy",
+    "Peripheral blood candidiasis",
+    "Invasive Fusarium infection",
+    "Plasmodium vivax trophozoites",
+    "Plasmodium vivax: Trophozoite"
+   ],
+   "new": [
+    "IgG4 related lymphadenopathy",
+    "Peripheral blood candidiasis",
+    "Invasive Fusarium infection",
+    "Plasmodium vivax trophozoites"
+   ],
+   "drop": [
+    "Plasmodium vivax: Trophozoite"
+   ],
+   "kept": [
+    "Plasmodium vivax trophozoites"
+   ]
+  },
+  {
+   "id": "61938",
+   "phrase": "PTGC-H&E",
+   "old": [
+    "PTGC-H&E",
+    "PTGC-IgD",
+    "PTGC - H&E",
+    "PTGC - IgD",
+    "TAFRO- CD3"
+   ],
+   "new": [
+    "PTGC-H&E",
+    "PTGC-IgD",
+    "TAFRO- CD3"
+   ],
+   "drop": [
+    "PTGC - H&E",
+    "PTGC - IgD"
+   ],
+   "kept": [
+    "PTGC-H&E",
+    "PTGC-IgD"
+   ]
+  },
+  {
+   "id": "61940",
+   "phrase": "PTGC-IgD",
+   "old": [
+    "PTGC-IgD",
+    "PTGC-H&E",
+    "PTGC - H&E",
+    "PTGC - IgD",
+    "TAFRO- CD3"
+   ],
+   "new": [
+    "PTGC-IgD",
+    "PTGC-H&E",
+    "TAFRO- CD3"
+   ],
+   "drop": [
+    "PTGC - IgD",
+    "PTGC - H&E"
+   ],
+   "kept": [
+    "PTGC-IgD",
+    "PTGC-H&E"
+   ]
+  },
+  {
+   "id": "62066",
+   "phrase": "Syphilitic (Luetic) Lymphadenitis",
+   "old": [
+    "Syphilitic (Luetic) Lymphadenitis",
+    "Panel D: low-level Babesiosis",
+    "Plasmodium vivax ameboid trophozoites",
+    "Plasmodium vivax trophozoites",
+    "Plasmodium vivax: Trophozoite"
+   ],
+   "new": [
+    "Syphilitic (Luetic) Lymphadenitis",
+    "Panel D: low-level Babesiosis",
+    "Plasmodium vivax ameboid trophozoites",
+    "Plasmodium vivax trophozoites"
+   ],
+   "drop": [
+    "Plasmodium vivax: Trophozoite"
+   ],
+   "kept": [
+    "Plasmodium vivax trophozoites"
+   ]
+  },
+  {
+   "id": "62470",
+   "phrase": "Hemolytic Anemia",
+   "old": [
+    "Hemolytic Anemia",
+    "Pseudo Pelger-Huet Cell",
+    "Pseudo Pelger Huet cells",
+    "Pseudo Pelger Huet Cells (II)",
+    "Leukocyte Phagocytosis of Platelets"
+   ],
+   "new": [
+    "Hemolytic Anemia",
+    "Pseudo Pelger-Huet Cell",
+    "Leukocyte Phagocytosis of Platelets"
+   ],
+   "drop": [
+    "Pseudo Pelger Huet cells",
+    "Pseudo Pelger Huet Cells (II)"
+   ],
+   "kept": [
+    "Pseudo Pelger-Huet Cell"
+   ]
+  },
+  {
+   "id": "63044",
+   "phrase": "PAGET",
+   "old": [
+    "PAGET'S DISEASE OF BONE",
+    "Pseudo Pelger-Huet Cell",
+    "Pseudo Pelger Huet cells",
+    "Castleman disease",
+    "Pseudo Pelger Huet Cells (II)"
+   ],
+   "new": [
+    "PAGET'S DISEASE OF BONE",
+    "Pseudo Pelger-Huet Cell",
+    "Castleman disease"
+   ],
+   "drop": [
+    "Pseudo Pelger Huet cells",
+    "Pseudo Pelger Huet Cells (II)"
+   ],
+   "kept": [
+    "Pseudo Pelger-Huet Cell"
+   ]
+  },
+  {
+   "id": "63045",
+   "phrase": "PAGET",
+   "old": [
+    "PAGET'S DISEASE OF BONE",
+    "Pseudo Pelger-Huet Cell",
+    "Pseudo Pelger Huet cells",
+    "Castleman disease",
+    "Pseudo Pelger Huet Cells (II)"
+   ],
+   "new": [
+    "PAGET'S DISEASE OF BONE",
+    "Pseudo Pelger-Huet Cell",
+    "Castleman disease"
+   ],
+   "drop": [
+    "Pseudo Pelger Huet cells",
+    "Pseudo Pelger Huet Cells (II)"
+   ],
+   "kept": [
+    "Pseudo Pelger-Huet Cell"
+   ]
+  },
+  {
+   "id": "63223",
+   "phrase": "Plasmodium vivax trophozoites",
+   "old": [
+    "Plasmodium vivax trophozoites",
+    "Plasmodium vivax: Trophozoite",
+    "The Parvovirus in Bone Marrow",
+    "IgG4 related lymphadenopathy",
+    "Peripheral blood candidiasis"
+   ],
+   "new": [
+    "Plasmodium vivax trophozoites",
+    "The Parvovirus in Bone Marrow",
+    "IgG4 related lymphadenopathy",
+    "Peripheral blood candidiasis"
+   ],
+   "drop": [
+    "Plasmodium vivax: Trophozoite"
+   ],
+   "kept": [
+    "Plasmodium vivax trophozoites"
+   ]
+  },
+  {
+   "id": "63931",
+   "phrase": "Plasmodium vivax: Trophozoite",
+   "old": [
+    "Plasmodium vivax: Trophozoite",
+    "Plasmodium vivax trophozoites",
+    "The Parvovirus in Bone Marrow",
+    "IgG4 related lymphadenopathy",
+    "Peripheral blood candidiasis"
+   ],
+   "new": [
+    "Plasmodium vivax: Trophozoite",
+    "The Parvovirus in Bone Marrow",
+    "IgG4 related lymphadenopathy",
+    "Peripheral blood candidiasis"
+   ],
+   "drop": [
+    "Plasmodium vivax trophozoites"
+   ],
+   "kept": [
+    "Plasmodium vivax: Trophozoite"
+   ]
+  }
+ ]
+}
