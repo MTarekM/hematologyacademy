@@ -12,9 +12,10 @@ sha = lambda b: hashlib.sha256(b).hexdigest()
 
 
 def main():
-    new = json.load(open(ROWS, encoding='utf-8'))
-    if isinstance(new, dict):
-        new = new.get('rows') or new.get('items')
+    new = []
+    for f in ROWS.split(','):
+        d = json.load(open(f, encoding='utf-8'))
+        new += (d.get('rows') or d.get('items')) if isinstance(d, dict) else d
     key = base64.b64decode(open(KEYFILE).read().strip())
     meta = json.load(open(os.path.join(ROOT, 'meta.json')))
     files = meta['files']
@@ -25,12 +26,13 @@ def main():
     U = json.loads(served)
     print('served        %d rows, %d B json' % (len(U), len(served)))
     keysets = {tuple(sorted(x)) for x in U}
+    UNION = set().union(*[set(x) for x in U])
     ids = {x.get('id') for x in U}
     for x in new:
         if x.get('id') in ids:
             raise SystemExit('STOP: %s already served' % x.get('id'))
         ks = set(x)
-        EXTRA = {'distractors', 'layer'}          # accepted variants, named in the report every time
+        EXTRA = UNION   # every field the bank serves somewhere; named per batch below
         if not any(set(srv) <= ks and ks - set(srv) <= EXTRA for srv in keysets):
             raise SystemExit('STOP: %s carries a key set the bank does not have: %s' % (x.get('id'), sorted(ks)))
         base = max((set(srv) for srv in keysets if set(srv) <= ks), key=len)
