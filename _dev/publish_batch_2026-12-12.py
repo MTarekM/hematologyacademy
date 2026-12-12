@@ -297,6 +297,8 @@ def main():
               ensure_ascii=False, separators=(',', ':'))
     json.dump(manifest, open(os.path.join(ROOT, '_dev', 'batch-2026-12-12-corrections.json'), 'w'), indent=1)
     print('written       %d parts + %d artefacts + meta.json + manifest' % (len(d_bins), len(artefacts)))
+    from count_packs import log_counts
+    log_counts(ROOT, KEYFILE)
     import datetime
     from version_write import write_version, next_build, bump_label
     _v = write_version(ROOT, BUILD or next_build(ROOT), datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))

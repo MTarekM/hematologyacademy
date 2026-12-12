@@ -54,6 +54,8 @@ def main():
     row = {'k': KEY, 'n': n, 'iv': base64.b64encode(iv).decode(), 'sz': len(ct2), 'h': sha(ct2)}
     files2 = list(files); files2[i] = row
     print('blob          %d -> %d B encrypted | %s -> %s' % (r['sz'], len(ct2), r['n'], n))
+    from count_packs import log_counts
+    log_counts(ROOT, KEYFILE)
     if not WRITE:
         print('DRY RUN')
         return

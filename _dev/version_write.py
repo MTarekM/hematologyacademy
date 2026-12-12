@@ -53,7 +53,10 @@ def bump_label(root, build):
 
 
 def write_version(root, build, at):
-    entry = entry_from_index(root)
+    # One shape: the page's meta carries './assets/...' because that is what the browser resolves;
+    # version.json carries it without the leading './' so a reader comparing the string literally
+    # does not see a new entry name for the same chunk. Still derived - only the prefix is normalised.
+    entry = re.sub(r'^\./', '', entry_from_index(root))
     ver = {'build': build, 'entry': entry, 'at': at}
     bld = {'build': build, 'entry': entry, 'at': at}
     json.dump(ver, open(os.path.join(root, 'version.json'), 'w'), separators=(',', ':'))
