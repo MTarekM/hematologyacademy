@@ -223,6 +223,385 @@
    "items": {
     "note": "item counts are per chunk and are not derivable from a hash; a row records them only where a gate measured them in the same run"
    }
+  },
+  {
+   "build": "z346",
+   "commit": "b821900",
+   "at": "2026-12-12T11:11:35Z",
+   "source": "reconstructed-from-commit",
+   "entry": "assets/index-189d9a7a.js",
+   "version_json": {
+    "build": "z346",
+    "entry": "assets/index-189d9a7a.js",
+    "at": "2026-12-12T11:11:35Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-3a212b3e.js",
+     "sha256": "118f3b37a1da6db94f2bcbf2af0412fd4d6f9c0ba2d5f282e42b72c1fe137182",
+     "bytes": 989
+    },
+    {
+     "file": "step1-7a0f175d.js",
+     "sha256": "4cd74474a46ac4e2fdebc8ef02084636be99fb867dc3451bf6701e2291942498",
+     "bytes": 18314538
+    },
+    {
+     "file": "s2data-4833075f.js",
+     "sha256": "9a2a0151e8f5b284af85695ad64347e04880a94d7168f77ee0c30ec8f6fa1e1b",
+     "bytes": 7710622
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-189d9a7a.js",
+     "sha256": "438e5e905a9c86519fc82e2bf13869c029716ec306ca829958eacf99f5cda130",
+     "bytes": 70512
+    },
+    {
+     "file": "assets/app-65a43c11.js",
+     "sha256": "38c0c65066354a08cf7143ee459fc1d39486014785a19f60e7b387f6362c8661",
+     "bytes": 8817475
+    }
+   ],
+   "items": 5540
+  },
+  {
+   "build": "z347",
+   "commit": "81e87c3",
+   "at": "2026-12-12T11:17:39Z",
+   "source": "reconstructed-from-commit",
+   "entry": "assets/index-f2900341.js",
+   "version_json": {
+    "build": "z347",
+    "entry": "assets/index-f2900341.js",
+    "at": "2026-12-12T11:17:39Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-3a212b3e.js",
+     "sha256": "118f3b37a1da6db94f2bcbf2af0412fd4d6f9c0ba2d5f282e42b72c1fe137182",
+     "bytes": 989
+    },
+    {
+     "file": "step1-7a0f175d.js",
+     "sha256": "4cd74474a46ac4e2fdebc8ef02084636be99fb867dc3451bf6701e2291942498",
+     "bytes": 18314538
+    },
+    {
+     "file": "s2data-4833075f.js",
+     "sha256": "9a2a0151e8f5b284af85695ad64347e04880a94d7168f77ee0c30ec8f6fa1e1b",
+     "bytes": 7710622
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-f2900341.js",
+     "sha256": "68d7a3b6b402b8cfb85429a4121d38fe93e99e8cec56e83fe8c176a09b270c95",
+     "bytes": 70512
+    },
+    {
+     "file": "assets/app-d447e9aa.js",
+     "sha256": "e57e54f9949403a2f9af7bdea238cbfc033550ec16ec5639a508eae8dde6ac6a",
+     "bytes": 8817916
+    }
+   ],
+   "items": 5540
+  },
+  {
+   "build": "z348",
+   "commit": "684aa6b",
+   "at": "2026-12-12T11:22:51Z",
+   "source": "reconstructed-from-commit",
+   "entry": "assets/index-f2900341.js",
+   "version_json": {
+    "build": "z348",
+    "entry": "assets/index-f2900341.js",
+    "at": "2026-12-12T11:22:51Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-bb0e5b72.js",
+     "sha256": "87f57df84752b03b077f7ed43123b414f2b85ff54f4830c951db19ce4a1a071a",
+     "bytes": 995
+    },
+    {
+     "file": "step1-074dd66c.js",
+     "sha256": "b45a3114901c0bfe1ecf7f9791c635430b7f5a499a5302f6c15abfd3787c9bf9",
+     "bytes": 18323302
+    },
+    {
+     "file": "s2data-4833075f.js",
+     "sha256": "9a2a0151e8f5b284af85695ad64347e04880a94d7168f77ee0c30ec8f6fa1e1b",
+     "bytes": 7710622
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-f2900341.js",
+     "sha256": "68d7a3b6b402b8cfb85429a4121d38fe93e99e8cec56e83fe8c176a09b270c95",
+     "bytes": 70512
+    },
+    {
+     "file": "assets/app-d447e9aa.js",
+     "sha256": "e57e54f9949403a2f9af7bdea238cbfc033550ec16ec5639a508eae8dde6ac6a",
+     "bytes": 8817916
+    }
+   ],
+   "items": 5542
+  },
+  {
+   "build": "z349",
+   "commit": "72e2750",
+   "at": "2026-12-12T11:27:30Z",
+   "source": "reconstructed-from-commit",
+   "entry": "assets/index-f2900341.js",
+   "version_json": {
+    "build": "z349",
+    "entry": "assets/index-f2900341.js",
+    "at": "2026-12-12T11:27:30Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-bb0e5b72.js",
+     "sha256": "87f57df84752b03b077f7ed43123b414f2b85ff54f4830c951db19ce4a1a071a",
+     "bytes": 995
+    },
+    {
+     "file": "step1-068c8cd4.js",
+     "sha256": "0281701878b0046d33ccf50f72f8c6280fec67a6372c59120bc70e83c2d6cbc5",
+     "bytes": 18326885
+    },
+    {
+     "file": "s2data-4833075f.js",
+     "sha256": "9a2a0151e8f5b284af85695ad64347e04880a94d7168f77ee0c30ec8f6fa1e1b",
+     "bytes": 7710622
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-f2900341.js",
+     "sha256": "68d7a3b6b402b8cfb85429a4121d38fe93e99e8cec56e83fe8c176a09b270c95",
+     "bytes": 70512
+    },
+    {
+     "file": "assets/app-d447e9aa.js",
+     "sha256": "e57e54f9949403a2f9af7bdea238cbfc033550ec16ec5639a508eae8dde6ac6a",
+     "bytes": 8817916
+    }
+   ],
+   "items": 5542
+  },
+  {
+   "build": "z351",
+   "commit": "e667855",
+   "at": "2026-12-12T11:31:18Z",
+   "source": "reconstructed-from-commit",
+   "entry": "assets/index-f2900341.js",
+   "version_json": {
+    "build": "z351",
+    "entry": "assets/index-f2900341.js",
+    "at": "2026-12-12T11:31:18Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-bb0e5b72.js",
+     "sha256": "87f57df84752b03b077f7ed43123b414f2b85ff54f4830c951db19ce4a1a071a",
+     "bytes": 995
+    },
+    {
+     "file": "step1-3ef613c7.js",
+     "sha256": "74f910cdbc39e26237f542e2fdadf146d3f0620f0be7657e645138a75b268158",
+     "bytes": 18326777
+    },
+    {
+     "file": "s2data-9cd16db1.js",
+     "sha256": "0c701fbbd62abce4b844b48853a76bb2e674b1283686581c071db7b1fc7ddb10",
+     "bytes": 7710055
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-f2900341.js",
+     "sha256": "68d7a3b6b402b8cfb85429a4121d38fe93e99e8cec56e83fe8c176a09b270c95",
+     "bytes": 70512
+    },
+    {
+     "file": "assets/app-d447e9aa.js",
+     "sha256": "e57e54f9949403a2f9af7bdea238cbfc033550ec16ec5639a508eae8dde6ac6a",
+     "bytes": 8817916
+    }
+   ],
+   "items": 5542,
+   "note": "z350 was stamped inside the same push and superseded before it served; no client saw it"
+  },
+  {
+   "build": "z352",
+   "commit": "cc0a6ea",
+   "at": "2026-12-12T11:36:03Z",
+   "source": "reconstructed-from-commit",
+   "entry": "assets/index-88e38cbb.js",
+   "version_json": {
+    "build": "z352",
+    "entry": "assets/index-88e38cbb.js",
+    "at": "2026-12-12T11:36:03Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-bb0e5b72.js",
+     "sha256": "87f57df84752b03b077f7ed43123b414f2b85ff54f4830c951db19ce4a1a071a",
+     "bytes": 995
+    },
+    {
+     "file": "step1-3ef613c7.js",
+     "sha256": "74f910cdbc39e26237f542e2fdadf146d3f0620f0be7657e645138a75b268158",
+     "bytes": 18326777
+    },
+    {
+     "file": "s2data-9cd16db1.js",
+     "sha256": "0c701fbbd62abce4b844b48853a76bb2e674b1283686581c071db7b1fc7ddb10",
+     "bytes": 7710055
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-88e38cbb.js",
+     "sha256": "f7d21fe2904ef043af93e89abe57f42740e209d57cf24acaf0593925cf8b42e4",
+     "bytes": 70588
+    },
+    {
+     "file": "assets/app-d447e9aa.js",
+     "sha256": "e57e54f9949403a2f9af7bdea238cbfc033550ec16ec5639a508eae8dde6ac6a",
+     "bytes": 8817916
+    }
+   ],
+   "items": 5542
+  },
+  {
+   "build": "z353",
+   "commit": "92daca3",
+   "at": "2026-12-12T11:42:20Z",
+   "source": "reconstructed-from-commit",
+   "entry": "assets/index-f5c71944.js",
+   "version_json": {
+    "build": "z353",
+    "entry": "assets/index-f5c71944.js",
+    "at": "2026-12-12T11:42:20Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-bb0e5b72.js",
+     "sha256": "87f57df84752b03b077f7ed43123b414f2b85ff54f4830c951db19ce4a1a071a",
+     "bytes": 995
+    },
+    {
+     "file": "step1-3ef613c7.js",
+     "sha256": "74f910cdbc39e26237f542e2fdadf146d3f0620f0be7657e645138a75b268158",
+     "bytes": 18326777
+    },
+    {
+     "file": "s2data-9cd16db1.js",
+     "sha256": "0c701fbbd62abce4b844b48853a76bb2e674b1283686581c071db7b1fc7ddb10",
+     "bytes": 7710055
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-f5c71944.js",
+     "sha256": "bb0df2d7efc7b9b34005877ffe270d957e2d76eb31089e8c93fe7c82ca8fdea8",
+     "bytes": 70588
+    },
+    {
+     "file": "assets/app-3f87a3e1.js",
+     "sha256": "a11cc78808bc6886dec75105f5042541a01c64e72317d2083e599a3b7d2369c8",
+     "bytes": 8818133
+    }
+   ],
+   "items": 5542
+  },
+  {
+   "build": "z354",
+   "commit": "cf1ca69",
+   "at": "2026-12-12T11:55:07Z",
+   "source": "reconstructed-from-commit",
+   "entry": "assets/index-f5c71944.js",
+   "version_json": {
+    "build": "z354",
+    "entry": "assets/index-f5c71944.js",
+    "at": "2026-12-12T11:55:07Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-bb0e5b72.js",
+     "sha256": "87f57df84752b03b077f7ed43123b414f2b85ff54f4830c951db19ce4a1a071a",
+     "bytes": 995
+    },
+    {
+     "file": "step1-7aec0a6d.js",
+     "sha256": "a4b584e476d3456d36434f9f21779c5156a7c2c641bba7e8282feada5f0eeef0",
+     "bytes": 18326783
+    },
+    {
+     "file": "s2data-03367903.js",
+     "sha256": "bfe59988da0112df32892f466de31d7244fc1b4748961361e91c0aa35b3de5cc",
+     "bytes": 7710254
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-f5c71944.js",
+     "sha256": "bb0df2d7efc7b9b34005877ffe270d957e2d76eb31089e8c93fe7c82ca8fdea8",
+     "bytes": 70588
+    },
+    {
+     "file": "assets/app-3f87a3e1.js",
+     "sha256": "a11cc78808bc6886dec75105f5042541a01c64e72317d2083e599a3b7d2369c8",
+     "bytes": 8818133
+    }
+   ],
+   "items": 5542
+  },
+  {
+   "build": "z355",
+   "commit": "21b195d",
+   "at": "2026-12-12T11:59:54Z",
+   "source": "reconstructed-from-commit",
+   "entry": "assets/index-f5c71944.js",
+   "version_json": {
+    "build": "z355",
+    "entry": "assets/index-f5c71944.js",
+    "at": "2026-12-12T11:59:54Z"
+   },
+   "chunks": [
+    {
+     "file": "registry-bb0e5b72.js",
+     "sha256": "87f57df84752b03b077f7ed43123b414f2b85ff54f4830c951db19ce4a1a071a",
+     "bytes": 995
+    },
+    {
+     "file": "step1-7aec0a6d.js",
+     "sha256": "a4b584e476d3456d36434f9f21779c5156a7c2c641bba7e8282feada5f0eeef0",
+     "bytes": 18326783
+    },
+    {
+     "file": "s2data-03367903.js",
+     "sha256": "bfe59988da0112df32892f466de31d7244fc1b4748961361e91c0aa35b3de5cc",
+     "bytes": 7710254
+    }
+   ],
+   "assets": [
+    {
+     "file": "assets/index-f5c71944.js",
+     "sha256": "bb0df2d7efc7b9b34005877ffe270d957e2d76eb31089e8c93fe7c82ca8fdea8",
+     "bytes": 70588
+    },
+    {
+     "file": "assets/app-3f87a3e1.js",
+     "sha256": "a11cc78808bc6886dec75105f5042541a01c64e72317d2083e599a3b7d2369c8",
+     "bytes": 8818133
+    }
+   ],
+   "items": 5542
   }
  ]
 }
