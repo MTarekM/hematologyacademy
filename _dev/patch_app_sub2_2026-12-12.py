@@ -18,6 +18,17 @@ if not (i > 0 and k > 0 and A0_OLD.startswith('p?["Adult') and A0_NEW.startswith
 if A0_NEW.count('flexWrap:"nowrap",overflowX:"auto"') != 1:
     sys.exit('STOP: top row does not carry the scrolling style exactly once')
 A0_NEW = A0_NEW.replace('flexWrap:"nowrap",overflowX:"auto"', 'flexWrap:"wrap"')
+_TOP_OLD = ('style:{padding:"6px 12px",fontSize:12.5,whiteSpace:"nowrap",borderRadius:8,cursor:"pointer",'
+            'border:"1px solid "+(c===z?"#0f766e":"#d7dcd9"),background:c===z?"#0f766e":"#fff",'
+            'color:c===z?"#fff":"inherit",fontWeight:c===z?700:500}')
+_TOP_NEW = ('className:"qb-toggle"+(c===z?" on":""),'
+            'style:{padding:"6px 12px",fontSize:13,whiteSpace:"nowrap",'
+            'borderColor:c===z?"var(--ds-teal)":"var(--ds-hairline)",'
+            'background:c===z?"var(--accent-soft,#b3141f0f)":"var(--surface,#fff)",'
+            'color:"var(--ds-teal)",fontWeight:c===z?700:600}')
+if A0_NEW.count(_TOP_OLD) != 1:
+    sys.exit('STOP: top-row button style not found once')
+A0_NEW = A0_NEW.replace(_TOP_OLD, _TOP_NEW)
 if 'overflowX' in A0_NEW or 'flexWrap:"wrap"' not in A0_NEW:
     sys.exit('STOP: top row wrap not applied')
 
@@ -25,21 +36,24 @@ A1_OLD = ('p=!l,d=p?qa.filter(y=>y.grp===c):l||qa,'
           'f=d.reduce((y,g)=>y+g.subs.reduce((x,u)=>x+u.topics.length,0),0);')
 A1_NEW = ('p=!l,d=p?qa.filter(y=>y.grp===c):l||qa,'
           '_HA_S=["Classical","Malignant","Transplant"],'
+          '_HA_C=["Adult haematology","Paediatric haematology"],'
           '[_HA_P,_HA_Q]=(0,m.useState)(""),[_HA_G,_HA_R]=(0,m.useState)(""),'
-          '_HA_V=d.some(y=>(y.subs||[]).some(g=>_HA_S.indexOf(g.name)>=0)),'
-          '_HA_A=_HA_V?(_HA_G===c&&_HA_S.indexOf(_HA_P)>=0?_HA_P:(_HA_S.find(n=>d.some(y=>(y.subs||[]).some(g=>g.name===n&&g.topics.length)))||_HA_S[0])):"",'
+          '_HA_T=_HA_C.indexOf(c)>=0?_HA_S:(c==="Guidelines"?d.reduce((y,g)=>{(g.subs||[]).forEach(u=>{y.indexOf(u.name)<0&&y.push(u.name)});return y},[]):[]),'
+          '_HA_V=_HA_T.length>0,'
+          '_HA_A=_HA_V?(_HA_G===c&&_HA_T.indexOf(_HA_P)>=0?_HA_P:(_HA_T.find(n=>d.some(y=>(y.subs||[]).some(g=>g.name===n&&g.topics.length)))||_HA_T[0])):"",'
           '_HA_F=d.map(y=>({grp:y.grp,subs:[...y.subs].sort((p,q)=>{const R=n=>{const i=_HA_S.indexOf(n);return i<0?99:i};'
           'return R(p.name)-R(q.name)}).filter(g=>!_HA_A||g.name===_HA_A)})),'
           'f=_HA_F.reduce((y,g)=>y+g.subs.reduce((x,u)=>x+u.topics.length,0),0);')
 
 A2_OLD = '}):null]}),(0,e.jsxs)("p",{className:"qb-stem",style:{margin:"0 0 12px"},children:[f," ",'
 A2_NEW = ('}):null]}),'
-          '_HA_V?(0,e.jsx)("div",{style:{display:"flex",gap:6,flexWrap:"nowrap",overflowX:"auto",width:"100%",'
-          'margin:"0 0 4px",paddingBottom:2},children:_HA_S.map(z=>(0,e.jsx)("button",{type:"button",'
-          'onClick:()=>{_HA_Q(z);_HA_R(c)},style:{padding:"5px 11px",fontSize:12,whiteSpace:"nowrap",borderRadius:7,'
-          'cursor:"pointer",border:"1px solid "+(_HA_A===z?"#0f766e":"#d7dcd9"),'
-          'background:_HA_A===z?"#0f766e":"#fff",color:_HA_A===z?"#fff":"inherit",'
-          'fontWeight:_HA_A===z?700:500},children:(0,e.jsx)(le,{v:z})},z))}):null,'
+          '_HA_V?(0,e.jsx)("div",{style:{display:"flex",gap:6,flexWrap:"wrap",width:"100%",'
+          'margin:"0 0 4px"},children:_HA_T.map(z=>(0,e.jsx)("button",{type:"button",'
+          'onClick:()=>{_HA_Q(z);_HA_R(c)},className:"qb-toggle"+(_HA_A===z?" on":""),'
+          'style:{padding:"4px 10px",fontSize:12,whiteSpace:"nowrap",'
+          'borderColor:_HA_A===z?"var(--ds-teal)":"var(--ds-hairline)",'
+          'background:_HA_A===z?"var(--accent-soft,#b3141f0f)":"var(--surface,#fff)",'
+          'color:"var(--ds-teal)",fontWeight:_HA_A===z?700:500},children:(0,e.jsx)(le,{v:z})},z))}):null,'
           '(0,e.jsxs)("p",{className:"qb-stem",style:{margin:"0 0 12px"},children:[f," ",')
 
 A3_OLD = ('children:[f," ",(0,e.jsx)(le,{v:"topics in this category, laid out the same way: what it is, '
@@ -89,7 +103,7 @@ for old, new, label in reversed(pairs[1:]):
     if undone.count(new) != 1:
         sys.exit('STOP: region %r is not present exactly once' % label)
     undone = undone.replace(new, old)
-proven_wrapped = proven.replace('flexWrap:"nowrap",overflowX:"auto"', 'flexWrap:"wrap"')
+proven_wrapped = proven.replace('flexWrap:"nowrap",overflowX:"auto"', 'flexWrap:"wrap"').replace(_TOP_OLD, _TOP_NEW)
 if undone.replace('./index-e5b38330.js', './ENTRY.js') != proven_wrapped.replace('./index-526e127d.js', './ENTRY.js'):
     sys.exit('STOP: undoing the second-level edits does not give back the proven chunk')
 
