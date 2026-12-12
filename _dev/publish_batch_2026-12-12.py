@@ -74,7 +74,7 @@ def main():
         if rec.get('key') != k:
             raise SystemExit('STOP: %s declares key %r' % (k, rec.get('key')))
         if shape == 'guideline':
-            if set(rec) != GUIDELINE:
+            if set(rec) not in (GUIDELINE, GUIDELINE | {'figs', 'figsNote'}):
                 raise SystemExit('STOP: %s carries %s, not the guideline shape' % (k, sorted(rec)))
         else:
             ok_shapes = (LECTURE, LECTURE | {'grp', 'subg'}, LECTURE | {'version'}, LECTURE | {'grp', 'subg', 'version'})
