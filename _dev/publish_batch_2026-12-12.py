@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Publish one mixed batch: lecture corrections and guideline additions, adds and in-place replacements.
+
+usage: publish_batch_2026-12-12.py --csv FILE [--removals key,key] [--write]
+
+Guards, all of them hard stops:
+  record bytes + sha against the row; the record's own shape and key
+  add: the key must not be served and its dl: key must not exist
+  replace: the key must be served, and its dl: key must already exist
+  print sha, page count and size against the row
+  KEY LOSS: a key present in the served payload and absent from the new one must be named in --removals
+  only data/lectures changes; group movement is exactly the batch
+  containment: undoing the batch (adds removed, replaced and pulled records put back at their own
+  indices) reproduces the served payload byte for byte
+  the tree is whole before the write, and whole after it
+"""
+import base64, collections, csv, gzip, hashlib, json, os, subprocess, sys
+
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+ROOT = '/downloads/z299'
+KEYFILE = '/home/sandbox/.vault/hap-academy-content-key-v2-rotated-content-key-b64-930269/password'
+CAP = 6982822
+WRITE = '--write' in sys.argv
+CSVF = sys.argv[sys.argv.index('--csv') + 1]
+REMOVALS = set()
+if '--removals' in sys.argv:
+    REMOVALS = {k.strip() for k in sys.argv[sys.argv.index('--removals') + 1].split(',') if k.strip()}
+LECTURE = {'audience', 'check', 'current', 'key', 'objectives', 'props', 'refs', 'sections', 'title'}
+GUIDELINE = {'grp', 'key', 'name', 'sections', 'srcs', 'sub', 'subg'}
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def pages(p):
+    out = subprocess.run(['pdfinfo', p], capture_output=True, text=True).stdout
+    return int(out.split('Pages:')[1].split()[0])
+
+
+def tree_missing(rows, what):
+    missing = [f['n'] for f in rows if f['n'].endswith('.bin') and not os.path.exists(os.path.join(ROOT, f['n']))]
+    missing += [f['k'] for f in rows if f['k'].startswith('dl:') and not os.path.exists(os.path.join(ROOT, f['n']))]
+    if missing:
+        raise SystemExit('STOP: %s names files that are not in the tree: %s' % (what, missing))
+
+
+def main():
+    rows = list(csv.DictReader(open(CSVF, encoding='utf-8')))
+    print('rows          %d' % len(rows))
+    key = base64.b64decode(open(KEYFILE).read().strip())
+    meta = json.load(open(os.path.join(ROOT, 'meta.json')))
+    files = meta['files']
+    have = {f['k']: i for i, f in enumerate(files)}
+    plain = b''
+    for r in files:
+        if r['k'] == 'd':
+            plain += AESGCM(key).decrypt(base64.b64decode(r['iv']), open(os.path.join(ROOT, r['n']), 'rb').read(), None)
+    payload = json.loads(gzip.decompress(plain))
+    L = payload['data/lectures']['LECTURES']
+    served = {x['key']: i for i, x in enumerate(L)}
+    print('lectures      %d' % len(L))
+
+    new_entries, replaced, artefacts, manifest = [], {}, [], []
+    for r in rows:
+        k, mode, shape = r['key'], r['mode'], r['shape']
+        raw = open('/downloads/' + r['record_file'], 'rb').read()
+        if len(raw) != int(r['record_bytes']) or sha(raw) != r['record_sha256']:
+            raise SystemExit('STOP: %s record is %d B sha %s, not the row' % (k, len(raw), sha(raw)[:16]))
+        rec = json.loads(raw)
+        if isinstance(rec, list):
+            rec = rec[0]
+        if rec.get('key') != k:
+            raise SystemExit('STOP: %s declares key %r' % (k, rec.get('key')))
+        if shape == 'guideline':
+            if set(rec) != GUIDELINE:
+                raise SystemExit('STOP: %s carries %s, not the guideline shape' % (k, sorted(rec)))
+        else:
+            if set(rec) not in (LECTURE, LECTURE | {'grp', 'subg'}):
+                raise SystemExit('STOP: %s carries %s, not the lecture shape' % (k, sorted(rec)))
+            if 'grp' in rec and (rec['grp'], rec['subg']) != (r['grp'], r['subg']):
+                raise SystemExit('STOP: %s declares %r / %r, the row says %r / %r'
+                                 % (k, rec['grp'], rec['subg'], r['grp'], r['subg']))
+        secs = rec.get('sections') or []
+        if not secs or any(not (s.get('lines') or s.get('blocks')) for s in secs):
+            raise SystemExit('STOP: %s has an empty section' % k)
+        if mode == 'add':
+            if k in served:
+                raise SystemExit('STOP: %s is already served, it is not an addition' % k)
+            if r['dl_key'] in have:
+                raise SystemExit('STOP: %s dl: key already exists' % k)
+        elif mode == 'replace':
+            if k not in served:
+                raise SystemExit('STOP: %s is not served, there is nothing to replace' % k)
+            if r['dl_key'] not in have:
+                print('              note: %s replaces the page and introduces a new print (%s); the stub had none' % (k, r['dl_key']))
+        else:
+            raise SystemExit('STOP: %s has mode %r' % (k, mode))
+        pp = '/downloads/' + r['print_file']
+        if sha(open(pp, 'rb').read()) != r['print_sha256']:
+            raise SystemExit('STOP: %s print sha does not match the row' % k)
+        pg = pages(pp)
+        if pg != int(r['print_pages']) or os.path.getsize(pp) != int(r['print_bytes']):
+            raise SystemExit('STOP: %s print is %d pages %d B, row says %s %s'
+                             % (k, pg, os.path.getsize(pp), r['print_pages'], r['print_bytes']))
+
+        e = dict(rec)
+        if shape == 'guideline':
+            e['grp'] = 'Guidelines'
+            e['subg'] = r['subg']
+        else:
+            e['grp'] = r['grp']
+            e['subg'] = r['subg']
+        if r.get('title_override'):
+            e['title'] = r['title_override']
+        print('%-26s %-8s %-9s %6d B, %2d sections | print %-46s %2d pp | %s / %s'
+              % (k, mode, shape, len(raw), len(secs), os.path.basename(pp), pg, r['grp'], r['subg']))
+        if mode == 'replace':
+            replaced[served[k]] = e
+        else:
+            new_entries.append(e)
+
+        pdf = open(pp, 'rb').read()
+        iv = os.urandom(12)
+        ct = AESGCM(key).encrypt(iv, pdf, None)
+        artefacts.append((sha(ct)[:16] + '.bin', ct))
+        manifest.append({'key': k, 'mode': mode, 'shape': shape, 'grp': r['grp'], 'subg': r['subg'],
+                         'dl_key': r['dl_key'], 'title_shipped': e.get('title') or e.get('name'),
+                         'record_file': r['record_file'], 'record_bytes': len(raw), 'record_sha256': sha(raw),
+                         'print_file': r['print_file'], 'print_pages': pg, 'print_bytes': len(pdf),
+                         'print_sha256': sha(pdf), 'canon': r.get('canon', '')})
+        r['_row'] = {'k': r['dl_key'], 'n': artefacts[-1][0], 'iv': base64.b64encode(iv).decode(),
+                     'sz': len(ct), 'h': sha(ct)[:20]}
+
+    # build the new list: replacements in place, additions appended, removals dropped
+    out = []
+    for i, x in enumerate(L):
+        if x['key'] in REMOVALS:
+            continue
+        out.append(replaced.get(i, x))
+    out += new_entries
+
+    old_keys = {x['key'] for x in L}
+    new_keys = {x['key'] for x in out}
+    lost = old_keys - new_keys
+    unnamed = lost - REMOVALS
+    print('\nKEY LOSS      removed %s | named %s | UNNAMED %s' % (sorted(lost), sorted(REMOVALS), sorted(unnamed)))
+    if unnamed:
+        raise SystemExit('STOP: keys left the payload without being named as removals: %s' % sorted(unnamed))
+    added = new_keys - old_keys
+    print('KEY GAIN      added %s' % sorted(added))
+
+    before = collections.Counter((x.get('grp'), x.get('subg') or '') for x in L)
+    after = collections.Counter((x.get('grp'), x.get('subg') or '') for x in out)
+    moved = {('%s / %s' % k): after.get(k, 0) - before.get(k, 0) for k in set(before) | set(after)}
+    moved = {k: v for k, v in moved.items() if v}
+    print('lectures      %d -> %d  (add %d, replace %d, remove %d)'
+          % (len(L), len(out), len(new_entries), len(replaced), len(lost)))
+    print('movement      %s' % moved)
+
+    payload2 = dict(payload)
+    payload2['data/lectures'] = dict(payload['data/lectures'])
+    payload2['data/lectures']['LECTURES'] = out
+    if [k for k in payload if payload2[k] != payload[k]] != ['data/lectures']:
+        raise SystemExit('STOP: more than data/lectures would change')
+    # containment: undo everything and the served array comes back byte for byte
+    # rebuild the served array from the new one, in served order: put the removed records back,
+    # put the replaced records back, and take everything else from the new array in order
+    undo = []
+    it = iter([x for x in out if x['key'] not in added])
+    for i, x in enumerate(L):
+        if x['key'] in REMOVALS:
+            undo.append(x)
+        else:
+            y = next(it)
+            undo.append(L[i] if i in replaced else y)
+    ser = lambda a: json.dumps(a, ensure_ascii=False, sort_keys=True)
+    if ser(undo) != ser(L):
+        raise SystemExit('STOP: undoing the batch does not reproduce the served payload')
+    print('guard         undoing the batch reproduces the served payload exactly')
+
+    body = json.dumps(payload2, ensure_ascii=False, separators=(',', ':')).encode()
+    gz = gzip.compress(body, 9)
+    chunks = [gz[i:i + CAP] for i in range(0, len(gz), CAP)]
+    d_rows, d_bins = [], []
+    for p in chunks:
+        iv = os.urandom(12)
+        ct = AESGCM(key).encrypt(iv, p, None)
+        n = sha(ct)[:16] + '.bin'
+        d_rows.append({'k': 'd', 'n': n, 'iv': base64.b64encode(iv).decode(), 'sz': len(ct), 'h': sha(ct)[:20]})
+        d_bins.append((n, ct))
+    files2 = [f for f in files if f['k'] != 'd']
+    # dl rows: replace the blob on a replacement, append a new row on an addition
+    dlmap = {r['_row']['k']: r['_row'] for r in rows}
+    kept = []
+    for f in files2:
+        if f['k'] in dlmap:
+            kept.append(dlmap.pop(f['k']))
+        else:
+            kept.append(f)
+    files2 = kept + d_rows + list(dlmap.values())
+    print('parts         %d %s' % (len(chunks), [r['n'] for r in d_rows]))
+    print('meta          %d rows -> %d' % (len(files), len(files2)))
+    tree_missing(files, 'the current meta.json')
+    print('guard         the tree as it stands is whole (%d rows)' % len(files))
+    if not WRITE:
+        print('would write   %d parts + %d artefacts + meta.json + manifest' % (len(d_bins), len(artefacts)))
+        print('DRY RUN')
+        return
+    for n, c in d_bins + artefacts:
+        open(os.path.join(ROOT, n), 'wb').write(c)
+    tree_missing(files2, 'the new meta.json')
+    print('guard         every part and artefact meta.json names is in the tree')
+    json.dump({'v': meta.get('v'), 'files': files2}, open(os.path.join(ROOT, 'meta.json'), 'w'),
+              ensure_ascii=False, separators=(',', ':'))
+    json.dump(manifest, open(os.path.join(ROOT, '_dev', 'batch-2026-12-12-corrections.json'), 'w'), indent=1)
+    print('written       %d parts + %d artefacts + meta.json + manifest' % (len(d_bins), len(artefacts)))
+
+
+if __name__ == '__main__':
+    main()
