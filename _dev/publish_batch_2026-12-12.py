@@ -87,7 +87,7 @@ def main():
             raise SystemExit('STOP: %s has an empty section' % k)
         # TABLE COUNT GATE: the count lives on the printed page, not in the record, so the row must
         # carry it and the three numbers must agree. The publisher refuses rather than guessing.
-        need = ('tables_in_record', 'tables_captioned', 'source_lines_on_page')
+        need = ('tables_in_record', 'tables_captioned', 'tables_with_source_beneath')
         missing = [c for c in need if not (r.get(c) or '').strip()]
         if missing:
             raise SystemExit('STOP: %s does not carry the table count (%s); a publish needs all three, '
@@ -97,8 +97,8 @@ def main():
         except ValueError:
             raise SystemExit('STOP: %s table count is not numeric: %s' % (k, {c: r[c] for c in need}))
         if len(set(tnums)) != 1:
-            raise SystemExit('STOP: %s table count disagrees - record %d, captioned %d, source lines on the page %d'
-                             % (k, tnums[0], tnums[1], tnums[2]))
+            raise SystemExit('STOP: %s table count disagrees - in the record %d, captioned on the page %d, '
+                             'with a source line directly beneath %d' % (k, tnums[0], tnums[1], tnums[2]))
         if mode == 'add':
             if k in served:
                 raise SystemExit('STOP: %s is already served, it is not an addition' % k)
