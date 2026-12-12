@@ -131,6 +131,17 @@ def main():
         # rather than passed over.
         if not need:
             tnums = [0, 0, 0]
+        # DERIVE the record's table count from the record being published: a block of type `figd`
+        # whose caption begins "Table" IS a table. Counting `table` blocks gets zero and concludes a
+        # lecture is lean - which is how a 0 got written for a record holding three captioned tables.
+        derived = sum(1 for sec in (rec.get('sections') or [])
+                      for bl in (sec.get('blocks') or [])
+                      if bl.get('t') == 'figd' and str(bl.get('cap') or '').lstrip().startswith('Table'))
+        if derived and tnums and int(tnums[0]) != derived:
+            raise SystemExit('STOP: %s row says %s tables in the record, the record holds %d captioned figd tables'
+                             % (k, tnums[0], derived))
+        if derived and not tnums:
+            tnums = [derived]
         rec_n = tnums[0]
         cap_n = tnums[1] if len(tnums) > 1 else None
         src_n = tnums[2] if len(tnums) > 2 else None
