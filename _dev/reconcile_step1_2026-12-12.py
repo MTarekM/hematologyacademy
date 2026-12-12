@@ -191,14 +191,14 @@ def main():
                    'reason': 'the newer carve (s1-pat-unserved-222-fold-v3, sha 72dfd8af) excludes them for a '
                              'key-position run, so they were served for one build only by superseding payload v2',
                    'at': at}, open(os.path.join(ROOT, '_dev', 'removed-ids-2026-12-12.json'), 'w'), indent=1)
-    json.dump({'build': nxtbuild, 'at': at}, open(os.path.join(ROOT, 'version.json'), 'w'), separators=(',', ':'))
+    from version_write import write_version
+    write_version(ROOT, nxtbuild, at)
     if removed:
         json.dump({'what': 'carve reconciliation: ids removed from the served Step 1 chunk',
                    'ids': removed,
                    'reason': 'the newer carve (s1-pat-unserved-222-fold-v3, sha 72dfd8af) excludes them for a '
                              'key-position run, so they were served for one build only by superseding payload v2',
                    'at': at}, open(os.path.join(ROOT, '_dev', 'removed-ids-2026-12-12.json'), 'w'), indent=1)
-    json.dump({'build': nxtbuild, 'at': at}, open(os.path.join(ROOT, 'build.json'), 'w'), separators=(',', ':'))
     print('written  %s, %s, index.html, sw.js, version.json, build.json' % (name, regname))
 
 

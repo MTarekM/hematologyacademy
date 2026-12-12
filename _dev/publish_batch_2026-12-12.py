@@ -24,6 +24,7 @@ CAP = 6982822
 WRITE = '--write' in sys.argv
 CSVF = sys.argv[sys.argv.index('--csv') + 1]
 REMOVALS = set()
+BUILD = sys.argv[sys.argv.index('--build') + 1] if '--build' in sys.argv else None
 if '--removals' in sys.argv:
     REMOVALS = {k.strip() for k in sys.argv[sys.argv.index('--removals') + 1].split(',') if k.strip()}
 LECTURE = {'audience', 'check', 'current', 'key', 'objectives', 'props', 'refs', 'sections', 'title'}
@@ -101,9 +102,25 @@ def main():
             tnums = [int(r[c]) for c in need]
         except ValueError:
             raise SystemExit('STOP: %s table count is not numeric: %s' % (k, {c: r[c] for c in need}))
-        if len(set(tnums)) != 1:
-            raise SystemExit('STOP: %s table count disagrees - in the record %d, captioned on the page %d, '
-                             'with a source line directly beneath %d' % (k, tnums[0], tnums[1], tnums[2]))
+        # The three numbers are printed side by side, never made to agree. A record may hold tables it
+        # does not number, and a page may carry a source line under an unnumbered table, so equality is
+        # not the invariant. The invariants are: no row may claim more captions or sources than the
+        # record holds tables, and a table with no source line beneath it must be NAMED in the row note
+        # rather than passed over.
+        rec_n = tnums[0]
+        cap_n = tnums[1] if len(tnums) > 1 else None
+        src_n = tnums[2] if len(tnums) > 2 else None
+        if cap_n is not None and cap_n > rec_n:
+            raise SystemExit('STOP: %s claims %d captions on %d tables in the record' % (k, cap_n, rec_n))
+        if src_n is not None and src_n > rec_n:
+            raise SystemExit('STOP: %s claims %d sourced tables on %d tables in the record' % (k, src_n, rec_n))
+        if src_n is not None and src_n < rec_n and not (r.get('row_note') or '').strip():
+            raise SystemExit('STOP: %s has %d of %d tables with no source line beneath them and the row does '
+                             'not say which or why' % (k, rec_n - src_n, rec_n))
+        print('tables        %-24s in record %d, captioned %s, sourced %s%s'
+              % (k, rec_n, cap_n if cap_n is not None else '-', src_n if src_n is not None else '-',
+                 '  [note: %s]' % (r['row_note'][:60] + '...' if len(r.get('row_note') or '') > 60 else r['row_note'])
+                 if (r.get('row_note') or '').strip() else ''))
         if mode == 'add':
             if k in served:
                 raise SystemExit('STOP: %s is already served, it is not an addition' % k)
@@ -249,6 +266,9 @@ def main():
               ensure_ascii=False, separators=(',', ':'))
     json.dump(manifest, open(os.path.join(ROOT, '_dev', 'batch-2026-12-12-corrections.json'), 'w'), indent=1)
     print('written       %d parts + %d artefacts + meta.json + manifest' % (len(d_bins), len(artefacts)))
+    import datetime
+    from version_write import write_version, next_build
+    write_version(ROOT, BUILD or next_build(ROOT), datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
 
 
 if __name__ == '__main__':

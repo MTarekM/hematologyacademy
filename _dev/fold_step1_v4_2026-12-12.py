@@ -177,8 +177,8 @@ def main():
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html2)
     open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8').write(sw2)
     at = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
-    json.dump({'build': nxtbuild, 'at': at}, open(os.path.join(ROOT, 'version.json'), 'w'), separators=(',', ':'))
-    json.dump({'build': nxtbuild, 'at': at}, open(os.path.join(ROOT, 'build.json'), 'w'), separators=(',', ':'))
+    from version_write import write_version
+    write_version(ROOT, nxtbuild, at)
     print('written  %s, %s, index.html, sw.js, version.json, build.json' % (name, regname))
 
 
