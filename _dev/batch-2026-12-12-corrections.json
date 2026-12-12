@@ -1,19 +1,19 @@
 [
  {
-  "key": "paediatricbleeding",
+  "key": "paediatricthrombosis",
   "mode": "add",
   "shape": "lecture",
   "grp": "Paediatric haematology",
   "subg": "Classical",
-  "dl_key": "dl:md-paediatricbleeding.pdf",
-  "title_shipped": "Bleeding in a child: the haemophilias from the first day of life, the rare factor deficiencies, and the child whose tests come back normal",
-  "record_file": "lecture-paediatricbleeding-2026-12-12-v1.json",
-  "record_bytes": 46102,
-  "record_sha256": "04e68f6c94764021a11cf8b0dd6370db544fa1562e3aa5b0d3b45e680bf7b04a",
-  "print_file": "print-paediatricbleeding-2026-12-12-v1.pdf",
-  "print_pages": 11,
-  "print_bytes": 1183846,
-  "print_sha256": "9435651ec6374d19452ee59fefa4e70d8a98265f06cb9d346e9bae67e5d1b400",
+  "dl_key": "dl:md-paediatricthrombosis.pdf",
+  "title_shipped": "Thrombosis in a child: the catheter in the neonatal unit, the clot in the teenager, the stroke nobody expects, and when testing for thrombophilia changes anything",
+  "record_file": "lecture-paediatricthrombosis-2026-12-12-v1.json",
+  "record_bytes": 39166,
+  "record_sha256": "f2ae8a5af645e1f015d3bc1fc2d85f4bbecc56e4f1ba876861eb1f6298e3057a",
+  "print_file": "print-paediatricthrombosis-2026-12-12-v1.pdf",
+  "print_pages": 10,
+  "print_bytes": 1023296,
+  "print_sha256": "bb128134e90a97bfda5d1f9779a0dba0fde613a874ee148187c6b50f460bd7ec",
   "canon": ""
  }
 ]
