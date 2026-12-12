@@ -5,6 +5,7 @@ usage: strip_served.py <served step1-XXXXXXXX.js> [--out new.js] [--sidecar writ
 
 Removes, from every item:
   1. fact_source (verbatim page text)                       -> sidecar, not served
+     evidence and evidence_second (verbatim page sentences)  -> sidecar, not served
   2. quoted fragments in `source`  ("Ref p.N: '...'")       -> reduced to title + page reference, original to sidecar
   3. the "Objective: ..." build note in every text field    -> note to sidecar
   4. spelling: "per cent" -> "percent", "mould" -> "mold"   (stem, options, explanation, option_notes only; never source)
@@ -13,7 +14,17 @@ or any gate below fails. Every gate prints its totals on the clean path.
 """
 import json, re, sys, hashlib, collections
 import internal_keys as IK
-PROTECT = {'evidence', 'source_page', 'id', 'n'}
+# evidence AND evidence_second ARE STRIPPED FROM THE SERVED PAYLOAD AND KEPT IN THE AUTHORING ROWS.
+# Decided 2026-12-12. The record's quote_rule says a served bank carries no fact_source by the licence
+# ruling, and that on served items the quote assertion "is NOT APPLICABLE and asserts nothing" - so
+# evidence on a served item buys the check nothing, because the check does not run there. What it does
+# buy is a verbatim page sentence in a blob anyone can download. A field that adds no verification and
+# does add a distribution is the wrong way round, whichever list it is on.
+# THIS IS NOT THE LICENCE QUESTION ANSWERED. The record supports "deliberate"; nothing in 42 record
+# versions supports "permitted". The conservative reading is taken until whoever made the ruling says
+# whether a stored-but-unrendered copy is a distribution, and it is reversible in one line if they do.
+# THE QUOTE SURVIVES WHERE IT IS CHECKED: working files and the gate's view keep both fields.
+PROTECT = {'source_page', 'id', 'n'}
 QUOTE = re.compile("p\\.[^\\s:]{1,30}[^:]{0,200}:\\s*['\"\u2018\u2019\u201c\u201d]")
 OPEN = re.compile(":\\s*(['\"\u2018\u2019\u201c\u201d])")
 CLOSERS = {'"': '"', "'": "'", '\u2018': '\u2019', '\u2019': '\u2019', '\u201c': '\u201d', '\u201d': '\u201d'}
@@ -128,6 +139,11 @@ def run(path, out=None, sidecar=None):
         y = dict(x); sc = {}
         if y.get('fact_source'): sc['fact_source'] = y['fact_source']
         y.pop('fact_source', None)
+        # decided 2026-12-12: evidence and evidence_second leave the served payload and go to the sidecar
+        for _f in ('evidence', 'evidence_second'):
+            if _f in y:
+                sc[_f] = y[_f]
+                y.pop(_f, None)
         src = str(y.get('source', ''))
         if QUOTE.search(src):
             r, q = reduce_source(src); sc['source_full'] = src; y['source'] = r
