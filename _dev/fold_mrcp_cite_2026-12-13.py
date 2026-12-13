@@ -47,6 +47,20 @@ def main():
     print('bank       c:mrcp-items %s, %d rows, %d B' % (srow['n'], len(bank), srow['sz']))
 
     by = {r['id']: r for r in bank}
+
+    # An id already landed by an earlier patch is not a guard failure and not a second write: it is
+    # the same repair arriving twice. Accept it only when the served value already equals its after
+    # text, and drop it from the landing set with that proof printed.
+    landed_ids = {a.split('=', 1)[1] for a in sys.argv if a.startswith('--already-landed=')}
+    already = [r for r in rows if r['id'] in landed_ids]
+    if already:
+        rows = [r for r in rows if r['id'] not in {q['id'] for q in already}]
+        for q in already:
+            cur = by.get(q['id'])
+            if cur is None or cur.get(q['field']) != q['after']:
+                raise SystemExit('STOP: %s is claimed already landed but the served bank does not carry its after text' % q['id'])
+        print('landed     %s already carries this exact after text in the served bank; dropped from the landing set'
+              % ', '.join(q['id'] for q in already))
     bad = []
     for r in rows:
         cur = by.get(r['id'])
