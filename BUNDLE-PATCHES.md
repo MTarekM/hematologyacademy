@@ -10,7 +10,7 @@ The app source is not reachable. Every change to the running app since 6 Decembe
 4. Re-point the entry's import to the new chunk name, write the entry as a new file named for its md5, and point index.html at it.
 5. Append an entry here: base md5, new chunk, offsets edited, what the patch does, and what it does not touch.
 
-The chunk name is the first eight hex of its md5, so the name and the bytes agree by construction.
+The live rule, as served: the chunk name is the first 16 hex of its own sha256 and the entry is named the same way, so the name and the bytes agree by construction. The earlier md5-based rule described above belongs to the retired deploy.py pipeline and is kept only as history; state which hash you mean whenever you compare a name against bytes.
 
 ## Entries
 

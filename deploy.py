@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Deploy guard for the Hematology Academy static bundle.
+"""RETIRED - belongs to the earlier pipeline. Kept for history; it refuses to run.
+
+The live deploy lane does not use this script. It names app chunks
+app-<first 16 hex of sha256> and entries entry-<first 16 hex of sha256>, and
+re-points index.html at the new entry. The invariants below describe the
+earlier md5-based pipeline and are not the live rule.
 
 Four invariants, checked and enforced on every deploy:
 
@@ -506,7 +511,17 @@ def graph_audit():
     return ok
 
 
+RETIRED = (
+    "deploy.py belongs to the earlier pipeline and is retired. It is not run by the live "
+    "deploy lane, and its invariant 1 (chunk filename = first 8 hex of md5) does not describe "
+    "the tree that ships. The live lane names chunks app-<first 16 hex of sha256> and entries "
+    "entry-<first 16 hex of sha256>, and points index.html at the new entry. Running this "
+    "script against today's tree would rename live assets, so it refuses to run at all."
+)
+
+
 def main():
+    raise SystemExit("deploy.py is retired: " + RETIRED)
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", required=True, help="build id, e.g. ugx-2026-12-07z22")
     ap.add_argument("--check", action="store_true", help="assert only, write nothing")

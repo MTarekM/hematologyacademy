@@ -15,7 +15,9 @@ name is made from.
 The sequence that works:
 
 1. Leave the old chunk pristine.
-2. Write the edited bytes as a new file already named for its own md5: `assets/App-<first 8 hex>.js`.
+2. Write the edited bytes as a new file named for its own sha256: `assets/app-<first 16 hex of sha256>.js`.
+   The live lane names entries the same way, `assets/entry-<first 16 hex of sha256>.js`. `deploy.py` below is
+   retired and describes the earlier md5-based pipeline; it refuses to run.
 3. Re-point the current entry's import at the new chunk. Do not rename the entry.
 4. Run `python3 deploy.py --build ugx-YYYY-MM-DDzNN`. It copies the entry to a new name of its own,
    re-points `index.html`, registers the old entry as a fallback in `entries.json`, and stamps
