@@ -33,6 +33,9 @@ MARKERS = {
     'z469 Blitz scoping (lane A)': [
         'haBlitzN', 'haBlitzU', 'haBlitzM', '__filtUg',
     ],
+    'z470 student notes (lane B)': [
+        'haNoteBox', '&&!w.note', '||w.note', 'Note saved', 'Note removed',
+    ],
     'card renderer and pointer row': [
         '(0,e.jsxs)("div",{id:"home-q-"+K,"data-hk":Le(z.q),',
     ],

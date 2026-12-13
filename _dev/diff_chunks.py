@@ -1,7 +1,7 @@
 import sys
 
-a = open('/downloads/z299/assets/app-2fd71954e06dea4b.js', 'rb').read()
-b = open('/downloads/app-d37eb3d7f1904ea8-cca155a1.js', 'rb').read()
+a = open(sys.argv[1], 'rb').read()
+b = open(sys.argv[2], 'rb').read()
 
 i = j = 0
 hunks = []
