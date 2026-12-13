@@ -1,0 +1,53 @@
+# Rules that came out of a failure
+
+Each rule here was learned by getting it wrong once, and each names the failure so a later
+reader can tell whether the rule still applies to what they are doing.
+
+## When a check compares identifiers, say whether it compares the whole value or a prefix
+
+Both comparisons are legitimate and they fail differently, so a check that does not say which
+one it uses cannot be reviewed.
+
+- **Whole value.** Set membership. `s1-neu-19` and `s1-neu-19001` are different items. This is
+  what an append guard needs: a prefix test on 2026-12-13 would have called three new Step 1
+  rows a collision with a served row from an older numbering scheme, and refused a clean
+  append. Set membership let them through, and the near miss was worth naming because the
+  guard could so easily have been written the other way.
+- **Prefix, deliberately.** A family or shape test. `ak` values are grouped by their first
+  character with the rest collapsed (`q…`, `a…`), and the Step 2 CK lane separates two
+  same-size candidate files by whether the `ak` begins `q` or `nr`. That is a prefix rule, and
+  it is only sound because the prefix is what carries the meaning.
+
+The two rules collided twice on one evening from opposite directions. The Step 1 append was
+saved by whole-value comparison; the Step 2 CK duplicate was resolved by prefix comparison.
+Neither check was wrong. Both were unreviewable until someone said which one it was.
+
+## A rule that passes the past and refuses the future is the worst failure a gate has
+
+The `ak` gate's third draft normalised each `ak` character by character. It accepted every
+`ak` the pack already held and refused every new one, because the pack contains 321 distinct
+character patterns among its `q`-hashes, so a fresh hash matches none of them. It would have
+blocked all new Step 2 CK work while looking healthy on the existing population.
+
+The fix is a family rule rather than a pattern rule: the first character literal, every later
+run of lowercase letters and digits collapsed to one token. Its controls are the point - the
+pack audits clean, a fresh `q`-hash passes, and the lane's original `nr<sha>` form is refused
+with the row named. A control that cannot fail is worse than no check.
+
+## Two candidates with the same size are not the same file
+
+Two Step 2 CK payloads, same four ids, same 9,797 bytes, different bytes: the difference was
+the `ak` format after a re-key. Compare the `ak` prefix, not the size.
+
+## A rename is a content change to a field you did not open
+
+The Step 2 CK `distractors` field keys its notes by the option text. Lengthening a distractor
+renamed the option and orphaned its note, and the alignment check caught it as MISSING 110 to
+111. If you rename an option, rename the note key in the same edit.
+
+## Old payloads stay at the origin, and the manifest says why each one is there
+
+`step1-5f7be5fd.js` was named by nothing served and looked like dead weight. It is the live
+Step 1 payload for z454 through z459, so deleting it would break forward-rollback for six
+builds. The manifest line must print every payload present at the origin and mark which one the
+entry loads and which are rollback targets: one live and one way back is a design, not a fault.
