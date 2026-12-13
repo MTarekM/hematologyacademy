@@ -69,3 +69,25 @@ curl -s "https://mtarekm.github.io/hematologyacademy/index.html?_=$(date +%s)" |
 files are not published yet. Only `status: errored`, or a build that has not moved for well past the
 norm, is a fault. Do not push a second commit on top to restart it: a new push cancels the running
 build and starts the clock again.
+
+## Which artefact a fix touched
+
+"A fix shipped" has meant both things in one morning. Say which one, every time:
+
+- **entry** (`assets/entry-*.js`): the open step, the access gate, the payload merge, the boot
+  check. Changes the entry name in `index.html`, `version.json` and `build.json`; the app chunk and
+  the payload are untouched, so anything cut against that app chunk stays valid.
+- **app chunk** (`assets/app-*.js`): the rendered app, the chapter bindings, the image viewers.
+  Changes the app chunk name, which the entry imports by name, so the entry is rebuilt too and its
+  name changes with it. A payload cut against the old app chunk is stale and must be re-cut, never
+  rebased.
+
+Read the served `index.html` for the entry and the served entry for the app chunk it imports; do not
+infer either from the last commit message.
+
+## A check on the input is not a check on the artefact
+
+13 Dec 2026: the ASH lane's file-level checks all passed and its payload-level check found the defect
+the others could not see, an option spelling corrected in one field and not in the field that quotes
+it. The same shape as the 404 above: every check green, the shipped thing still wrong. Run the check
+on the artefact you are about to serve, not on the input you built it from.
