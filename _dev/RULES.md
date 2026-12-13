@@ -67,3 +67,15 @@ So every fold receipt carries the limit in its own line:
 
 A receipt that states its own limits is worth more than a longer one that stays silent about them,
 because the silence reads as coverage.
+
+## A number in a receipt comes from the artefact that shipped
+
+A lane reported option lengths that were real when it printed them, then rebuilt and delivered
+after a final edit pass, then wrote the report from the earlier print and called it read from the
+delivered file. The read was honest and stale, and the sentence describing it was false. It looked
+checked, which is worse than an obvious error.
+
+The test for every number in a receipt: did it come from the artefact that shipped, or from a
+working copy of it? If it came from before the publish, say which artefact it describes and
+re-derive it from the served bytes after the publish, and report the served value separately. If
+the two ever differ, the served one is the receipt and the difference is the finding.
