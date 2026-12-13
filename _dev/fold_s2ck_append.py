@@ -49,6 +49,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--manifest')
     ap.add_argument('--write', action='store_true')
+    ap.add_argument('--check-only', action='store_true',
+                    help='run every guard over the payloads present and stop; never writes')
     a = ap.parse_args()
     mpath = a.manifest or newest_manifest()
     if not mpath:
@@ -61,13 +63,29 @@ def main():
     for p in glob.glob(os.path.join(D, 's2ck-*.json')):
         bysha.setdefault(sha(p), p)
     wanted = sorted({r['file_sha256'] for r in man})
-    paths = {}
+    paths, gone = {}, []
     for s in wanted:
         p = bysha.get(s)
         if not p:
-            raise SystemExit('STOP: no local file hashes to %s (manifest names %s)'
-                             % (s[:16], [r['file'] for r in man if r['file_sha256'] == s][0]))
-        paths[s] = p
+            gone.append((s, [r['file'] for r in man if r['file_sha256'] == s][0],
+                         sum(1 for r in man if r['file_sha256'] == s)))
+        else:
+            paths[s] = p
+    if gone and a.check_only:
+        rows_gone = sum(g[2] for g in gone)
+        for s_, name, n in gone:
+            print('ABSENT  %-56s %2d row(s)  sha %s' % (name[:56], n, s_[:16]))
+        print('check-only: %d of %d files present, %d of %d rows; guards run over what is here'
+              % (len(paths), len(wanted), len(man) - rows_gone, len(man)))
+        man = [r for r in man if r['file_sha256'] in paths]
+        gone = []
+    elif gone:
+        rows_gone = sum(g[2] for g in gone)
+        for s, name, n in gone:
+            print('ABSENT  %-56s %2d row(s)  sha %s' % (name[:56], n, s[:16]))
+        raise SystemExit('STOP: %d of the manifest\'s %d files are not on this disk, %d of %d rows. '
+                         'Nothing folded; a partial batch is refused.'
+                         % (len(gone), len(wanted), rows_gone, len(man)))
     print('payloads   %d file(s), every one verified by sha' % len(paths))
 
     meta = json.load(open(os.path.join(ROOT, 'meta.json'), encoding='utf-8'))
@@ -85,9 +103,12 @@ def main():
     feed = json.loads(feed_raw[feed_raw.index('['):feed_raw.rindex(']') + 1])
     before_feed = json.loads(json.dumps(feed))
     print('feed       %s, %d rows' % (feed_name, len(feed)))
-    if len(store) != len(feed):
-        raise SystemExit('STOP: store holds %d rows and the feed holds %d; they must agree before an append'
-                         % (len(store), len(feed)))
+    # the store is a superset of this feed: it holds rows for other surfaces too. They are separate
+    # populations, so the guards check BOTH id sets rather than requiring the counts to agree.
+    sids0 = {str(r['id']) for r in store}
+    fids0 = {str(r['id']) for r in feed}
+    print('populations store %d rows, feed %d rows, feed inside store %d, store-only %d'
+          % (len(store), len(feed), len(fids0 & sids0), len(sids0 - fids0)))
 
     sids = {str(r['id']) for r in store}
     fids = {str(r['id']) for r in feed}
@@ -188,6 +209,9 @@ def main():
     print('blob       %s -> %s (%d -> %d B)' % (ent['n'], bin_name, len(blob), len(ct)))
     print('feed       %s -> %s (%d -> %d B)' % (feed_name, feed_new, len(feed_raw), len(chunk)))
     print('label      %s -> %s' % (build, nxt))
+    if a.check_only:
+        print('\ncheck-only: every guard passed on the rows present; nothing written')
+        return 0
     if not a.write:
         open('/tmp/s2ck_append_feed.js', 'w', encoding='utf-8').write(chunk)
         print('\ndry run: feed written to /tmp/s2ck_append_feed.js, tree untouched')
