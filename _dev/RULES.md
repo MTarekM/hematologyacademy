@@ -51,3 +51,19 @@ renamed the option and orphaned its note, and the alignment check caught it as M
 Step 1 payload for z454 through z459, so deleting it would break forward-rollback for six
 builds. The manifest line must print every payload present at the origin and mark which one the
 entry loads and which are rollback targets: one live and one way back is a design, not a fault.
+
+## A fold receipt states what the publish does NOT establish
+
+Every gate in this project is an identity or shape gate. A green publish says the rows are unique,
+present, correctly named and contained. It says nothing about whether an option note denies a drug
+its role, whether an explanation argues its own case, or whether the medicine is right. Those
+belong to the authoring lane's own guard and to a clinical reader, neither of which is in the
+publish path.
+
+So every fold receipt carries the limit in its own line:
+
+    identity and containment verified; content rules owned by the authoring lane, clinical
+    correctness not checked.
+
+A receipt that states its own limits is worth more than a longer one that stays silent about them,
+because the silence reads as coverage.
