@@ -36,13 +36,35 @@ enc = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 
 
+def norm_chapter(c):
+    """Fold the spellings that differ only by British/American vowel order or punctuation."""
+    c = re.sub(r'[^a-z]', '', str(c).lower())
+    return c.replace('ae', 'e').replace('oe', 'e')
+
+
+def nearest(ch, served):
+    """The served chapter a near-miss spelling probably meant, or None if nothing is close."""
+    n = norm_chapter(ch)
+    for cand in sorted(served):
+        if norm_chapter(cand) == n:
+            return cand
+    return None
+
+
 def newest_manifest():
+    """The cumulative manifest: most rows wins, and on a tie the most recently written.
+
+    A tie is real - the lane renumbered nine rows and reissued the manifest at the same 52 rows -
+    so the tie-break is by mtime and the choice is printed. A name-based tie-break would pick
+    whichever file the directory happened to list first.
+    """
     best = None
     for p in glob.glob(os.path.join(D, 's2ck-step2ck-rows-manifest-*.csv')):
         n = sum(1 for _ in open(p, encoding='utf-8')) - 1
-        if best is None or n > best[0]:
-            best = (n, p)
-    return best[1] if best else None
+        cand = (n, os.path.getmtime(p), p)
+        if best is None or cand[:2] > best[:2]:
+            best = cand
+    return best[2] if best else None
 
 
 def main():
@@ -105,6 +127,7 @@ def main():
     print('feed       %s, %d rows' % (feed_name, len(feed)))
     # the store is a superset of this feed: it holds rows for other surfaces too. They are separate
     # populations, so the guards check BOTH id sets rather than requiring the counts to agree.
+    served_chapters = {r.get('chapter') for r in feed if r.get('chapter')}
     sids0 = {str(r['id']) for r in store}
     fids0 = {str(r['id']) for r in feed}
     print('populations store %d rows, feed %d rows, feed inside store %d, store-only %d'
@@ -160,7 +183,11 @@ def main():
             n_owner[str(n)] = i
         ch = r.get('chapter') or ''
         if ch and ch != m['chapter']:
-            bad.append((i, 'chapter %r is not the manifest chapter %r' % (ch, m['chapter'])))
+            bad.append((i, 'chapter %r is not the manifest chapter %r' % (ch, m['chapter']))); continue
+        if ch and ch not in served_chapters:
+            near = nearest(ch, served_chapters)
+            bad.append((i, 'chapter %r is not a chapter the feed holds%s'
+                        % (ch, '; nearest served is %r' % near if near else '')))
     if bad:
         for i, why in bad:
             print('REFUSED', i, why)
