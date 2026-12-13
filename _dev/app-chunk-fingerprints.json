@@ -118,5 +118,40 @@
    "||w.note": 1
   },
   "sha256": "1889459934f33a93764ab00f7edec106721b37638b846802d96a02787c388628"
+ },
+ "z472": {
+  "bytes": 9580675,
+  "chunk": "app-8caec67935ec9a32.js",
+  "entry": "entry-162eed23dfaa04fe.js",
+  "entry_sha256": "162eed23dfaa04fe229ac40b2f2fd7c7f40e027a6229af1313250dcb302d22f0",
+  "function_count": 330,
+  "function_set_sha256": "a2d8dc39bb2232835912746532e8cfe304aa5be19269376279e4b6aad294a097",
+  "identifier_set_sha256": "5917e0c63680967fd692ae4bbdaa76ddfcb4677f5f8c2ddd739f05c5ef258896",
+  "markers": {
+   "&&!w.note": 1,
+   "(0,e.jsxs)(\"div\",{id:\"home-q-\"+K,\"data-hk\":Le(z.q),": 1,
+   "Note removed": 1,
+   "Note saved": 1,
+   "__filtUg": 2,
+   "__haLoc": 7,
+   "__haLocMap": 4,
+   "ha.jump.v1": 3,
+   "ha.lastloc.v1": 4,
+   "haBlitzM": 4,
+   "haBlitzN": 1,
+   "haBlitzU": 4,
+   "haDEFPICK": 4,
+   "haLocRow": 2,
+   "haNoteBox": 2,
+   "haPickCh": 3,
+   "haRoll": 4,
+   "initial:haI": 1,
+   "localStorage.getItem(\"ha.lastloc.v1\")": 2,
+   "localStorage.setItem(\"ha.lastloc.v1\"": 2,
+   "onPick:haP": 1,
+   "z.__loc?": 1,
+   "||w.note": 1
+  },
+  "sha256": "8caec67935ec9a321421573b7616dc7222caa16fe73b2ae47b7993dc6cdeab41"
  }
 }
