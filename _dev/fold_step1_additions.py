@@ -41,6 +41,10 @@ def main():
     reg_name = re.search(r'\./(registry-[a-f0-9]+\.js)', idx).group(1)
     craw = urllib.request.urlopen(SITE + chunk_name).read()
     csha = hashlib.sha256(craw).hexdigest()
+    base = p.get('base') or {}
+    if base.get('sha256') and base['sha256'] != csha:
+        raise SystemExit('STOP: served chunk sha %s is not the payload base %s' % (csha, base['sha256']))
+
     txt = craw.decode('utf-8')
     pre = 'window.__UGDATA='
     i, j = txt.find('['), txt.rfind(']') + 1
@@ -48,17 +52,37 @@ def main():
     if pre + enc(rows) + txt[j:] != txt:
         raise SystemExit('STOP: re-serialising the parsed rows does not reproduce the served bytes')
     print('chunk      %s, %d rows, sha %s' % (chunk_name, len(rows), csha[:16]))
+    if base.get('item_count') is not None and int(base['item_count']) != len(rows):
+        raise SystemExit('STOP: served chunk has %d rows, payload base declares %s' % (len(rows), base['item_count']))
 
     ids = {r['id'] for r in rows}
     new_rows = []
     for e in entries:
-        rec = e.get('record') if isinstance(e, dict) and 'record' in e else e
+        if isinstance(e, dict) and isinstance(e.get('after'), dict):
+            rec = e['after']
+            if e.get('op') not in (None, 'insert'):
+                raise SystemExit('STOP: %s carries op %r, not an insert' % (e.get('id'), e.get('op')))
+            if e.get('before') is not None:
+                raise SystemExit('STOP: %s carries a before row; that is a repair, not an addition' % e.get('id'))
+            if e.get('after_row_sha256') and hashlib.sha256(enc(rec).encode('utf-8')).hexdigest() != e['after_row_sha256']:
+                raise SystemExit('STOP: %s after_row_sha256 does not match its own record bytes' % e.get('id'))
+            if e.get('id') and e['id'] != rec.get('id'):
+                raise SystemExit('STOP: %s names %r inside' % (e.get('id'), rec.get('id')))
+        elif isinstance(e, dict) and 'record' in e:
+            rec = e['record']
+        else:
+            rec = e
         if not isinstance(rec, dict) or 'id' not in rec:
             raise SystemExit('STOP: an addition is not a record: %r' % str(e)[:120])
         if rec['id'] in ids:
             raise SystemExit('STOP: %s already exists in the served chunk' % rec['id'])
         ids.add(rec['id'])
         new_rows.append((e.get('position') if isinstance(e, dict) else None, rec))
+    named = add.get('named_ids')
+    if named is not None and sorted(named) != sorted(r['id'] for _, r in new_rows):
+        raise SystemExit('STOP: additions.named_ids %r is not the ids carried' % (named,))
+    if add.get('expected_landing_count') is not None and int(add['expected_landing_count']) != len(new_rows):
+        raise SystemExit('STOP: %d additions, payload declares %s' % (len(new_rows), add['expected_landing_count']))
     print('guards     %d additions, none of them already in the chunk' % len(new_rows))
 
     before = {r['id']: norm(r) for r in rows}
@@ -85,6 +109,21 @@ def main():
     reg_txt, counts = rebuild(out_rows, new_name, reg_served)
     reg_name2 = 'registry-%s.js' % hashlib.sha256(reg_txt.encode()).hexdigest()[:8]
     print('registry   rebuilt from %d rows; total %d; %d chapters' % (len(out_rows), len(out_rows), len(counts)))
+    declared = (p.get('registry') or {}).get('chapter_counts') or {}
+    if declared:
+        bad = []
+        for ch, pair in declared.items():
+            if ch not in counts:
+                bad.append('%s: not in rebuilt registry' % ch)
+            elif counts[ch] != int(pair['after']):
+                bad.append('%s: rebuilt %d, declared after %s' % (ch, counts[ch], pair['after']))
+        extra = [ch for ch in counts if ch not in declared]
+        if extra:
+            bad.append('chapters in rebuilt registry the payload does not name: %r' % extra)
+        if bad:
+            raise SystemExit('STOP: chapter reconciliation failed: ' + '; '.join(bad))
+        moved = {ch: (int(pair['before']), counts[ch]) for ch, pair in declared.items() if int(pair['before']) != counts[ch]}
+        print('chapters   %d declared, %d moved: %r' % (len(declared), len(moved), moved))
     print('chunk out  %s -> %s (%d -> %d B)' % (chunk_name, new_name, len(craw), len(new_bytes)))
 
     old_label = re.search(r'content="(z\d+)"', idx).group(1)
