@@ -20,6 +20,7 @@ KEY = base64.b64decode(open('/home/sandbox/.vault/hap-academy-content-key-v2-rot
 enc = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from ug_strip_list import assert_clean
 
 ADDITIONS = [
     ('s2ck-ep-tranche2-2items-2026-12-12-2202576e.json', None),
@@ -111,6 +112,7 @@ def main():
     print('  ids added (%d): %s' % (len(added), ', '.join(added)))
     print('  ids replaced (%d): %s' % (len(touched) - len(added), ', '.join(sorted(set(touched) - set(added)))))
 
+    assert_clean(items, 'c:ug-items')  # refuses to write a part carrying a strip-list field
     new_plain = enc(items).encode()
     iv = os.urandom(12)
     ct = AESGCM(KEY).encrypt(iv, gzip.compress(new_plain, mtime=0), None)
