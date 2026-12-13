@@ -24,6 +24,7 @@ def served_entry_and_chunk():
     idx = urllib.request.urlopen(SITE + 'index.html').read().decode('utf-8')
     m = re.search(r'importmap">(.*?)</script>', idx, re.S)
     entry = list(json.loads(m.group(1))['imports'].values())[0].replace('./', '')
+    entry = entry.split('assets/', 1)[-1] if entry.startswith('assets/') else entry
     return idx, entry
 
 
@@ -79,10 +80,13 @@ def main():
         print('note       no __loc guard immediately before the anchor; check the pointer-row branch by hand')
 
     # 4. the new entry repoints the chunk and changes nothing else
-    new_entry = entry_bytes.replace(base_name.encode(), os.path.basename(cand_path).encode())
+    canon = ('app-%s.js' % got[:16]).encode()
+    if os.path.basename(cand_path).encode() != canon:
+        print('note       delivered name %s normalised to %s' % (os.path.basename(cand_path), canon.decode()))
+    new_entry = entry_bytes.replace(base_name.encode(), canon)
     if new_entry.count(base_name.encode()) != 0:
         raise SystemExit('STOP: the entry still names the old chunk')
-    if new_entry.count(os.path.basename(cand_path).encode()) != entry_bytes.count(base_name.encode()):
+    if new_entry.count(canon) != entry_bytes.count(base_name.encode()):
         raise SystemExit('STOP: repoint count mismatch')
     print('entry      %d chunk references repointed, nothing else changed'
           % entry_bytes.count(base_name.encode()))
@@ -92,7 +96,7 @@ def main():
     if not write:
         print('\ndry run: nothing written')
         return 0
-    open(os.path.join(ROOT, 'assets', os.path.basename(cand_path)), 'wb').write(cand)
+    open(os.path.join(ROOT, 'assets', canon.decode()), 'wb').write(cand)
     open(os.path.join(ROOT, 'assets', new_entry_name), 'wb').write(new_entry)
     r = subprocess.run([sys.executable, os.path.join(ROOT, '_dev', 'activate_app_2026-12-13.py'),
                         new_entry_name, re.search(r'content="(z\d+)"', idx).group(1), label, '--write'],
@@ -101,7 +105,7 @@ def main():
     if r.returncode != 0:
         raise SystemExit('STOP: activation failed: %s' % r.stderr[-400:])
     print('\nnext: acorn both files, then commit assets/%s assets/%s index.html sw.js version.json build.json'
-          % (os.path.basename(cand_path), new_entry_name))
+          % (canon.decode(), new_entry_name))
     return 0
 
 
