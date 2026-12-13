@@ -43,17 +43,31 @@ def main():
         raise SystemExit('STOP: served item count is %d, expected %d' % (len(rows), EXPECT_ITEMS))
     before = {k: norm(v) for k, v in by.items()}
 
+    ledger_path = os.path.join(ROOT, '_dev', 'step1-label-ledger.json')
+    ledger = json.load(open(ledger_path, encoding='utf-8')) if os.path.exists(ledger_path) else {'order': [], 'applied': [], 'rulings': []}
+    order = ledger['order']
+    pos = {b: i for i, b in enumerate(order)}
+    won = {}          # id -> name of the latest applied block that covers it
+    for entry in ledger['applied']:
+        for b in entry['blocks']:
+            for i_ in entry['ids']:
+                if pos.get(b, -1) >= pos.get(won.get(i_, ''), -1):
+                    won[i_] = b
+    rulings = {r['id']: r for r in ledger.get('rulings', [])}
     seen = {}
     applied = []
     per = []
+    superseded = []
+    refused = {}
     for f in files:
         rs, meta = rows_of(f)
         field = meta.get('field') or (rs[0].get('field') if rs else None)
         blk = os.path.basename(f)
         ss = meta.get('served_sha256') or meta.get('served_sha')
-        if ss and not str(ss).startswith(hashlib.sha256(craw).hexdigest()[:16]):
-            raise SystemExit('STOP: %s names served sha %s, the served chunk is %s'
-                             % (blk, ss, hashlib.sha256(craw).hexdigest()[:16]))
+        cur = hashlib.sha256(craw).hexdigest()[:16]
+        if ss and not str(ss).startswith(cur):
+            print('note       %s was cut against chunk %s; the served chunk is %s now, so the per-row '
+                  'before-check is what decides' % (blk, str(ss)[:16], cur))
         n_ok = n_ref = n_dup = 0
         for r in rs:
             if field != 'topic' or r.get('field') != 'topic':
@@ -64,6 +78,16 @@ def main():
                 continue
             if k in seen:
                 n_dup += 1
+                continue
+            blkpos = pos.get(blk)
+            if k in won and blkpos is not None and pos.get(won[k], -1) > blkpos:
+                refused['superseded-by:' + won[k]] = refused.get('superseded-by:' + won[k], 0) + 1
+                superseded.append((k, won[k]))
+                continue
+            rl = rulings.get(k)
+            if rl and rl.get('superseded') == blk:
+                refused['ruled-superseded-by:' + rl['winner']] = refused.get('ruled-superseded-by:' + rl['winner'], 0) + 1
+                superseded.append((k, rl['winner']))
                 continue
             if norm(by[k].get('topic')) != norm(r['before']):
                 n_ref += 1
@@ -91,6 +115,11 @@ def main():
         raise SystemExit('STOP: fields that differ are %r, not topic alone' % sorted(fields))
     if len(rows) != EXPECT_ITEMS:
         raise SystemExit('STOP: item count changed')
+    if refused:
+        print('refused    %s' % dict(refused))
+    if superseded:
+        print('superseded %d row(s) refused with the winning block named: %s'
+              % (len(superseded), ', '.join('%s<-by %s' % (a, b) for a, b in superseded[:6])))
     print('contained  %d ids unique and applied, %d rows differ, %d byte-identical, item count %d unchanged, '
           'the only field that differs anywhere in the file is TOPIC'
           % (len(applied), len(changed), len(rows) - len(changed), len(rows)))
@@ -139,6 +168,9 @@ def main():
     v = json.load(open(os.path.join(ROOT, 'version.json'), encoding='utf-8'))
     v['build'], v['at'] = label, now
     json.dump(v, open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    ledger['applied'].append({'label': label, 'at': now, 'blocks': [os.path.basename(f) for f in files],
+                              'ids': applied, 'superseded': [list(x) for x in superseded]})
+    json.dump(ledger, open(ledger_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump({'label': label, 'chunk': new_name, 'blocks': per, 'applied': applied},
               open('/tmp/step1_fold_%s.json' % label, 'w', encoding='utf-8'), ensure_ascii=False)
     print('written    %s, %s, index.html, sw.js, build.json, version.json' % (new_name, new_reg))
