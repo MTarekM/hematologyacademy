@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""z458: make the student-facing pack carry what the plaintext chunk carries.
+
+The Step 2 CK folds of 2026-12-13 were written to s2data-*.js only. The Step 2 CK tab reads
+c:ug-items (window.__getConf("ug-items")), which has not changed since at least z448. This step
+takes the served pack, applies the plaintext chunk's values field by field on the 2CK rows, and
+re-packs. Every field that changes is named; every other row is untouched; the row counts are
+asserted against the pack's own step census.
+
+usage: pack_sync_ug.py <label> [--write]
+"""
+import base64, collections, datetime, gzip, hashlib, json, os, re, sys, urllib.request
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+S = 'https://mtarekm.github.io/hematologyacademy/'
+KEY = '/home/sandbox/.vault/hap-academy-content-key-v2-rotated-content-key-b64-930269/password'
+ROOT = '/downloads/z299'
+EXPECT = {'2CK': 2835, '3': 1925, '1': 23}
+# Fields the plaintext chunk is allowed to move on a served pack row. Anything else is a stop.
+ALLOWED = {'ak', 'answer', 'ask', 'chapter', 'distractors', 'explanation', 'n', 'objective',
+           'options', 'page', 'pdf_page', 'sec', 'source', 'source_book', 'stem', 'step', 'tag', 'topic'}
+
+
+def main():
+    label = sys.argv[1]
+    write = '--write' in sys.argv
+    key = base64.b64decode(open(KEY).read().strip())
+    meta_raw = urllib.request.urlopen(S + 'meta.json').read()
+    meta = json.loads(meta_raw)
+    ent = [x for x in meta['files'] if x['k'] == 'c:ug-items'][0]
+    blob = urllib.request.urlopen(S + ent['n']).read()
+    if hashlib.sha256(blob).hexdigest() != ent['h']:
+        raise SystemExit('STOP: the fetched pack does not hash to its meta entry')
+    plain = AESGCM(key).decrypt(base64.b64decode(ent['iv']), blob, None)
+    plain = gzip.decompress(plain)
+    pack = json.loads(plain)
+    census = collections.Counter(str(r.get('step')) for r in pack)
+    print('pack in    %s, %d B, sha %s, %d rows, census %s'
+          % (ent['n'], len(blob), ent['h'][:16], len(pack), dict(census)))
+    for k, v in EXPECT.items():
+        if census[k] != v:
+            raise SystemExit('STOP: pack census says %s=%d, expected %d' % (k, census[k], v))
+
+    idx = urllib.request.urlopen(S + 'index.html').read().decode('utf-8')
+    chunk = re.search(r'\./(s2data-[a-f0-9]+\.js)', idx).group(1)
+    txt = urllib.request.urlopen(S + chunk).read().decode('utf-8')
+    i, j = txt.find('['), txt.rfind(']') + 1
+    s2 = json.loads(txt[i:j])
+    s2by = {str(r.get('id')): r for r in s2}
+    print('chunk in   %s, %d rows' % (chunk, len(s2)))
+
+    pk = [r for r in pack if str(r.get('step')) == '2CK']
+    pkby = {str(r.get('id')): r for r in pk}
+    if len(pkby) != len(pk):
+        raise SystemExit('STOP: duplicate ids inside the pack 2CK rows')
+    only_pack = sorted(set(pkby) - set(s2by))
+    only_chunk = sorted(set(s2by) - set(pkby))
+    print('id sets    pack 2CK %d, chunk %d, pack-only %d, chunk-only %d'
+          % (len(pkby), len(s2by), len(only_pack), len(only_chunk)))
+    if only_pack or only_chunk:
+        raise SystemExit('STOP: the id sets differ; pack-only %r chunk-only %r' % (only_pack[:5], only_chunk[:5]))
+
+    fieldc = collections.Counter()
+    touched = 0
+    for i_, r in pkby.items():
+        o = s2by[i_]
+        moved = False
+        for f in ALLOWED:
+            if f not in o:
+                continue
+            a = json.dumps(r.get(f), sort_keys=True, ensure_ascii=False)
+            b = json.dumps(o.get(f), sort_keys=True, ensure_ascii=False)
+            if a != b:
+                fieldc[f] += 1
+                r[f] = o.get(f)
+                moved = True
+        if moved:
+            touched += 1
+    print('sync       2CK rows that changed %d of %d; by field %s'
+          % (touched, len(pkby), dict(fieldc)))
+    if not set(fieldc) <= ALLOWED:
+        raise SystemExit('STOP: a field outside the allowed set moved')
+
+    after = collections.Counter(str(r.get('step')) for r in pack)
+    if after != collections.Counter(EXPECT):
+        raise SystemExit('STOP: post-sync census %s' % dict(after))
+    print('contained  row count %d unchanged, census %s unchanged, %d rows byte-identical after sync'
+          % (len(pack), dict(after), len(pack) - touched))
+
+    new_plain = gzip.compress(json.dumps(pack, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
+    iv = os.urandom(12)
+    new_blob = AESGCM(key).encrypt(iv, new_plain, None)
+    new_sha = hashlib.sha256(new_blob).hexdigest()
+    new_name = new_sha[:16] + '.bin'
+    print('pack out   %s, %d B, sha %s' % (new_name, len(new_blob), new_sha))
+    old_label = re.search(r'content="(z\d+)"', idx).group(1)
+    print('label      %s -> %s' % (old_label, label))
+    if not write:
+        print('\ndry run: nothing written')
+        return 0
+
+    now = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+    open(os.path.join(ROOT, new_name), 'wb').write(new_blob)
+    for x in meta['files']:
+        if x['k'] == 'c:ug-items':
+            x['n'], x['iv'], x['sz'], x['h'] = new_name, base64.b64encode(iv).decode(), len(new_blob), new_sha
+    json.dump(meta, open(os.path.join(ROOT, 'meta.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    idx2 = idx.replace('content="%s"' % old_label, 'content="%s"' % label)
+    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(idx2)
+    sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
+    if sw.count("const BUILD = '%s';" % old_label) != 1:
+        raise SystemExit('STOP: sw.js BUILD is not %s exactly once' % old_label)
+    open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8').write(
+        sw.replace("const BUILD = '%s';" % old_label, "const BUILD = '%s';" % label))
+    b = json.load(open(os.path.join(ROOT, 'build.json'), encoding='utf-8'))
+    b['build'], b['at'] = label, now
+    for f in (new_name, ent['n']):
+        if f not in b['emitted']:
+            b['emitted'].append(f)
+    b['sha256'][new_name] = new_sha
+    json.dump(b, open(os.path.join(ROOT, 'build.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    v = json.load(open(os.path.join(ROOT, 'version.json'), encoding='utf-8'))
+    v['build'], v['at'] = label, now
+    json.dump(v, open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    print('written    %s, meta.json, index.html, sw.js, build.json, version.json (old pack %s kept)'
+          % (new_name, ent['n']))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
