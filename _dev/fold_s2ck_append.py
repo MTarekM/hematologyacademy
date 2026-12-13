@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Append new Step 2 CK rows to the store and the served feed, in one publish.
+
+The manifest is cumulative: this takes the copy with the HIGHEST row count unless one is named,
+and it verifies every payload file against the sha the manifest lists before it reads a row, so a
+file renamed or edited after the manifest was written is refused rather than trusted.
+
+usage: fold_s2ck_append.py [--manifest PATH] [--write]
+
+WHY the two artefacts move together: the store (meta.json c:ug-items, encrypted) is the source and
+the feed (s2data-*.js) is derived. A row appended to one and not the other is invisible or stale
+depending on which surface the student is on, so both are written here and the containment check
+runs over both.
+
+Guards, each refusing with the row named:
+  * an id already in the store or already in the feed (SET MEMBERSHIP of whole strings - never a
+    range derived from a count: the Dermatology chapter holds 204 items but its highest id is
+    de-1029, so a derived range collides)
+  * an ak already held by another row, or repeated inside the batch
+  * an n already held, or repeated inside the batch
+  * a manifest row whose payload file is absent or hashes differently
+  * a payload row that the manifest does not list, and a manifest row no payload carries
+  * a payload row whose chapter disagrees with the manifest's chapter column
+The produced count must equal the served count plus the manifest's row count.
+"""
+import argparse, base64, csv, datetime, glob, gzip, hashlib, json, os, re, sys
+
+sys.path.insert(0, '/downloads/z299/_dev')
+from version_write import write_version, next_build
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+ROOT = '/downloads/z299'
+D = '/downloads'
+KEY = base64.b64decode(open('/home/sandbox/.vault/hap-academy-content-key-v2-rotated-content-key-b64-930269/password').read().strip())
+enc = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+
+def newest_manifest():
+    best = None
+    for p in glob.glob(os.path.join(D, 's2ck-step2ck-rows-manifest-*.csv')):
+        n = sum(1 for _ in open(p, encoding='utf-8')) - 1
+        if best is None or n > best[0]:
+            best = (n, p)
+    return best[1] if best else None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--manifest')
+    ap.add_argument('--write', action='store_true')
+    a = ap.parse_args()
+    mpath = a.manifest or newest_manifest()
+    if not mpath:
+        raise SystemExit('STOP: no manifest')
+    man = list(csv.DictReader(open(mpath, encoding='utf-8')))
+    print('manifest   %s, %d rows, sha %s' % (os.path.basename(mpath), len(man), sha(mpath)[:16]))
+
+    # local payload files by sha, so a renamed file is found by content rather than by name
+    bysha = {}
+    for p in glob.glob(os.path.join(D, 's2ck-*.json')):
+        bysha.setdefault(sha(p), p)
+    wanted = sorted({r['file_sha256'] for r in man})
+    paths = {}
+    for s in wanted:
+        p = bysha.get(s)
+        if not p:
+            raise SystemExit('STOP: no local file hashes to %s (manifest names %s)'
+                             % (s[:16], [r['file'] for r in man if r['file_sha256'] == s][0]))
+        paths[s] = p
+    print('payloads   %d file(s), every one verified by sha' % len(paths))
+
+    meta = json.load(open(os.path.join(ROOT, 'meta.json'), encoding='utf-8'))
+    ent = [r for r in meta['files'] if r['k'] == 'c:ug-items'][0]
+    blob = open(os.path.join(ROOT, ent['n']), 'rb').read()
+    if hashlib.sha256(blob).hexdigest() != ent['h']:
+        raise SystemExit('STOP: the store blob on disk does not hash to its meta row')
+    store = json.loads(gzip.decompress(AESGCM(KEY).decrypt(base64.b64decode(ent['iv']), blob, None)))
+    before_store = json.loads(json.dumps(store))
+    print('store      c:ug-items %s, %d rows' % (ent['n'], len(store)))
+
+    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    feed_name = set(re.findall(r's2data-[0-9a-f]+\.js', html)).pop()
+    feed_raw = open(os.path.join(ROOT, feed_name), encoding='utf-8').read()
+    feed = json.loads(feed_raw[feed_raw.index('['):feed_raw.rindex(']') + 1])
+    before_feed = json.loads(json.dumps(feed))
+    print('feed       %s, %d rows' % (feed_name, len(feed)))
+    if len(store) != len(feed):
+        raise SystemExit('STOP: store holds %d rows and the feed holds %d; they must agree before an append'
+                         % (len(store), len(feed)))
+
+    sids = {str(r['id']) for r in store}
+    fids = {str(r['id']) for r in feed}
+    ak_owner = {str(r['ak']): str(r['id']) for r in store if r.get('ak')}
+    n_owner = {str(r['n']): str(r['id']) for r in store if r.get('n') is not None}
+
+    incoming = []
+    for s, p in sorted(paths.items(), key=lambda kv: kv[1]):
+        d = json.load(open(p, encoding='utf-8'))
+        rows = d if isinstance(d, list) else (d.get('rows') or d.get('items'))
+        print('  %-56s %d row(s)' % (os.path.basename(p), len(rows)))
+        incoming.extend(rows)
+
+    man_by_id = {r['id']: r for r in man}
+    if len(man_by_id) != len(man):
+        raise SystemExit('STOP: the manifest lists an id twice')
+    got_ids = [str(r.get('id')) for r in incoming]
+    if len(set(got_ids)) != len(got_ids):
+        dup = sorted({i for i in got_ids if got_ids.count(i) > 1})
+        raise SystemExit('STOP: an id appears twice across the payloads: %s' % dup)
+    missing = sorted(set(man_by_id) - set(got_ids))
+    extra = sorted(set(got_ids) - set(man_by_id))
+    if missing or extra:
+        raise SystemExit('STOP: manifest and payloads disagree. in manifest not in payloads %s; '
+                         'in payloads not in manifest %s' % (missing, extra))
+    if len(got_ids) != len(man):
+        raise SystemExit('STOP: %d payload rows against %d manifest rows' % (len(got_ids), len(man)))
+
+    bad = []
+    for r in incoming:
+        i = str(r['id'])
+        m = man_by_id[i]
+        if i in sids or i in fids:
+            bad.append((i, 'already served')); continue
+        ak = str(r.get('ak') or '')
+        if not ak:
+            bad.append((i, 'no ak')); continue
+        if ak in ak_owner:
+            bad.append((i, 'ak %s already held by %s' % (ak, ak_owner[ak]))); continue
+        if ak != m['ak']:
+            bad.append((i, 'ak %s is not the manifest ak %s' % (ak, m['ak']))); continue
+        ak_owner[ak] = i
+        n = r.get('n')
+        if n is not None:
+            if str(n) in n_owner:
+                bad.append((i, 'n %s already held by %s' % (n, n_owner[str(n)]))); continue
+            if str(n) != m['n']:
+                bad.append((i, 'n %s is not the manifest n %s' % (n, m['n']))); continue
+            n_owner[str(n)] = i
+        ch = r.get('chapter') or ''
+        if ch and ch != m['chapter']:
+            bad.append((i, 'chapter %r is not the manifest chapter %r' % (ch, m['chapter'])))
+    if bad:
+        for i, why in bad:
+            print('REFUSED', i, why)
+        raise SystemExit('STOP: %d row(s) failed a guard; nothing written' % len(bad))
+
+    chaps_before = {}
+    for r in feed:
+        chaps_before[r.get('chapter')] = chaps_before.get(r.get('chapter'), 0) + 1
+
+    for r in incoming:
+        store.append(json.loads(json.dumps(r)))
+        feed.append(json.loads(json.dumps(r)))
+    if len(store) != len(before_store) + len(man) or len(feed) != len(before_feed) + len(man):
+        raise SystemExit('STOP: count')
+    print('append     store %d -> %d, feed %d -> %d (delta %d)'
+          % (len(before_store), len(store), len(before_feed), len(feed), len(man)))
+
+    # containment: every original record byte-identical, and nothing else moved
+    for label, new, old in (('store', store, before_store), ('feed', feed, before_feed)):
+        if enc(new[:len(old)]) != enc(old):
+            raise SystemExit('STOP: %s prefix does not survive' % label)
+    print('containment: both artefacts keep every original record byte-identical as the prefix; '
+          'the only change is %d appended rows' % len(man))
+
+    chaps_after = {}
+    for r in feed:
+        chaps_after[r.get('chapter')] = chaps_after.get(r.get('chapter'), 0) + 1
+    moved = {k: (chaps_before.get(k, 0), chaps_after.get(k, 0))
+             for k in set(chaps_before) | set(chaps_after) if chaps_before.get(k, 0) != chaps_after.get(k, 0)}
+    print('chapters   %d -> %d; moved: %s' % (len(chaps_before), len(chaps_after),
+                                              ', '.join('%s %d->%d' % (k, v[0], v[1]) for k, v in sorted(moved.items()))))
+
+    body = enc(store)
+    iv = os.urandom(12)
+    ct = AESGCM(KEY).encrypt(iv, gzip.compress(body.encode(), mtime=0), None)
+    h = hashlib.sha256(ct).hexdigest()
+    bin_name = '%s.bin' % h[:16]
+    chunk = 'window.__S2DATA=' + enc(feed)
+    feed_new = 's2data-%s.js' % hashlib.md5(chunk.encode()).hexdigest()[:8]
+    build = re.search(r'ha-build" content="(z\d+)"', html).group(1)
+    nxt = next_build(ROOT)
+    html2 = (html.replace('./' + feed_name, './' + feed_new)
+                 .replace('content="%s"' % build, 'content="%s"' % nxt))
+    if html2.count(feed_new) != 1 or feed_name in html2 or build not in html and nxt not in html2:
+        raise SystemExit('STOP: index.html rewrite failed')
+    print('blob       %s -> %s (%d -> %d B)' % (ent['n'], bin_name, len(blob), len(ct)))
+    print('feed       %s -> %s (%d -> %d B)' % (feed_name, feed_new, len(feed_raw), len(chunk)))
+    print('label      %s -> %s' % (build, nxt))
+    if not a.write:
+        open('/tmp/s2ck_append_feed.js', 'w', encoding='utf-8').write(chunk)
+        print('\ndry run: feed written to /tmp/s2ck_append_feed.js, tree untouched')
+        return 0
+
+    open(os.path.join(ROOT, bin_name), 'wb').write(ct)
+    open(os.path.join(ROOT, feed_new), 'w', encoding='utf-8').write(chunk)
+    ent['n'], ent['iv'], ent['sz'], ent['h'] = bin_name, base64.b64encode(iv).decode(), len(ct), h
+    open(os.path.join(ROOT, 'meta.json'), 'w', encoding='utf-8').write(enc(meta))
+    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html2)
+    sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
+    sw2 = sw.replace("const BUILD = '%s';" % build, "const BUILD = '%s';" % nxt)
+    if sw2 == sw:
+        raise SystemExit('STOP: sw.js BUILD did not change')
+    open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8').write(sw2)
+    write_version(ROOT, nxt, datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
+    print('written    %s, %s, meta.json, index.html, sw.js, version.json' % (bin_name, feed_new))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
