@@ -31,9 +31,13 @@ def main():
         raise SystemExit('STOP: payload sha %s is not the pinned %s' % (got, payload_sha))
     p = json.loads(raw)
     add = p.get('additions')
-    if not isinstance(add, dict) or 'rows' not in add:
+    if isinstance(add, dict) and 'rows' in add:
+        entries = add['rows']
+    elif isinstance(p.get('items'), list):
+        add = {}
+        entries = p['items']
+    else:
         raise SystemExit('STOP: no additions class in the payload (keys: %r)' % sorted(p.keys()))
-    entries = add['rows']
     print('payload    %s sha %s | %d additions' % (os.path.basename(payload_path), got[:16], len(entries)))
 
     idx = urllib.request.urlopen(SITE + 'index.html').read().decode('utf-8')
