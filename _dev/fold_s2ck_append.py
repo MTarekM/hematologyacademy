@@ -64,7 +64,22 @@ def newest_manifest():
         cand = (n, os.path.getmtime(p), p)
         if best is None or cand[:2] > best[:2]:
             best = cand
-    return best[2] if best else None
+    if not best:
+        return None, 'no manifest candidate on disk'
+    cands = []
+    for q in glob.glob(os.path.join(D, 's2ck-step2ck-rows-manifest-*.csv')):
+        cands.append((sum(1 for _ in open(q, encoding='utf-8')) - 1, os.path.getmtime(q), q))
+    cands.sort(reverse=True)
+    top = cands[0]
+    ties = [c for c in cands if c[0] == top[0]]
+    if len(cands) == 1:
+        why = 'the only manifest on disk'
+    elif len(ties) == 1:
+        why = 'highest row count of %d candidates' % len(cands)
+    else:
+        why = ('%d candidates tie at %d rows, broken by newest write; the runner-up is %s'
+               % (len(ties), top[0], os.path.basename(ties[1][2])))
+    return top[2], why
 
 
 def main():
@@ -74,11 +89,15 @@ def main():
     ap.add_argument('--check-only', action='store_true',
                     help='run every guard over the payloads present and stop; never writes')
     a = ap.parse_args()
-    mpath = a.manifest or newest_manifest()
+    if a.manifest:
+        mpath, why = a.manifest, 'named on the command line'
+    else:
+        mpath, why = newest_manifest()
     if not mpath:
         raise SystemExit('STOP: no manifest')
     man = list(csv.DictReader(open(mpath, encoding='utf-8')))
     print('manifest   %s, %d rows, sha %s' % (os.path.basename(mpath), len(man), sha(mpath)[:16]))
+    print('chosen     because it is %s' % why)
 
     # local payload files by sha, so a renamed file is found by content rather than by name
     bysha = {}
