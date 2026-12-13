@@ -50,15 +50,22 @@ def main():
     if not m or not reg:
         raise SystemExit('STOP: index.html does not name a step1 chunk and a registry')
     chunk_name, reg_name = m.group(1), reg.group(1)
+    recut = '--recut' in sys.argv
     if chunk_name != p['base']['chunk']:
-        raise SystemExit('STOP: served chunk is %s, payload was cut against %s'
-                         % (chunk_name, p['base']['chunk']))
+        if not recut:
+            raise SystemExit('STOP: served chunk is %s, payload was cut against %s (pass --recut only '
+                             'when the guards and the Other before-value prove it is safe)'
+                             % (chunk_name, p['base']['chunk']))
+        print('recut      served chunk is %s, payload was cut against %s; the guards below carry the proof'
+              % (chunk_name, p['base']['chunk']))
     craw = urllib.request.urlopen(SITE + chunk_name).read()
     csha = hashlib.sha256(craw).hexdigest()
-    if csha != p['base']['chunk_sha256']:
+    if csha != p['base']['chunk_sha256'] and not recut:
         raise SystemExit('STOP: served chunk sha %s is not the payload base %s'
                          % (csha, p['base']['chunk_sha256']))
-    print('chunk      %s, %d B, sha %s (matches the payload base)' % (chunk_name, len(craw), csha[:16]))
+    if csha != p['base']['chunk_sha256']:
+        print('recut      served sha %s differs from the payload base sha %s' % (csha[:16], p['base']['chunk_sha256'][:16]))
+    print('chunk      %s, %d B, sha %s' % (chunk_name, len(craw), csha[:16]))
 
     txt = craw.decode('utf-8')
     pre = 'window.__UGDATA='
