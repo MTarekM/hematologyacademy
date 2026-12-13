@@ -30,6 +30,9 @@ MARKERS = {
         'onPick:haP', 'initial:haI', 'z.__loc?',
         'localStorage.getItem("ha.lastloc.v1")', 'localStorage.setItem("ha.lastloc.v1"',
     ],
+    'z469 Blitz scoping (lane A)': [
+        'haBlitzN', 'haBlitzU', 'haBlitzM', '__filtUg',
+    ],
     'card renderer and pointer row': [
         '(0,e.jsxs)("div",{id:"home-q-"+K,"data-hk":Le(z.q),',
     ],
@@ -38,10 +41,12 @@ MARKERS = {
 
 def served_chunk():
     idx = urllib.request.urlopen(SITE + 'index.html').read().decode('utf-8')
-    m = re.search(r'importmap">(.*?)</script>', idx, re.S)
-    entry = list(json.loads(m.group(1))['imports'].values())[0]
-    entry = entry.replace('./', '')
-    entry = entry.split('assets/', 1)[-1] if entry.startswith('assets/') else entry
+    # meta ha-entry is the authority; the import map's first entry is a cached KEY whose
+    # contents are never fetched, so reading it can fingerprint an orphan build.
+    m = re.search(r'name="ha-entry" content="\./assets/(entry-[0-9a-f]+\.js)"', idx)
+    if not m:
+        raise SystemExit('STOP: index.html has no meta ha-entry')
+    entry = m.group(1)
     ebytes = urllib.request.urlopen(SITE + 'assets/' + entry).read()
     name = re.search(rb'\./(app-[0-9a-f]+\.js)', ebytes).group(1).decode()
     chunk = urllib.request.urlopen(SITE + 'assets/' + name).read()

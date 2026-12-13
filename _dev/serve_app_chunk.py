@@ -22,9 +22,20 @@ SITE = 'https://mtarekm.github.io/hematologyacademy/'
 def served_entry_and_chunk():
     import urllib.request
     idx = urllib.request.urlopen(SITE + 'index.html').read().decode('utf-8')
-    m = re.search(r'importmap">(.*?)</script>', idx, re.S)
-    entry = list(json.loads(m.group(1))['imports'].values())[0].replace('./', '')
-    entry = entry.split('assets/', 1)[-1] if entry.startswith('assets/') else entry
+    # THE PAGE'S OWN META IS THE AUTHORITY. index.html also names the importmap's permanent
+    # KEY entry (entry-4ce9...), whose contents are never fetched because the map redirects
+    # that specifier onto the current entry; reading the entry list, or the first entry it
+    # finds, can fingerprint an orphan and report a regression or a pass that is not real.
+    m = re.search(r'name="ha-entry" content="\./assets/(entry-[0-9a-f]+\.js)"', idx)
+    if not m:
+        raise SystemExit('STOP: index.html has no meta ha-entry, so what is served cannot be read')
+    entry = m.group(1)
+    mv = re.search(r'importmap">(.*?)</script>', idx, re.S)
+    vals = list(json.loads(mv.group(1))['imports'].values()) if mv else []
+    vals = [v.replace('./assets/', '').replace('./', '') for v in vals]
+    if entry not in vals:
+        raise SystemExit('STOP: meta ha-entry %s is not the import map value (%s); the page disagrees '
+                         'with itself and nothing here can be trusted' % (entry, vals))
     return idx, entry
 
 
