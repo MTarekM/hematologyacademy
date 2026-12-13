@@ -271,5 +271,45 @@
    "||w.note": 1
   },
   "sha256": "d08c2af0dc729333e4d2993faf5f2dbbe12baa0532d2f312199eb3a454afeb49"
+ },
+ "z479": {
+  "bytes": 9680290,
+  "chunk": "app-95e4892bf80055f7.js",
+  "entry": "entry-ce2b41c28b2e648b.js",
+  "entry_sha256": "ce2b41c28b2e648bd22fa8be6d498f6d2c8f87f507159c5bddc017d37a56a0c1",
+  "function_count": 330,
+  "function_set_sha256": "a2d8dc39bb2232835912746532e8cfe304aa5be19269376279e4b6aad294a097",
+  "identifier_set_sha256": "9408710d1b65483c86520789640c86cdf82056a097aa01f76f4b9cef0085459b",
+  "markers": {
+   "&&!w.note": 1,
+   "(0,e.jsxs)(\"div\",{id:\"home-q-\"+K,\"data-hk\":Le(z.q),": 1,
+   "Note removed": 1,
+   "Note saved": 1,
+   "String(R.faH||\"Unfiled\")": 1,
+   "__filtUg": 2,
+   "__haLoc": 7,
+   "__haLocMap": 4,
+   "chaps.get(haCK)": 1,
+   "ha.jump.v1": 3,
+   "ha.lastloc.v1": 4,
+   "haBlitzM": 4,
+   "haBlitzN": 1,
+   "haBlitzU": 4,
+   "haDEFPICK": 4,
+   "haLocRow": 2,
+   "haMorphReports": 3,
+   "haNoteBox": 2,
+   "haPickCh": 3,
+   "haRoll": 4,
+   "id:o.id,ak:o.ak": 2,
+   "initial:haI": 1,
+   "localStorage.getItem(\"ha.lastloc.v1\")": 2,
+   "localStorage.setItem(\"ha.lastloc.v1\"": 2,
+   "onPick:haP": 1,
+   "qb-report": 1,
+   "z.__loc?": 1,
+   "||w.note": 1
+  },
+  "sha256": "95e4892bf80055f7a81a9d9ea14bd57b8b465624def7fcc8e7696779a068b56b"
  }
 }
