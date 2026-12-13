@@ -36,6 +36,7 @@ MARKERS = {
     'z470 student notes (lane B)': [
         'haNoteBox', '&&!w.note', '||w.note', 'Note saved', 'Note removed',
     ],
+    'z471 Step 1 default (lane A)': ['haPickCh', 'haDEFPICK'],
     'card renderer and pointer row': [
         '(0,e.jsxs)("div",{id:"home-q-"+K,"data-hk":Le(z.q),',
     ],
