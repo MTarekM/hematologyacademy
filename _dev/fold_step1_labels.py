@@ -68,7 +68,7 @@ def main():
         if ss and not str(ss).startswith(cur):
             print('note       %s was cut against chunk %s; the served chunk is %s now, so the per-row '
                   'before-check is what decides' % (blk, str(ss)[:16], cur))
-        n_ok = n_ref = n_dup = 0
+        n_ok = n_ref = n_dup = n_noop = 0
         for r in rs:
             if field != 'topic' or r.get('field') != 'topic':
                 raise SystemExit('STOP: %s names field %r, not topic' % (blk, field))
@@ -89,20 +89,24 @@ def main():
                 refused['ruled-superseded-by:' + rl['winner']] = refused.get('ruled-superseded-by:' + rl['winner'], 0) + 1
                 superseded.append((k, rl['winner']))
                 continue
-            if norm(by[k].get('topic')) != norm(r['before']):
+            cur_topic = by[k].get('topic')
+            ok = norm(cur_topic) == norm(r['before'])
+            if not ok and r.get('served_topic') is not None:
+                ok = norm(cur_topic) == norm(r['served_topic'])
+            if not ok:
                 n_ref += 1
                 continue
             if norm(r['before']) == norm(r['after']):
-                n_ref += 1
+                n_noop += 1
                 continue
             by[k]['topic'] = r['after']
             seen[k] = blk
             applied.append(k)
             n_ok += 1
-        per.append((blk, len(rs), n_ok, n_ref, n_dup))
-    print('%-58s %5s %5s %5s %4s' % ('block', 'rows', 'appl', 'refu', 'dup'))
-    for blk, n, ok, ref, dup in per:
-        print('%-58s %5d %5d %5d %4d' % (blk[:58], n, ok, ref, dup))
+        per.append((blk, len(rs), n_ok, n_ref, n_dup, n_noop))
+    print('%-56s %5s %5s %5s %4s %5s' % ('block', 'rows', 'appl', 'refu', 'dup', 'nochg'))
+    for blk, n, ok, ref, dup, noop in per:
+        print('%-56s %5d %5d %5d %4d %5d' % (blk[:56], n, ok, ref, dup, noop))
 
     changed = [k for k in by if norm(by[k]) != before[k]]
     fields = set()
