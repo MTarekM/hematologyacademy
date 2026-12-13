@@ -20,7 +20,8 @@
   "spoil-block-9-ophthalmology-2026-12-13-3c02bd75.json",
   "spoil-block-10-duplication-2026-12-13-675a0806.json",
   "step1-label-delta-classC-2026-12-13-021e8086.json",
-  "step1-label-delta-residual-mechanical-2026-12-13-f595de6a.json"
+  "step1-label-delta-residual-mechanical-2026-12-13-f595de6a.json",
+  "step1-label-delta-tier1-12-served-2026-12-13-4eee24d0.json"
  ],
  "applied": [
   {
@@ -1013,6 +1014,28 @@
      "step1-label-delta-classC-2026-12-13-021e8086.json"
     ]
    ]
+  },
+  {
+   "label": "z464",
+   "at": "2026-12-13T15:56:29Z",
+   "blocks": [
+    "step1-label-delta-tier1-12-served-2026-12-13-4eee24d0.json"
+   ],
+   "ids": [
+    "s1-car-1020",
+    "s1-git-1202",
+    "s1-neu-09",
+    "s1-res-1041",
+    "s1-car-1290",
+    "s1-ren-3038",
+    "s1-heme-163",
+    "s1-phsb-2018",
+    "s1-endo-3010",
+    "s1-endo-3014",
+    "s1-git-3040",
+    "s1-endo-3016"
+   ],
+   "superseded": []
   }
  ],
  "rulings": [
