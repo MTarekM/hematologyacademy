@@ -59,6 +59,28 @@ def main():
         raise SystemExit('STOP: candidate does not parse: %s' % (r.stdout + r.stderr)[:400])
     print('parse      acorn module-mode OK')
 
+    # THE GATE BEFORE THE BACKSTOP: the candidate must not drop any marker the served
+    # chunk carries. Two lanes splice this file, so a chunk built against an older base
+    # reproduces its own sha perfectly while losing the other lane's work. A passing sha
+    # proves the patch reproduced, not that nothing was lost.
+    import subprocess as _sp
+    gate = os.path.join(ROOT, '_dev', 'check_served_markers.py')
+    base_bytes = open(os.path.join(ROOT, 'assets', base_name), 'rb').read()
+    base_sha = hashlib.sha256(base_bytes).hexdigest()
+    fp = json.load(open(os.path.join(ROOT, '_dev', 'app-chunk-fingerprints.json')))
+    base_label = [k for k, v in fp.items() if v.get('sha256') == base_sha]
+    if not base_label:
+        raise SystemExit('STOP: the served chunk %s has no recorded fingerprint baseline, so a '
+                         'candidate cannot be gated against it. Record one with '
+                         'check_served_markers.py record <label> first.' % base_name)
+    r = _sp.run([sys.executable, gate, 'gate', cand_path, base_label[0]], capture_output=True, text=True)
+    for line in (r.stdout or '').strip().splitlines()[-4:]:
+        print('gate       %s' % line)
+    if r.returncode != 0:
+        raise SystemExit('STOP: the marker gate refused this candidate against baseline %s. '
+                         'It would drop work the served chunk carries; the lane must rebuild '
+                         'against the served chunk.' % base_label[0])
+
     # 2. the card renderer must be untouched
     rb_, cb_ = renderer_body(base), renderer_body(cand)
     if rb_ is None or cb_ is None:
