@@ -68,12 +68,19 @@ def main():
               open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8'), separators=(',', ':'))
     b = json.load(open(os.path.join(ROOT, 'build.json'), encoding='utf-8'))
     b['build'], b['at'] = new_label, now
-    for p in (cname, ename):
-        if p not in b['emitted']:
-            b['emitted'].append(p)
-    b['sha256'][cname] = hashlib.sha256(open(cpath, 'rb').read()).hexdigest()
-    b['sha256'][ename] = esha
-    if old_entry not in b['retainedModules']:
+    if 'entry' in b:
+        b['entry'] = 'assets/%s' % ename
+    # the emitted / sha256 / retainedModules bookkeeping is only written when the file carries
+    # those keys. The live build.json holds build, entry and at; assuming the older, richer schema
+    # is what made this step fail after index.html, sw.js and version.json had already landed.
+    if 'emitted' in b:
+        for p in (cname, ename):
+            if p not in b['emitted']:
+                b['emitted'].append(p)
+    if 'sha256' in b:
+        b['sha256'][cname] = hashlib.sha256(open(cpath, 'rb').read()).hexdigest()
+        b['sha256'][ename] = esha
+    if 'retainedModules' in b and old_entry not in b['retainedModules']:
         b['retainedModules'].append(old_entry)
     json.dump(b, open(os.path.join(ROOT, 'build.json'), 'w', encoding='utf-8'), separators=(',', ':'))
     print('written    index.html, sw.js, version.json, build.json at %s' % now)
