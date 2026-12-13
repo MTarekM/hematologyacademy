@@ -37,6 +37,7 @@ MARKERS = {
         'haNoteBox', '&&!w.note', '||w.note', 'Note saved', 'Note removed',
     ],
     'z471 Step 1 default (lane A)': ['haPickCh', 'haDEFPICK'],
+    'z476 morphology pathology report': ['haMorphReports', 'qb-report'],
     'z475 pool id/ak and chapter bucket key': [
         'id:o.id,ak:o.ak', 'chaps.get(haCK)', 'String(R.faH||"Unfiled")',
     ],
