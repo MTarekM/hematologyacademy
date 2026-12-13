@@ -76,6 +76,10 @@ def main():
             raise SystemExit('STOP: an addition is not a record: %r' % str(e)[:120])
         if rec['id'] in ids:
             raise SystemExit('STOP: %s already exists in the served chunk' % rec['id'])
+        if e is rec and 'ak' in rec and rec['ak'] != 'aq' + rec['id']:
+            raise SystemExit('STOP: %s carries ak %r, not its own id' % (rec['id'], rec['ak']))
+        if 'ak' in rec and 'distractors' in rec and 'sec' in rec and len(rec) != 19:
+            raise SystemExit('STOP: %s carries %d fields, not the 19-field chunk shape' % (rec['id'], len(rec)))
         ids.add(rec['id'])
         new_rows.append((e.get('position') if isinstance(e, dict) else None, rec))
     named = add.get('named_ids')
