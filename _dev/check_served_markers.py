@@ -37,6 +37,9 @@ MARKERS = {
         'haNoteBox', '&&!w.note', '||w.note', 'Note saved', 'Note removed',
     ],
     'z471 Step 1 default (lane A)': ['haPickCh', 'haDEFPICK'],
+    'z475 pool id/ak and chapter bucket key': [
+        'id:o.id,ak:o.ak', 'chaps.get(haCK)', 'String(R.faH||"Unfiled")',
+    ],
     'card renderer and pointer row': [
         '(0,e.jsxs)("div",{id:"home-q-"+K,"data-hk":Le(z.q),',
     ],
