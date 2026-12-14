@@ -91,3 +91,8 @@ Step 3 has 1,925 rows that exist only inside the `c:ug-items` pack.
    false, and a guard that refuses a chunk whose name does not match its content could not run against
    it. Fixed at z539 by serving the same bytes as `app-b5cf87d0.js` and repointing the entry. Before
    naming any content-addressed asset, compute sha256 of the bytes on disk and take the first 16 hex.
+17. **The authoritative entry is version.json's `entry` field.** `index.html` names an entry twice: the
+   importmap KEY `./assets/entry-4ce9ba657d8b.js`, which is stable on purpose and is deliberately not
+   the built file, and the importmap VALUE, which is. A check that greps `index.html` for the first
+   `entry-*.js` can pick the key and report a 404 on a healthy build - it happened while verifying z540.
+   Read the entry from `version.json`, fetch that path, then fetch the chunk the entry itself names.
