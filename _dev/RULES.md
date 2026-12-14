@@ -79,3 +79,27 @@ The test for every number in a receipt: did it come from the artefact that shipp
 working copy of it? If it came from before the publish, say which artefact it describes and
 re-derive it from the served bytes after the publish, and report the served value separately. If
 the two ever differ, the served one is the receipt and the difference is the finding.
+
+## Verify a pack correction against the served bytes, not your own copy of them
+
+The Step 3 correction on 14 December was cut by a lane that could not decrypt the target pack, so
+its payload carried before-values and the consumer enforced them row by row against the served
+bytes. That is the shape to copy. Two rows the deploy-side scan missed were found only because the
+check read the shipped part rather than the patch or a local copy of it: a scan of the options and
+the note labels could not see a single word changed inside a note body.
+
+So: a correction to a pack is verified by decrypting the served part and comparing its values to
+the payload's before-values, and by reading the served part again after the publish for the
+after-values. A local mirror, a working copy or the payload's own account of itself is a lead, not
+a verification.
+
+## A pack's decrypted mirror is regenerated in the same commit as the pack it mirrors
+
+The Step 3 rows exist only inside the encrypted pack, so the plaintext mirror under `_dev/` is the
+only surface any audit lane can read. On 14 December a repack shipped without regenerating it and
+the audit lane was left reading a mirror that had become a 404, unable to check the pack a student
+was reading at that moment.
+
+So: any commit that changes `c:ug-items` regenerates `_dev/step3-mirror-<new-bin-sha16>.json` in
+the same commit. If a fold has to ship without it, the receipt names the missing mirror as a known
+blind spot on that publish. Carried by commit 146e538 in the deploy lane's history, added at z535.
