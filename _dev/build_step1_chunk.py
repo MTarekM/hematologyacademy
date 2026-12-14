@@ -11,8 +11,34 @@ Rules, all enforced here rather than remembered:
     build will not pack a file nobody pinned.
   * Only fields the served items already carry are taken from a chapter, minus the
     structural ones (n, ch, sec, distractors, qn). The item key set never changes.
-  * Output is content-addressed: the chunk is named md5(body)[:8] and the registry is
-    written with no trailing semicolon, its counts equal to the chunk's.
+  * n comes from the served bytes and is never assigned or changed here. There is no
+    id-to-n map: n is already on every served item, and the second copy of it
+    (_dev/step1-id-n-map.json) drifted 3,380 rows from the served chunk before it was
+    deleted on 2026-12-14. A map that is absent cannot renumber anything.
+  * An excluded id must carry a reason in the manifest's exclude_reasons. A rotted
+    exclusion and an unexplained one are the same defect, so both refuse.
+  * The registry is opened, parsed and checked BEFORE anything is written, so a run
+    cannot leave a chunk in the repo that no registry names.
+  * Output is content-addressed: the chunk and the registry are named sha256[:16] of the
+    bytes actually written, which is the convention the served tree resolves.
+
+THE FIVE REFUSALS ARE THE SPECIFICATION. Each protects against one named fault, and a
+maintainer who keeps only the passing path deletes the evidence that these were ever
+found. Do not remove them as noise:
+  1. STALE BASE - the manifest records the sha256 of the served chunk it was built
+     against. If index.html now names a different chunk, the build refuses instead of
+     packing chapters onto a base nobody checked.
+  2. MISSING REGISTRY - the registry named by the manifest is opened, parsed and checked
+     BEFORE anything is written. The old order wrote the chunk first, so a missing
+     registry left a new chunk in the repo that nothing named.
+  3. ROTTED EXCLUSION - an excluded id that is absent from the chapter file means the
+     exclusion no longer describes that file. Refuse rather than carry a rule that has
+     silently stopped applying.
+  4. UNREASONED EXCLUSION - an excluded id with no entry in exclude_reasons. A rotted
+     exclusion and an unexplained one are the same defect: nobody can audit either.
+  5. OLD FIELD NAME - refuse_on_other_fields only ever decided whether a sentence was
+     printed and refused nothing. A manifest still carrying it is refused by name so the
+     name cannot go on promising a guard that does not exist.
 """
 import argparse, hashlib, json, os, re, sys, collections
 
@@ -43,11 +69,9 @@ def load_items(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--manifest', default=os.path.join(ROOT, 'dev', 'step1-chapters-2026-12-09.json'))
+    ap.add_argument('--manifest', default=os.path.join(ROOT, '_dev', 'step1-chapters-2026-12-09.json'))
     ap.add_argument('--write', action='store_true', help='write the chunk and registry')
     ap.add_argument('--set-base', action='store_true', help='record the served chunk sha256 as the base')
-    ap.add_argument('--map', default='dev/step1-id-n-map.json', help='frozen id to n map')
-    ap.add_argument('--update-map', action='store_true', help='add ids new to this build to the map')
     a = ap.parse_args()
 
     man = json.load(open(a.manifest, encoding='utf-8'))
@@ -70,35 +94,20 @@ def main():
     if len(idx) != len(items):
         raise SystemExit('duplicate ids in the served chunk')
 
-    # n is the number a student's saved block answers are keyed to, so it must never
-    # move for an id that already exists. The map is frozen in the repo and this build
-    # refuses to write a chunk that renumbers anything.
-    map_path = a.map if os.path.isabs(a.map) else os.path.join(ROOT, a.map)
-    nmap = {}
-    if os.path.exists(map_path):
-        nm = json.load(open(map_path, encoding='utf-8'))
-        nmap = {k: int(v) for k, v in (nm.get('ids') or {}).items()}
-    base_n = {x['id']: x.get('n') for x in items}
-    nxt = max(nmap.values()) + 1 if nmap else 1
-    new_ids = [x['id'] for x in items if x['id'] not in nmap]
-    for x in items:
-        if x['id'] in nmap:
-            x['n'] = nmap[x['id']]
-    for x in items:
-        if x['id'] in new_ids:
-            x['n'] = nxt
-            nxt += 1
-    renumbered = sorted(i for i in base_n if i in nmap and base_n[i] != nmap[i])
-    print('n map %s: %d ids frozen, renumbered %d, new ids %d'
-          % (os.path.basename(map_path), len(nmap), len(renumbered), len(new_ids)))
-    if renumbered:
-        print('REFUSING: the map would renumber %d id(s) that already exist: %s'
-              % (len(renumbered), renumbered[:10]))
-        raise SystemExit(3)
+    # n is not touched. It is read from the served bytes and written back unchanged, so
+    # no id can be renumbered by this build; the counts below are the evidence for that.
+    with_n = sum(1 for x in items if isinstance(x.get('n'), int))
+    without = sum(1 for x in items if x.get('n') is None)
+    nokey = sum(1 for x in items if 'n' not in x)
+    print('n from the served bytes: %d items, %d numbered, %d null, %d without the key, 0 reassigned'
+          % (len(items), with_n, without, nokey))
 
     total_changed = 0
     for ch in man['chapters']:
         label = ch.get('chapter') or ch.get('code')
+        if 'refuse_on_other_fields' in ch:
+            raise SystemExit('REFUSING: %s uses refuse_on_other_fields, which never refused anything; '
+                             'rename it to report_unapplied_fields in the manifest' % label)
         if not ch.get('sha256'):
             print('%-16s SKIPPED: no sha256 pinned (status %s)' % (label, ch.get('status')))
             continue
@@ -126,6 +135,11 @@ def main():
             if rot:
                 raise SystemExit('REFUSING: excluded ids absent from %s, so the exclusion has rotted: %s'
                                  % (label, sorted(rot)))
+            reasons = ch.get('exclude_reasons') or {}
+            unreasoned = sorted(i for i in exclude if not (reasons.get(i) or '').strip())
+            if unreasoned:
+                raise SystemExit('REFUSING: %s excludes %d id(s) with no reason in exclude_reasons: %s'
+                                 % (label, len(unreasoned), unreasoned))
         excluded = set()
         for r in rows:
             i = idx.get(r['id'])
@@ -144,13 +158,12 @@ def main():
                     blocked[k] += 1
                     blocked_ids.add(r['id'])
         matched = sum(1 for r in rows if r['id'] in idx)
-        changed_ids = {r['id'] for r in rows if r['id'] in idx and any(k in r and items[idx[r['id']]].get(k) == r.get(k) for k in take)}
         print('%-16s rows %4d matched %4d  applied %s' % (label, len(rows), matched, dict(changed)))
         if excluded:
             print('%-16s excluded by the manifest, not applied: %d %s' % ('', len(excluded), sorted(excluded)))
         if blocked:
             print('%-16s NOT APPLIED (would change %d ids): %s' % ('', len(blocked_ids), dict(blocked)))
-            if ch.get('refuse_on_other_fields'):
+            if ch.get('report_unapplied_fields'):
                 print('%-16s those fields are listed in the manifest as not applied; the build continues with %s only' % ('', sorted(take)))
         missing = [r['id'] for r in rows if r['id'] not in idx]
         if missing:
@@ -169,41 +182,50 @@ def main():
     imm = [x for x in items if x.get('faH') == 'Immunology']
     print('items %d  Immunology %d  Immunology topics %d' % (len(items), len(imm), len({x.get('topic') for x in imm})))
 
+    # The registry is regenerated here, from the chunk bytes this run writes, before
+    # anything is written. The old order wrote the chunk first and opened the registry
+    # afterwards, so a missing registry left a new chunk in the repo that nothing named;
+    # and the registry itself was written only when a fold ran, so it drifted from the
+    # chunk it describes (5,616 items over a 5,615-item chunk, naming a chunk two
+    # generations older). Counts are derived from the bytes below, never accumulated.
+    reg_name = base['served_registry']
+    reg_path = os.path.join(ROOT, reg_name)
+    if not os.path.exists(reg_path):
+        raise SystemExit('REFUSING: the manifest names registry %s, which is not in the tree; '
+                         'nothing written' % reg_name)
+    served_reg = json.loads(open(reg_path, encoding='utf-8').read().split('=', 1)[1])
+    modules = served_reg['banks']['ug']['sections'][0]['modules']
+    ch_counts = collections.Counter(x.get('ch') for x in items)
+    unknown = sorted(k for k in ch_counts if k not in {m['ch'] for m in modules})
+    if unknown:
+        raise SystemExit('REFUSING: %d chapter(s) in the chunk have no module in registry %s: %s'
+                         % (len(unknown), reg_name, unknown))
+    new_modules = [{'ch': m['ch'], 'count': ch_counts.get(m['ch'], 0)} for m in modules]
+    if sum(m['count'] for m in new_modules) != len(items):
+        raise SystemExit('REFUSING: registry chapter counts sum to %d, chunk holds %d'
+                         % (sum(m['count'] for m in new_modules), len(items)))
+
+    body = 'window.__UGDATA=' + json.dumps(items, separators=(',', ':'), ensure_ascii=False)
+    b = body.encode('utf-8')
+    out = 'step1-%s.js' % hashlib.sha256(b).hexdigest()[:16]
+    reg = {'generated_by': '_dev/build_step1_chunk.py', 'items': len(items),
+           'banks': {'ug': {'bank': out, 'items': len(items),
+                            'sections': [{'sec': 'ug', 'modules': new_modules, 'total': len(items)}],
+                            'packed_by': '_dev/build_step1_chunk.py'}}}
+    rbody = 'window.__REGISTRY=' + json.dumps(reg, separators=(',', ':'), ensure_ascii=False)
+    rb = rbody.encode('utf-8')
+    rout = 'registry-%s.js' % hashlib.sha256(rb).hexdigest()[:16]
+    print('would write %s %d bytes' % (out, len(b)))
+    print('would write %s %d bytes, %d modules summing to %d' % (rout, len(rb), len(new_modules), sum(m['count'] for m in new_modules)))
+
     if not a.write:
         print('DRY RUN: nothing written')
         return
 
-    body = 'window.__UGDATA=' + json.dumps(items, separators=(',', ':'))
-    md5 = hashlib.md5(body.encode()).hexdigest()
-    out = 'step1-%s.js' % md5[:8]
-    open(os.path.join(ROOT, out), 'w', encoding='utf-8').write(body)
-    print('wrote %s %d bytes md5 %s' % (out, len(body), md5))
-
-    regs = sorted(f for f in os.listdir(ROOT) if re.match(r'registry-[0-9a-f]{8}\.js$', f))
-    reg = json.loads(open(os.path.join(ROOT, base['served_registry']), encoding='utf-8').read().split('=', 1)[1])
-    counts = collections.Counter(x.get('faH') for x in items)
-    reg['items'] = len(items)
-    ug = reg['banks']['ug']
-    ug['items'] = len(items)
-    for mod in ug['sections'][0]['modules']:
-        mod['count'] = counts.get(mod['ch'], 0)
-    ug['sections'][0]['total'] = len(items)
-    if sum(m['count'] for m in ug['sections'][0]['modules']) != len(items):
-        raise SystemExit('REFUSING: registry chapter counts do not sum to the chunk item count')
-    rbody = 'window.__REGISTRY=' + json.dumps(reg, separators=(',', ':'))
-    rmd5 = hashlib.md5(rbody.encode()).hexdigest()
-    rout = 'registry-%s.js' % rmd5[:8]
-    open(os.path.join(ROOT, rout), 'w', encoding='utf-8').write(rbody)
-    print('wrote %s %d bytes' % (rout, len(rbody)))
+    open(os.path.join(ROOT, out), 'wb').write(b)
+    open(os.path.join(ROOT, rout), 'wb').write(rb)
+    print('wrote %s and %s' % (out, rout))
     print('next: point index.html at %s and %s, then deploy.py --build --check' % (out, rout))
-    if a.update_map and new_ids:
-        for x in items:
-            if x['id'] in new_ids:
-                nmap[x['id']] = x['n']
-        nm = {'note': 'Frozen id to n map for the Step 1 chunk. n is the number the app keys a student block answer to, so it must never move for an id that already exists. New ids take the next numbers after the highest value here.',
-              'frozen_from': out, 'count': len(nmap), 'next': max(nmap.values()) + 1, 'ids': nmap}
-        json.dump(nm, open(map_path, 'w', encoding='utf-8'), indent=0)
-        print('map updated: %d ids, next %d' % (len(nmap), nm['next']))
 
 
 if __name__ == '__main__':
