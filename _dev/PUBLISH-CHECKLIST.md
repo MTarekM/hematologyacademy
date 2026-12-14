@@ -132,3 +132,14 @@ Step 3 has 1,925 rows that exist only inside the `c:ug-items` pack.
    second half of the rule: where a check cannot sign in, it must say so rather than call the open
    verified, and the site's own startup report is the evidence of record for anything past the auth gate.
    Proven in both directions at z542: 9 files, all 200, exit 0; with one planted missing path, exit 1.
+
+21. **A value that describes a moving thing is derived at build time or printed beside the live value,
+   never typed once and reused.**
+   Four faults in one day, all one fault: `deliver.py`'s store fields, the Step 1 writer's pinned
+   extract, the record's own store pin, and the hashed filename in a hand-made index patch. Each was
+   true when it was written and false by the time it ran, and none of them errored.
+   **Corollary on checks: a size comparison is not an identity check.** At z544 the s2data swap kept
+   `index.html` at exactly 13,920 bytes and moved only its sha; `meta.json` and `version.json` both
+   moved at constant size earlier the same afternoon. Any gate that compares byte size rather than
+   sha256 reports a changed file as untouched. Compare the sha, and where a size is printed, print it
+   beside the sha rather than instead of it.
