@@ -1,16 +1,16 @@
 {
-  "generated_utc": "2026-12-14T13:06:16Z",
-  "generated_local": "2026-12-14 15:06 UTC+02:00",
+  "generated_utc": "2026-12-14T13:12:16Z",
+  "generated_local": "2026-12-14 15:12 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-a2ef24201fcc36fa.js",
-      "part": "step1-a2ef24201fcc36fa.js",
-      "bytes": 18787893,
-      "sha256": "a2ef24201fcc36fa833e7a1a32c8c39eb65fe31a080068deb1136f3a1c028d9d",
+      "source": "served file step1-65c4d008125dcb84.js",
+      "part": "step1-65c4d008125dcb84.js",
+      "bytes": 18788054,
+      "sha256": "65c4d008125dcb840a4ae2d2cde204489839cfb88d37445bfa20f4bccc15e9a7",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 5615,
       "with_id_and_options": 5615,
@@ -106,12 +106,12 @@
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
-  "build": "z546",
+  "build": "z547",
   "entry": "assets/entry-8f4db725331312d5.js",
   "index_scripts": [
     "registry-051014f4.js",
     "s2data-46a5fa5ff9fc00ae.js",
-    "step1-a2ef24201fcc36fa.js",
+    "step1-65c4d008125dcb84.js",
     "step1-subtopics-8ad99f21.js"
   ]
 }
