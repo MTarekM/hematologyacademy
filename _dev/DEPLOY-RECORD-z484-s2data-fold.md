@@ -19,12 +19,22 @@ deploy all success.
 - Served bytes open with `window.__S2DATA=[` and close on the last item's `"n":202813`.
 - Parsed out of the served file: 2,887 items, 14,435 options, 2,887 distinct non-empty `ak`.
 
-## What did not move
+## What the commit touched, file by file
 
-- Entry `assets/entry-40b21eaa9d156373.js`, 74,689 B sha `40b21eaa`, still asking for
-  `app-8aa95b89ffcb5f1b.js`.
-- App chunk 11,081,055 B sha `8aa95b89`, `haMorphReports` 1,755 keys (ash 649, bca 298, bly 430,
-  bmy 251), neither refuse key present. The morphology cardable set is byte-identical to z483.
+- `s2data-b710f7d2bc2d86b3.js`, new, 7,777,941 B. Before: no such file.
+- `index.html`, 2 lines: `ha-build` z483 to z484, and `src="./s2data-66cd424b.js"` to
+  `src="./s2data-b710f7d2bc2d86b3.js"`. Nothing else in that file changed.
+- `sw.js`, 1 line: `const BUILD = 'z483'` to `'z484'`.
+- `version.json`, 1 line: build and `at`; the entry field is unchanged.
+
+Four files, 5 insertions, 4 deletions. The other three scripts index.html names were already there at
+z483 and are untouched by this commit: `registry-051014f4.js` (975 B) and `step1-8edc3281.js`
+(18,824,991 B) entered at z477 (commit 30e79f3), replacing `registry-909fe079.js` and
+`step1-59eb3a15.js`, which came in at z473.
+
+Checked against the site rather than inferred: entry `assets/entry-40b21eaa9d156373.js`, 74,689 B sha
+`40b21eaa`, still asking for `app-8aa95b89ffcb5f1b.js`; that chunk 11,081,055 B sha `8aa95b89` with
+`haMorphReports` 1,755 keys (ash 649, bca 298, bly 430, bmy 251) and neither refuse key present.
 
 ## Rollback
 
