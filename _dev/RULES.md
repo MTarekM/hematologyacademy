@@ -103,3 +103,17 @@ was reading at that moment.
 So: any commit that changes `c:ug-items` regenerates `_dev/step3-mirror-<new-bin-sha16>.json` in
 the same commit. If a fold has to ship without it, the receipt names the missing mirror as a known
 blind spot on that publish. Both rules were added to this file alongside z535, by the commit whose subject begins "RULES.md: verify a pack correction".
+
+## Exempt the removal, assert the removal happened
+
+The archived-page check exists so that no served item teaches guidance its source has replaced. A
+row being removed teaches nothing, so the check firing on the removal refuses the one operation that
+fixes the fault. That is what happened to `s1-end-1198` on 14 December: a correct fact, duplicated
+by a stronger keeper on a withdrawn page, could not leave the bank by any route through the gate.
+
+So a payload carrying `disposition: retire` and `exclude_from_cut: true`, with its keeper named, is
+exempt from the archived-page check. The exemption is paired with an assertion or it becomes a way
+to keep a bad row served by labelling it: after the fold the id must be ABSENT from the served
+chunk. If it is still served, the exemption is void and the finding stands.
+
+Exempt the removal, assert the removal happened. Two halves, neither valid alone.
