@@ -37,6 +37,21 @@ const INTENTIONAL = {
   page: 'print layout',
   pdf_page: 'print layout',
   part: 'mrcp part',
+  // --- fields on the encrypted packs (c:ug-items, c:mrcp-items), read from the
+  // served chunk on 14 Dec: NO transform in the served chunk reads any of these.
+  // The six below are build and licensing facts.
+  member: 'pack membership, on 100 per cent of both packs (1,905 of 4,835 and 6,289 of 6,289); a build fact, not content',
+  layer: 'authoring layer, 26 rows; a build fact',
+  added: 'date the row was added, 653 rows; editorial provenance',
+  citation_only: 'licence marker left where a quote was removed, 183 rows; a licensing artefact, not content',
+  guideline_source: 'which guideline a row came from, 6 rows; provenance',
+  source_rec: 'pointer back to the source record, 988 rows; provenance',
+  style: 'unread by every transform today. The card change to read it where tag is absent is approved and queued behind the guidelines build; when it lands to() reads style and this entry can go (ruled 14 Dec)',
+  edition: 'provenance, same family as source_book and source_page which to() already drops (ruled 14 Dec)',
+  evidence: 'authored on 123 MRCP rows and shown nowhere: the browse card renders no evidence block, and the only evidence renderer in the chunk is the conference abstract panel reading a structured {design,n,finding,limits} object on abstract records (ruled 14 Dec)',
+  difficulty: 'authored but not shown, non-empty on 2,409 of 6,289 rows; showing a partial field would make the bank inconsistent and it is a product decision for the owner (ruled 14 Dec)',
+  item_axis: 'authoring taxonomy (ruled 14 Dec)',
+  item_form: 'authoring taxonomy, 84 rows; the one of these most likely to become content later if it ever records how the item is shaped, best-of-five against EMQ (ruled 14 Dec)',
   faK: 'field-to-page mapping key, not content (ruled 14 Dec)',
   objective: 'states what the item tests in the imperative and names the discriminator the answer turns on, so it is scaffolding for whoever maintains the item and printing it above the stem would cue the answer (ruled 14 Dec)',
   option_notes: 'duplicate of the lettered distractors string, which the card renders; verified on the served step1 bank, 866 of 866 items with notes carry the same text inside their distractors string (14 Dec)',
