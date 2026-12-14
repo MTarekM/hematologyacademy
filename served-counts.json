@@ -1,16 +1,16 @@
 {
-  "generated_utc": "2026-12-14T07:37:26Z",
-  "generated_local": "2026-12-14 09:37 UTC+02:00",
+  "generated_utc": "2026-12-14T07:40:53Z",
+  "generated_local": "2026-12-14 09:40 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-8edc3281.js",
-      "part": "step1-8edc3281.js",
-      "bytes": 18824991,
-      "sha256": "a65fe69bb5abab870a7ff75ff7e99d5c2e1a0f821ef92234f2bcddaca98d35fe",
+      "source": "served file step1-4a77068bb4bda573.js",
+      "part": "step1-4a77068bb4bda573.js",
+      "bytes": 18824884,
+      "sha256": "4a77068bb4bda573ca9ca621b9877a1494180dcea1bbb4f9a8b3ea62b3f2290b",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 5616,
       "with_id_and_options": 5616,
@@ -106,12 +106,12 @@
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
-  "build": "z489",
+  "build": "z490",
   "entry": "assets/entry-183a234fe1297baa.js",
   "index_scripts": [
     "registry-051014f4.js",
     "s2data-b710f7d2bc2d86b3.js",
-    "step1-8edc3281.js",
+    "step1-4a77068bb4bda573.js",
     "step1-subtopics-8ad99f21.js"
   ]
 }
