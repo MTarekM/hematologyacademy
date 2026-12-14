@@ -54,6 +54,17 @@ def main():
     chunk_name = 'assets/app-%s.js' % a.sha256[:16]
     print('delivered chunk verified: %d B sha %s -> %s' % (len(b), a.sha256, chunk_name))
 
+    # image-key gate, BEFORE the module is written into the tree. One frame in the morphology bank is a
+    # radiology workstation capture carrying a patient name and two identification numbers; it must never
+    # reach a served module, and exit 1 here is a hard failure rather than a warning.
+    gate = os.path.join(ROOT, '_dev/image_key_gate.py')
+    if not os.path.exists(gate):
+        sys.exit('REFUSED: the image-key gate is missing at %s; no module is written without it' % gate)
+    r = subprocess.run([sys.executable, gate, a.chunk], capture_output=True, text=True)
+    print(r.stdout.strip() or r.stderr.strip())
+    if r.returncode != 0:
+        sys.exit('REFUSED: the image-key gate failed on the delivered module; nothing written, nothing committed')
+
     # The tree is the tip, which may be ahead of what Pages serves (a pushed build can fail to
     # deploy). Derive from the TREE, and print the served state so the gap is visible on every run.
     tv = json.loads(open(os.path.join(ROOT, 'version.json')).read())
