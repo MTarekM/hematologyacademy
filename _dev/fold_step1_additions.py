@@ -177,5 +177,52 @@ def main():
     return 0
 
 
+def _refusal_record(why):
+    """A refusal that writes nothing must still leave a record.
+
+    Every refusal in main() is a SystemExit before any write, which is the right behaviour and the
+    reason nothing was ever silently dropped. The cost of it is that a refusal leaves no commit, no
+    receipt and no trace at all: four blocks sat unserved for a day because the only evidence that a
+    fold did not happen was a block that was not there. So the refusal itself is written down.
+
+    What is recorded: when, which payload and its sha256, the label, whether --write was passed, the
+    reason verbatim, and two fields lifted from the payload when they can be found - the declared
+    landing count and the row the reason names. A field that cannot be determined is recorded as null
+    rather than guessed.
+    """
+    rec = {'at': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
+           'script': 'fold_step1_additions.py', 'reason': str(why),
+           'payload': None, 'payload_sha256': None, 'label': None, 'write': '--write' in sys.argv,
+           'declared_landing_count': None, 'row': None}
+    try:
+        if len(sys.argv) > 1:
+            rec['payload'] = os.path.basename(sys.argv[1])
+            raw = open(sys.argv[1], 'rb').read()
+            rec['payload_sha256'] = hashlib.sha256(raw).hexdigest()
+        if len(sys.argv) > 3:
+            rec['label'] = sys.argv[3]
+        if rec['payload']:
+            d = json.loads(raw.decode('utf-8'))
+            add = d.get('additions') if isinstance(d, dict) else None
+            if isinstance(add, dict):
+                rec['declared_landing_count'] = add.get('expected_landing_count')
+            named = re.findall(r"[A-Za-z0-9_-]+-[A-Za-z]+-\d+", str(why))
+            rec['row'] = named[0] if named else None
+    except Exception as e:
+        rec['lift_error'] = type(e).__name__
+    try:
+        with open(os.path.join(ROOT, '_dev', 'refusals.log'), 'a', encoding='utf-8') as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + '\n')
+        print('REFUSAL RECORDED in _dev/refusals.log: %s' % str(why)[:160])
+    except Exception as e:
+        print('WARNING: the refusal could not be recorded (%s). The refusal itself stands.' % e)
+
+
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        code = main()
+    except SystemExit as e:
+        if e.code not in (0, None):
+            _refusal_record(e.code)
+        raise
+    sys.exit(code)
