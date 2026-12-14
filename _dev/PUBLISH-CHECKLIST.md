@@ -48,6 +48,13 @@ this programme has actually had, so they are not optional and their output goes 
    build than the one served, with nobody saying so, is a defect.
 10. **Report what the commit touched, file by file with before and after.** Never "nothing else moved"
    unless the whole site was compared.
+11. **Compare the key sets, not only the fields.** `_dev/guard_new_keys.py` takes the served rows and the
+   built rows and fails if any id gained or lost a key. A field-level before-guard cannot catch this,
+   because it iterates the fields the old row already had: on 14 December a provenance edit carried a
+   `note` field no row had, the guard had been widened to treat an absent field as empty, and a line of
+   our own bookkeeping about the roster was served inside a Step 1 item. Run it on every fold that
+   writes whole rows or fields from a delivered file, before the push.
+
 
 Banks without a plaintext cannot be checked this way and must be named as unverified in the report:
 Step 3 has 1,925 rows that exist only inside the `c:ug-items` pack.
