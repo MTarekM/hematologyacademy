@@ -18,9 +18,14 @@ this programme has actually had, so they are not optional and their output goes 
    bytes the origin returns, not the file just written: `_dev/assert_pack_z487.py` is the shape of it.
    Print the served part name and hash, the plaintext sha packed from, the row count, and a per-id
    result for the canary set.
-6. **Label in the same commit as the assets**: `version.json` build, `sw.js` BUILD and the
+6. **Every file the entry preloads must return 200 before a build is called good.** The entry names
+   a Vite preload map, and a dynamic import rejects if any name in it is missing, which is how a
+   deleted stylesheet turned into "Could not open the bank just now" for every signed-in student on
+   14 Dec. Fetch each name relative to the entry's own directory, not the site root, and require
+   200 with the right content type. The names are relative to `assets/`.
+7. **Label in the same commit as the assets**: `version.json` build, `sw.js` BUILD and the
    `index.html` ha-build meta tag move together. No bump for a docs-only push.
-7. **Regenerate the registry when the step1 chunk name changes.** `registry-<hash>.js` carries
+8. **Regenerate the registry when the step1 chunk name changes.** `registry-<hash>.js` carries
    `banks.ug.bank`, and a fold that swaps the chunk name must rewrite it to the file the site loads.
    Nothing reads that field today: the only reader of `window.__REGISTRY` in the app takes
    `sections[].modules[]` for the chapter list and never touches `bank`. That is exactly why it goes
@@ -28,10 +33,10 @@ this programme has actually had, so they are not optional and their output goes 
    z490 and z492 folds missed this and the pointer named step1-8edc3281.js while the site loaded
    step1-4a77068bb4bda573.js and then step1-b90ac41847935431.js. Removing the field is the end state;
    until then it is kept true by hand.
-8. **Read the served counts back**: `_dev/refresh_served_counts.py` regenerates `served-counts.json`
+9. **Read the served counts back**: `_dev/refresh_served_counts.py` regenerates `served-counts.json`
    and `_dev/served-counts.md` from the origin and commits only if the block changed. A block naming
    an older build than the one served is a defect.
-9. **Report what the commit touched, file by file with before and after.** Never "nothing else moved"
+10. **Report what the commit touched, file by file with before and after.** Never "nothing else moved"
    unless the whole site was compared.
 
 Banks without a plaintext cannot be checked this way and must be named as unverified in the report:
