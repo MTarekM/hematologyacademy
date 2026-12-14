@@ -1,16 +1,16 @@
 {
-  "generated_utc": "2026-12-14T10:09:40Z",
-  "generated_local": "2026-12-14 12:09 UTC+02:00",
+  "generated_utc": "2026-12-14T10:22:40Z",
+  "generated_local": "2026-12-14 12:22 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-790da11e9a3cb7e2.js",
-      "part": "step1-790da11e9a3cb7e2.js",
-      "bytes": 18797646,
-      "sha256": "790da11e9a3cb7e2baac91af0c7fc4e42615ac63a650455e2c887b4440767665",
+      "source": "served file step1-2c125cc7278e231a.js",
+      "part": "step1-2c125cc7278e231a.js",
+      "bytes": 18789675,
+      "sha256": "2c125cc7278e231ae28f18078f4412cb100840e5cd7f3237165671ead7621bec",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 5616,
       "with_id_and_options": 5616,
@@ -29,10 +29,10 @@
     },
     "step3": {
       "label": "Step 3 items",
-      "source": "served pack part 9bf0a7178ccf9f3a.bin for c:ug-items",
-      "part": "9bf0a7178ccf9f3a.bin",
-      "bytes": 2897032,
-      "sha256": "9bf0a7178ccf9f3a67b28c5e186e32b3bd7561058b5ae36664faece0bc44c43f",
+      "source": "served pack part 0e6bc8c6017440e0.bin for c:ug-items",
+      "part": "0e6bc8c6017440e0.bin",
+      "bytes": 2897216,
+      "sha256": "0e6bc8c6017440e0d31cd39e10e145fbe07680825db6c80e0177b9e148628bf3",
       "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 1925,
       "with_id_and_options": 1925,
@@ -40,10 +40,10 @@
     },
     "step3_also_in_pack": {
       "label": "Step 2 CK rows inside the same pack (cross-check only)",
-      "source": "served pack part 9bf0a7178ccf9f3a.bin for c:ug-items",
-      "part": "9bf0a7178ccf9f3a.bin",
-      "bytes": 2897032,
-      "sha256": "9bf0a7178ccf9f3a67b28c5e186e32b3bd7561058b5ae36664faece0bc44c43f",
+      "source": "served pack part 0e6bc8c6017440e0.bin for c:ug-items",
+      "part": "0e6bc8c6017440e0.bin",
+      "bytes": 2897216,
+      "sha256": "0e6bc8c6017440e0d31cd39e10e145fbe07680825db6c80e0177b9e148628bf3",
       "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 2887,
       "with_id_and_options": 2887,
@@ -51,10 +51,10 @@
     },
     "step1_also_in_pack": {
       "label": "Step 1 rows inside the same pack (cross-check only)",
-      "source": "served pack part 9bf0a7178ccf9f3a.bin for c:ug-items",
-      "part": "9bf0a7178ccf9f3a.bin",
-      "bytes": 2897032,
-      "sha256": "9bf0a7178ccf9f3a67b28c5e186e32b3bd7561058b5ae36664faece0bc44c43f",
+      "source": "served pack part 0e6bc8c6017440e0.bin for c:ug-items",
+      "part": "0e6bc8c6017440e0.bin",
+      "bytes": 2897216,
+      "sha256": "0e6bc8c6017440e0d31cd39e10e145fbe07680825db6c80e0177b9e148628bf3",
       "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 23,
       "with_id_and_options": 23,
@@ -106,12 +106,12 @@
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
-  "build": "z510",
-  "entry": "assets/entry-77a170419ceaf5cc.js",
+  "build": "z515",
+  "entry": "assets/entry-cdec085127da2f63.js",
   "index_scripts": [
     "registry-051014f4.js",
     "s2data-7deff63bf8aaf79a.js",
-    "step1-790da11e9a3cb7e2.js",
+    "step1-2c125cc7278e231a.js",
     "step1-subtopics-8ad99f21.js"
   ]
 }
