@@ -54,6 +54,21 @@ this programme has actually had, so they are not optional and their output goes 
    `note` field no row had, the guard had been widened to treat an absent field as empty, and a line of
    our own bookkeeping about the roster was served inside a Step 1 item. Run it on every fold that
    writes whole rows or fields from a delivered file, before the push.
+12. **Before restoring a field on a row, list the row's keys and ask what is standing in the field's
+   place.** On 14 December a 169-row `fact_source` restore was applied to `c:mrcp-items` (z503) and
+   reverted within the hour (z504): every one of those rows carried a `citation_only` object exactly
+   where the quote had been, because a deliberate licence strip had put it there. The restore's own
+   pairing check compared the value against evidence fields and never asked what occupied the slot.
+13. **The rec-tombstone assertion runs on every publish, against the chunk the served entry names.**
+   `node _dev/patch_rec_tombstone.mjs --verify https://mtarekm.github.io/hematologyacademy/assets/<chunk>.js`
+   must exit 0. The app chunk is rebuilt on every publish, so the patch has to be re-applied each time,
+   and a publish that forgets it does not error: deletions quietly go back to resurrecting. Resolve the
+   chunk name from the served entry (or `version.json` plus the entry's import) rather than typing a
+   filename, or the assertion can pass on a file nothing loads.
+14. **A content-hashed asset goes where the entry resolves it.** `assets/entry-<hash>.js` imports
+   `./app-<hash>.js`, which resolves under `assets/`. On 14 December the new app chunk was committed at
+   the repo root and served 404 for two minutes while the entry that imported it was already live
+   (z505, fixed in z506). After any rename, request the new URL before calling the publish done.
 
 
 Banks without a plaintext cannot be checked this way and must be named as unverified in the report:

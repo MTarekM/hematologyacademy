@@ -1,11 +1,30 @@
 #!/usr/bin/env python3
 """Strip NICE wording from served MRCP rows and leave a citation behind.
 
-The NICE UK Open Content Licence reaches only people established in the UK, and a field in the
-served JSON is available to a browser outside it whether or not a card renders it. So on every row
-whose provenance names NICE, the quoted recommendation is removed and a citation_only object is
-written in its place. source, source_page and source_url are untouched: a locator is not a
-reproduction, and removing it would cost a student the ability to check the fact.
+WHY, IN NICE'S OWN WORDS, checked 14 December 2026 at
+https://www.nice.org.uk/reusing-our-content/nice-uk-open-content-licence ("NICE UK open content
+licence"). The licence grants a "United Kingdom-only, royalty-free, perpetual, non-exclusive
+licence" (clause 5), and the list of what "this licence does not cover permissions for" opens with
+"Using the Information outside of the United Kingdom or making it or any information derived from
+it available to users outside the United Kingdom" (clause 1). Clause 8 repeats it: the licensee may
+not "allow, publish, make available or share the information, or any content derived from the
+information with users outside the United Kingdom".
+
+A field in the served JSON is available to a browser anywhere whether or not a card renders it, so
+a served quote, or a statement derived from the quote, is a distribution outside the UK and outside
+the licence. So on every row whose provenance names NICE, the quoted recommendation is removed and
+a citation_only object is written in its place. source, source_page and source_url are untouched:
+a locator is not a reproduction, and removing it would cost a student the ability to check the fact.
+
+DO NOT RESTORE THESE QUOTES. A note in this programme on 11 December 2026 said NICE was citable;
+the licence page was read on 14 December and the note was wrong. A restore of fact_source on 169
+MRCP Part 2 rows was applied and reverted the same day (z503, reverted in z504) because all 169
+carried a citation_only standing where the quote had been. Check what stands in a field's place
+before restoring the field.
+
+Clause 8 also forbids amending or adapting the wording or structure of any published individual
+NICE guidance recommendation, so a paraphrase of a recommendation is not a safe substitute for the
+quote; both are outside the licence for a reader outside the UK.
 
 The two operations are ONE operation: the build refuses any row that would end with neither the
 quote nor a citation.
