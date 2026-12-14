@@ -73,3 +73,13 @@ this programme has actually had, so they are not optional and their output goes 
 
 Banks without a plaintext cannot be checked this way and must be named as unverified in the report:
 Step 3 has 1,925 rows that exist only inside the `c:ug-items` pack.
+15. **The citation-shape guard runs against head on every publish, and a non-zero exit is a stop.**
+   `python3 _dev/check_citation_shape-v1-2026-12-14.py --entry https://mtarekm.github.io/hematologyacademy/index.html`
+   resolves the Step 1 chunk and the Step 2 feed from the entry (it refuses rather than guessing if the
+   entry names none or several), reads all six fields a citation can ride - source, source_page, page,
+   source_book, tag, topic - and runs four prefix rules plus three shape rules: a newline in the value, a
+   run of two or more navigation tokens, or more than 800 characters with no URL. Exit 0 clean, 1 dirty
+   with the offending id, field and value, 2 instrument fault, 3 entry fault. It prints both banks and the
+   file and sha it measured on every run, which is what makes a clean line mean something. Added after a
+   574-row repair had to be cut for citations minted from the first line of a stored page; the rule is in
+   `_dev/citation-rule-2026-12-14.md` and this step is its check.
