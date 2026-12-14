@@ -118,3 +118,17 @@ Step 3 has 1,925 rows that exist only inside the `c:ug-items` pack.
    is not ruled on by the deploy lane** - it goes to the app lane, because that map is where a decision
    gets recorded rather than assumed. File `_dev/audit_to_fields.mjs`, sha256
    905d8e10fec1d492ff9b6da98f393c0fe695f8c45e45a64877675af83c2afde1, 3,954 B, added at z541.
+20. **Every file the served page names returns 200, and the check says what it cannot see.**
+   `python3 _dev/check_preloads.py` - reads version.json for the entry, the entry for every asset path
+   it preloads, and index.html for every src/href and every importmap value; fetches each from the origin
+   with no session; fails (exit 1) on any non-200, any HTML body where a script or stylesheet was named,
+   or a size the entry contradicts. The importmap KEY is printed as a key and not fetched - it is a stable
+   name, not a file, and fetching it is the trap in step 17.
+   Why it exists: on 14 December the repository shrink deleted assets/app-DnmnapCJ.css, which the entry
+   preloads before it will import the app chunk, and every signed-in student got "Could not open the bank
+   just now" for four hours. Nothing a signed-out check could see showed it, because the deploy verified
+   the files it thought mattered rather than the files the page names.
+   **A signed-out load proves only the shell.** The run prints that sentence every time, and it is the
+   second half of the rule: where a check cannot sign in, it must say so rather than call the open
+   verified, and the site's own startup report is the evidence of record for anything past the auth gate.
+   Proven in both directions at z542: 9 files, all 200, exit 0; with one planted missing path, exit 1.
