@@ -1,6 +1,6 @@
 # Served counts
 
-Generated 2026-12-14 10:36 UTC+02:00 (2026-12-14T08:36:34Z) from https://mtarekm.github.io/hematologyacademy/ at build z496.
+Generated 2026-12-14 10:40 UTC+02:00 (2026-12-14T08:40:36Z) from https://mtarekm.github.io/hematologyacademy/ at build z497.
 
 Every number below is counted from bytes fetched from the origin, not from the working copy.
 
@@ -11,18 +11,18 @@ A row counts as an item when: a row object with a non-empty id and a non-empty o
 | Step 1 items | 5616 | 5616 | step1-478a8be6f5cdce9c.js | 18824763 | 478a8be6f5cdce9c... |
 | Step 2 CK items | 2887 | 2887 | s2data-b710f7d2bc2d86b3.js | 7777941 | b710f7d2bc2d86b3... |
 | Step 3 items | 1925 | 1925 | 41d61b5b7f978b50.bin | 2896933 | 41d61b5b7f978b50... |
-| MRCP Part 1 items | 4081 | 4081 | 50bb2ee600cbabe7.bin | 1579610 | 50bb2ee600cbabe7... |
-| MRCP Part 2 items | 1588 | 1588 | 50bb2ee600cbabe7.bin | 1579610 | 50bb2ee600cbabe7... |
-| Total of the five counted banks | 16097 | 16097 | n/a | - | - |
+| MRCP Part 1 items | 4218 | 4218 | 1145443b0474ad36.bin | 1641490 | 1145443b0474ad36... |
+| MRCP Part 2 items | 1631 | 1631 | 1145443b0474ad36.bin | 1641490 | 1145443b0474ad36... |
+| Total of the five counted banks | 16277 | 16277 | n/a | - | - |
 
 Sources and tests:
 
 - **Step 1 items**: served file step1-478a8be6f5cdce9c.js, 18824763 B, sha256 478a8be6f5cdce9ceed8f2a606c6bc11c4e1ba8fda97b200fd35f169cc06f7e7. Test: a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
 - **Step 2 CK items**: served file s2data-b710f7d2bc2d86b3.js, 7777941 B, sha256 b710f7d2bc2d86b3dffa0acfae2e74622aa8655036e3db2fece564ecfe38db93. Test: a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
 - **Step 3 items**: served pack part 41d61b5b7f978b50.bin for c:ug-items, 2896933 B, sha256 41d61b5b7f978b507a785de14e0acd96ca9f3fb5eb5b5cd121dbf7243a20488b. Test: decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
-- **MRCP Part 1 items**: served pack part 50bb2ee600cbabe7.bin for c:mrcp-items, 1579610 B, sha256 50bb2ee600cbabe7d116a03a71634972f4817295c43b06fae29cf8f2659f10fc. Test: decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
-- **MRCP Part 2 items**: served pack part 50bb2ee600cbabe7.bin for c:mrcp-items, 1579610 B, sha256 50bb2ee600cbabe7d116a03a71634972f4817295c43b06fae29cf8f2659f10fc. Test: decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
+- **MRCP Part 1 items**: served pack part 1145443b0474ad36.bin for c:mrcp-items, 1641490 B, sha256 1145443b0474ad366bbd6c796f52b11520a0631ade88c9a89b44baa546cc3ac9. Test: decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
+- **MRCP Part 2 items**: served pack part 1145443b0474ad36.bin for c:mrcp-items, 1641490 B, sha256 1145443b0474ad366bbd6c796f52b11520a0631ade88c9a89b44baa546cc3ac9. Test: decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
 
-Cross-checks carried in served-counts.json: Step 2 CK rows inside the same pack (cross-check only) 2887, Step 1 rows inside the same pack (cross-check only) 23, MRCP rows in the pack (all parts) 5669
+Cross-checks carried in served-counts.json: Step 2 CK rows inside the same pack (cross-check only) 2887, Step 1 rows inside the same pack (cross-check only) 23, MRCP rows in the pack (all parts) 5849
 
 Old chunks and superseded parts are pruned on purpose (commit 85a7c01 deleted 448 files), so a previous build will 404 at the origin. Anything that needs id-level diffs must keep its own copy of the previous build.
