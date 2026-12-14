@@ -83,3 +83,11 @@ Step 3 has 1,925 rows that exist only inside the `c:ug-items` pack.
    file and sha it measured on every run, which is what makes a clean line mean something. Added after a
    574-row repair had to be cut for citations minted from the first line of a stored page; the rule is in
    `_dev/citation-rule-2026-12-14.md` and this step is its check.
+16. **A chunk is named from its own content sha256, never from a transfer or blob identifier.**
+   When a file arrives as an attachment, the transport reports a blob hash and the file has its own
+   sha256, and the two look alike. On 14 December the z537 chunk was named `app-aea02203.js` from the
+   transfer blob hash while its content sha256 began `b5cf87d0`; nothing was corrupted and the build
+   worked, but every lane that trusts a chunk's name to identify its bytes was trusting something
+   false, and a guard that refuses a chunk whose name does not match its content could not run against
+   it. Fixed at z539 by serving the same bytes as `app-b5cf87d0.js` and repointing the entry. Before
+   naming any content-addressed asset, compute sha256 of the bytes on disk and take the first 16 hex.
