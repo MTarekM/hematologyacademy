@@ -45,3 +45,20 @@ support a 404 on a specifier the app imports statically. The generator is the de
 
 `registry-051014f4.js` was not regenerated when the step1 chunk name changed at z508 (checklist step
 8), under the standing "not today" decision. Outstanding, not forgotten.
+
+## Headroom on the s group, measured 14 December 2026
+
+Compressed stream 12,535,395 bytes against a three-part cap of 3 x 4,194,304 = 12,582,912, so the
+headroom is 47,517 bytes, 46.4 KiB, and the group is at 99.62% of that cap. Any growth of more than
+about 46 KB crosses it on the next repack.
+
+CROSSING IT IS NOT A WALL. The entry chunk selects the group with `c.files.filter(d => d.k === "s")`
+and assembles it with `Yr`, which maps every entry in the array through the per-part fetch and decrypt,
+concatenates the plaintexts in meta order into one buffer and then gunzips it. There is no part-count
+assumption anywhere in that path, so a fourth part costs one more request and one more manifest entry,
+not a code change. What must hold instead: the parts stay in meta order, each part's `sz` and `h` are
+correct so the short-read and content-hash checks pass, and the whole group is recompressed as one
+stream with node's zlib at level 9.
+
+The client cache key is derived from every entry's name, iv, group and hash, so adding a part
+invalidates cached packs correctly rather than leaving a stale one behind.
