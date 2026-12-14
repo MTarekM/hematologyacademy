@@ -37,9 +37,15 @@ this programme has actually had, so they are not optional and their output goes 
    z490 and z492 folds missed this and the pointer named step1-8edc3281.js while the site loaded
    step1-4a77068bb4bda573.js and then step1-b90ac41847935431.js. Removing the field is the end state;
    until then it is kept true by hand.
-9. **Read the served counts back**: `_dev/refresh_served_counts.py` regenerates `served-counts.json`
-   and `_dev/served-counts.md` from the origin and commits only if the block changed. A block naming
-   an older build than the one served is a defect.
+9. **Read the served counts back, on every deploy, in the same run.** `_dev/refresh_served_counts.py`
+   regenerates `served-counts.json` and `_dev/served-counts.md` from the origin and commits only if the
+   block changed. Run it after every deploy, not only when a counted part changed, because the block
+   also names the build it was generated from and that label goes stale on a deploy that touches no
+   bank. The counts cannot honestly ride in the label-bump commit: they are read from the origin, and
+   the origin only serves the new build after the push lands. So the sequence is push, let Pages
+   finish, regenerate, push the block, and only then report. If a run is interrupted before the block
+   lands, the report must say the block lags and which build it names. A block that names an older
+   build than the one served, with nobody saying so, is a defect.
 10. **Report what the commit touched, file by file with before and after.** Never "nothing else moved"
    unless the whole site was compared.
 
