@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-14T09:21:02Z",
-  "generated_local": "2026-12-14 11:21 UTC+02:00",
+  "generated_utc": "2026-12-14T09:31:56Z",
+  "generated_local": "2026-12-14 11:31 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
@@ -18,10 +18,10 @@
     },
     "step2ck": {
       "label": "Step 2 CK items",
-      "source": "served file s2data-b710f7d2bc2d86b3.js",
-      "part": "s2data-b710f7d2bc2d86b3.js",
-      "bytes": 7777941,
-      "sha256": "b710f7d2bc2d86b3dffa0acfae2e74622aa8655036e3db2fece564ecfe38db93",
+      "source": "served file s2data-7deff63bf8aaf79a.js",
+      "part": "s2data-7deff63bf8aaf79a.js",
+      "bytes": 7778014,
+      "sha256": "7deff63bf8aaf79a64a043f5cfeb3c7b533b903e750fe724b5cb7bd5143cfc16",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 2887,
       "with_id_and_options": 2887,
@@ -106,11 +106,11 @@
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
-  "build": "z501",
+  "build": "z504",
   "entry": "assets/entry-ccf1b6bb5688a49d.js",
   "index_scripts": [
     "registry-051014f4.js",
-    "s2data-b710f7d2bc2d86b3.js",
+    "s2data-7deff63bf8aaf79a.js",
     "step1-b391f23fccb6367a.js",
     "step1-subtopics-8ad99f21.js"
   ]
