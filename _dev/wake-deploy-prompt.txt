@@ -1,15 +1,15 @@
-Deploy lane, 30-minute check. Served state to expect: z535, commits af30909 (z532 msk-047), 6b11ae1 (z533 54-row system relabel), b8552ad (z534 psy-13), 84e713a (z535 Immunology faK), a1584cf (counts naming z535), 45e2515 (RULES.md).
+Deploy lane, 30-minute check. Served state to expect: z538, commits 4150d82 (z536 pharm source 95), 30591c7 (z537 __auto fix), 4fa4495 (z538 s1-end-1198 retirement).
 
-index.html: ha-build z535, ha-entry ./assets/entry-d9809f3875d3fea7.js, importmap key ./assets/entry-4ce9ba657d8b.js kept while that file is deleted.
-Entry: assets/entry-d9809f3875d3fea7.js, 74,719 B, names ./app-c054dacf.js.
-App chunk: assets/app-c054dacf.js, 11,086,350 B, sha256 c054dacf22e24a00...; node _dev/patch_rec_tombstone.mjs --verify against its URL exits 0 on every publish.
-Step 1: step1-68585053def8f33a.js, 18,787,844 B, 5,616 rows.
-Packs: c:ug-items d60d18b5f51f236f.bin, 2,897,141 B, 4,835 rows, mirror _dev/step3-mirror-d60d18b5f51f236f.json in the same commit; c:mrcp-items cccd2d9df9a6942b.bin, 1,790,791 B, 6,289 rows; l group parts 68cde4b2e14e47e7.bin + 02a6e612f8b18a3f.bin, 383 rows.
+index.html: ha-build z538, ha-entry ./assets/entry-40a65c5daa3c0a87.js, importmap key ./assets/entry-4ce9ba657d8b.js kept while that file is deleted.
+Entry: assets/entry-40a65c5daa3c0a87.js, 74,719 B, names ./app-aea02203.js.
+App chunk: assets/app-aea02203.js, 11,086,383 B, sha256 b5cf87d0fd5fed8a...; node _dev/patch_rec_tombstone.mjs --verify against its URL exits 0 on every publish.
+Step 1: step1-26d792cd2c326b31.js, 18,785,164 B, 5,615 rows (s1-end-1198 retired, keeper s1-end-1037).
+Packs: c:ug-items d60d18b5f51f236f.bin, 2,897,141 B, 4,835 rows, mirror _dev/step3-mirror-d60d18b5f51f236f.json in the same commit; c:mrcp-items bdb712db335f3af3.bin, 1,790,917 B, 6,289 rows; l group parts 68cde4b2e14e47e7.bin + 02a6e612f8b18a3f.bin, 383 rows.
 Counts: MRCP part 1 4,658 and part 2 1,631 by the part field (by id prefix it is 4,358 / 1,031 plus 900 pst/onex/pm rows, so name the field when quoting a split); Step 1 5,616, Step 2 CK 2,887, Step 3 1,925.
 Prints: 106 of 383 lecture and guideline rows have a dl:<key>.pdf. 84 .pdf dl keys are stale md-* registrations with no row; 46 .pptx keys are decks. Filter to .pdf before any coverage count.
 
 QUEUE, in the parent's order:
-1. The 574-row MRCP pharmacology source repair when that lane delivers it: pack merge on c:mrcp-items, every before-value checked against the served bytes, named after-values by id, key-position census, then the gates.
+1. The audio chunk, when it arrives rebuilt on app-aea02203.js: check its base against the served chunk before applying; a chunk built on an older base would revert the __auto fix. Publish with its own entry repoint, then fetch the path the entry names and confirm 200.
 2. Step 1 gate: prove the pack path end to end on one bank behind the content-key function, signed in, before removing any plaintext.
 3. Anything the parent sends as a payload, in the order sent.
 
