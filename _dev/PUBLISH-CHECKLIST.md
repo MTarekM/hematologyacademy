@@ -96,3 +96,25 @@ Step 3 has 1,925 rows that exist only inside the `c:ug-items` pack.
    the built file, and the importmap VALUE, which is. A check that greps `index.html` for the first
    `entry-*.js` can pick the key and report a 404 on a healthy build - it happened while verifying z540.
    Read the entry from `version.json`, fetch that path, then fetch the chunk the entry itself names.
+18. **Every field on the served items is either used by to() or deliberately dropped with a reason.**
+   `node _dev/audit_to_fields.mjs --chunk <served chunk> --bank <items file> [--bank <items file> ...]`,
+   exit 1 on any unaccounted field. The chunk supplies its own allow-list: it extracts the field names
+   to() reads or writes, and everything else must appear in an INTENTIONAL map with a reason string.
+   That is the point of the check - it derives its expectations from the artefact under test, so it does
+   not need maintaining when to() changes; only a field someone deliberately drops needs a new entry.
+   It exists because this site has paid for the same fault twice: 35 payloads whose option_notes never
+   reached a student, and the audio control that was in the code, correct, and did nothing because to()
+   built a fresh object naming only the fields it knew. A transform that silently drops what it does not
+   recognise is the recurring fault here, and this is the check that makes its silence loud.
+   The map currently records three rulings, not defaults: faK (the field-to-page mapping key, not
+   content), objective (it states what the item tests and names the discriminator the answer turns on,
+   so printing it above the stem would be a hint), and option_notes (a duplicate container: the field
+   appears zero times in the chunk, and all 866 items carrying it also carry a non-empty distractors
+   string that already contains the note text). The rest are mechanical: internal keys, section and
+   chapter codes, provenance and print-layout fields. The 310 null-and-empty tag items are recorded as a
+   known population that is not work.
+   Run it over the served banks at every publish, and over the encrypted packs as well, since MRCP,
+   transplant and conference are unmeasured by the app lane. **A pack that reports an unaccounted field
+   is not ruled on by the deploy lane** - it goes to the app lane, because that map is where a decision
+   gets recorded rather than assumed. File `_dev/audit_to_fields.mjs`, sha256
+   905d8e10fec1d492ff9b6da98f393c0fe695f8c45e45a64877675af83c2afde1, 3,954 B, added at z541.
