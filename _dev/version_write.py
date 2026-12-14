@@ -42,14 +42,25 @@ def bump_label(root, build):
         raise SystemExit('STOP: index.html carries no ha-build meta; refusing to bump the label')
     if m.group(1) != build:
         open(hp, 'w', encoding='utf-8').write(html.replace('content="%s"' % m.group(1), 'content="%s"' % build, 1))
+    # Read the file back off the disk. What the write call was handed is not evidence of what the
+    # file now holds: z555 emptied sw.js with a write that was handed the wrong string and the
+    # publish went out reporting the label as moved. The check is the disk, not the argument.
+    html2 = open(hp, encoding='utf-8').read()
+    if len(html2) < len(html) or ('ha-build" content="%s"' % build) not in html2:
+        raise SystemExit('STOP: index.html on disk is not the page that was written (%d B in, %d B on disk)' % (len(html), len(html2)))
     sp = os.path.join(root, 'sw.js')
     sw = open(sp, encoding='utf-8').read()
+    if not sw:
+        raise SystemExit('STOP: sw.js is empty on disk before the label bump; refusing to publish a zero-byte worker')
     sw2 = re.sub(r"const BUILD = 'z\d+';", "const BUILD = '%s';" % build, sw)
     if sw2 == sw and build not in sw:
         raise SystemExit('STOP: sw.js carries no BUILD constant; refusing to bump the label')
     if sw2 != sw:
         open(sp, 'w', encoding='utf-8').write(sw2)
-    print('label         index.html + sw.js now %s' % build)
+    sw3 = open(sp, encoding='utf-8').read()
+    if len(sw3) != len(sw2) or ("const BUILD = '%s';" % build) not in sw3:
+        raise SystemExit('STOP: sw.js on disk is not the worker that was written (%d B on disk, %d B written)' % (len(sw3), len(sw2)))
+    print('label         index.html + sw.js now %s (read back: %d B page, %d B worker)' % (build, len(html2), len(sw3)))
 
 
 def write_version(root, build, at):
@@ -61,5 +72,8 @@ def write_version(root, build, at):
     bld = {'build': build, 'entry': entry, 'at': at}
     json.dump(ver, open(os.path.join(root, 'version.json'), 'w'), separators=(',', ':'))
     json.dump(bld, open(os.path.join(root, 'build.json'), 'w'), separators=(',', ':'))
-    print('version.json  %s (entry derived from index.html)' % json.dumps(ver, separators=(',', ':')))
+    back = json.load(open(os.path.join(root, 'version.json')))
+    if back.get('build') != build or back.get('entry') != entry:
+        raise SystemExit('STOP: version.json on disk reads %r, not the build and entry that were written' % (back,))
+    print('version.json  %s (entry derived from index.html, read back from disk)' % json.dumps(back, separators=(',', ':')))
     return ver
