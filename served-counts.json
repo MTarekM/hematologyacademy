@@ -1,16 +1,16 @@
 {
-  "generated_utc": "2026-12-14T11:14:07Z",
-  "generated_local": "2026-12-14 13:14 UTC+02:00",
+  "generated_utc": "2026-12-14T11:26:11Z",
+  "generated_local": "2026-12-14 13:26 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-2c125cc7278e231a.js",
-      "part": "step1-2c125cc7278e231a.js",
-      "bytes": 18789675,
-      "sha256": "2c125cc7278e231ae28f18078f4412cb100840e5cd7f3237165671ead7621bec",
+      "source": "served file step1-68585053def8f33a.js",
+      "part": "step1-68585053def8f33a.js",
+      "bytes": 18787844,
+      "sha256": "68585053def8f33ac0c9f1656e37937bfc6969dba5fc56f092cf894266f8789e",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 5616,
       "with_id_and_options": 5616,
@@ -62,10 +62,10 @@
     },
     "mrcp_p1": {
       "label": "MRCP Part 1 items",
-      "source": "served pack part d948be098cbcc094.bin for c:mrcp-items",
-      "part": "d948be098cbcc094.bin",
-      "bytes": 1790663,
-      "sha256": "d948be098cbcc094aee1d3be22dc8d27184f275a520e683d48f4bdddd73037e3",
+      "source": "served pack part cccd2d9df9a6942b.bin for c:mrcp-items",
+      "part": "cccd2d9df9a6942b.bin",
+      "bytes": 1790791,
+      "sha256": "cccd2d9df9a6942b1125ef506651c151e52bb1cfa7e41ea6cfb020d0d08c6aeb",
       "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 4658,
       "with_id_and_options": 4658,
@@ -73,10 +73,10 @@
     },
     "mrcp_p2": {
       "label": "MRCP Part 2 items",
-      "source": "served pack part d948be098cbcc094.bin for c:mrcp-items",
-      "part": "d948be098cbcc094.bin",
-      "bytes": 1790663,
-      "sha256": "d948be098cbcc094aee1d3be22dc8d27184f275a520e683d48f4bdddd73037e3",
+      "source": "served pack part cccd2d9df9a6942b.bin for c:mrcp-items",
+      "part": "cccd2d9df9a6942b.bin",
+      "bytes": 1790791,
+      "sha256": "cccd2d9df9a6942b1125ef506651c151e52bb1cfa7e41ea6cfb020d0d08c6aeb",
       "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 1631,
       "with_id_and_options": 1631,
@@ -84,10 +84,10 @@
     },
     "mrcp_pack_total": {
       "label": "MRCP rows in the pack (all parts)",
-      "source": "served pack part d948be098cbcc094.bin for c:mrcp-items",
-      "part": "d948be098cbcc094.bin",
-      "bytes": 1790663,
-      "sha256": "d948be098cbcc094aee1d3be22dc8d27184f275a520e683d48f4bdddd73037e3",
+      "source": "served pack part cccd2d9df9a6942b.bin for c:mrcp-items",
+      "part": "cccd2d9df9a6942b.bin",
+      "bytes": 1790791,
+      "sha256": "cccd2d9df9a6942b1125ef506651c151e52bb1cfa7e41ea6cfb020d0d08c6aeb",
       "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 6289,
       "with_id_and_options": 6289,
@@ -106,12 +106,12 @@
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
-  "build": "z531",
+  "build": "z535",
   "entry": "assets/entry-d9809f3875d3fea7.js",
   "index_scripts": [
     "registry-051014f4.js",
     "s2data-9d21192bc45433fd.js",
-    "step1-2c125cc7278e231a.js",
+    "step1-68585053def8f33a.js",
     "step1-subtopics-8ad99f21.js"
   ]
 }
