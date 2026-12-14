@@ -1,0 +1,117 @@
+{
+  "generated_utc": "2026-12-14T06:23:34Z",
+  "generated_local": "2026-12-14 08:23 UTC+02:00",
+  "origin": "https://mtarekm.github.io/hematologyacademy/",
+  "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+  "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+  "counts": {
+    "step1": {
+      "label": "Step 1 items",
+      "source": "served file step1-8edc3281.js",
+      "part": "step1-8edc3281.js",
+      "bytes": 18824991,
+      "sha256": "a65fe69bb5abab870a7ff75ff7e99d5c2e1a0f821ef92234f2bcddaca98d35fe",
+      "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "items": 5616,
+      "with_id_and_options": 5616,
+      "distinct_ids": 5616
+    },
+    "step2ck": {
+      "label": "Step 2 CK items",
+      "source": "served file s2data-b710f7d2bc2d86b3.js",
+      "part": "s2data-b710f7d2bc2d86b3.js",
+      "bytes": 7777941,
+      "sha256": "b710f7d2bc2d86b3dffa0acfae2e74622aa8655036e3db2fece564ecfe38db93",
+      "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "items": 2887,
+      "with_id_and_options": 2887,
+      "distinct_ids": 2887
+    },
+    "step3": {
+      "label": "Step 3 items",
+      "source": "served pack part a99fa003604990b9.bin for c:ug-items",
+      "part": "a99fa003604990b9.bin",
+      "bytes": 2926019,
+      "sha256": "a99fa003604990b9d3a3b7274cc91649454933fcdb5689f0fc2efde0fb2d8759",
+      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "items": 1925,
+      "with_id_and_options": 1925,
+      "distinct_ids": 1925
+    },
+    "step3_also_in_pack": {
+      "label": "Step 2 CK rows inside the same pack (cross-check only)",
+      "source": "served pack part a99fa003604990b9.bin for c:ug-items",
+      "part": "a99fa003604990b9.bin",
+      "bytes": 2926019,
+      "sha256": "a99fa003604990b9d3a3b7274cc91649454933fcdb5689f0fc2efde0fb2d8759",
+      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "items": 2887,
+      "with_id_and_options": 2887,
+      "distinct_ids": 2887
+    },
+    "step1_also_in_pack": {
+      "label": "Step 1 rows inside the same pack (cross-check only)",
+      "source": "served pack part a99fa003604990b9.bin for c:ug-items",
+      "part": "a99fa003604990b9.bin",
+      "bytes": 2926019,
+      "sha256": "a99fa003604990b9d3a3b7274cc91649454933fcdb5689f0fc2efde0fb2d8759",
+      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "items": 23,
+      "with_id_and_options": 23,
+      "distinct_ids": 23
+    },
+    "mrcp_p1": {
+      "label": "MRCP Part 1 items",
+      "source": "served pack part 50bb2ee600cbabe7.bin for c:mrcp-items",
+      "part": "50bb2ee600cbabe7.bin",
+      "bytes": 1579610,
+      "sha256": "50bb2ee600cbabe7d116a03a71634972f4817295c43b06fae29cf8f2659f10fc",
+      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "items": 4081,
+      "with_id_and_options": 4081,
+      "distinct_ids": 4081
+    },
+    "mrcp_p2": {
+      "label": "MRCP Part 2 items",
+      "source": "served pack part 50bb2ee600cbabe7.bin for c:mrcp-items",
+      "part": "50bb2ee600cbabe7.bin",
+      "bytes": 1579610,
+      "sha256": "50bb2ee600cbabe7d116a03a71634972f4817295c43b06fae29cf8f2659f10fc",
+      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "items": 1588,
+      "with_id_and_options": 1588,
+      "distinct_ids": 1588
+    },
+    "mrcp_pack_total": {
+      "label": "MRCP rows in the pack (all parts)",
+      "source": "served pack part 50bb2ee600cbabe7.bin for c:mrcp-items",
+      "part": "50bb2ee600cbabe7.bin",
+      "bytes": 1579610,
+      "sha256": "50bb2ee600cbabe7d116a03a71634972f4817295c43b06fae29cf8f2659f10fc",
+      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "items": 5669,
+      "with_id_and_options": 5669,
+      "distinct_ids": 5669
+    },
+    "total": {
+      "label": "Total of the five counted banks",
+      "source": "sum of the five entries above, each from its own part",
+      "part": "n/a",
+      "bytes": null,
+      "sha256": null,
+      "test": "sum only; no bytes of its own",
+      "items": 16097,
+      "with_id_and_options": 16097,
+      "distinct_ids": 16097
+    }
+  },
+  "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
+  "build": "z484",
+  "entry": "assets/entry-40b21eaa9d156373.js",
+  "index_scripts": [
+    "registry-051014f4.js",
+    "s2data-b710f7d2bc2d86b3.js",
+    "step1-8edc3281.js",
+    "step1-subtopics-8ad99f21.js"
+  ]
+}
