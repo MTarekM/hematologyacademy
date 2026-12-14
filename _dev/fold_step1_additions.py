@@ -117,6 +117,14 @@ def main():
     if untouched != len(rows):
         raise SystemExit('STOP: %d of %d original rows are not byte-identical' % (len(rows) - untouched, len(rows)))
 
+    # A class closed by a payload is not closed: the nine rows added at z557 landed with a source_page
+    # and no source key, hours after the 502-row citation class was "closed". This refuses the class at
+    # the only place that can: the publish. It runs on the rows about to be written, before anything is.
+    from source_page_without_source import check as check_source_pages
+    check_source_pages(out_rows, os.path.join(ROOT, '_dev', 'source-defect-exemptions.json'))
+    print('source guard %d row(s) carry a source_page and no source; every one is a named exemption'
+          % len([1 for r in out_rows if r.get('source_page') and not r.get('source')]))
+
     new_bytes = (pre + enc(out_rows) + txt[j:]).encode('utf-8')
     new_name = 'step1-%s.js' % hashlib.md5(new_bytes).hexdigest()[:8]
     reg_served = urllib.request.urlopen(SITE + reg_name).read().decode('utf-8')
