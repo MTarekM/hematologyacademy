@@ -4,6 +4,12 @@ The commit message for b822692 says "report table at 525 entries". That is wrong
 sentence from the publish tool, and the table this build serves has **1,755 keys**. This file is the
 correction, written after reading the served bytes rather than the file that was written.
 
+## The served figure, stated as one line
+
+1,755 report keys are served: **649 ash + 298 bca + 430 bly + 251 bmy + 127 preserved deck/a6/name**.
+The consolidated holds 1,744 entries, and they account as 1,628 served + 115 held back for want of an app
+key + 1 dropped as identifiers_present. Nothing else was added, removed or reordered.
+
 ## What is served, read from the served chunk
 
 | family | keys | what it is |
