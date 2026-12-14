@@ -179,6 +179,40 @@ def main():
         raise SystemExit(2)
     print('id count unchanged: %d in, %d out, nothing dropped' % (len(base_ids), len(items)))
 
+    # v2, 2026-12-14: THE SECTION LABEL IS DERIVED, NOT STORED, AND STEP'S TYPE IS NORMALISED.
+    # sec and step were two stored descriptions of which exam a row belongs to, and on the served
+    # chunk of 2026-12-14 they disagreed on 3,124 of 5,615 rows: 2,337 carried sec and no step,
+    # 787 carried step and no sec, 185 carried neither, and 18 carried step as a NUMBER where a
+    # filter comparing to the string "1" misses it silently. Neither field is read at serve time -
+    # __poolExtraRaw assigns sec "ug" to every row it takes from __UGDATA, and the deck builder
+    # assigns "usmle2"/"usmle3" from step for pack rows - so the two copies were free to drift.
+    # The label is now computed from the collection this build is writing, and the drift cannot
+    # recur because there is no second copy left to disagree with.
+    sec_label = man.get('derive_sec')
+    sec_changed = 0
+    step_retyped = 0
+    step_absent = 0
+    if sec_label:
+        for it in items:
+            if it.get('sec') != sec_label:
+                it['sec'] = sec_label
+                sec_changed += 1
+            st = it.get('step')
+            if isinstance(st, int):
+                it['step'] = str(st)
+                step_retyped += 1
+            elif st is None:
+                step_absent += 1
+        print('derive_sec %r from the collection this build writes: %d row(s) changed, %d already correct'
+              % (sec_label, sec_changed, len(items) - sec_changed))
+        print('step type normalised to string: %d row(s) retyped' % step_retyped)
+        print('step absent, REPORTED AND NOT REPAIRED: %d row(s) of %d (%.1f%%). A row whose step we do not '
+              'know is a fact about the bank; inventing one would make the bank look tidier than it is.'
+              % (step_absent, len(items), 100.0 * step_absent / len(items)))
+    else:
+        print('derive_sec: NOT DECLARED in the manifest, so no section label was derived and sec is whatever '
+              'the base carried. NOT A PASS if this manifest was meant to normalise the label.')
+
     imm = [x for x in items if x.get('faH') == 'Immunology']
     print('items %d  Immunology %d  Immunology topics %d' % (len(items), len(imm), len({x.get('topic') for x in imm})))
 
