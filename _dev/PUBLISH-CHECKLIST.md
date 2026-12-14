@@ -24,7 +24,11 @@ this programme has actually had, so they are not optional and their output goes 
    14 Dec. Fetch each name relative to the entry's own directory, not the site root, and require
    200 with the right content type. The names are relative to `assets/`.
 7. **Label in the same commit as the assets**: `version.json` build, `sw.js` BUILD and the
-   `index.html` ha-build meta tag move together. No bump for a docs-only push.
+   `index.html` ha-build meta tag move together. No bump for a docs-only push. This is not
+   bookkeeping: the in-page `check()` fetches `version.json` on every load and compares its `build`
+   against the page's own `ha-build`, and when the served build is higher it HEADs the entry and does
+   `location.replace('?v=' + build)`. A mismatch between those two is therefore not cosmetic, it is a
+   forced reload for every visitor, and a `build` that lags the assets pins visitors on the old shell.
 8. **Regenerate the registry when the step1 chunk name changes.** `registry-<hash>.js` carries
    `banks.ug.bank`, and a fold that swaps the chunk name must rewrite it to the file the site loads.
    Nothing reads that field today: the only reader of `window.__REGISTRY` in the app takes
