@@ -1,10 +1,10 @@
-Deploy lane, 30-minute check. Served state to expect: z541, commits 4fa4495 (z538 s1-end-1198 retirement), 2867935 (z539 chunk renamed app-b5cf87d0), b288fad (z540 audio control), 9c36421 (z541 Step 2 CK 11-row shape cue, chunk and pack), b5c0563 (counts at z541).
+Deploy lane, 30-minute check. Served state to expect: z545, commits 4fa4495 (z538 s1-end-1198 retirement), 2867935 (z539 chunk renamed app-b5cf87d0), b288fad (z540 audio control), 9c36421 (z541 Step 2 CK 11-row shape cue, chunk and pack), b5c0563 (counts at z541).
 
-index.html: ha-build z541, ha-entry ./assets/entry-8f4db725331312d5.js, importmap key ./assets/entry-4ce9ba657d8b.js kept while that file is deleted.
+index.html: ha-build z545, ha-entry ./assets/entry-8f4db725331312d5.js, importmap key ./assets/entry-4ce9ba657d8b.js kept while that file is deleted.
 Entry: assets/entry-8f4db725331312d5.js, 74,719 B, names ./app-df1624a0.js.
 App chunk: assets/app-df1624a0.js, 11,086,435 B, sha256 df1624a00bd1b072b33...; assets/app-b5cf87d0.js (11,086,383 B) stays served as the rollback.; node _dev/patch_rec_tombstone.mjs --verify against its URL exits 0 on every publish.
-Step 1: step1-26d792cd2c326b31.js, 18,785,164 B, 5,615 rows (s1-end-1198 retired, keeper s1-end-1037).
-Packs: c:ug-items 02ec7c87ec7bc222.bin, 2,897,059 B, 4,835 rows, mirror _dev/step3-mirror-02ec7c87ec7bc222.json in the same commit; c:mrcp-items bdb712db335f3af3.bin, 1,790,917 B, 6,289 rows; l group parts 68cde4b2e14e47e7.bin + 02a6e612f8b18a3f.bin, 383 rows.
+Step 1: step1-1fd9d01472ccb1ec.js, 18,785,164 B, 5,615 rows (s1-end-1198 retired, keeper s1-end-1037).
+Packs: c:ug-items 9a6f4dac5f49098f.bin, 2,896,994 B, 4,835 rows, mirror _dev/step3-mirror-9a6f4dac5f49098f.json in the same commit; c:mrcp-items bdb712db335f3af3.bin, 1,790,917 B, 6,289 rows; l group parts 68cde4b2e14e47e7.bin + 02a6e612f8b18a3f.bin, 383 rows.
 Counts: MRCP part 1 4,658 and part 2 1,631 by the part field (by id prefix it is 4,358 / 1,031 plus 900 pst/onex/pm rows, so name the field when quoting a split); Step 1 5,616, Step 2 CK 2,887, Step 3 1,925.
 Prints: 106 of 383 lecture and guideline rows have a dl:<key>.pdf. 84 .pdf dl keys are stale md-* registrations with no row; 46 .pptx keys are decks. Filter to .pdf before any coverage count.
 
