@@ -17,6 +17,14 @@
    "provenance": "pack-internal"
   },
   {
+   "id": "S3-5-041",
+   "chapter": "Endocrinology",
+   "findings": [
+    "explanation repeats the key text"
+   ],
+   "provenance": "pack-internal"
+  },
+  {
    "id": "S3-5-053",
    "chapter": "Endocrinology",
    "findings": [
@@ -101,6 +109,14 @@
    "chapter": "Neurology",
    "findings": [
     "explanation repeats a distractor text"
+   ],
+   "provenance": "pack-internal"
+  },
+  {
+   "id": "S3-16-053",
+   "chapter": "Pediatrics",
+   "findings": [
+    "explanation repeats the key text"
    ],
    "provenance": "pack-internal"
   },
