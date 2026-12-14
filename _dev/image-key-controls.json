@@ -4,9 +4,21 @@
  "scope": "every image key in the morphology bank, all sources; checked against the 1,744-entry consolidated report set",
  "how_to_use": "A serving step reads this file, looks up each image key it is about to serve, and refuses any key whose class is identifiers_present. A module build fails if an identifiers_present key appears in the module payload. The other two classes are served and recorded.",
  "classes": {
-  "identifiers_present": {"serving": "refuse", "absolute": true, "note": "never served, no exception, whatever the licensing outcome"},
-  "institution_label": {"serving": "allow", "absolute": false, "note": "served; a hospital or service name on a slide is not a patient"},
-  "published_face": {"serving": "allow", "absolute": false, "note": "served; both are published clinical figures and a face in a clinical plate is ordinary teaching material"}
+  "identifiers_present": {
+   "serving": "refuse",
+   "absolute": true,
+   "note": "never served, no exception, whatever the licensing outcome"
+  },
+  "institution_label": {
+   "serving": "allow",
+   "absolute": false,
+   "note": "served; a hospital or service name on a slide is not a patient"
+  },
+  "published_face": {
+   "serving": "allow",
+   "absolute": false,
+   "note": "served; both are published clinical figures and a face in a clinical plate is ordinary teaching material"
+  }
  },
  "keys": {
   "ash:63773:799914": {
@@ -40,6 +52,14 @@
    "frame": "four-panel clinical plate",
    "reason": "one panel shows violaceous plaques across a masked face. Already published in the source figure.",
    "evidence_note": "recorded from the frame as delivered"
+  },
+  "ash:63792:799923": {
+   "class": "identifiers_present",
+   "batch": "ash-12",
+   "plate_id": "63792",
+   "frame": "radiology workstation capture, two sagittal spine panels on black, magnetic resonance image beside a colour overlay",
+   "reason": "machine text across the top and down the sides carries a patient name, two identification numbers, acquisition dates, sequence labels and a distance scale. Same capture type as ash:63773:799914.",
+   "evidence_note": "recorded from the frame as delivered, 1000x617 px"
   }
  }
 }
