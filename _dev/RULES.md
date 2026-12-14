@@ -102,4 +102,4 @@ was reading at that moment.
 
 So: any commit that changes `c:ug-items` regenerates `_dev/step3-mirror-<new-bin-sha16>.json` in
 the same commit. If a fold has to ship without it, the receipt names the missing mirror as a known
-blind spot on that publish. Carried by commit 146e538 in the deploy lane's history, added at z535.
+blind spot on that publish. Both rules were added to this file alongside z535, by the commit whose subject begins "RULES.md: verify a pack correction".
