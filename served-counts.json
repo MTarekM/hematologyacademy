@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-14T13:27:32Z",
-  "generated_local": "2026-12-14 15:27 UTC+02:00",
+  "generated_utc": "2026-12-14T13:33:00Z",
+  "generated_local": "2026-12-14 15:33 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
@@ -62,10 +62,10 @@
     },
     "mrcp_p1": {
       "label": "MRCP Part 1 items",
-      "source": "served pack part bdb712db335f3af3.bin for c:mrcp-items",
-      "part": "bdb712db335f3af3.bin",
-      "bytes": 1790917,
-      "sha256": "bdb712db335f3af35f6a6b7feec4ae6add37efd0f26bccdddc63ee7f845a96bb",
+      "source": "served pack part 45e126adddf4cdf9.bin for c:mrcp-items",
+      "part": "45e126adddf4cdf9.bin",
+      "bytes": 1795824,
+      "sha256": "45e126adddf4cdf9f45f0e147abf114239ac3e98337217f40bb7cc35707ee821",
       "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 4658,
       "with_id_and_options": 4658,
@@ -73,25 +73,25 @@
     },
     "mrcp_p2": {
       "label": "MRCP Part 2 items",
-      "source": "served pack part bdb712db335f3af3.bin for c:mrcp-items",
-      "part": "bdb712db335f3af3.bin",
-      "bytes": 1790917,
-      "sha256": "bdb712db335f3af35f6a6b7feec4ae6add37efd0f26bccdddc63ee7f845a96bb",
+      "source": "served pack part 45e126adddf4cdf9.bin for c:mrcp-items",
+      "part": "45e126adddf4cdf9.bin",
+      "bytes": 1795824,
+      "sha256": "45e126adddf4cdf9f45f0e147abf114239ac3e98337217f40bb7cc35707ee821",
       "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 1631,
-      "with_id_and_options": 1631,
-      "distinct_ids": 1631
+      "items": 1654,
+      "with_id_and_options": 1654,
+      "distinct_ids": 1654
     },
     "mrcp_pack_total": {
       "label": "MRCP rows in the pack (all parts)",
-      "source": "served pack part bdb712db335f3af3.bin for c:mrcp-items",
-      "part": "bdb712db335f3af3.bin",
-      "bytes": 1790917,
-      "sha256": "bdb712db335f3af35f6a6b7feec4ae6add37efd0f26bccdddc63ee7f845a96bb",
+      "source": "served pack part 45e126adddf4cdf9.bin for c:mrcp-items",
+      "part": "45e126adddf4cdf9.bin",
+      "bytes": 1795824,
+      "sha256": "45e126adddf4cdf9f45f0e147abf114239ac3e98337217f40bb7cc35707ee821",
       "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 6289,
-      "with_id_and_options": 6289,
-      "distinct_ids": 6289
+      "items": 6312,
+      "with_id_and_options": 6312,
+      "distinct_ids": 6312
     },
     "total": {
       "label": "Total of the five counted banks",
@@ -100,13 +100,13 @@
       "bytes": null,
       "sha256": null,
       "test": "sum only; no bytes of its own",
-      "items": 16716,
-      "with_id_and_options": 16716,
-      "distinct_ids": 16716
+      "items": 16739,
+      "with_id_and_options": 16739,
+      "distinct_ids": 16739
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
-  "build": "z550",
+  "build": "z551",
   "entry": "assets/entry-8f4db725331312d5.js",
   "index_scripts": [
     "registry-051014f4.js",
