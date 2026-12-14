@@ -1,16 +1,16 @@
 {
-  "generated_utc": "2026-12-14T08:21:22Z",
-  "generated_local": "2026-12-14 10:21 UTC+02:00",
+  "generated_utc": "2026-12-14T08:36:34Z",
+  "generated_local": "2026-12-14 10:36 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-b90ac41847935431.js",
-      "part": "step1-b90ac41847935431.js",
-      "bytes": 18824842,
-      "sha256": "b90ac418479354310ad022454304006db5ef66b4721cdc1d90916e8907d87a3f",
+      "source": "served file step1-478a8be6f5cdce9c.js",
+      "part": "step1-478a8be6f5cdce9c.js",
+      "bytes": 18824763,
+      "sha256": "478a8be6f5cdce9ceed8f2a606c6bc11c4e1ba8fda97b200fd35f169cc06f7e7",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 5616,
       "with_id_and_options": 5616,
@@ -106,12 +106,12 @@
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
-  "build": "z494",
-  "entry": "assets/entry-183a234fe1297baa.js",
+  "build": "z496",
+  "entry": "assets/entry-6bb15685492210f2.js",
   "index_scripts": [
     "registry-051014f4.js",
     "s2data-b710f7d2bc2d86b3.js",
-    "step1-b90ac41847935431.js",
+    "step1-478a8be6f5cdce9c.js",
     "step1-subtopics-8ad99f21.js"
   ]
 }
