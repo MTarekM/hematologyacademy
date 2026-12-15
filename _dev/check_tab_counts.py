@@ -95,10 +95,15 @@ def main():
         lst = doc.get(key, {}).get(fld) if isinstance(doc.get(key), dict) else None
         if not isinstance(lst, list): continue
         n = len(lst)
-        if '!t.derived' in expr or '!x.derived' in expr:
-            n = sum(1 for x in lst if not (isinstance(x, dict) and x.get('derived')))
+        # every negated-field filter in the expression, whatever the field is called: !t.derived today,
+        # !t.hold on the tab that hides a held row. A filter this tool does not understand would make it
+        # over-report a tab's contents, which is the failure mode it exists to catch.
+        for fld in set(re.findall(r'!\s*[tx]\.([A-Za-z_$][\w$]*)', expr)):
+            n = sum(1 for x in lst if not (isinstance(x, dict) and x.get(fld)))
         if 'origin==="supplied"' in expr:
             n = sum(1 for x in lst if isinstance(x, dict) and x.get('origin') == 'supplied')
+        if 'origin!=="supplied"' in expr:
+            n = sum(1 for x in lst if isinstance(x, dict) and x.get('origin') != 'supplied')
         tabs.append({'tab': m.group(1), 'label': m.group(2), 'store': key, 'items': len(lst), 'renders': n})
 
     if not tabs:
