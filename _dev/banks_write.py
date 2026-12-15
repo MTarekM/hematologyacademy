@@ -41,6 +41,13 @@ BANKS = [
 # The one name that is not the hash of its bytes, stated here so the refusal below can exempt it by name.
 NOT_CONTENT_ADDRESSED = re.compile(r'^step1-subtopics-')
 SCRIPT = re.compile(r'<script[^>]*\bsrc="([^"]+)"', re.I)
+# A DEFERRED CHUNK IS STILL A CHUNK. From z699 the page starts its two USMLE bank scripts from an
+# inline loader after the load event rather than from script tags. Reading only script tags made
+# banks.json drop ug and s2ck, which is a served file claiming the page loads two banks when it
+# loads four. So the inline script bodies are read too: any quoted ./name.js inside a <script> body
+# counts exactly as a src would.
+INLINE = re.compile(r'<script\b[^>]*>(.*?)</script>', re.S | re.I)
+QUOTED = re.compile(r'["\'](\.?/?[A-Za-z0-9._-]+\.js)["\']')
 
 
 def main():
@@ -61,8 +68,13 @@ def main():
     if not srcs:
         sys.exit('REFUSED: index.html names no script at all')
 
+    seen_refs = list(srcs)
+    for body in INLINE.findall(html):
+        for ref in QUOTED.findall(body):
+            if ref not in seen_refs:
+                seen_refs.append(ref)
     banks = {}
-    for src in srcs:
+    for src in seen_refs:
         name = src.lstrip('./')
         for key, pat, why in BANKS:
             if not pat.match(name):

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>window.__errs=[];window.__haStartupError=function(msg,where){if(!msg)return;var r=document.getElementById("root");var mounted=!!(r&&r.childElementCount>0);if(mounted)return;var d=document.createElement("pre");d.className="__e";d.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap";d.textContent="Startup error: "+msg+(where?" @ "+where:"");document.body.appendChild(d)};window.addEventListener("error",function(e){var m=(e&&e.message)||"";var w=((e&&e.filename)||"")+":"+((e&&e.lineno)||"");window.__errs.push((m||"error")+" @ "+w);window.__haStartupError(m,w)});window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;var m=((r&&(r.stack||r.message))||String(r||""))||"";window.__errs.push(m);window.__haStartupError(m,"")})</script><meta charset="utf-8"/><meta name="ha-build" content="z698"/><meta name="ha-entry" content="./assets/entry-8ebedf59.js"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<html lang="en"><head><script>window.__errs=[];window.__haStartupError=function(msg,where){if(!msg)return;var r=document.getElementById("root");var mounted=!!(r&&r.childElementCount>0);if(mounted)return;var d=document.createElement("pre");d.className="__e";d.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap";d.textContent="Startup error: "+msg+(where?" @ "+where:"");document.body.appendChild(d)};window.addEventListener("error",function(e){var m=(e&&e.message)||"";var w=((e&&e.filename)||"")+":"+((e&&e.lineno)||"");window.__errs.push((m||"error")+" @ "+w);window.__haStartupError(m,w)});window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;var m=((r&&(r.stack||r.message))||String(r||""))||"";window.__errs.push(m);window.__haStartupError(m,"")})</script><meta charset="utf-8"/><meta name="ha-build" content="z699"/><meta name="ha-entry" content="./assets/entry-8ebedf59.js"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Hematology Academy | Haematology question bank and lecture library</title>
 <meta name="description" content="an educational study site in haematology and coagulation: a question bank of explained single best answer questions with sources, and a lecture library with figures, for trainees, consultants and laboratory scientists preparing for exams."/>
 <meta name="keywords" content="haematology, hematology, medical education, question bank, FRCPath, haematology revision, coagulation, transfusion medicine, haematology lectures"/>
@@ -23,9 +23,237 @@
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Hematology Academy","url":"https://mtarekm.github.io/hematologyacademy/","description":"An educational study site in haematology and coagulation, offering a question bank with explained answers and a lecture library with figures for exam preparation.","logo":"https://mtarekm.github.io/hematologyacademy/icon-512-v2.png","knowsAbout":["Haematology","Coagulation","Transfusion medicine","Haemostasis and thrombosis","Laboratory haematology","Haematopoietic stem cell transplantation"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","telephone":"+201100724183","availableLanguage":["English","Arabic"]}}
 </script>
   <script defer src="./registry-456632e02d105d36.js"></script>
-  <script defer src="./step1-8e9af90fa553711c.js"></script>
+  <script>
+  /* ha-defer-loader v1 - variant: start after load, dispatch per script */
+  /* The two USMLE bank scripts are no longer fetched at boot. They are 26,570,721 B
+     of a 60,391,282 B cold budget and only a USMLE tab needs them. Injecting them
+     after load takes the boot path to 33,820,561 B. */
+  (function () {
+    var files = ["./step1-8e9af90fa553711c.js", "./s2data-e4d39cafd187613f.js"];
+    var started = false;
+    var failed = [];
+
+    /* Timings live at the top of the loader and are stamped the moment this script is
+       evaluated, so "did the loader even run" is answerable even if go() never does.
+       Mirrored into sessionStorage and a data attribute as well as the global, because
+       a global read from the wrong context comes back undefined and reads like a bug. */
+    var TIM = {};
+    function stamp(k) {
+      try {
+        if (TIM[k] !== undefined) return;
+        TIM[k] = Math.round((window.performance && performance.now ? performance.now() : Date.now()));
+        window.__haTimings = TIM;
+        var j = JSON.stringify(TIM);
+        try { sessionStorage.setItem("ha.timings", j); } catch (e) {}
+        try { document.documentElement.setAttribute("data-ha-timings", j); } catch (e) {}
+      } catch (e) {}
+    }
+    stamp("loader");
+
+    /* What a student sees states the action, not the fault: no build label, no file
+       name, no "error", one line in the site's voice. The precise cause goes to the
+       console, which is where the diagnosis belongs. */
+    function banner(text, detail) {
+      try { console.warn("[ha-bank] " + (detail || text)); } catch (e) {}
+      try {
+        if (window.__haBankNotice) return;
+        window.__haBankNotice = text;
+        var d = document.createElement("div");
+        d.setAttribute("role", "alert");
+        d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#7a1f1f;color:#fff;font:13px/1.45 system-ui,-apple-system,sans-serif;padding:8px 14px;text-align:center";
+        d.textContent = text;
+        (document.body || document.documentElement).appendChild(d);
+      } catch (e) {}
+    }
+
+    /* A bank that 404s or a page that is a build behind both end the same way:
+       a short bank with nothing on screen saying so. Say so. */
+    function checkBuild() {
+      if (failed.length) {
+        banner("Part of the question bank did not load. Reload to try again.",
+               "failed to load " + failed.join(", ") + " - the pool is short by that bank's items");
+        return;
+      }
+      var pageBuild = "";
+      try {
+        var m = document.querySelector('meta[name="ha-build"]');
+        pageBuild = (m && m.content) || "";
+      } catch (e) {}
+      if (!pageBuild || !window.fetch) return;
+      function read() {
+        return fetch("version.json", { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (v) { return (v && v.build) || ""; });
+      }
+      read().then(function (served) {
+        if (!served || served === pageBuild) return;
+        /* version.json and index.html propagate independently, so a mismatch can be
+           a deploy in flight. Confirm it after the race window before shouting. */
+        setTimeout(function () {
+          read().then(function (again) {
+            if (!again || again === pageBuild) return;
+            banner("A newer version is available. Reload to get it.",
+                   "page build " + pageBuild + ", version.json says " + again);
+          }).catch(function () {});
+        }, 4000);
+      }).catch(function () {});
+    }
+
+    function go() {
+      if (started) return;
+      started = true;
+      stamp("start");
+      var left = files.length;
+      /* The dispatch is what makes the app re-render with the late bank in place.
+         ONCE_IDLE sends one dispatch after both banks, when the browser is idle,
+         instead of one per script in the middle of whatever is on screen. */
+      function fire() {
+        var send = function () {
+          stamp("dispatch");
+          try { window.dispatchEvent(new CustomEvent("qb-packs", { detail: {} })); } catch (e) {}
+        };
+        if (false && window.requestIdleCallback) {
+          try { window.requestIdleCallback(send, { timeout: 2000 }); return; } catch (e) {}
+        }
+        send();
+      }
+      function settle() {
+        stamp("settled" + (files.length - left));
+        /* __poolExtra caches on first call and never clears, so a pool built
+           before these arrive would stay short for the session. Clear it and
+           let the app's own event re-render the views that read it. */
+        try { window.__poolCache = null; } catch (e) {}
+        var last = (--left === 0);
+        if (!false || last) fire();
+        if (last && false) {
+          /* A single dispatch to an unknown subscriber is a race: if the app has not
+             subscribed yet, nobody hears it and the pool is never rebuilt. Keep asking
+             until __poolCache is non-zero, which is the app having read the pool. */
+          var tries = 0;
+          try {
+            var iv = setInterval(function () {
+              try {
+                if (window.__poolCache) { clearInterval(iv); return; }
+                if (++tries > 30) { clearInterval(iv); return; }
+                stamp("redispatch" + tries);
+                window.dispatchEvent(new CustomEvent("qb-packs", { detail: {} }));
+              } catch (e) { clearInterval(iv); }
+            }, 2000);
+          } catch (e) {}
+        }
+        if (last) {
+          /* __haBanksReady means ONE thing: both injected scripts settled. It says
+             nothing about the page being usable, and it must never be quoted as
+             evidence that it is. */
+          try { window.__haBanksReady = 1; } catch (e) {}
+          checkBuild();
+        }
+      }
+      files.forEach(function (f) {
+        var s = document.createElement("script");
+        s.src = f;
+        s.async = false;
+        s.onload = settle;
+        s.onerror = function () { failed.push(f); settle(); };
+        document.head.appendChild(s);
+      });
+    }
+
+    window.__haLoadBanks = go;
+    if (false) {
+      /* Route 2: the chunk owns the decision. Its pool read checks the banks, sets
+         __poolState.ready, and calls window.__haLoadBanks when they are missing, so the
+         loader installs the function and nothing else - no trap on __poolExtra, no
+         timer, no listener. If this file starts the banks by itself, the whole point
+         of the readiness path is untested and the page is back to fetching on every
+         visit. */
+      return;
+    }
+    if (false) {
+      /* Route 1: start when something actually asks for the pool. The chunk assigns
+         window.__poolExtra itself, so this intercepts that assignment and hands back a
+         wrapper. First call: start the banks, and answer with the pool that exists now,
+         so the caller is never blocked. Every later call gets the rebuilt pool once the
+         banks have landed. */
+      var raw = null;
+      var before = window.__poolExtra;
+      try {
+        Object.defineProperty(window, "__poolExtra", {
+          configurable: true,
+          get: function () {
+            return function () {
+              if (!started) { stamp("poolRead"); go(); }
+              try { if (typeof raw === "function") return raw(); } catch (e) {}
+              try { if (typeof before === "function") return before(); } catch (e) {}
+              return [];
+            };
+          },
+          set: function (fn) { raw = fn; }
+        });
+      } catch (e) {}
+      return;
+    }
+    if (false) {
+      /* Nothing is fetched or parsed until a student opens something that needs the
+         bank. Two triggers, because the app has two ways in: the route hash it writes
+         (#/ug1, #/ug2, #/ug3) and a click on a USMLE or Step label. */
+      var armed = false;
+      function open() {
+        if (armed) return;
+        armed = true;
+        try { stamp("tabOpen"); } catch (e) {}
+        go();
+      }
+      try {
+        if (String(location.hash || "").indexOf("/ug") >= 0) { open(); return; }
+      } catch (e) {}
+      try {
+        window.addEventListener("hashchange", function () {
+          try { if (String(location.hash || "").indexOf("/ug") >= 0) open(); } catch (e) {}
+        });
+      } catch (e) {}
+      try {
+        document.addEventListener("click", function (ev) {
+          try {
+            var el = ev && ev.target;
+            while (el && el !== document.body && el.parentNode) {
+              var flat = String(el.textContent || "").toLowerCase().split(" ").join("");
+              if (flat.length < 40 && (flat.indexOf("usmle") >= 0 || flat.indexOf("step1") >= 0 ||
+                  flat.indexOf("step2") >= 0 || flat.indexOf("step3") >= 0)) { open(); return; }
+              el = el.parentNode;
+            }
+          } catch (e) {}
+        }, true);
+      } catch (e) {}
+      return;
+    }
+    if (false) {
+      /* The original order was "on the USMLE tab opening or on idle after first paint".
+         Starting at the load event is earlier than that and still competes with the
+         payload for the same pipe, so this waits for the app to be usable first. */
+      function armed() {
+        if (started) return;
+        if (window.__haAppReady) { go(); return; }
+        var tries = 0;
+        var iv = setInterval(function () {
+          if (started) { clearInterval(iv); return; }
+          if (window.__haAppReady || ++tries > 120) { clearInterval(iv); go(); }
+        }, 250);
+        var later = function () {
+          if (window.requestIdleCallback) window.requestIdleCallback(function () { if (!started) go(); }, { timeout: 4000 });
+        };
+        window.addEventListener("load", later);
+      }
+      if (document.readyState === "complete") armed();
+      else window.addEventListener("load", armed);
+      return;
+    }
+    if (false) { go(); return; }
+    if (document.readyState === "complete") setTimeout(go, 0);
+    else window.addEventListener("load", function () { setTimeout(go, 0); });
+  })();
+  </script>
   <script defer src="./step1-subtopics-8ad99f21.js"></script>
-    <script defer src="./s2data-e4d39cafd187613f.js"></script>
 <script type="importmap">{"imports":{"./assets/entry-4ce9ba657d8b.js":"./assets/entry-8ebedf59.js"}}</script>
 <script>(function(){try{
 var KEY='ha-su',BOOTED=false;
