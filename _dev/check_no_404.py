@@ -23,6 +23,17 @@ EXIT
 SCOPE, stated on every run: this proves reachability, not correctness. A file that answers 200 with the
 wrong bytes passes here, and a path that never served is not in the previous build's list at all.
 
+NEGATIVE CONTROL, fired 14 December 2026 at 18:15: run against the pre-prune tree 2c32bec in the narrow
+form it named 83 of 125 loose assets gone (404), including assets/entry-poolready.js and
+assets/app-poolready.js, with 0 unverified. That is the case it was built for, and it fires.
+
+THREADS, settled 15 December 2026 and not to be reopened from the timing alone: 3 stays the default.
+A full sweep at 2,754 paths takes about 90 seconds at 3 and about 17 at 8, and 8 was clean on three
+consecutive runs - but 12 threads made the origin answer 429 for whole runs on 14 December, and the
+failure mode is a path counted UNVERIFIED, which is a check that reports doubt and then gets skipped.
+8 is the documented fast path for a full sweep, passed explicitly; 3 is what the publish path runs.
+429 and 5xx stay UNVERIFIED, never missing.
+
 RATE LIMITING, learned on 14 December 2026 the hard way: a sweep at 12 threads made GitHub Pages answer 429
 for every subsequent request, including paths known to serve, and the first version of this script counted
 those as missing. The default is now 3 threads with backoff, 429 and 5xx are UNVERIFIED rather than missing,
