@@ -28,10 +28,14 @@ meta = json.load(open(os.path.join(a.root, 'meta.json')))
 by = {f['k']: f for f in meta['files']}
 
 def stats(b):
+    import hashlib
     z = zipfile.ZipFile(io.BytesIO(b))
     slides = sum(1 for n in z.namelist() if n.startswith('ppt/slides/slide') and n.endswith('.xml'))
     media = [i for i in z.infolist() if i.filename.startswith('ppt/media/')]
-    return slides, len(media), sum(i.file_size for i in media)
+    # the sha multiset catches a figure swapped for another and a figure re-encoded at the same
+    # count, neither of which a count or a byte total can see
+    shas = tuple(sorted(hashlib.sha256(z.read(i.filename)).hexdigest() for i in media))
+    return slides, len(media), sum(i.file_size for i in media), shas
 
 files = sorted(glob.glob(os.path.join(a.dir, '**', '*.pptx'), recursive=True))
 print('decks to check %d' % len(files))
@@ -42,10 +46,16 @@ for fp in files:
     if not part:
         print('  %-26s NO SERVED PART' % name); missing += 1; continue
     old = AESGCM(KEY).decrypt(base64.b64decode(part['iv']), open(os.path.join(a.root, part['n']), 'rb').read(), None)
-    os_, om, ob = stats(old)
-    ns, nm, nb = stats(open(fp, 'rb').read())
-    flag = 'OK' if (os_, om, ob) == (ns, nm, nb) else 'CONTENT CHANGE'
-    print('  %-26s slides %3d/%3d | media %2d/%2d | bytes %8d/%8d | %s' % (name, os_, ns, om, nm, ob, nb, flag))
+    os_, om, ob, osh = stats(old)
+    ns, nm, nb, nsh = stats(open(fp, 'rb').read())
+    flag = 'OK' if (os_, om, ob, osh) == (ns, nm, nb, nsh) else 'CONTENT CHANGE'
+    why = ''
+    if flag != 'OK':
+        if osh != nsh and (om, ob) == (nm, nb): why = ' (same count and bytes, different media)'
+        elif om != nm: why = ' (media count %d -> %d)' % (om, nm)
+        elif ob != nb: why = ' (media bytes %d -> %d)' % (ob, nb)
+        elif os_ != ns: why = ' (slides %d -> %d)' % (os_, ns)
+    print('  %-26s slides %3d/%3d | media %2d/%2d | bytes %8d/%8d | %s%s' % (name, os_, ns, om, nm, ob, nb, flag, why))
     if flag != 'OK':
         changed.append((name, os_, ns, om, nm, ob, nb))
 print('\nTESTED: %d deck(s); content changes %d; no served part %d' % (len(files), len(changed), missing))
