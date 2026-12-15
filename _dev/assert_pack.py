@@ -61,16 +61,20 @@ doc = json.loads(gzip.decompress(blob).decode())
 print('part kind %r: %d part(s), %d top-level keys' % (kind, len(parts), len(doc)))
 
 if spec.get('list'):
-    for k in spec['list'].split('/'):
-        doc = doc[k]
+    if spec['list'] in doc:
+        doc = doc[spec['list']]
+    else:
+        for k in spec['list'].split('/'):
+            doc = doc[k]
     print('list %r holds %d entries' % (spec['list'], len(doc) if isinstance(doc, list) else -1))
 
 index = {}
 def walk(o, section=None):
     if isinstance(o, dict):
-        if 'id' in o:
-            index.setdefault((section, str(o['id'])), []).append(o)
-            index.setdefault((None, str(o['id'])), []).append(o)
+        ident = o.get('id', o.get('key'))
+        if ident is not None:
+            index.setdefault((section, str(ident)), []).append(o)
+            index.setdefault((None, str(ident)), []).append(o)
         for v in o.values():
             walk(v, section)
     elif isinstance(o, list):
@@ -80,9 +84,10 @@ for sec, obj in (doc.items() if isinstance(doc, dict) else []):
     walk(obj, sec)
 if isinstance(doc, list):
     for e in doc:
-        if isinstance(e, dict) and 'id' in e:
-            index.setdefault((None, str(e['id'])), []).append(e)
-            index.setdefault(('', str(e['id'])), []).append(e)
+        if isinstance(e, dict) and (e.get('id') is not None or e.get('key') is not None):
+            ident = str(e.get('id', e.get('key')))
+            index.setdefault((None, ident), []).append(e)
+            index.setdefault(('', ident), []).append(e)
 
 tested = 0; bad = []
 for c in spec.get('claims', []):
@@ -99,6 +104,8 @@ for c in spec.get('claims', []):
 for c in spec.get('counts', []):
     if isinstance(doc, list):
         pop = [e for e in doc if isinstance(e, dict)]
+    elif isinstance(doc, dict) and isinstance(doc.get('LECTURES'), list):
+        pop = [e for e in doc['LECTURES'] if isinstance(e, dict)]
     else:
         pop = []
         for sec, obj in doc.items():
