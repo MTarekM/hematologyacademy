@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""assert_deck_media: a re-rendered deck must not change slides, media count or media bytes.
+"""assert_deck_media_served: a re-rendered deck must not change slides, media count or media bytes.
 
 WHY. On 15 December 2026 a geometry re-render of 199 lecture decks passed a text-and-geometry
 gate on 10,492 slides - 0 cut sentences, 0 promoted captions, 0 split cases, 0 overlaps - and
@@ -13,7 +13,7 @@ unless --allow-content-change is given, in which case the line still prints and 
 state it.
 
 USAGE
-  python3 _dev/assert_deck_media.py --dir /downloads/wave [--root /downloads/z299] [--allow-content-change]
+  python3 _dev/assert_deck_media_served.py --dir /downloads/wave [--root /downloads/z299] [--allow-content-change]
 """
 import argparse, base64, glob, io, json, os, sys, zipfile
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
