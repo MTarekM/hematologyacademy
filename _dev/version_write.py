@@ -68,12 +68,21 @@ def write_version(root, build, at):
     # version.json carries it without the leading './' so a reader comparing the string literally
     # does not see a new entry name for the same chunk. Still derived - only the prefix is normalised.
     entry = re.sub(r'^\./', '', entry_from_index(root))
-    ver = {'build': build, 'entry': entry, 'at': at}
+    # version.json carries NO "at": every one of the twenty commits before z588 has {"build","entry"}
+    # and nothing else, and the served file is read by clients that compare the string literally.
+    # build.json carries the publish time because the 09:00 rule asks it to be DERIVED, not typed.
+    ver = {'build': build, 'entry': entry}
     bld = {'build': build, 'entry': entry, 'at': at}
     json.dump(ver, open(os.path.join(root, 'version.json'), 'w'), separators=(',', ':'))
     json.dump(bld, open(os.path.join(root, 'build.json'), 'w'), separators=(',', ':'))
     back = json.load(open(os.path.join(root, 'version.json')))
     if back.get('build') != build or back.get('entry') != entry:
         raise SystemExit('STOP: version.json on disk reads %r, not the build and entry that were written' % (back,))
+    if 'at' in back:
+        raise SystemExit('STOP: version.json on disk carries an "at" key: %r' % (back,))
+    backb = json.load(open(os.path.join(root, 'build.json')))
+    if backb.get('build') != build or backb.get('entry') != entry or not backb.get('at'):
+        raise SystemExit('STOP: build.json on disk reads %r, not the build, entry and publish time that were written' % (backb,))
     print('version.json  %s (entry derived from index.html, read back from disk)' % json.dumps(back, separators=(',', ':')))
+    print('build.json    %s' % json.dumps(backb, separators=(',', ':')))
     return ver
