@@ -81,6 +81,28 @@ def main():
     if st != 200:
         print('ENTRY FAULT: index.html returned %s' % st); return 3
     ihtml = ibody.decode('utf-8', 'replace')
+    # NAME-TO-NAME, NOT FILE-TO-FILE (checklist step 18). At z695 every byte check passed and the site
+    # did not boot: the page named assets/entry-810fe957.js in its ha-entry meta while the import map
+    # still mapped the stable key to the previous chunk. Both files existed, both were 75,004 bytes,
+    # both hashed to their own names. The boot guard resolves the app through the map, so the shell
+    # waited for a startup the page no longer named. A file-existence check cannot see this; only a
+    # comparison of the two names can, so it runs here, before any file is fetched, and it refuses.
+    _m = re.search(r'<meta\s+name="ha-entry"\s+content="([^"]+)"', ihtml)
+    _map = re.search(r'<script type="importmap">(.*?)</script>', ihtml, re.S)
+    if not _m or not _map:
+        print('BOOTMAP NO RESULT: index.html carries %s ha-entry meta and %s import map; refusing'
+              % (1 if _m else 0, 1 if _map else 0)); return 1
+    _named = _m.group(1)
+    try:
+        _vals = list((json.loads(_map.group(1)).get('imports') or {}).values())
+    except Exception as e:
+        print('BOOTMAP FAIL: the import map does not parse (%s); refusing' % e); return 1
+    _bad = [v for v in _vals if v != _named]
+    if not _vals or _bad:
+        print('BOOTMAP FAIL: the page names %s, the import map points at %s. The shell will wait for a '
+              'startup nothing named. Refusing.' % (_named, ', '.join(_bad) or 'nothing'))
+        return 1
+    print('BOOTMAP OK: page and import map both name %s' % _named)
     for m in re.finditer(r'(?:src|href)="([^"]+\.(?:js|css|json|webmanifest))"', ihtml):
         named.append(m.group(1))
     for m in re.finditer(r'"(\./?[A-Za-z0-9._/-]+\.(?:js|css))"', ihtml):

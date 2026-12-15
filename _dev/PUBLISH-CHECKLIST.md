@@ -143,3 +143,14 @@ Step 3 has 1,925 rows that exist only inside the `c:ug-items` pack.
    moved at constant size earlier the same afternoon. Any gate that compares byte size rather than
    sha256 reports a changed file as untouched. Compare the sha, and where a size is printed, print it
    beside the sha rather than instead of it.
+
+18. **The import map's value must equal the ha-entry meta, compared name to name, before any publish.**
+   `python3 _dev/check_bootmap.py` (and the same assertion inside `_dev/check_preloads.py`, which now
+   refuses before fetching a single file). On 15 December z695 repointed the ha-entry meta at
+   `assets/entry-810fe957.js` and left the import map's stable key pointing at `./assets/entry-4a2529d0.js`.
+   Both files were served, both were 75,004 bytes, both hashed to their own names, and the site did not
+   boot: the boot guard resolves the app through the map, so a signed-out browser sat on "Still loading"
+   having fetched one resource, the stylesheet. Every byte check passed because every file the page
+   named was there. The lesson is not about the import map: a byte check answers "are the files there",
+   a smoke test answers "does it run", and only the second is the question a student asks. A deploy check
+   that cannot observe the app start cannot see a deploy fail.
