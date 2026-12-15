@@ -82,7 +82,10 @@ def head(path, tries=3):
     for i in range(tries):
         req = urllib.request.Request(url, method='HEAD', headers={'User-Agent': 'no-404-check'})
         try:
-            with urllib.request.urlopen(req, timeout=25) as resp:
+            # 6 s, not 25: a served path answers in about 10 ms (2,900 paths, 28 s at 12
+            # threads). A 25 s budget made the whole run unfinishable and it printed the
+            # previous-build line with no verdict - a check that looks like a result.
+            with urllib.request.urlopen(req, timeout=6) as resp:
                 return path, resp.status, resp.headers.get('content-length')
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
@@ -122,6 +125,10 @@ for p, st, _ in allowed:
     print('ALLOWED  %-52s %s  (named in the commit)' % (p, st))
 print('\npaths %d | 200 %d | gone %d | unverified %d | allowed %d | failing %d'
       % (len(results), len(results) - len(bad), len(gone), len(unverified), len(allowed), len(missing)))
+print('TESTED: %d of %d paths this build served' % (len(results), len(prev)))
+if not results:
+    print('VERDICT: NO RESULT - zero paths were tested, so nothing here says the site is up')
+    sys.exit(2)
 print('SCOPE: reachability only. A 200 with the wrong bytes passes here; a path that never served is not in this list.')
 if missing:
     print('VERDICT: FAIL - %d path(s) the previous build served now return 404/410' % len(missing))

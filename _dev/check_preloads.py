@@ -10,7 +10,14 @@ page names.
 WHAT IT DOES: reads version.json for the entry, reads the entry for every asset path it
 preloads or imports, reads index.html for every src/href and every importmap value, fetches
 each path from the origin with no session, and fails (exit 1) on any non-200, any body that
-is an HTML error page, or a size that disagrees with what the entry declares.
+is an HTML error page, or a body whose byte count disagrees with the committed file.
+
+THE BYTE CHECK, added 15 December 2026. Until this change the docstring above claimed a size
+check that did not exist: the code asserted 200 and not-an-error-page, so a file caught
+mid-publish - a SHORT BODY, which is what a truncated script is - read as fine. The expected
+count is the committed file at --root (the working tree, or git HEAD when the path is not in
+the tree); a short body fails and prints both numbers. A missing file already failed here, so
+the control for this check is a truncated copy of a real file, not a missing one.
 
 WHAT IT CANNOT DO, stated on every run: a signed-out load proves only the shell. This check
 cannot sign in, so it says nothing about anything past the auth gate, and it says so rather
@@ -26,6 +33,26 @@ import json, re, sys, urllib.request, urllib.error
 ORIGIN = 'https://mtarekm.github.io/hematologyacademy'
 if '--origin' in sys.argv:
     ORIGIN = sys.argv[sys.argv.index('--origin') + 1]
+ROOT = '/downloads/z299'
+if '--root' in sys.argv:
+    ROOT = sys.argv[sys.argv.index('--root') + 1]
+
+
+def expected_bytes(path):
+    """The byte count this file is committed at, or None when it is in neither the tree nor git."""
+    import os, subprocess
+    rel = path.lstrip('./')
+    fp = os.path.join(ROOT, rel)
+    if os.path.exists(fp):
+        return os.path.getsize(fp), 'worktree'
+    try:
+        out = subprocess.run(['git', '-C', ROOT, 'cat-file', '-s', 'HEAD:' + rel],
+                             capture_output=True, text=True, timeout=30)
+        if out.returncode == 0 and out.stdout.strip().isdigit():
+            return int(out.stdout.strip()), 'git HEAD'
+    except Exception:
+        pass
+    return None, 'not committed'
 
 def get(path):
     url = ORIGIN + '/' + path.lstrip('./')
@@ -69,16 +96,30 @@ def main():
     seen, bad = [], 0
     for p in sorted(set(named)):
         st, ctype, body, url = get(p)
-        ok = st == 200 and not body.lstrip()[:15].lower().startswith((b'<!doctype', b'<html'))
+        exp, where = expected_bytes(p)
+        served = len(body)
+        short = exp is not None and served < exp
+        long_ = exp is not None and served > exp
+        ok = (st == 200 and not body.lstrip()[:15].lower().startswith((b'<!doctype', b'<html'))
+              and not short and not long_)
         if not ok:
             bad += 1
-        seen.append({'path': p, 'status': st, 'bytes': len(body), 'type': ctype, 'ok': ok, 'url': url})
-        print('%-4s %-46s %-28s %10d  %s' % ('OK' if ok else 'FAIL', p, (ctype or '')[:28], len(body), url))
+        seen.append({'path': p, 'status': st, 'bytes': served, 'expected': exp, 'expected_from': where,
+                     'short': short, 'long': long_, 'type': ctype, 'ok': ok, 'url': url})
+        verdict = 'OK' if ok else ('SHORT' if short else ('LONG' if long_ else 'FAIL'))
+        print('%-5s %-44s %-24s expected %9s  fetched %9d  %s'
+              % (verdict, p, (ctype or '')[:24], exp if exp is not None else 'unknown', served, url))
+    nshort = len([x for x in seen if x['short']])
+    nlong = len([x for x in seen if x['long']])
+    nunk = len([x for x in seen if x['expected'] is None])
     print('\nfiles named by the entry: %d | by index.html and importmap: %d | distinct fetched: %d | failing: %d'
           % (len([x for x in seen]), len(seen), len(seen), bad))
+    print('BYTE CHECK: %d of %d compared against a committed size | short %d | longer than committed %d | '
+          'no committed size to compare %d' % (len(seen) - nunk, len(seen), nshort, nlong, nunk))
     print('SCOPE: signed-out load only. This proves the shell and says nothing past the auth gate; '
           'a signed-in check is owed by the lane that can sign in.')
-    print('VERDICT: %s' % ('PASS - every named file served' if not bad else 'FAIL - %d file(s) did not serve' % bad))
+    print('VERDICT: %s' % ('PASS - every named file served at its committed byte count' if not bad
+                           else 'FAIL - %d file(s) did not serve, or served a body that disagrees with the committed size' % bad))
     if '--json' in sys.argv:
         print(json.dumps(seen))
     return 0 if not bad else 1

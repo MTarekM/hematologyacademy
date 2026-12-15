@@ -21,7 +21,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 KEY = base64.b64decode(open(os.environ.get('HAP_CONTENT_KEY', '/home/sandbox/.vault/hap-academy-content-key-v2-rotated-content-key-b64-930269/password')).read().strip())
 BASE = os.environ.get('HAP_ORIGIN', 'https://mtarekm.github.io/hematologyacademy/')
 ap = argparse.ArgumentParser()
-ap.add_argument('--fields', default='answer,stem,options,explanation')
+ap.add_argument('--fields', default='answer,stem,options,explanation,distractors,ask,objective,topic,tag,source,source_book,source_url,page,pdf_page,ak,n,sec,step,chapter')
 ap.add_argument('--limit', type=int, default=10)
 a = ap.parse_args()
 fields = a.fields.split(',')
@@ -65,12 +65,12 @@ for i in both:
     for f in fields:
         if pk[i].get(f) != ck[i].get(f):
             diff.setdefault(i, []).append(f); per_field[f] = per_field.get(f, 0) + 1
-print('ids disagreeing on any named field: %d of %d' % (len(diff), len(both)))
+print('differences: %d in %d rows compared, %d fields each' % (len(diff), len(both), len(fields)))
 if per_field:
     print('per-field counts: %s' % json.dumps(per_field, sort_keys=True))
 for i in list(diff)[:a.limit]:
     print('  %s: %s' % (i, ','.join(diff[i])))
 if diff:
-    print('VERDICT: FAIL - the pack and the chunk disagree on %d of %d shared item(s); the fold moved one copy and not the other' % (len(diff), len(both)))
+    print('VERDICT: FAIL - %d differences in %d rows compared; the fold moved one copy and not the other' % (len(diff), len(both)))
     sys.exit(1)
 print('VERDICT: PASS - both copies agree on every named field for %d shared item(s)' % len(both))
