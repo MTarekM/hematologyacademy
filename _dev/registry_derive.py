@@ -29,6 +29,11 @@ import sys
 
 PREFIX = 'window.__REGISTRY='
 SCRIPT = re.compile(r'<script[^>]*\bsrc="([^"]+)"', re.I)
+# A DEFERRED CHUNK IS STILL A CHUNK. From z699 the page starts step1 and s2data from an inline loader
+# after the load event. Reading only src attributes made this tool report "the page loads no chunk for
+# this bank" and leave the pointer stale - the exact failure it exists to prevent.
+INLINE = re.compile(r'<script\b[^>]*>(.*?)</script>', re.S | re.I)
+QUOTED = re.compile(r'["\'](\.?/?[A-Za-z0-9._-]+\.js)["\']')
 BANK_SCRIPT = {
     'ug': re.compile(r'^step1-[0-9a-f]+\.js$'),
     'ug_subtopics': re.compile(r'^step1-subtopics-[0-9a-f]+\.js$'),
@@ -46,6 +51,10 @@ def main():
     html = open(hp, encoding='utf-8').read()
 
     srcs = [s.lstrip('./') for s in SCRIPT.findall(html)]
+    for body in INLINE.findall(html):
+        for ref in QUOTED.findall(body):
+            if ref.lstrip('./') not in srcs:
+                srcs.append(ref.lstrip('./'))
     regs = [s for s in srcs if re.match(r'^registry-[0-9a-f]+\.js$', s)]
     if len(regs) != 1:
         sys.exit('REFUSED: index.html names %d registry scripts, not one' % len(regs))
