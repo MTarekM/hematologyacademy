@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-16T11:44:56Z",
-  "generated_local": "2026-12-16 13:44 UTC+02:00",
-  "build": "z750",
+  "generated_utc": "2026-12-16T11:20:37Z",
+  "generated_local": "2026-12-16 13:20 UTC+02:00",
+  "build": "z748",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "measured_from": "the files in the commit that carries this record, not a fetch of the origin: a fetch taken before the push measures the previous build, which is how this file went stale at z734 while the site moved on. _dev/served_counts.py --check compares it to the origin afterwards.",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
