@@ -1,13 +1,13 @@
 {
- "build": "z800",
- "bank": "step1-bbfdcc1c27ad8caa.js",
- "sha256": "15bdd70c0a79a763bd9427a8d05a5a4591ede7c897a448fcef6ef08229059223",
+ "build": "z801",
+ "bank": "step1-f732d66fbc763881.js",
+ "sha256": "f732d66fbc763881b29db0ff60d78bb3db4269afcfe906dee2ab03d7775c656d",
  "rows": 5814,
  "banks": {
   "ug": {
-   "name": "step1-bbfdcc1c27ad8caa.js",
-   "bytes": 19030168,
-   "sha256": "15bdd70c0a79a763bd9427a8d05a5a4591ede7c897a448fcef6ef08229059223",
+   "name": "step1-f732d66fbc763881.js",
+   "bytes": 19030140,
+   "sha256": "f732d66fbc763881b29db0ff60d78bb3db4269afcfe906dee2ab03d7775c656d",
    "rows": 5814
   },
   "s2ck": {
@@ -18,5 +18,5 @@
   }
  },
  "derived_from": "index.html's defer-loader `var files`; bytes, sha256 and rows measured from the files in the commit that carries this record, not declared",
- "written_at": "2026-12-16T21:05:07Z"
+ "written_at": "2026-12-16T21:55:33Z"
 }
