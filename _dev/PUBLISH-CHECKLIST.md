@@ -154,3 +154,14 @@ Step 3 has 1,925 rows that exist only inside the `c:ug-items` pack.
    named was there. The lesson is not about the import map: a byte check answers "are the files there",
    a smoke test answers "does it run", and only the second is the question a student asks. A deploy check
    that cannot observe the app start cannot see a deploy fail.
+
+19. **A generated page is re-cut in the same run that publishes it, never carried over.**
+   The deferred-loader page goes stale the moment the bank or the index moves, and on 16 December it
+   went stale twice inside an hour: the s2data feed changed at z704 and again at z706. So a page that
+   was cut an hour ago names a bank the site no longer serves, and nothing in it says so.
+   **Before any publish that includes it: re-cut it against the index about to be served, with the app
+   lane's own command - `recut_loader.mjs --in <served index> --out <file>` - which measures the banks
+   itself, so nothing is carried by hand and nothing is remembered. If the re-cut does not verify, the
+   publish does not include the page, and the lane says so rather than shipping the previous cut.**
+   The same rule applies to any artefact derived from the index or the bank set: the derivation runs in
+   the publishing run, because a derivation that is a file on disk is a measurement of an older site.
