@@ -15,6 +15,7 @@ usage: publish_app_bundle_2026-12-16.py --dist DIR --expect-app-sha S [--expect-
 import argparse, datetime, hashlib, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from version_write import bump_label, next_build, write_version
+from served_bank_write import write_served_bank
 
 ROOT = '/downloads/z299'
 
@@ -110,8 +111,6 @@ if meta.group(1) not in back or 'var files = [' not in back or 'importmap' not i
 nxt = next_build(ROOT)
 bump_label(ROOT, nxt)
 write_version(ROOT, nxt, datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
-sb = json.load(open(os.path.join(ROOT, 'served-bank.json')))
-sb['build'] = nxt
-sb['written_at'] = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
-open(os.path.join(ROOT, 'served-bank.json'), 'w', encoding='utf-8').write(json.dumps(sb, indent=2) + '\n')
-print('label %s | served-bank.json build %s, bank %s' % (nxt, sb['build'], sb['bank']))
+sb = write_served_bank(ROOT, nxt)
+print('label %s | served-bank.json build %s, ug %s, s2ck %s'
+      % (nxt, sb['build'], sb['banks']['ug']['name'], sb['banks']['s2ck']['name']))

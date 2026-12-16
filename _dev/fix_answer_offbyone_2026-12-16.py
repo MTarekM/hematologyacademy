@@ -16,6 +16,7 @@ usage: fix_answer_offbyone_2026-12-16.py --payload F --expect-sha S --expect-ban
 import argparse, collections, copy, datetime, hashlib, json, os, re, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from version_write import bump_label, next_build, write_version
+from served_bank_write import write_served_bank
 
 ROOT = '/downloads/z299'
 GEN = 'dev/fix_answer_offbyone_2026-12-16.py'
@@ -141,11 +142,9 @@ open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html2)
 nxt = next_build(ROOT)
 bump_label(ROOT, nxt)
 write_version(ROOT, nxt, datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
-sb = json.load(open(os.path.join(ROOT, 'served-bank.json')))
-sb.update({'build': nxt, 'bank': name, 'sha256': chunk_sha, 'rows': len(items),
-           'written_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')})
-open(os.path.join(ROOT, 'served-bank.json'), 'w', encoding='utf-8').write(json.dumps(sb, indent=2) + '\n')
-print('label %s | served-bank.json %s %s' % (nxt, sb['bank'], sb['sha256'][:16]))
+sb = write_served_bank(ROOT, nxt, ug_name=name, ug_sha=chunk_sha, ug_rows=len(items))
+print('label %s | served-bank.json ug %s | s2ck %s'
+      % (nxt, sb['banks']['ug']['name'], sb['banks']['s2ck']['name']))
 back = {x['id']: x for x in json.loads(open(os.path.join(ROOT, name), encoding='utf-8').read()[len('window.__UGDATA='):])}
 for rid, ans, lo, newkey, oldkey in fixed:
     print('  READ BACK %-14s answer %d | keyed: %s' % (rid, back[rid]['answer'], str(back[rid]['options'][back[rid]['answer']])[:70]))

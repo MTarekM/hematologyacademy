@@ -10,6 +10,7 @@ usage: fold_field_repairs_2026-12-16.py --payload F --expect-sha F=SHA ... --exp
 import argparse, collections, copy, datetime, hashlib, json, os, re, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from version_write import bump_label, next_build, write_version
+from served_bank_write import write_served_bank
 from guard_new_keys import gained_or_lost
 
 ROOT = '/downloads/z299'
@@ -30,6 +31,7 @@ ap.add_argument('--payload', action='append', required=True)
 ap.add_argument('--expect-sha', action='append', default=[])
 ap.add_argument('--expect-bank-sha', required=True)
 ap.add_argument('--expect-old-sha')
+ap.add_argument('--only', help='comma-separated field names this fold may write; anything else in the payload is ignored')
 ap.add_argument('--write', action='store_true')
 a = ap.parse_args()
 
@@ -84,7 +86,8 @@ for p in a.payload:
         for k in r:
             if k not in sv:
                 skipped[k] += 1
-        diff = [k for k in r if k in sv and jd(r[k]) != jd(sv[k])]
+        allowed = set(a.only.split(',')) if a.only else None
+        diff = [k for k in r if k in sv and jd(r[k]) != jd(sv[k]) and (allowed is None or k in allowed)]
         if not diff:
             continue
         changed.append((r['id'], diff))
@@ -150,12 +153,10 @@ nxt = next_build(ROOT)
 bump_label(ROOT, nxt)
 write_version(ROOT, nxt, datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
 print('  label %s' % nxt)
-# served-bank.json: the one machine-readable line a lane reads instead of deriving the name. Written at
-# publish time from the same values this run used, so it can only describe the chunk this commit carries.
-sb = {'build': nxt, 'bank': name, 'sha256': chunk_sha, 'rows': len(items),
-      'written_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')}
-open(os.path.join(ROOT, 'served-bank.json'), 'w', encoding='utf-8').write(json.dumps(sb, indent=2) + '\n')
-print('  served-bank.json %s' % json.dumps(sb))
+# served-bank.json: the one machine-readable line a lane reads instead of deriving a name. It carries BOTH
+# served banks, read from the page's defer-loader and measured on disk in this run, so a lane can tell whether
+# Step 2 CK moved as well as whether Step 1 did.
+sb = write_served_bank(ROOT, nxt, ug_name=name, ug_sha=chunk_sha, ug_rows=len(items))
 back = {x['id']: x for x in json.loads(open(os.path.join(ROOT, name), encoding='utf-8').read()[len('window.__UGDATA='):])}
 for rid, diff in changed:
     print('  READ BACK %-14s %s' % (rid, {k: (str(back[rid][k])[:60]) for k in diff}))
