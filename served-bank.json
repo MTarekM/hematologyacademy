@@ -1,7 +1,22 @@
 {
-  "build": "z744",
+  "build": "z747",
   "bank": "step1-2293864da24e2ed8.js",
   "sha256": "2293864da24e2ed8f103099cdd29db04ee663f309158eaf2d67110178ce6c0d8",
   "rows": 5740,
-  "written_at": "2026-12-16T10:53:39Z"
+  "banks": {
+    "ug": {
+      "name": "step1-2293864da24e2ed8.js",
+      "bytes": 18764192,
+      "sha256": "2293864da24e2ed8f103099cdd29db04ee663f309158eaf2d67110178ce6c0d8",
+      "rows": 5740
+    },
+    "s2ck": {
+      "name": "s2data-e08978ab.js",
+      "bytes": 7926332,
+      "sha256": "e08978ab9aa692740111a47cf4e83525de2424b8f9da36864e5b589b0d2b4984",
+      "rows": 2927
+    }
+  },
+  "derived_from": "index.html's defer-loader `var files`; bytes, sha256 and rows measured from the files in the commit that carries this record, not declared",
+  "written_at": "2026-12-16T11:12:40Z"
 }

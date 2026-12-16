@@ -30,6 +30,12 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--dist', required=True)
 ap.add_argument('--expect-app-sha', required=True)
 ap.add_argument('--write', action='store_true')
+ap.add_argument('--entry', default=None,
+                help='the dist entry asset name (assets/index-XXXX.js) when the package carries no index.html; '
+                     'read from the package instead of from a dist page that does not exist, so no page is '
+                     'invented to feed this tool')
+ap.add_argument('--css', default=None,
+                help='the dist stylesheet asset name, when the package carries no index.html')
 ap.add_argument('--label', default=None,
                 help='write this label instead of the next one from version.json; used when a withdrawn build '
                      'already spent the labels in between (z745 and z746 were withdrawn at the rollback, so the '
@@ -37,12 +43,23 @@ ap.add_argument('--label', default=None,
                      'deliberate override and must be visible in the run log.')
 a = ap.parse_args()
 
-dhtml = open(os.path.join(a.dist, 'index.html'), encoding='utf-8').read()
-entry = re.search(r'<script type="module" crossorigin src="\./(assets/index-[A-Za-z0-9_\-]+\.js)"', dhtml)
-css = re.search(r'<link rel="stylesheet" crossorigin href="\./(assets/index-[A-Za-z0-9_\-]+\.css)"', dhtml)
-if not entry or not css:
-    raise SystemExit('STOP: the dist index.html does not carry the module script and stylesheet this tool expects')
-new_entry, new_css = entry.group(1), css.group(1)
+if a.entry:
+    # A package that carries assets and no page: the entry name is declared, not discovered. The declared
+    # file must be in the package, and every check below still runs against the live page.
+    new_entry = a.entry.lstrip('./')
+    new_css = (a.css or '').lstrip('./') or None
+    if not os.path.exists(os.path.join(a.dist, new_entry)):
+        raise SystemExit('STOP: --entry %s is not in the package' % new_entry)
+    if new_css and not os.path.exists(os.path.join(a.dist, new_css)):
+        raise SystemExit('STOP: --css %s is not in the package' % new_css)
+    print('package carries no index.html; entry and stylesheet taken from the declaration, not a dist page')
+else:
+    dhtml = open(os.path.join(a.dist, 'index.html'), encoding='utf-8').read()
+    entry = re.search(r'<script type="module" crossorigin src="\./(assets/index-[A-Za-z0-9_\-]+\.js)"', dhtml)
+    css = re.search(r'<link rel="stylesheet" crossorigin href="\./(assets/index-[A-Za-z0-9_\-]+\.css)"', dhtml)
+    if not entry or not css:
+        raise SystemExit('STOP: the dist index.html does not carry the module script and stylesheet this tool expects')
+    new_entry, new_css = entry.group(1), css.group(1)
 appname = sorted(x for x in os.listdir(os.path.join(a.dist, 'assets')) if x.startswith('app-') and x.endswith('.js'))
 if len(appname) != 1:
     raise SystemExit('STOP: the dist carries %d app chunks: %r' % (len(appname), appname))
@@ -65,7 +82,7 @@ if old_entry.group(1) == new_entry:
     html2 = html
 else:
     html2 = html.replace(old_entry.group(1), new_entry)
-if old_css.group(1) != new_css:
+if new_css and old_css.group(1) != new_css:
     html2 = html2.replace(old_css.group(1), new_css)
 
 # THE BOOT CHAIN IS THE CHECK THAT MATTERS. A page that renders nothing passes every fetch check.
