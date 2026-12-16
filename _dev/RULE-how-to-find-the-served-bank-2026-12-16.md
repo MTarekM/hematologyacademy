@@ -7,13 +7,19 @@ nothing and a rule built on that grep would have taught five lanes to look in th
 ## The procedure
 
 1. Fetch `index.html` **from the origin**: `https://mtarekm.github.io/hematologyacademy/index.html`.
-   It names one registry: `<script defer src="./registry-<hash>.js">`.
+   It names one registry: `<script defer src="./registry-<hash>.js">`, and it names the bank itself, but
+   **not as a tag**: the Step 1 chunk and `s2data` are named in the inline defer-loader's literal array,
+   `var files = ["./step1-<hash>.js", "./s2data-<hash>.js"]`. A reader who greps for a `step1` script tag
+   finds none and concludes the page does not name the bank. It does; it is in that array.
 2. Fetch that registry.
 3. Take `built_against`. The bank is `step1-<first 16 hex of built_against>.js`.
 4. Fetch it and hash what comes back. If `sha256` is not `built_against`, the copy is stale: stop and refuse
    rather than probe it.
 
-`assets/index-<hash>.js` is the app entry, not the bank. `version.json` carries `build` and `entry`, not the
+`assets/index-<hash>.js` is the app entry, not the bank, and it is named by `<meta name="ha-entry">` rather
+than by a script tag. `./assets/entry-4ce9ba657d8b.js` is the import map's **capability probe key**: it has no
+file behind it and its 404 is the design. The boot guard resolves that key through the import map and requires
+the result to equal `ha-entry`. If that key ever starts serving a file, say so; if it 404s, nothing is wrong. `version.json` carries `build` and `entry`, not the
 bank. The registry carries no filename at any level, which is deliberate: z735 removed `banks.ug.bank` so the
 name would not exist twice.
 
@@ -36,6 +42,19 @@ refusal it replaces: a refusal announces itself, and a stale-but-consistent bank
 Pages never deletes an asset name. A retired chunk answers 200 at its old name with its own old bytes forever,
 so a fetch by a remembered name always succeeds and always proves nothing. The name that counts is the one the
 served page resolves today.
+
+## A build lane's dist is assets, not a page
+
+A lane that builds the app hands over a `dist/` whose `index.html` is a plain Vite page: one module script, a
+modulepreload and a stylesheet. The live page is not that page. It carries the import map (with the probe key),
+the inline defer-loader array that names the two banks, and the `ha-entry` and `ha-build` metas. Copying a dist
+over the repo deletes all four, and the site then renders a shell that never fetches a question.
+
+So publish a bundle's **assets** and rewrite only the names that must move in the page already served: the
+entry, the stylesheet, the Step 1 chunk, the registry, and the page-comment sizes. Then prove the boot chain is
+intact before writing: the import map still carries the probe key, its value still equals `ha-entry`, `ha-build`
+is present, and the loader array still names both banks. `_dev/publish_app_bundle_2026-12-16.py` does exactly
+this and refuses when any of the four is missing.
 
 ## Once `served-bank.json` exists
 
