@@ -18,6 +18,8 @@ BASE = 'https://mtarekm.github.io/hematologyacademy/'
 ROOT = '/downloads/z299'
 KEYFILE = '/home/sandbox/.vault/hap-academy-content-key-v2-rotated-content-key-b64-930269/password'
 
+PAGES = ['report.html']
+
 TEST_ROW = 'a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it'
 TEST_PACK = ('decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, '
              'take the row list, then ' + TEST_ROW)
@@ -119,6 +121,17 @@ def main():
                                 'test': 'sum only; no bytes of its own', 'items': total,
                                 'with_id_and_options': total, 'distinct_ids': total}
 
+    # --- standalone pages: served files that are not banks and must never be read as content
+    block['pages'] = {}
+    for name in PAGES:
+        try:
+            pb = fetch(name)
+        except Exception as exc:  # a page that is not served yet is reported, not guessed
+            block['pages'][name] = {'url': BASE + name, 'status': 'not served', 'error': str(exc)}
+            continue
+        ok = pb[:15].lower().lstrip().startswith(b'<!doctype') or b'<html' in pb[:400].lower()
+        block['pages'][name] = {'url': BASE + name, 'bytes': len(pb), 'sha256': sha(pb),
+                                'status': 'served' if ok else 'served but not an html document'}
     out = json.dumps(block, indent=2, sort_keys=False)
     open(ROOT + '/served-counts.json', 'w').write(out + '\n')
 

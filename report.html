@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morphology report | Hematology Academy</title>
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--ink:#17212b;--ink2:#5b6877;--line:#dde3ea;--red:#b3141f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.35rem;margin:0 0 6px}
+.sub{color:var(--ink2);margin:0 0 18px;font-size:.95rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 6px 24px rgba(20,30,50,.06)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;color:var(--ink2);cursor:pointer}
+.drop.hot{border-color:var(--red);background:#fff5f5}
+.drop.off{opacity:.55;cursor:not-allowed}
+.tick{display:flex;gap:10px;align-items:flex-start;margin:12px 0 14px;font-size:.92rem;cursor:pointer}
+.tick input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}
+.foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+button{background:var(--red);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:700;cursor:pointer}
+button[disabled]{opacity:.5;cursor:not-allowed}
+.warn{background:#fff5f5;border:1px solid #efc9cc;border-radius:10px;padding:12px 14px;font-size:.9rem;color:#5b1a20}
+.err{color:#8a1119;font-weight:600}
+.report{white-space:pre-wrap;font:15px/1.6 ui-serif,Georgia,serif}
+.tag{display:inline-block;background:#eef2f6;border-radius:999px;padding:2px 10px;font-size:.8rem;color:var(--ink2);margin-right:6px}
+img.prev{max-width:100%;max-height:240px;border-radius:10px;margin-top:12px}
+small{color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Morphology report</h1>
+  <p class="sub">Upload one blood film, marrow, lymph node or flow cytometry image. You get a written teaching report, not a diagnosis on a patient.</p>
+
+  <div class="card" id="gate" hidden>
+    <p id="gateMsg">Sign in with Google to continue.</p>
+    <button id="signin" hidden>Sign in with Google</button>
+  </div>
+
+  <div class="card" id="panel" hidden>
+    <div class="warn" id="warning">
+      This image is sent to Google's Gemini API on the free tier. Google may use it to improve their products,
+      and human reviewers may read it. Do not upload anything you do not have permission to share.
+    </div>
+    <label class="tick" for="consent">
+      <input type="checkbox" id="consent">
+      <span>I have read that and I have permission to share this image.</span>
+    </label>
+    <div class="drop off" id="drop" aria-disabled="true">
+      <span id="dropText">Tick the box above to choose an image</span>
+      <div><small>JPEG, PNG, WEBP, HEIC. We shrink it before sending. Nothing is kept on our side.</small></div>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+    <img class="prev" id="prev" hidden alt="">
+    <p><button id="go" disabled>Write the report</button> <span id="used"></span></p>
+    <p class="err" id="err" hidden></p>
+  </div>
+
+  <div class="card" id="out" hidden>
+    <p><span class="tag" id="mod"></span><span class="tag" id="left"></span></p>
+    <div class="report" id="report"></div>
+    <p class="foot">Written by Gemini on the free tier. Not checked by a haematologist.</p>
+  </div>
+</main>
+
+<script type="module">
+const SUPABASE_URL = 'https://oupmgywuothwjnfjgvut.supabase.co';
+const SUPABASE_ANON = 'sb_publishable_LtU3Jn7QIOQDd-Xf1kqrMQ_mEl7B8wa';
+const FN = SUPABASE_URL + '/functions/v1/morph-upload';
+
+const $ = (id) => document.getElementById(id);
+let sb = null, session = null, picked = null;
+
+const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm');
+sb = createClient(SUPABASE_URL, SUPABASE_ANON, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+
+function showGate(msg, withButton) {
+  $('gate').hidden = false; $('panel').hidden = true;
+  $('gateMsg').textContent = msg; $('signin').hidden = !withButton;
+}
+
+async function boot() {
+  const { data } = await sb.auth.getSession();
+  session = data.session;
+  if (!session) {
+    showGate('Sign in with Google to continue. Uploads are open to approved members.', true);
+    // Same sign-in call the main app uses, so the session is shared and nothing new is configured.
+    $('signin').onclick = () => sb.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: location.href.split('#')[0] },
+    });
+    return;
+  }
+  $('gate').hidden = true; $('panel').hidden = false;
+}
+
+async function shrink(file) {
+  const bmp = await createImageBitmap(file).catch(() => null);
+  if (!bmp) return { dataUrl: await toDataUrl(file), mime: file.type || 'image/jpeg' };
+  const max = 1024;
+  const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+  return { dataUrl: c.toDataURL('image/jpeg', 0.85), mime: 'image/jpeg' };
+}
+const toDataUrl = (f) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+
+const consented = () => $('consent').checked;
+$('consent').onchange = () => {
+  const on = consented();
+  $('drop').classList.toggle('off', !on);
+  $('drop').setAttribute('aria-disabled', String(!on));
+  $('dropText').textContent = on ? 'Drop an image here, or click to choose' : 'Tick the box above to choose an image';
+  if (!on) { $('go').disabled = true; }
+};
+$('drop').onclick = () => { if (consented()) $('file').click(); };
+$('drop').ondragover = (e) => { e.preventDefault(); $('drop').classList.add('hot'); };
+$('drop').ondragleave = () => $('drop').classList.remove('hot');
+$('drop').ondrop = (e) => { e.preventDefault(); $('drop').classList.remove('hot'); if (consented() && e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]); };
+$('file').onchange = (e) => { if (consented() && e.target.files[0]) pick(e.target.files[0]); };
+
+async function pick(f) {
+  if (!consented()) return;
+  if (!f.type.startsWith('image/')) { $('err').hidden = false; $('err').textContent = 'That is not an image file.'; return; }
+  picked = await shrink(f);
+  $('prev').src = picked.dataUrl; $('prev').hidden = false;
+  $('go').disabled = false; $('err').hidden = true;
+}
+
+$('go').onclick = async () => {
+  if (!picked) return;
+  $('go').disabled = true; $('go').textContent = 'Reading the image...'; $('err').hidden = true; $('out').hidden = true;
+  try {
+    const { data: { session: s } } = await sb.auth.getSession();
+    if (!s) { showGate('Your session expired. Sign in again.', true); return; }
+    const res = await fetch(FN, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + s.access_token },
+      body: JSON.stringify({ image: picked.dataUrl.split(',')[1], mime: picked.mime }),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      $('err').hidden = false; $('err').textContent = out.error || 'Something went wrong.';
+      if (out.limit) $('used').textContent = '';
+      return;
+    }
+    $('mod').textContent = (out.modality || '').replaceAll('_', ' ');
+    $('left').textContent = out.limit ? (out.used + ' of ' + out.limit + ' today') : '';
+    $('report').textContent = out.report || '';
+    $('out').hidden = false;
+  } catch (e) {
+    $('err').hidden = false; $('err').textContent = 'Could not reach the report service.';
+  } finally {
+    $('go').disabled = false; $('go').textContent = 'Write the report';
+  }
+};
+
+boot();
+</script>
+</body>
+</html>
