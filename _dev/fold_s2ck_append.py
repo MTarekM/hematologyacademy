@@ -156,6 +156,13 @@ def main():
     fids = {str(r['id']) for r in feed}
     ak_owner = {str(r['ak']): str(r['id']) for r in store if r.get('ak')}
     n_owner = {str(r['n']): str(r['id']) for r in store if r.get('n') is not None}
+    # the n guard's population, stated rather than assumed: the store is the superset, so every n the
+    # feed serves must be inside this set. A served n outside it would be a hole in the guard.
+    feed_n = {str(r['n']) for r in feed if r.get('n') is not None}
+    print('n guard    %d n values from %d store rows (%d store rows carry no n); '
+          'served feed n inside that set %d of %d'
+          % (len(n_owner), len(store), len(store) - len(n_owner),
+             len(feed_n & set(n_owner)), len(feed_n)))
 
     incoming = []
     for s, p in sorted(paths.items(), key=lambda kv: kv[1]):
@@ -194,7 +201,12 @@ def main():
             bad.append((i, 'ak %s is not the manifest ak %s' % (ak, m['ak']))); continue
         ak_owner[ak] = i
         n = r.get('n')
-        if n is not None:
+        # v2026-12-16: n IS REQUIRED. It used to be optional (`if n is not None`), so a payload row
+        # with no n passed every guard and folded as null - a row with no identity in a bank whose
+        # identity rests on it. A null n is now a refusal, named with its id, rather than a silent write.
+        if n is None:
+            bad.append((i, 'no n')); continue
+        if True:
             if str(n) in n_owner:
                 bad.append((i, 'n %s already held by %s' % (n, n_owner[str(n)]))); continue
             if str(n) != m['n']:
