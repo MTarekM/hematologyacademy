@@ -1,22 +1,22 @@
 {
-  "build": "z793",
-  "bank": "step1-2293864da24e2ed8.js",
-  "sha256": "2293864da24e2ed8f103099cdd29db04ee663f309158eaf2d67110178ce6c0d8",
-  "rows": 5740,
-  "banks": {
-    "ug": {
-      "name": "step1-2293864da24e2ed8.js",
-      "bytes": 18764192,
-      "sha256": "2293864da24e2ed8f103099cdd29db04ee663f309158eaf2d67110178ce6c0d8",
-      "rows": 5740
-    },
-    "s2ck": {
-      "name": "s2data-19dee311967b599a.js",
-      "bytes": 8050403,
-      "sha256": "19dee311967b599a15f35d0d66d6e10cf6ee0f4f6895698364761fbf0a1c5f9b",
-      "rows": 2971
-    }
+ "build": "z794",
+ "bank": "step1-bbfdcc1c27ad8caa.js",
+ "sha256": "15bdd70c0a79a763bd9427a8d05a5a4591ede7c897a448fcef6ef08229059223",
+ "rows": 5814,
+ "banks": {
+  "ug": {
+   "name": "step1-bbfdcc1c27ad8caa.js",
+   "bytes": 19030168,
+   "sha256": "15bdd70c0a79a763bd9427a8d05a5a4591ede7c897a448fcef6ef08229059223",
+   "rows": 5814
   },
-  "derived_from": "index.html's defer-loader `var files`; bytes, sha256 and rows measured from the files in the commit that carries this record, not declared",
-  "written_at": "2026-12-16T19:54:41Z"
+  "s2ck": {
+   "name": "s2data-19dee311967b599a.js",
+   "bytes": 8050403,
+   "sha256": "19dee311967b599a15f35d0d66d6e10cf6ee0f4f6895698364761fbf0a1c5f9b",
+   "rows": 2971
+  }
+ },
+ "derived_from": "index.html's defer-loader `var files`; bytes, sha256 and rows measured from the files in the commit that carries this record, not declared",
+ "written_at": "2026-12-16T21:05:07Z"
 }

@@ -44,6 +44,13 @@ def make_readers(root, remote):
                     return r.status == 200
             except Exception:
                 return False
+
+        def read_bytes(rel):
+            try:
+                with urllib.request.urlopen("%s/%s" % (ORIGIN, rel), timeout=60) as r:
+                    return r.read()
+            except Exception:
+                return None
     else:
         def read(rel):
             path = os.path.join(root, rel)
@@ -54,7 +61,11 @@ def make_readers(root, remote):
 
         def exists(rel):
             return os.path.isfile(os.path.join(root, rel))
-    return read, exists
+
+        def read_bytes(rel):
+            path = os.path.join(root, rel)
+            return open(path, "rb").read() if os.path.isfile(path) else None
+    return read, exists, read_bytes
 
 
 def resolve(base_rel, spec):
@@ -66,7 +77,7 @@ def main():
     ap.add_argument("--root", default=".")
     ap.add_argument("--remote", action="store_true")
     args = ap.parse_args()
-    read, exists = make_readers(args.root, args.remote)
+    read, exists, read_bytes = make_readers(args.root, args.remote)
     where = "origin" if args.remote else args.root
     problems, notes = [], []
 
@@ -144,6 +155,24 @@ def main():
             notes.append("app chunk imports %s, importmap maps it to the served entry" % hit.group(1))
         else:
             problems.append("app chunk imports %s, which is neither the served entry %s nor mapped to it" % (hit.group(1), entry_name))
+
+    # the Step 1 chunk the page names must be named from its own file hash (see
+    # _dev/cut_step1_chunk.py); the two payload-hash names cut on 16 Dec are recorded exceptions
+    step1 = [n for n in re.findall(r'step1-[0-9a-f]{16}\.js', index_html)]
+    for n in sorted(set(step1)):
+        raw = read_bytes(n)
+        if raw is None:
+            problems.append("index.html names %s and it does not exist on %s" % (n, where))
+            continue
+        import hashlib as _h
+        got = _h.sha256(raw).hexdigest()
+        want = n[len("step1-"):-len(".js")]
+        if got.startswith(want):
+            notes.append("%s is its own file hash" % n)
+        elif n in ("step1-7dbc7886db9b1eea.js", "step1-bbfdcc1c27ad8caa.js"):
+            warnings.append("%s is a payload-hash name from the 16 Dec generator; file hash is %s (recorded exception)" % (n, got[:16]))
+        else:
+            problems.append("step1 chunk name must be its file hash: %s hashes to %s" % (n, got[:16]))
 
     print("checked %d module references on %s (entry %s, app %s)" % (checked, where, entry_name, app_rel))
     for n in notes:
