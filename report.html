@@ -1365,18 +1365,12 @@ async function pick(f) {
   }
 }
 
-// The function streams the report text when the body carries stream:true. Two strings come from
-// the function lane; empty means "not told", and the reader then treats a clean stream end as
-// complete rather than warning on every report.
-const CLOSE_MARKER = '';
-const FAIL_SENTENCE = 'The report could not be written';
-
-function stripMarker(buf) {
-  if (!CLOSE_MARKER) return { text: buf, done: false };
-  const i = buf.lastIndexOf(CLOSE_MARKER);
-  if (i < 0) return { text: buf, done: false };
-  return { text: buf.slice(0, i), done: true };
-}
+// The function streams raw report text (text/plain, no SSE framing) when the body carries
+// stream:true. A good stream ends with two newlines, the marker below, a JSON object and a
+// newline; a failure the function survives ends with the bracketed sentence below; anything else
+// means the stream was cut, so the text that arrived is shown with the cut-short warning.
+const META_MARKER = '[[MORPH-META]]';
+const CUT_SENTENCE = '[The report stopped early. Nothing was used from your allowance. Try again.]';
 
 $('go').onclick = async () => {
   if (!picked) return;
@@ -1398,46 +1392,61 @@ $('go').onclick = async () => {
       $('out').hidden = false;
       const reader = res.body.getReader();
       const dec = new TextDecoder();
-      const hold = CLOSE_MARKER ? CLOSE_MARKER.length + 8 : 0;
-      let buf = '', readError = false;
+      const hold = META_MARKER.length + 4;
+      let buf = '', cut = false;
       try {
         for (;;) {
           const step = await reader.read();
           if (step.done) break;
           buf += dec.decode(step.value, { stream: true });
-          const st = stripMarker(buf);
-          $('report').textContent = st.done ? st.text : buf.slice(0, Math.max(0, buf.length - hold));
+          const mi = buf.indexOf(META_MARKER);
+          $('report').textContent = mi >= 0 ? buf.slice(0, mi) : buf.slice(0, Math.max(0, buf.length - hold));
         }
         buf += dec.decode();
       } catch (e) {
-        readError = true;
+        cut = true;
       }
-      const st = stripMarker(buf);
-      const text = st.done ? st.text : buf;
-      if (FAIL_SENTENCE && text.indexOf(FAIL_SENTENCE) >= 0) {
-        // The function's own sentence, and nothing of the HTTP status or body behind it.
+      const mi = buf.lastIndexOf(META_MARKER);
+      const fail = buf.indexOf(CUT_SENTENCE);
+      if (mi >= 0) {
+        // A good stream: everything before the marker is the report, the rest is the metadata object.
+        const text = buf.slice(0, mi).replace(/\s+$/, '');
+        let meta = null;
+        try { meta = JSON.parse(buf.slice(mi + META_MARKER.length).trim()); } catch (e) { meta = null; }
+        if (meta) {
+          $('mod').textContent = String(meta.modality || '').replaceAll('_', ' ');
+          $('left').textContent = meta.limit ? (meta.used + ' of ' + meta.limit + ' today') : '';
+        }
+        if (!text.trim()) {
+          $('out').hidden = true;
+          $('err').hidden = false;
+          $('err').textContent = 'The report came back empty. Try again.';
+          return;
+        }
+        $('report').textContent = text;
+        return;
+      }
+      if (fail >= 0) {
+        // The function's own sentence, as the page's error line and not as report text.
         $('report').textContent = '';
         $('out').hidden = true;
         $('err').hidden = false;
-        $('err').textContent = text.slice(text.indexOf(FAIL_SENTENCE)).trim().slice(0, 400);
+        $('err').textContent = CUT_SENTENCE;
         return;
       }
-      if (!text.trim()) {
+      // No marker and no sentence: the stream was cut. Show what arrived, then say so.
+      const partial = buf.replace(/\s+$/, '');
+      if (!partial.trim()) {
         $('out').hidden = true;
         $('err').hidden = false;
-        $('err').textContent = readError
-          ? 'The report could not be read. Try again.'
-          : 'The report came back empty. Try again.';
+        $('err').textContent = 'The report could not be read. Try again.';
         return;
       }
-      $('report').textContent = text;
-      if (readError) {
-        $('err').hidden = false;
-        $('err').textContent = 'The connection dropped while the report was being written. The text above is what arrived; try again.';
-      } else if (CLOSE_MARKER && !st.done) {
-        $('err').hidden = false;
-        $('err').textContent = 'The report stopped before it was finished. Try again.';
-      }
+      $('report').textContent = partial;
+      $('err').hidden = false;
+      $('err').textContent = cut
+        ? 'The connection dropped while the report was being written, so the text above is incomplete. Press Write the report to try again.'
+        : 'The report stopped before it was finished, so the text above is incomplete. Press Write the report to try again.';
       return;
     }
     // Not a stream: parse the JSON exactly as before.
@@ -1446,7 +1455,7 @@ $('go').onclick = async () => {
     try { out = JSON.parse(raw); } catch (e) { out = {}; }
     if (!res.ok) {
       $('err').hidden = false;
-      $('err').textContent = (out.error ? out.error + ' - ' : '') + 'HTTP ' + res.status + ': ' + String(raw).slice(0, 500);
+      $('err').textContent = out.error || 'The report could not be written just now. Try again.';
       if (out.limit) $('used').textContent = '';
       return;
     }
@@ -1455,8 +1464,9 @@ $('go').onclick = async () => {
     $('report').textContent = out.report || '';
     $('out').hidden = false;
   } catch (e) {
+    try { console.error(e); } catch (_) {}
     $('err').hidden = false;
-    $('err').textContent = 'Exception: ' + ((e && e.name) || 'Error') + ': ' + ((e && e.message) || String(e));
+    $('err').textContent = 'Something went wrong while writing the report. Try again.';
   } finally {
     $('go').disabled = false; $('go').textContent = 'Write the report';
   }
