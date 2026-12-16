@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Fold field-level Step 1 payloads (option trims, new containers) into the served chunk.
+
+Two shapes are handled, both from rows[].changes:
+  {"field":"options","index":N,"before":T,"after":T}  replace one option's text at index N
+  {"field":"<name>","before":V,"after":V}             write a whole field; before null means the key must
+                                                      be ABSENT on the served row (a declared addition)
+
+usage: fold_step1_fields_2026-12-16.py --payload F [--payload F ...] [--allow gained:field] [--write]
+"""
+import argparse, collections, datetime, hashlib, json, os, re, sys, zlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from version_write import bump_label, next_build, write_version
+
+ROOT = '/downloads/z299'
+GEN = 'dev/fold_step1_fields_2026-12-16.py'
+
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as fh:
+        for b in iter(lambda: fh.read(1 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--payload', action='append', required=True)
+    ap.add_argument('--allow', action='append', default=[])
+    ap.add_argument('--write', action='store_true')
+    a = ap.parse_args()
+    allowed = set(a.allow)
+
+    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    names = set(re.findall(r'step1-[0-9a-f]+\.js', html))
+    if len(names) != 1:
+        raise SystemExit('STOP: index.html names %r chunks' % sorted(names))
+    served_name = names.pop()
+    raw = open(os.path.join(ROOT, served_name), encoding='utf-8').read()
+    items = json.loads(raw[len('window.__UGDATA='):])
+    by = {x['id']: x for x in items}
+    before_keys = {x['id']: set(x) for x in items}
+    print('served chunk %s, %d items, sha256 %s' % (served_name, len(items), sha256(os.path.join(ROOT, served_name))[:16]))
+
+    plan = []
+    for p in a.payload:
+        d = json.load(open(p, encoding='utf-8'))
+        rows = d.get('rows') or d.get('items')
+        print('  payload %s sha %s rows %d' % (os.path.basename(p)[:44], sha256(p)[:16], len(rows)))
+        for r in rows:
+            rid = r['id']
+            row = by.get(rid)
+            if row is None:
+                raise SystemExit('STOP: %s is not in the served chunk' % rid)
+            for c in r['changes']:
+                f = c['field']
+                if f == 'options' and 'index' in c:
+                    i = c['index']
+                    if row['options'][i] != c['before']:
+                        raise SystemExit('STOP: %s option %d does not read the recorded before' % (rid, i))
+                    plan.append((rid, 'option', i, c['before'], c['after']))
+                else:
+                    if c['before'] is None:
+                        if f in row:
+                            raise SystemExit('STOP: %s already carries %r; the payload says it is absent' % (rid, f))
+                        if ('gained:' + f) not in allowed:
+                            raise SystemExit('STOP: %s would gain %r and this run did not declare it' % (rid, f))
+                    elif row.get(f) != c['before']:
+                        raise SystemExit('STOP: %s %s does not read the recorded before' % (rid, f))
+                    plan.append((rid, 'field', f, c['before'], c['after']))
+    print('GATES  %d changes across %d rows: every before-value held, every addition declared: PASS'
+          % (len(plan), len({p[0] for p in plan})))
+
+    for rid, kind, k, before, after in plan:
+        if kind == 'option':
+            by[rid]['options'][k] = after
+        else:
+            by[rid][k] = after
+    for rid, kind, k, before, after in reversed(plan):
+        if kind == 'option':
+            by[rid]['options'][k] = before
+        else:
+            if before is None:
+                by[rid].pop(k, None)
+            else:
+                by[rid][k] = before
+    if 'window.__UGDATA=' + json.dumps(items, separators=(',', ':'), ensure_ascii=False) != raw:
+        raise SystemExit('STOP: restoring the before-values does not reproduce the served chunk')
+    print('REVERSAL  restoring every before-value reproduces the served chunk byte for byte: PASS')
+    for rid, kind, k, before, after in plan:
+        if kind == 'option':
+            by[rid]['options'][k] = after
+        else:
+            by[rid][k] = after
+
+    after_keys = {x['id']: set(x) for x in items}
+    gained = {rid: sorted(after_keys[rid] - before_keys[rid]) for rid in after_keys if after_keys[rid] != before_keys[rid]}
+    lost = {rid: sorted(before_keys[rid] - after_keys[rid]) for rid in before_keys if before_keys[rid] != after_keys[rid]}
+    print('  key sets changed on %d rows; gained %s; lost %s'
+          % (len(gained), sorted({g for v in gained.values() for g in v}) or 'none',
+             sorted({g for v in lost.values() for g in v}) or 'none'))
+    for v in gained.values():
+        for g in v:
+            if ('gained:' + g) not in allowed:
+                raise SystemExit('STOP: undeclared key gain %r' % g)
+
+    chunk = 'window.__UGDATA=' + json.dumps(items, separators=(',', ':'), ensure_ascii=False)
+    name = 'step1-%s.js' % hashlib.sha256(chunk.encode()).hexdigest()[:16]
+    ch = collections.Counter(x.get('chapter') for x in items)
+    mods = [{'ch': k, 'count': v} for k, v in ch.most_common()]
+    reg = {'generated_by': GEN, 'items': len(items),
+           'banks': {'ug': {'bank': name, 'items': len(items),
+                            'sections': [{'sec': 'ug', 'modules': mods, 'total': len(items)}],
+                            'packed_by': GEN}}}
+    regtext = 'window.__REGISTRY=' + json.dumps(reg, separators=(',', ':'))
+    regname = 'registry-%s.js' % hashlib.sha256(regtext.encode()).hexdigest()[:16]
+    print('BUILD  chunk %s (%d chars), registry %s' % (name, len(chunk), regname))
+    if not a.write:
+        print('dry run: nothing written')
+        return 0
+
+    open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(chunk)
+    open(os.path.join(ROOT, regname), 'w', encoding='utf-8').write(regtext)
+    oldreg = re.findall(r'registry-[0-9a-f]+\.js', html)
+    if len(set(oldreg)) != 1:
+        raise SystemExit('STOP: index.html names %r registries' % sorted(set(oldreg)))
+    html2 = html.replace('./' + served_name, './' + name).replace('./' + oldreg[0], './' + regname)
+    nb = os.path.getsize(os.path.join(ROOT, name))
+    banks = sorted(set(re.findall(r's2data-[0-9a-f]+\.js', html)))
+    bb = os.path.getsize(os.path.join(ROOT, banks[0]))
+    total = nb + bb
+    gz = (len(zlib.compress(open(os.path.join(ROOT, name), 'rb').read(), 9))
+          + len(zlib.compress(open(os.path.join(ROOT, banks[0]), 'rb').read(), 9)))
+    for rx, rep in [(r'step1-[0-9a-f]{16}\.js [\d,]+ B', '%s %s B' % (name, format(nb, ','))),
+                    (r'[\d,]+ B on disk, [\d,]+ B together',
+                     '%s B on disk, %s B together' % (format(bb, ','), format(total, ','))),
+                    (r'[\d,]+ B of that is what', '%s B of that is what' % format(gz, ',')),
+                    (r'the [\d.,]+ (?:MB|B) cannot compete', 'the %s B cannot compete' % format(total, ','))]:
+        html2, n = re.subn(rx, rep, html2, count=1)
+        if n != 1:
+            raise SystemExit('STOP: the page comment no longer carries %r' % rx)
+    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html2)
+    nxt = next_build(ROOT)
+    bump_label(ROOT, nxt)
+    write_version(ROOT, nxt, datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
+    print('  label %s' % nxt)
+    back = json.loads(open(os.path.join(ROOT, name), encoding='utf-8').read()[len('window.__UGDATA='):])
+    bb2 = {x['id']: x for x in back}
+    ok = all((bb2[rid]['options'][k] if kind == 'option' else bb2[rid].get(k)) == after
+             for rid, kind, k, before, after in plan)
+    print('READ BACK  every after-value reads back from the built chunk: %s' % ok)
+    if not ok:
+        raise SystemExit('STOP: read-back failed')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
