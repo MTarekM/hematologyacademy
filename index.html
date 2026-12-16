@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>window.__errs=[];window.__haStartupError=function(msg,where){if(!msg)return;var r=document.getElementById("root");var mounted=!!(r&&r.childElementCount>0);if(mounted)return;var d=document.createElement("pre");d.className="__e";d.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap";d.textContent="Startup error: "+msg+(where?" @ "+where:"");document.body.appendChild(d)};window.addEventListener("error",function(e){var m=(e&&e.message)||"";var w=((e&&e.filename)||"")+":"+((e&&e.lineno)||"");window.__errs.push((m||"error")+" @ "+w);window.__haStartupError(m,w)});window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;var m=((r&&(r.stack||r.message))||String(r||""))||"";window.__errs.push(m);window.__haStartupError(m,"")})</script><meta charset="utf-8"/><meta name="ha-build" content="z706"/><meta name="ha-entry" content="./assets/entry-6ef6be3a.js"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<html lang="en"><head><script>window.__errs=[];window.__haStartupError=function(msg,where){if(!msg)return;var r=document.getElementById("root");var mounted=!!(r&&r.childElementCount>0);if(mounted)return;var d=document.createElement("pre");d.className="__e";d.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap";d.textContent="Startup error: "+msg+(where?" @ "+where:"");document.body.appendChild(d)};window.addEventListener("error",function(e){var m=(e&&e.message)||"";var w=((e&&e.filename)||"")+":"+((e&&e.lineno)||"");window.__errs.push((m||"error")+" @ "+w);window.__haStartupError(m,w)});window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;var m=((r&&(r.stack||r.message))||String(r||""))||"";window.__errs.push(m);window.__haStartupError(m,"")})</script><meta charset="utf-8"/><meta name="ha-build" content="z707"/><meta name="ha-entry" content="./assets/entry-91f81e7e.js"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Hematology Academy | Haematology question bank and lecture library</title>
 <meta name="description" content="an educational study site in haematology and coagulation: a question bank of explained single best answer questions with sources, and a lecture library with figures, for trainees, consultants and laboratory scientists preparing for exams."/>
 <meta name="keywords" content="haematology, hematology, medical education, question bank, FRCPath, haematology revision, coagulation, transfusion medicine, haematology lectures"/>
@@ -25,9 +25,10 @@
   <script defer src="./registry-8081dd38f42e3536.js"></script>
   <script>
   /* ha-defer-loader v1 - variant: start after load, dispatch per script */
-  /* The two USMLE bank scripts are no longer fetched at boot. They are 26,570,721 B
-     of a 60,391,282 B cold budget and only a USMLE tab needs them. Injecting them
-     after load takes the boot path to 33,820,561 B. */
+  /* The two USMLE bank scripts are no longer fetched at boot, and only a USMLE tab needs them.
+     Sizes measured from the served files when this page was cut (2026-12-16): step1-a4da7e2a8ef1821f.js 19,145,904 B
+     and s2data-e08978ab.js 7,926,332 B on disk, 27,072,236 B together; 7,267,959 B of that is what
+     the browser actually downloads, compressed. These are the two banks' own sizes, not a page budget. */
   (function () {
     var files = ["./step1-a4da7e2a8ef1821f.js", "./s2data-e08978ab.js"];
     var started = false;
@@ -193,7 +194,7 @@
       } catch (e) {}
       return;
     }
-    if (false) {
+    if (true) {
       /* Nothing is fetched or parsed until a student opens something that needs the
          bank. Two triggers, because the app has two ways in: the route hash it writes
          (#/ug1, #/ug2, #/ug3) and a click on a USMLE or Step label. */
@@ -249,12 +250,11 @@
       return;
     }
     if (false) { go(); return; }
-    if (document.readyState === "complete") setTimeout(go, 0);
-    else window.addEventListener("load", function () { setTimeout(go, 0); });
+    /* Nothing starts the banks on its own here: the on-tab-open route above owns it. */
   })();
   </script>
   <script defer src="./step1-subtopics-8ad99f21.js"></script>
-<script type="importmap">{"imports":{"./assets/entry-4ce9ba657d8b.js":"./assets/entry-6ef6be3a.js"}}</script>
+<script type="importmap">{"imports":{"./assets/entry-4ce9ba657d8b.js":"./assets/entry-91f81e7e.js"}}</script>
 <script>(function(){try{
 var KEY='ha-su',BOOTED=false;
 var em=document.querySelector('meta[name=ha-entry]'),local=em?String(em.getAttribute('content')||''):'';
