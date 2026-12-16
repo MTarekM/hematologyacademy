@@ -23,10 +23,23 @@ sha = lambda b: hashlib.sha256(b).hexdigest()
 SCHEMA = 'ha-build-manifest/1'
 
 
-def fetch(url):
-    r = urllib.request.urlopen(urllib.request.Request(url, headers={'Cache-Control': 'no-cache'}),
-                               timeout=60)
-    return r.read()
+def fetch(url, tries=3):
+    # a 5xx from the CDN during a deploy is not a disagreement about bytes. Retry it, and if it
+    # still will not come, say so as UNVERIFIED rather than reporting a mismatch: a check that
+    # cannot tell "the bytes differ" from "the bytes would not come" reports the network as a fault.
+    import time as _t
+    last = None
+    for i in range(tries):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(url, headers={'Cache-Control': 'no-cache'}),
+                                       timeout=60)
+            return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
+                _t.sleep(1.5 * (i + 1)); continue
+            raise
+    raise last
 
 
 def main():
@@ -92,7 +105,7 @@ def main():
         try:
             ct = get(x['n'])
         except Exception as e:
-            return x, None, 'cannot fetch (%s)' % e
+            return x, None, 'UNFETCHABLE (%s)' % e
         got = sha(ct)
         if len(ct) != x['sz']:
             return x, got, 'manifest says %d B, bytes are %d B' % (x['sz'], len(ct))
@@ -100,20 +113,33 @@ def main():
             return x, got, 'manifest h %s, bytes hash %s' % (x['h'], got)
         return x, got, None
     seen = 0
+    unfetched = []
     with ThreadPoolExecutor(max_workers=24) as ex:
         for x, got, why in ex.map(one, parts):
             if got is not None:
                 seen += 1
             if why:
-                bad.append('part %s: %s' % (x['n'], why))
+                if why.startswith('UNFETCHABLE'):
+                    unfetched.append('part %s: %s' % (x['n'], why))
+                else:
+                    bad.append('part %s: %s' % (x['n'], why))
 
     print('manifest   build %s, %d parts, chunk %s' % (man['build'], len(parts), p['name']))
     if bad:
         for b in bad:
             print('MISMATCH  ' + b)
-        print('VERDICT: FAIL - %d disagreement(s). The served bytes are the authority: re-run the '
-              'generator, never edit the manifest.' % len(bad))
+        for u in unfetched:
+            print('UNVERIFIED ' + u)
+        print('VERDICT: FAIL - %d disagreement(s), %d part(s) could not be fetched. The served bytes '
+              'are the authority: re-run the generator, never edit the manifest.'
+              % (len(bad), len(unfetched)))
         return 1
+    if unfetched:
+        for u in unfetched:
+            print('UNVERIFIED ' + u)
+        print('VERDICT: INCOMPLETE - the chunk and %d of %d parts agree, %d part(s) could not be '
+              'fetched. Not a pass: what could not be read was not checked.' % (seen, len(parts), len(unfetched)))
+        return 2
     print('VERDICT: PASS - the chunk hashes to the manifest and %d of %d parts hash to theirs'
           % (seen, len(parts)))
     return 0
