@@ -38,12 +38,22 @@ CHUNK_KEYS = ('s2data-',)
 
 
 def chunk_named_by_page(root):
+    """The chunk name and the specifier the page uses for it, taken from the page's own text.
+
+    The specifier matters as much as the name: a reader holding only the manifest has to be able to
+    FETCH the chunk, and a bare file name does not say where it lives. The page knows, so the
+    manifest records what the page says rather than a path this script assumes.
+    """
     html = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
-    names = sorted({n for k in CHUNK_KEYS for n in re.findall(k + r'[0-9a-f]+\.js', html)})
+    specs = sorted({m for k in CHUNK_KEYS for m in re.findall(r'\.?/?[\w./-]*' + k + r'[0-9a-f]+\.js', html)})
+    names = sorted({os.path.basename(x) for x in specs})
     if len(names) != 1:
         raise SystemExit('STOP: the page names %d bank chunks (%s); a manifest must bind exactly one'
                          % (len(names), names))
-    return names[0]
+    spec = [x for x in specs if os.path.basename(x) == names[0]]
+    if not spec:
+        raise SystemExit('STOP: no specifier for %s in the page' % names[0])
+    return names[0], spec[0]
 
 
 def rows_in_chunk(raw):
@@ -64,7 +74,7 @@ def main():
     out = a.out or os.path.join(root, 'build-manifest.json')
 
     build = json.load(open(os.path.join(root, 'version.json')))['build']
-    name = chunk_named_by_page(root)
+    name, spec = chunk_named_by_page(root)
     path = os.path.join(root, name)
     if not os.path.exists(path):
         raise SystemExit('STOP: the page names %s and it is not on disk' % name)
@@ -102,7 +112,7 @@ def main():
     man = {
         'schema': SCHEMA,
         'build': build,
-        'plaintext': {'role': 'the bank chunk the page names', 'name': name,
+        'plaintext': {'role': 'the bank chunk the page names', 'name': name, 'path': spec,
                       'sha256': chunk_sha, 'bytes': len(raw), 'rows': rows_in_chunk(raw)},
         'encrypted': {'role': 'every part meta.json names, sorted by key then name',
                       'parts': parts, 'parts_set_sha256': set_sha,
@@ -117,7 +127,8 @@ def main():
         raise SystemExit('STOP: the manifest read back off disk is not the one written')
     print('manifest   %s' % out)
     print('  build    %s' % build)
-    print('  plaintext %s %d B sha256 %s rows %d' % (name, len(raw), chunk_sha, man['plaintext']['rows']))
+    print('  plaintext %s (%s) %d B sha256 %s rows %d'
+          % (name, spec, len(raw), chunk_sha, man['plaintext']['rows']))
     print('  encrypted %d parts, %d B of ciphertext, set sha256 %s'
           % (len(parts), man['encrypted']['ciphertext_bytes'], set_sha))
     return 0

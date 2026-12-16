@@ -79,10 +79,14 @@ def main():
 
     # plaintext side: what a reader with only the chunk can check
     p = man['plaintext']
+    # the manifest carries the specifier the page uses, so a reader with only the manifest can fetch
+    # the chunk; older manifests carry the bare name, which still resolves from the site root
+    chunk_ref = p.get('path') or p['name']
+    chunk_ref = chunk_ref[2:] if chunk_ref.startswith('./') else chunk_ref
     try:
-        raw = get(p['name'])
+        raw = get(chunk_ref)
     except Exception as e:
-        bad.append('chunk %s: cannot fetch (%s)' % (p['name'], e))
+        bad.append('chunk %s: cannot fetch (%s)' % (chunk_ref, e))
         raw = None
     if raw is not None:
         got = sha(raw)
