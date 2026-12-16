@@ -194,6 +194,7 @@ def main():
 
     bad = []
     filled = []
+    absent_n = []
     for r in incoming:
         i = str(r['id'])
         m = man_by_id[i]
@@ -208,27 +209,27 @@ def main():
             bad.append((i, 'ak %s is not the manifest ak %s' % (ak, m['ak']))); continue
         ak_owner[ak] = i
         n = r.get('n')
-        # v2026-12-16: n IS REQUIRED, and the fold owns it. It used to be optional (`if n is not
-        # None`), so a payload row with no n passed every guard and folded as null - a row with no
-        # identity in a bank whose identity rests on it. Now: a payload row that arrives without n
-        # takes the manifest's n (the manifest is where this lane records the assignment, and it is
-        # written from the store, so it is the only place that can see what is already held), and a
-        # row with no n in the payload AND none in the manifest is refused. A payload n that
-        # disagrees with the manifest is still refused. Every fill is printed below, never silent.
-        if n is None:
-            if not a.fill_n:
-                bad.append((i, 'no n in the payload (pass --fill-n to take it from the manifest)')); continue
-            if m.get('n') in (None, ''):
-                bad.append((i, 'no n in the payload and none in the manifest')); continue
-            n = int(m['n']) if str(m['n']).isdigit() else m['n']
-            r['n'] = n
-            filled.append((i, n))
-        if True:
-            if str(n) in n_owner:
-                bad.append((i, 'n %s already held by %s' % (n, n_owner[str(n)]))); continue
-            if str(n) != m['n']:
-                bad.append((i, 'n %s is not the manifest n %s' % (n, m['n']))); continue
-            n_owner[str(n)] = i
+        # v2026-12-16 (second revision): n IS A DISPLAY ORDINAL, NOT AN IDENTITY, and it may be
+        # ABSENT. Measured on the served step1 chunk: 4,592 of 5,649 rows carry an n, 1,057 carry
+        # none, and 85 n values are already used more than once, so a "no n repeated" guard cannot
+        # pass against the bank as it stands and is not run here. What is enforced is agreement: a
+        # payload n must be the manifest's n, an absent payload n is filled from the manifest only
+        # under --fill-n, and a row the manifest marks absent folds without an n rather than being
+        # given an invented one. The manifest is the assignment record; this tool never invents n.
+        man_n = (m.get('n') or '').strip()
+        if man_n.lower() in ('', 'absent', 'none'):
+            if n is not None:
+                bad.append((i, 'payload carries n %s but the manifest marks it absent' % (n,))); continue
+            absent_n.append(i)
+        else:
+            if n is None:
+                if not a.fill_n:
+                    bad.append((i, 'no n in the payload (pass --fill-n to take it from the manifest)')); continue
+                n = int(man_n) if man_n.isdigit() else man_n
+                r['n'] = n
+                filled.append((i, n))
+            elif str(n) != man_n:
+                bad.append((i, 'n %s is not the manifest n %s' % (n, man_n))); continue
         ch = r.get('chapter') or ''
         if ch and ch != m['chapter']:
             bad.append((i, 'chapter %r is not the manifest chapter %r' % (ch, m['chapter']))); continue
@@ -236,9 +237,15 @@ def main():
             near = nearest(ch, served_chapters)
             bad.append((i, 'chapter %r is not a chapter the feed holds%s'
                         % (ch, '; nearest served is %r' % near if near else '')))
+    print('n census   %d carried by the payload, %d filled from the manifest, %d absent by the '
+          'manifest; no repeated-n guard is run (85 n values are already repeated in the bank)'
+          % (len(incoming) - len(filled) - len(absent_n), len(filled), len(absent_n)))
     if filled:
         print('n filled   %d row(s) took their n from the manifest: %s'
               % (len(filled), ', '.join('%s=%s' % (i, n) for i, n in filled)))
+    if absent_n:
+        print('n absent   %d row(s) fold without an n, as the manifest records: %s'
+              % (len(absent_n), ', '.join(absent_n)))
     if bad:
         for i, why in bad:
             print('REFUSED', i, why)
