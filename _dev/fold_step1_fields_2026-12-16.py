@@ -24,6 +24,19 @@ def sha256(p):
     return h.hexdigest()
 
 
+def build_registry(items):
+    counts = collections.Counter(x.get('chapter') for x in items)
+    modules = [{'ch': k, 'count': v} for k, v in counts.most_common()]
+    # Do not emit a bank filename. The app does not read it, and a fold can
+    # rename the Step 1 chunk without rebuilding the registry, leaving a stale
+    # pointer that looks authoritative.
+    reg = {'generated_by': GEN, 'items': len(items),
+           'banks': {'ug': {'items': len(items),
+                            'sections': [{'sec': 'ug', 'modules': modules, 'total': len(items)}],
+                            'packed_by': GEN}}}
+    return 'window.__REGISTRY=' + json.dumps(reg, separators=(',', ':'))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--payload', action='append', required=True)
@@ -107,13 +120,7 @@ def main():
 
     chunk = 'window.__UGDATA=' + json.dumps(items, separators=(',', ':'), ensure_ascii=False)
     name = 'step1-%s.js' % hashlib.sha256(chunk.encode()).hexdigest()[:16]
-    ch = collections.Counter(x.get('chapter') for x in items)
-    mods = [{'ch': k, 'count': v} for k, v in ch.most_common()]
-    reg = {'generated_by': GEN, 'items': len(items),
-           'banks': {'ug': {'bank': name, 'items': len(items),
-                            'sections': [{'sec': 'ug', 'modules': mods, 'total': len(items)}],
-                            'packed_by': GEN}}}
-    regtext = 'window.__REGISTRY=' + json.dumps(reg, separators=(',', ':'))
+    regtext = build_registry(items)
     regname = 'registry-%s.js' % hashlib.sha256(regtext.encode()).hexdigest()[:16]
     print('BUILD  chunk %s (%d chars), registry %s' % (name, len(chunk), regname))
     if not a.write:
