@@ -171,7 +171,7 @@ def main():
     fam = store()
     sp = fam['s']
 
-    cards = []  # (pool, rk, image, n)
+    cards = []  # (pool, rk, id, qn, plate, n, image)
 
     seen_packs = []
     for p in packs:
@@ -186,27 +186,35 @@ def main():
         for o in lst[0]:
             if str(o.get('id')) not in io:
                 continue
-            cards.append(('ash', 'ash:%s:%s' % (o.get('id'), o.get('qn')), None, o.get('qn')))
+            cards.append(('ash', None, o.get('id'), o.get('qn'), None, None, None))
 
-    def add(pool, rk, image, n):
-        cards.append((pool, rk, image, n))
+    def add(pool, rk, ident, qn, plate, n, image):
+        cards.append((pool, rk, ident, qn, plate, n, image))
 
     for o in sp['data/atlassba']['atlasSba']:
-        add('cha', 'cha:%s:%s' % (o.get('id'), o.get('qn')), None, o.get('qn'))
+        add('cha', None, o.get('id'), o.get('qn'), None, None, None)
     for o in sp['data/bcatlas']['bcAtlas']:
-        add('bca', 'bca:%s:%s' % (o.get('plate'), o.get('n')), None, o.get('n'))
+        add('bca', None, None, None, o.get('plate'), o.get('n'), None)
     for o in sp['data/bainatlas']['bainLym']:
-        add('bly', 'bly:%s:%s' % (o.get('plate'), o.get('n')), None, o.get('n'))
+        add('bly', None, None, None, o.get('plate'), o.get('n'), None)
     for o in sp['data/bainatlas']['bainMye']:
-        add('bmy', 'bmy:%s:%s' % (o.get('plate'), o.get('n')), None, o.get('n'))
+        add('bmy', None, None, None, o.get('plate'), o.get('n'), None)
     for pack, field in (('morph/questions', 'morphQuestions'), ('morph/deck', 'deckMorphQuestions'),
                         ('morph/deck2', 'deck2Questions')):
         for o in sp[pack][field]:
-            add('deck', None, o.get('image'), o.get('n'))
+            add('deck', None, None, None, None, o.get('n'), o.get('image'))
 
-    def resolves(rk, image, n):
+    def resolves(rk, ident, qn, plate, n, image):
+        """The app's own order: a.rk, then ash:<id>:<qn>, then the plate prefix, then the image."""
         if rk and rk in table:
             return rk
+        if ident is not None and qn is not None and ('ash:%s:%s' % (ident, qn)) in table:
+            return 'ash:%s:%s' % (ident, qn)
+        if plate and n:
+            d = str(plate)
+            pre = 'bca:' if d.startswith('plates/') else 'bly:' if d.startswith('lym/') else 'bmy:' if d.startswith('myeloid/') else ''
+            if pre and (pre + d + ':' + str(n)) in table:
+                return pre + d + ':' + str(n)
         if image not in (None, ''):
             if str(image) + '#' + str(n) in table:
                 return str(image) + '#' + str(n)
@@ -216,9 +224,9 @@ def main():
 
     per = collections.Counter()
     missing = collections.Counter()
-    for pool, rk, image, n in cards:
+    for pool, rk, ident, qn, plate, n, image in cards:
         per[pool] += 1
-        if resolves(rk, image, n) is None:
+        if resolves(rk, ident, qn, plate, n, image) is None:
             missing[pool] += 1
 
     ash_keys = [k for k in table if k.startswith('ash:')]
