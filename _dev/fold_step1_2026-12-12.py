@@ -34,6 +34,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--manifest', required=True)
     ap.add_argument('--new-items', required=True)
+    ap.add_argument('--n-file', help='JSON {id: n or "absent"}: the assignment record for new items')
     ap.add_argument('--write', action='store_true')
     a = ap.parse_args()
 
@@ -102,29 +103,39 @@ def main():
     print('  fields on the new items that the served chunk does not already carry: %s' % (sorted(outside) or 'none'))
     if outside:
         raise SystemExit('REFUSING: new fields would change the chunk key space')
-    nmap_path = os.path.join(ROOT, '_dev', 'step1-id-n-map.json')
-    nm = json.load(open(nmap_path, encoding='utf-8'))
-    ids = dict(nm['ids'])
-    # the map is behind the chunk (3,630 ids against 4,390 items carrying an int n), so the next n is
-    # taken from the chunk's own maximum as well as the map's, or a new item could collide with an n
-    # already in use for a student's saved block answers
-    in_chunk = [x['n'] for x in items if isinstance(x.get('n'), int)]
-    nxt = max([max(int(v) for v in ids.values())] + in_chunk) + 1
-    print('  next n %d (chunk max %s, map max %s)' % (nxt, max(in_chunk), max(int(v) for v in ids.values())))
-    added = []
+    # v2026-12-16: n IS NEVER MINTED HERE. It used to be max(chunk, map) + 1 per appended row, which
+    # for a haematology item is 10,236 - a chapter-wide counter that the bank does not use. Measured on
+    # the served chunk: 4,592 of 5,649 items carry an n, 1,057 carry none, and the chapter's multi-item
+    # topics run a sequence in the 2100s. So n comes from the assignment record (--n-file) or is
+    # absent; a payload n that the record does not name is refused rather than trusted.
+    nmap = {}
+    if a.n_file:
+        nmap = {k: v for k, v in json.load(open(a.n_file, encoding='utf-8')).items()}
+    added, filled_n, absent_n = [], [], []
     for r in new:
         if r['id'] in by_id:
             raise SystemExit('REFUSING: %s is already served' % r['id'])
-        if r['id'] in ids:
-            raise SystemExit('REFUSING: %s already has an n in the frozen map' % r['id'])
         row = {k: v for k, v in r.items() if k in union and k not in STRUCT}
-        row['n'] = nxt
+        man_n = nmap.get(r['id'], None)
+        if man_n is None:
+            raise SystemExit('REFUSING: %s has no entry in the n assignment record; this tool does not '
+                             'mint an n' % r['id'])
+        if str(man_n).lower() in ('absent', 'none', ''):
+            if r.get('n') is not None:
+                raise SystemExit('REFUSING: %s carries n %r but the record marks it absent' % (r['id'], r.get('n')))
+            absent_n.append(r['id'])
+        else:
+            if r.get('n') is not None and str(r.get('n')) != str(man_n):
+                raise SystemExit('REFUSING: %s carries n %r, the record says %r' % (r['id'], r.get('n'), man_n))
+            row['n'] = int(man_n) if str(man_n).isdigit() else man_n
+            filled_n.append((r['id'], row['n']))
         row['ak'] = 'aq' + r['id']
-        ids[r['id']] = str(nxt)
-        nxt += 1
         items.append(row)
         by_id[row['id']] = row
         added.append(row['id'])
+    print('  n census: %d absent by the record%s, %d set from the record%s; no n was minted'
+          % (len(absent_n), (' (%s)' % ', '.join(absent_n)) if absent_n else '',
+             len(filled_n), (' (%s)' % ', '.join('%s=%s' % x for x in filled_n)) if filled_n else ''))
     print('  appended %d: %s' % (len(added), ', '.join(added)))
     shape = tuple(sorted(items[-1]))
     shapes = collections.Counter(tuple(sorted(x)) for x in items[:-len(added)])
