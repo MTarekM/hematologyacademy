@@ -15,6 +15,7 @@ A number in the manifest that disagrees with a served byte is the manifest being
 bytes win and the generator must be re-run, never the manifest edited.
 """
 import argparse, hashlib, json, os, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 enc = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 canon = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
@@ -85,18 +86,26 @@ def main():
     if set_sha != man['encrypted']['parts_set_sha256']:
         bad.append('parts set: manifest set sha256 %s, this list hashes to %s'
                    % (man['encrypted']['parts_set_sha256'], set_sha))
-    seen = 0
-    for x in parts:
+    # 976 parts one at a time over the network is minutes; the same check is seconds in parallel.
+    # Local reads are cheap either way, so one code path serves both.
+    def one(x):
         try:
             ct = get(x['n'])
         except Exception as e:
-            bad.append('part %s: cannot fetch (%s)' % (x['n'], e)); continue
-        seen += 1
+            return x, None, 'cannot fetch (%s)' % e
         got = sha(ct)
         if len(ct) != x['sz']:
-            bad.append('part %s: manifest says %d B, bytes are %d B' % (x['n'], x['sz'], len(ct)))
+            return x, got, 'manifest says %d B, bytes are %d B' % (x['sz'], len(ct))
         if not got.startswith(x['h']):
-            bad.append('part %s: manifest h %s, bytes hash %s' % (x['n'], x['h'], got))
+            return x, got, 'manifest h %s, bytes hash %s' % (x['h'], got)
+        return x, got, None
+    seen = 0
+    with ThreadPoolExecutor(max_workers=24) as ex:
+        for x, got, why in ex.map(one, parts):
+            if got is not None:
+                seen += 1
+            if why:
+                bad.append('part %s: %s' % (x['n'], why))
 
     print('manifest   build %s, %d parts, chunk %s' % (man['build'], len(parts), p['name']))
     if bad:
