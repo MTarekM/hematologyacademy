@@ -30,7 +30,11 @@ AUTHORING_ONLY = {'existing_item', 'fact_source', 'run_8word_floor', 'teaching_p
                   # keeps beside the row - the cited evidence, the key's position in the gate run, and
                   # the teaching points the row was written against. None is a field the served chunk
                   # displays, and the served key space is the thing this refusal protects.
-                  'evidence', 'existing_teaching_point', 'new_teaching_point', 'key_position'}
+                  'evidence', 'existing_teaching_point', 'new_teaching_point', 'key_position',
+                  # 2026-12-16, batch 5: the depth lane's own classification of the row - "COLD", or
+                  # "REDIRECT for <id>" naming the sibling whose topic it is keyed in. Bookkeeping about
+                  # how the row was written, carried by no served row and read by nothing the page loads.
+                  'kind'}
 
 
 def sha256(p):
