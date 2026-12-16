@@ -44,8 +44,29 @@ def gained_or_lost(before, after, allow_gained=()):
 
 
 def main():
-    args = [x for x in sys.argv[1:] if not x.startswith('--')]
-    allow = [x.split(':', 1)[1] for x in sys.argv[1:] if x.startswith('--allow')]
+    # TWO FORMS, both accepted: `--allow:field` and `--allow field`. The documented form was the second
+    # and the parser only handled a colon-joined token, so the documented invocation raised IndexError -
+    # which meant the allow path had never actually run. A parser that dies on its own usage line is an
+    # untested branch, not a working one.
+    argv = sys.argv[1:]
+    allow, args, i = [], [], 0
+    while i < len(argv):
+        x = argv[i]
+        if x == '--allow':
+            if i + 1 >= len(argv):
+                sys.exit('--allow needs a field name')
+            allow.append(argv[i + 1].split(':', 1)[-1])
+            i += 2
+            continue
+        if x.startswith('--allow:'):
+            allow.append(x.split(':', 1)[1].split(':', 1)[-1])
+            i += 1
+            continue
+        if x.startswith('--'):
+            i += 1
+            continue
+        args.append(x)
+        i += 1
     if len(args) != 2:
         sys.exit(__doc__)
     before = json.load(open(args[0]))
