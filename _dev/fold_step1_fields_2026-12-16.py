@@ -41,6 +41,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--payload', action='append', required=True)
     ap.add_argument('--allow', action='append', default=[])
+    ap.add_argument('--expect-bank-sha', required=True,
+                    help='sha256 of the Step 1 chunk the payload was built on. Required: a payload built on '
+                         'an older bank can revert work done since, and the gate cannot see it because the '
+                         'gate has no access to the bank being folded into.')
     ap.add_argument('--write', action='store_true')
     a = ap.parse_args()
     allowed = set(a.allow)
@@ -50,6 +54,13 @@ def main():
     if len(names) != 1:
         raise SystemExit('STOP: index.html names %r chunks' % sorted(names))
     served_name = names.pop()
+    bank_sha = sha256(os.path.join(ROOT, served_name))
+    if bank_sha != a.expect_bank_sha:
+        raise SystemExit('REFUSING: the payload was built on bank %s, the served chunk is %s (%s). A fold '
+                         'input must be built on the bank it is folded into; a payload built on an older bank '
+                         'can revert work done since, and no count would show it.'
+                         % (a.expect_bank_sha[:16], bank_sha[:16], served_name))
+    print('bank base %s matches the served chunk %s' % (bank_sha[:16], served_name))
     raw = open(os.path.join(ROOT, served_name), encoding='utf-8').read()
     items = json.loads(raw[len('window.__UGDATA='):])
     by = {x['id']: x for x in items}
