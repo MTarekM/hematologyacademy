@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from version_write import bump_label, next_build, write_version
 
 ROOT = '/downloads/z299'
-BASE = 'ce34b9d946f8ceab8dcea9428e1ba2f1f5cca13d4813e1c7f9eca5b40c91403e'
+BASE = '46be3059c738adafac2e2a834a80cbd9ab2221fef9f1a2c5d506b54ea9e50aeb'
 
 
 def sha256(p):
