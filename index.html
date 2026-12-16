@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>window.__errs=[];window.__haStartupError=function(msg,where){if(!msg)return;var r=document.getElementById("root");var mounted=!!(r&&r.childElementCount>0);if(mounted)return;var d=document.createElement("pre");d.className="__e";d.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap";d.textContent="Startup error: "+msg+(where?" @ "+where:"");document.body.appendChild(d)};window.addEventListener("error",function(e){var m=(e&&e.message)||"";var w=((e&&e.filename)||"")+":"+((e&&e.lineno)||"");window.__errs.push((m||"error")+" @ "+w);window.__haStartupError(m,w)});window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;var m=((r&&(r.stack||r.message))||String(r||""))||"";window.__errs.push(m);window.__haStartupError(m,"")})</script><meta charset="utf-8"/><meta name="ha-build" content="z767"/><meta name="ha-entry" content="./assets/index-0fdc6251.js"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<html lang="en"><head><script>window.__errs=[];window.__haStartupError=function(msg,where){if(!msg)return;var r=document.getElementById("root");var mounted=!!(r&&r.childElementCount>0);if(mounted)return;var d=document.createElement("pre");d.className="__e";d.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap";d.textContent="Startup error: "+msg+(where?" @ "+where:"");document.body.appendChild(d)};window.addEventListener("error",function(e){var m=(e&&e.message)||"";var w=((e&&e.filename)||"")+":"+((e&&e.lineno)||"");window.__errs.push((m||"error")+" @ "+w);window.__haStartupError(m,w)});window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;var m=((r&&(r.stack||r.message))||String(r||""))||"";window.__errs.push(m);window.__haStartupError(m,"")})</script><meta charset="utf-8"/><meta name="ha-build" content="z773"/><meta name="ha-entry" content="./assets/index-ab40ceaf.js"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Hematology Academy | Haematology question bank and lecture library</title>
 <meta name="description" content="an educational study site in haematology and coagulation: a question bank of explained single best answer questions with sources, and a lecture library with figures, for trainees, consultants and laboratory scientists preparing for exams."/>
 <meta name="keywords" content="haematology, hematology, medical education, question bank, FRCPath, haematology revision, coagulation, transfusion medicine, haematology lectures"/>
@@ -54,7 +54,7 @@
     /* What a student sees states the action, not the fault: no build label, no file
        name, no "error", one line in the site's voice. The precise cause goes to the
        console, which is where the diagnosis belongs. */
-    function banner(text, detail) {
+    function banner(text, detail, actionLabel, actionHref) {
       try { console.warn("[ha-bank] " + (detail || text)); } catch (e) {}
       try {
         if (window.__haBankNotice) return;
@@ -62,7 +62,21 @@
         var d = document.createElement("div");
         d.setAttribute("role", "alert");
         d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#7a1f1f;color:#fff;font:13px/1.45 system-ui,-apple-system,sans-serif;padding:8px 14px;text-align:center";
-        d.textContent = text;
+        var s = document.createElement("span");
+        s.textContent = text;
+        d.appendChild(s);
+        if (actionHref) {
+          var a = document.createElement("a");
+          a.href = actionHref;
+          a.textContent = actionLabel || "Reload";
+          a.style.cssText = "margin-left:12px;display:inline-block;padding:3px 12px;border-radius:6px;background:#fff;color:#7a1f1f;font-weight:700;text-decoration:none";
+          /* The HTML carries a short max-age, so a plain reload can return the same
+             document and the banner appears again. Replace with a version stamp. */
+          a.addEventListener("click", function (ev) {
+            try { ev.preventDefault(); location.replace(actionHref); } catch (e) { location.reload(); }
+          });
+          d.appendChild(a);
+        }
         (document.body || document.documentElement).appendChild(d);
       } catch (e) {}
     }
@@ -93,8 +107,29 @@
         setTimeout(function () {
           read().then(function (again) {
             if (!again || again === pageBuild) return;
-            banner("A newer version is available. Reload to get it.",
-                   "page build " + pageBuild + ", version.json says " + again);
+            var stamped = location.pathname + "?v=" + encodeURIComponent(again);
+            /* One prompt per build per tab. */
+            try { if (sessionStorage.getItem("ha-prompted:" + again)) return; } catch (e) {}
+            fetch("build.json", { cache: "no-store" })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (b) {
+                /* A build that landed moments ago is still propagating: never prompt for it. */
+                var at = (b && b.at) ? Date.parse(b.at) : 0;
+                if (at && (Date.now() - at) < 180000) return null;
+                /* Only prompt when the server itself still serves the old document. */
+                return fetch(stamped, { cache: "no-store" })
+                  .then(function (r) { return r.ok ? r.text() : ""; })
+                  .then(function (html) {
+                    var mm = /<meta name="ha-build" content="([^"]+)"/.exec(html || "");
+                    var servedBuild = (mm && mm[1]) || "";
+                    if (servedBuild && servedBuild !== pageBuild) return; /* HTML already current */
+                    try { sessionStorage.setItem("ha-prompted:" + again, "1"); } catch (e) {}
+                    banner("A newer version is available. Reload to get it.",
+                           "page build " + pageBuild + ", version.json says " + again,
+                           "Reload", stamped);
+                  });
+              })
+              .catch(function () {});
           }).catch(function () {});
         }, 4000);
       }).catch(function () {});
@@ -280,7 +315,7 @@
   })();
   </script>
   <script defer src="./step1-subtopics-4dab3bd0.js"></script>
-<script type="importmap">{"imports":{"./assets/entry-4ce9ba657d8b.js":"./assets/index-0fdc6251.js"}}</script>
+<script type="importmap">{"imports":{"./assets/entry-4ce9ba657d8b.js":"./assets/index-ab40ceaf.js"}}</script>
 <script>(function(){try{
 var KEY='ha-su',BOOTED=false;
 var em=document.querySelector('meta[name=ha-entry]'),local=em?String(em.getAttribute('content')||''):'';
