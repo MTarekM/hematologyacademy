@@ -1,20 +1,22 @@
 {
-  "generated_utc": "2026-12-16T09:43:38Z",
-  "generated_local": "2026-12-16 11:43 UTC+02:00",
+  "generated_utc": "2026-12-16T11:08:32Z",
+  "generated_local": "2026-12-16 13:08 UTC+02:00",
+  "build": "z744",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
+  "measured_from": "the files in the commit that carries this record, not a fetch of the origin: a fetch taken before the push measures the previous build, which is how this file went stale at z734 while the site moved on. _dev/served_counts.py --check compares it to the origin afterwards.",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-  "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+  "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-5997f89833f8f845.js",
-      "part": "step1-5997f89833f8f845.js",
-      "bytes": 19456947,
-      "sha256": "5997f89833f8f845cf43a1979bbfac7c9273d3f00f2e3177bb304e7e28efffb9",
+      "source": "served file step1-2293864da24e2ed8.js",
+      "part": "step1-2293864da24e2ed8.js",
+      "bytes": 18764192,
+      "sha256": "2293864da24e2ed8f103099cdd29db04ee663f309158eaf2d67110178ce6c0d8",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 5720,
-      "with_id_and_options": 5720,
-      "distinct_ids": 5720
+      "items": 5740,
+      "with_id_and_options": 5740,
+      "distinct_ids": 5740
     },
     "step2ck": {
       "label": "Step 2 CK items",
@@ -33,7 +35,7 @@
       "part": "cbd003be3065897a.bin",
       "bytes": 2935625,
       "sha256": "cbd003be3065897a9ef70be572217481349780e9b281ca0c61131a6b022a201c",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "test": "decrypt the part with the content key (AESGCM, iv from meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 1925,
       "with_id_and_options": 1925,
       "distinct_ids": 1925
@@ -44,7 +46,7 @@
       "part": "cbd003be3065897a.bin",
       "bytes": 2935625,
       "sha256": "cbd003be3065897a9ef70be572217481349780e9b281ca0c61131a6b022a201c",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "test": "decrypt the part with the content key (AESGCM, iv from meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 2927,
       "with_id_and_options": 2927,
       "distinct_ids": 2927
@@ -55,7 +57,7 @@
       "part": "cbd003be3065897a.bin",
       "bytes": 2935625,
       "sha256": "cbd003be3065897a9ef70be572217481349780e9b281ca0c61131a6b022a201c",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "test": "decrypt the part with the content key (AESGCM, iv from meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 23,
       "with_id_and_options": 23,
       "distinct_ids": 23
@@ -66,7 +68,7 @@
       "part": "560fcc6876981001.bin",
       "bytes": 2126075,
       "sha256": "4dbe83112d935396d19ce15cfe39461b8fc706eff6bcb52a5d8b65419d484c9a",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "test": "decrypt the part with the content key (AESGCM, iv from meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 4706,
       "with_id_and_options": 4706,
       "distinct_ids": 4706
@@ -77,7 +79,7 @@
       "part": "560fcc6876981001.bin",
       "bytes": 2126075,
       "sha256": "4dbe83112d935396d19ce15cfe39461b8fc706eff6bcb52a5d8b65419d484c9a",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "test": "decrypt the part with the content key (AESGCM, iv from meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 2357,
       "with_id_and_options": 2357,
       "distinct_ids": 2357
@@ -88,30 +90,35 @@
       "part": "560fcc6876981001.bin",
       "bytes": 2126075,
       "sha256": "4dbe83112d935396d19ce15cfe39461b8fc706eff6bcb52a5d8b65419d484c9a",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+      "test": "decrypt the part with the content key (AESGCM, iv from meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 7063,
       "with_id_and_options": 7063,
       "distinct_ids": 7063
     },
     "total": {
-      "label": "Total of the five counted banks",
-      "source": "sum of the five entries above, each from its own part",
+      "label": "Total of the counted banks",
+      "source": "sum of the entries above",
       "part": "n/a",
       "bytes": null,
       "sha256": null,
       "test": "sum only; no bytes of its own",
-      "items": 17635,
-      "with_id_and_options": 17635,
-      "distinct_ids": 17635
+      "items": 17655,
+      "with_id_and_options": 17655,
+      "distinct_ids": 17655,
+      "summed": [
+        "step1",
+        "step2ck",
+        "step3",
+        "mrcp_p1",
+        "mrcp_p2"
+      ]
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
-  "build": "z734",
-  "entry": "assets/index-Dh5ty0SS.js",
   "index_scripts": [
-    "registry-78b0385f279c72ad.js",
+    "registry-2ef92705cbcb8903.js",
     "s2data-e08978ab.js",
-    "step1-5997f89833f8f845.js",
+    "step1-2293864da24e2ed8.js",
     "step1-subtopics-4dab3bd0.js"
   ]
 }
