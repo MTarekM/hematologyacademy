@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Pre-push check: every module the page loads must resolve, and every record
+that names a chunk must name the one the page actually loads.
+
+Written after the 16 Dec outage. assets/app-*.js carries a static import of
+./index-wi9VAw-A.js - an entry name from an older build - and index.html's
+importmap is the mechanism that maps such a stale specifier onto the entry that
+is actually served. Nothing checked any of it, so a build shipped that broke at
+sign-in for every visitor: the app chunk is only imported after the gate.
+
+Usage:
+    python3 _dev/check_imports.py             # the worktree as it would be served
+    python3 _dev/check_imports.py --remote     # what the origin actually serves
+    python3 _dev/check_imports.py --root DIR   # a prepared directory
+
+Exit status 0 only when every reference resolves and every record agrees.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.request
+
+ORIGIN = "https://mtarekm.github.io/hematologyacademy"
+SPEC = re.compile(r'["\']((?:\.{1,2}/)[A-Za-z0-9_./@-]+\.(?:js|css))["\']')
+# A hard reference is one the browser will actually fetch: from"...", import"...", import("...").
+HARD = re.compile(r'(?:\bfrom|\bimport)\s*\(?\s*["\']((?:\.{1,2}/)[A-Za-z0-9_./@-]+\.(?:js|css))["\']')
+ENTRY_LIKE = re.compile(r'(?:^|/)(index-[A-Za-z0-9_-]+\.js)$')
+
+
+def make_readers(root, remote):
+    if remote:
+        def read(rel):
+            try:
+                with urllib.request.urlopen("%s/%s" % (ORIGIN, rel), timeout=30) as r:
+                    return r.read().decode("utf-8", "replace") if r.status == 200 else None
+            except Exception:
+                return None
+
+        def exists(rel):
+            try:
+                with urllib.request.urlopen("%s/%s" % (ORIGIN, rel), timeout=30) as r:
+                    return r.status == 200
+            except Exception:
+                return False
+    else:
+        def read(rel):
+            path = os.path.join(root, rel)
+            if not os.path.isfile(path):
+                return None
+            with open(path, "rb") as fh:
+                return fh.read().decode("utf-8", "replace")
+
+        def exists(rel):
+            return os.path.isfile(os.path.join(root, rel))
+    return read, exists
+
+
+def resolve(base_rel, spec):
+    return os.path.normpath(os.path.join(os.path.dirname(base_rel), spec)).replace(os.sep, "/")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--remote", action="store_true")
+    args = ap.parse_args()
+    read, exists = make_readers(args.root, args.remote)
+    where = "origin" if args.remote else args.root
+    problems, notes = [], []
+
+    version = read("version.json")
+    if not version:
+        print("FAIL: version.json unreadable from %s" % where)
+        return 1
+    entry_rel = json.loads(version)["entry"].lstrip("/")
+    entry_name = os.path.basename(entry_rel)
+
+    index_html = read("index.html")
+    if index_html is None:
+        print("FAIL: index.html unreadable from %s" % where)
+        return 1
+    m = re.search(r'<script type="importmap">(\{.*?\})</script>', index_html, re.S)
+    imports = json.loads(m.group(1))["imports"] if m else {}
+    ha_entry = re.search(r'name="ha-entry" content="([^"]+)"', index_html)
+    ha_entry = ha_entry.group(1).lstrip("./") if ha_entry else None
+
+    # 1. the page must load the entry the record names
+    if ha_entry != entry_rel:
+        problems.append("index.html ha-entry is %s but version.json names %s" % (ha_entry, entry_rel))
+    for key, target in imports.items():
+        if ENTRY_LIKE.search(target) and os.path.basename(target) != entry_name:
+            problems.append("importmap %s -> %s, but the served entry is %s" % (key, target, entry_name))
+
+    entry = read(entry_rel)
+    if entry is None:
+        print("FAIL: version.json names %s and it does not exist on %s" % (entry_rel, where))
+        return 1
+
+    app_specs = [s for s in SPEC.findall(entry) if re.search(r'(?:^|/)app-[A-Za-z0-9_-]+\.js$', s)]
+    if not app_specs:
+        print("FAIL: %s references no app chunk; loader shape changed, check by hand" % entry_name)
+        return 1
+    app_rel = resolve(entry_rel, app_specs[0])
+    app = read(app_rel)
+    if app is None:
+        print("FAIL: %s references %s and it does not exist on %s" % (entry_name, app_rel, where))
+        return 1
+
+    checked = 0
+    warnings = []
+    for owner_rel, body in ((entry_rel, entry), (app_rel, app)):
+        hard = set(HARD.findall(body))
+        for spec in sorted(set(SPEC.findall(body))):
+            target = resolve(owner_rel, spec)
+            if spec not in hard:
+                if not exists(target) and not imports.get("./" + target):
+                    warnings.append("%s mentions %s -> %s, which is missing; nothing imports it (preload metadata only)"
+                                    % (os.path.basename(owner_rel), spec, target))
+                continue
+            checked += 1
+            if exists(target):
+                notes.append("%s -> %s ok" % (os.path.basename(owner_rel), spec))
+                continue
+            mapped = imports.get("./" + target)
+            if mapped:
+                mapped_rel = mapped.lstrip("./")
+                if exists(mapped_rel):
+                    notes.append("%s -> %s mapped by importmap to %s ok" % (os.path.basename(owner_rel), spec, mapped))
+                    continue
+                problems.append("%s imports %s, importmap maps it to %s which is missing" % (os.path.basename(owner_rel), spec, mapped))
+                continue
+            problems.append("%s imports %s -> %s is missing and no importmap entry covers it" % (os.path.basename(owner_rel), spec, target))
+
+    # 2. the app chunk must reach the served entry, directly or through the importmap
+    for spec in sorted(set(SPEC.findall(app))):
+        hit = ENTRY_LIKE.search(spec)
+        if not hit:
+            continue
+        if hit.group(1) == entry_name:
+            notes.append("app chunk imports the served entry directly (%s)" % hit.group(1))
+        elif imports.get("./" + resolve(app_rel, spec)):
+            notes.append("app chunk imports %s, importmap maps it to the served entry" % hit.group(1))
+        else:
+            problems.append("app chunk imports %s, which is neither the served entry %s nor mapped to it" % (hit.group(1), entry_name))
+
+    print("checked %d module references on %s (entry %s, app %s)" % (checked, where, entry_name, app_rel))
+    for n in notes:
+        print("  " + n)
+    for w in warnings:
+        print("  WARN " + w)
+    if problems:
+        print("\nFAIL")
+        for p in problems:
+            print("  " + p)
+        return 1
+    print("\nPASS: every referenced module resolves and every record names the entry the page loads")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
