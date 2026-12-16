@@ -18,6 +18,9 @@ Guards, each refusing with the row named:
     de-1029, so a derived range collides)
   * an ak already held by another row, or repeated inside the batch
   * an n already held, or repeated inside the batch
+  * a payload row with no n at all: refused, unless --fill-n is passed, in which case the row takes
+    the manifest's n (this lane records the assignment in the manifest, written from the store) and
+    every fill is printed. A row with no n in the payload and none in the manifest is refused either way.
   * a manifest row whose payload file is absent or hashes differently
   * a payload row that the manifest does not list, and a manifest row no payload carries
   * a payload row whose chapter disagrees with the manifest's chapter column
@@ -86,6 +89,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--manifest')
     ap.add_argument('--write', action='store_true')
+    ap.add_argument('--fill-n', action='store_true',
+                    help='take a payload row\'s n from the manifest when the payload omits it; '
+                         'off by default, so a payload that should have carried n still fails loudly')
     ap.add_argument('--check-only', action='store_true',
                     help='run every guard over the payloads present and stop; never writes')
     a = ap.parse_args()
@@ -187,6 +193,7 @@ def main():
         raise SystemExit('STOP: %d payload rows against %d manifest rows' % (len(got_ids), len(man)))
 
     bad = []
+    filled = []
     for r in incoming:
         i = str(r['id'])
         m = man_by_id[i]
@@ -201,11 +208,21 @@ def main():
             bad.append((i, 'ak %s is not the manifest ak %s' % (ak, m['ak']))); continue
         ak_owner[ak] = i
         n = r.get('n')
-        # v2026-12-16: n IS REQUIRED. It used to be optional (`if n is not None`), so a payload row
-        # with no n passed every guard and folded as null - a row with no identity in a bank whose
-        # identity rests on it. A null n is now a refusal, named with its id, rather than a silent write.
+        # v2026-12-16: n IS REQUIRED, and the fold owns it. It used to be optional (`if n is not
+        # None`), so a payload row with no n passed every guard and folded as null - a row with no
+        # identity in a bank whose identity rests on it. Now: a payload row that arrives without n
+        # takes the manifest's n (the manifest is where this lane records the assignment, and it is
+        # written from the store, so it is the only place that can see what is already held), and a
+        # row with no n in the payload AND none in the manifest is refused. A payload n that
+        # disagrees with the manifest is still refused. Every fill is printed below, never silent.
         if n is None:
-            bad.append((i, 'no n')); continue
+            if not a.fill_n:
+                bad.append((i, 'no n in the payload (pass --fill-n to take it from the manifest)')); continue
+            if m.get('n') in (None, ''):
+                bad.append((i, 'no n in the payload and none in the manifest')); continue
+            n = int(m['n']) if str(m['n']).isdigit() else m['n']
+            r['n'] = n
+            filled.append((i, n))
         if True:
             if str(n) in n_owner:
                 bad.append((i, 'n %s already held by %s' % (n, n_owner[str(n)]))); continue
@@ -219,6 +236,9 @@ def main():
             near = nearest(ch, served_chapters)
             bad.append((i, 'chapter %r is not a chapter the feed holds%s'
                         % (ch, '; nearest served is %r' % near if near else '')))
+    if filled:
+        print('n filled   %d row(s) took their n from the manifest: %s'
+              % (len(filled), ', '.join('%s=%s' % (i, n) for i, n in filled)))
     if bad:
         for i, why in bad:
             print('REFUSED', i, why)
