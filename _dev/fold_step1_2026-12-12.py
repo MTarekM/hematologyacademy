@@ -25,7 +25,12 @@ STRUCT = {'n'}
 # metadata, not display fields, so they are dropped rather than written into a record whose shape every
 # reader already knows. The refusal below still fires for anything NOT on this list, so a genuinely new
 # field cannot arrive unnoticed.
-AUTHORING_ONLY = {'existing_item', 'fact_source', 'run_8word_floor', 'teaching_point'}
+AUTHORING_ONLY = {'existing_item', 'fact_source', 'run_8word_floor', 'teaching_point',
+                  # 2026-12-16, the haematology-oncology depth batch: derivation records the writer
+                  # keeps beside the row - the cited evidence, the key's position in the gate run, and
+                  # the teaching points the row was written against. None is a field the served chunk
+                  # displays, and the served key space is the thing this refusal protects.
+                  'evidence', 'existing_teaching_point', 'new_teaching_point', 'key_position'}
 
 
 def sha256(p):
