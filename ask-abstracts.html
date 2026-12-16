@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the abstracts</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #f7f8fa;
+    --line: #e3e6ec;
+    --ink: #171a21;
+    --muted: #5d6472;
+    --accent: #1f6feb;
+    --accent-soft: #e8f0fe;
+    --warn: #8a5a00;
+    --warn-soft: #fff6e0;
+    --bad: #a4232b;
+    --bad-soft: #fdecec;
+    --ok: #1a7f45;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --panel: #1c1f25;
+      --line: #2b2f37;
+      --ink: #e9ecf1;
+      --muted: #9aa3b2;
+      --accent: #6ea8fe;
+      --accent-soft: #1e2a3d;
+      --warn: #e0b25a;
+      --warn-soft: #2a2317;
+      --bad: #f08a8a;
+      --bad-soft: #2c1c1e;
+      --ok: #6ec98c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: 21px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 22px; }
+  .modes { display: flex; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px; width: fit-content; margin-bottom: 16px; }
+  .modes button {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px;
+    padding: 7px 14px; border-radius: 7px; cursor: pointer;
+  }
+  .modes button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); font-weight: 600; }
+  textarea {
+    width: 100%; min-height: 84px; resize: vertical; padding: 12px 13px; font: inherit;
+    color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  }
+  textarea:focus, input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .row label { font-size: 12.5px; color: var(--muted); }
+  .row input[type="text"] {
+    font: inherit; font-size: 13px; padding: 6px 9px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--bg); color: var(--ink); width: 190px;
+  }
+  .go {
+    margin-left: auto; border: 0; border-radius: 9px; background: var(--accent); color: #fff;
+    font: inherit; font-weight: 600; padding: 10px 18px; cursor: pointer;
+  }
+  .go[disabled] { opacity: .55; cursor: default; }
+  .hint { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  .stages { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 0; min-height: 24px; }
+  .chip { font-size: 12px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+  .chip b { color: var(--ink); font-weight: 600; }
+  section.out { margin-top: 22px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: var(--bg); }
+  .card + .card { margin-top: 14px; }
+  .count {
+    display: inline-block; font-size: 12.5px; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; margin-bottom: 12px;
+  }
+  .answer p { margin: 0 0 12px; }
+  .answer p:last-child { margin-bottom: 0; }
+  .cite {
+    display: inline-block; font-size: 11.5px; font-weight: 600; text-decoration: none;
+    color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 1px 6px; margin: 0 2px;
+  }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  ul.claims { margin: 0; padding-left: 18px; }
+  ul.claims li { margin-bottom: 8px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+  summary:hover { color: var(--ink); }
+  .drop { color: var(--bad); background: var(--bad-soft); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+  .drop ul { margin: 6px 0 0; padding-left: 18px; }
+  .uncovered { color: var(--warn); background: var(--warn-soft); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-top: 12px; }
+  .uncovered ul { margin: 6px 0 0; padding-left: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  td.id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: nowrap; }
+  .steps { display: flex; gap: 18px; flex-wrap: wrap; margin: 0 0 14px; }
+  .step { font-size: 12.5px; color: var(--muted); }
+  .step b { display: block; font-size: 19px; color: var(--ink); font-weight: 650; }
+  .crit { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .crit { grid-template-columns: 1fr; } }
+  .crit ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .crit li { margin-bottom: 6px; }
+  .refused { border-left: 3px solid var(--warn); padding-left: 14px; }
+  .err { border-left: 3px solid var(--bad); padding-left: 14px; color: var(--bad); }
+  .empty { color: var(--muted); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ask the abstracts</h1>
+  <p class="sub">Answers come only from the conference abstracts in the corpus, and every claim is cited to its meeting and abstract number. If the corpus does not answer something, it says so.</p>
+
+  <div class="modes" role="group" aria-label="Mode">
+    <button id="m-ask" aria-pressed="true">Ask</button>
+    <button id="m-sys" aria-pressed="false">Systematic search</button>
+  </div>
+
+  <label for="q" class="hint" id="q-label">Your question</label>
+  <textarea id="q" placeholder="Which HLA mismatches still affect outcomes when post-transplant cyclophosphamide is used?"></textarea>
+
+  <div class="row">
+    <label for="conf">Conferences (blank for all)</label>
+    <input id="conf" type="text" placeholder="ash-2026, ebmt-2026">
+    <label for="year">Years</label>
+    <input id="year" type="text" placeholder="2026" style="width:96px">
+    <button class="go" id="go">Search the corpus</button>
+  </div>
+  <p class="hint" id="hint">Every answer shows the count of matching abstracts across the whole corpus, and lists any claim it refused to use.</p>
+
+  <div class="stages" id="stages"></div>
+  <section class="out" id="out"></section>
+</div>
+
+<script>
+// ---------------------------------------------------------------------------
+// The one integration point. The page needs the student's access token from the
+// same session the rest of the app uses. Fill getToken() from whatever the site
+// already holds: a supabase-js client, or the session stored under
+// localStorage['sb-<project-ref>-auth-token']. Nothing else here is site-specific.
+// ---------------------------------------------------------------------------
+const ENDPOINT = "https://oupmgywuothwjnfjgvut.supabase.co/functions/v1/ask-abstracts";
+
+// The same session report.html reads: the same project, the same anon key, the same supabase-js
+// client with persistSession, so a student signed in anywhere on the site is signed in here and a
+// student who is not gets no token. One auth path, not two.
+const SUPABASE_URL = "https://oupmgywuothwjnfjgvut.supabase.co";
+const SUPABASE_ANON = "sb_publishable_LtU3Jn7QIOQDd-Xf1kqrMQ_mEl7B8wa";
+let haSb = null;
+async function haClient() {
+  if (haSb) return haSb;
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm");
+  haSb = createClient(SUPABASE_URL, SUPABASE_ANON, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  return haSb;
+}
+
+async function getToken() {
+  if (window.__hapToken) return window.__hapToken;
+  try {
+    const c = await haClient();
+    const { data } = await c.auth.getSession();
+    if (data && data.session && data.session.access_token) return data.session.access_token;
+  } catch (e) {}
+  for (const k of Object.keys(localStorage)) {
+    if (/^sb-.*-auth-token$/.test(k)) {
+      try {
+        const v = JSON.parse(localStorage.getItem(k));
+        const t = v && (v.access_token || (v.currentSession && v.currentSession.access_token));
+        if (t) return t;
+      } catch {}
+    }
+  }
+  return "";
+}
+
+// ---------------------------------------------------------------------------
+// state and controls
+// ---------------------------------------------------------------------------
+let mode = "ask";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function setMode(next) {
+  mode = next;
+  $("m-ask").setAttribute("aria-pressed", String(next === "ask"));
+  $("m-sys").setAttribute("aria-pressed", String(next === "systematic"));
+  $("go").textContent = next === "ask" ? "Search the corpus" : "Run the screen";
+  $("q-label").textContent = next === "ask" ? "Your question" : "The question to screen for";
+  $("hint").textContent =
+    next === "ask"
+      ? "Every answer shows the count of matching abstracts across the whole corpus, and lists any claim it refused to use."
+      : "Returns criteria, every included abstract with its reason, the near misses with theirs, and counts at each step. Uses three of your daily searches.";
+  $("q").placeholder =
+    next === "ask"
+      ? "Which HLA mismatches still affect outcomes when post-transplant cyclophosphamide is used?"
+      : "Abstracts reporting HLA mismatch effects on outcomes after PTCy, in adults, 2025 onwards";
+}
+$("m-ask").onclick = () => setMode("ask");
+$("m-sys").onclick = () => setMode("systematic");
+
+// ---------------------------------------------------------------------------
+// run
+// ---------------------------------------------------------------------------
+async function run() {
+  const question = $("q").value.trim();
+  if (question.length < 8) { $("out").innerHTML = '<div class="card err">Ask a question of at least a few words.</div>'; return; }
+  const token = await getToken();
+  if (!token) { $("out").innerHTML = '<div class="card err">You are not signed in. Sign in to the academy first.</div>'; return; }
+
+  $("go").disabled = true;
+  $("stages").innerHTML = "";
+  $("out").innerHTML = '<div class="card empty">Searching the corpus…</div>';
+
+  const body = { question, mode };
+  const conf = $("conf").value.split(",").map((s) => s.trim()).filter(Boolean);
+  const year = $("year").value.split(",").map((s) => parseInt(s.trim(), 10)).filter((n) => Number.isInteger(n));
+  if (conf.length) body.conf = conf;
+  if (year.length) body.year = year;
+
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    });
+
+    if (!res.ok && res.headers.get("content-type")?.includes("application/json")) {
+      const j = await res.json().catch(() => null);
+      $("out").innerHTML = `<div class="card err">${esc(j && j.error ? j.error : "The request was refused.")}</div>`;
+      return;
+    }
+    if (!res.body) { $("out").innerHTML = '<div class="card err">Could not read the answer stream.</div>'; return; }
+
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    let done = false;
+    while (!done) {
+      const r = await reader.read();
+      if (r.done) break;
+      buf += dec.decode(r.value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const raw = buf.slice(0, i);
+        buf = buf.slice(i + 2);
+        const ev = /^event:\s*(.+)$/m.exec(raw);
+        const dt = /^data:\s*([\s\S]+)$/m.exec(raw);
+        if (!ev || !dt) continue;
+        const name = ev[1].trim();
+        let data = null;
+        try { data = JSON.parse(dt[1]); } catch { continue; }
+        if (name === "stage") {
+          if (data.stage !== "start") {
+            $("stages").insertAdjacentHTML("beforeend", `<span class="chip">${esc(data.stage)} <b>${Math.round(data.ms)}ms</b></span>`);
+          }
+        } else if (name === "result") {
+          render(data);
+        } else if (name === "error") {
+          $("out").innerHTML = `<div class="card err">${esc(data.error)}<br><span class="empty">${esc(data.detail || "")}</span></div>`;
+          done = true;
+        }
+      }
+    }
+  } catch (e) {
+    $("out").innerHTML = `<div class="card err">Could not reach the abstracts service. ${esc(String(e).slice(0, 160))}</div>`;
+  } finally {
+    $("go").disabled = false;
+  }
+}
+$("go").onclick = run;
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); });
+
+// ---------------------------------------------------------------------------
+// render
+// ---------------------------------------------------------------------------
+function citeChip(c, urls) {
+  const id = `${c.conf}:${c.abstract_id}`;
+  const href = urls[id];
+  return href
+    ? `<a class="cite" href="${esc(href)}" target="_blank" rel="noopener">${esc(id)}</a>`
+    : `<span class="cite">${esc(id)}</span>`;
+}
+
+function render(r) {
+  const urls = {};
+  (r.citations || []).forEach((c) => { if (c.url) urls[`${c.conf}:${c.abstract_id}`] = c.url; });
+  if (r.refused) { $("out").innerHTML = refusalCard(r); return; }
+  $("out").innerHTML = r.mode === "systematic" ? systematicCard(r, urls) : askCard(r, urls);
+}
+
+function refusalCard(r) {
+  const why = {
+    corpus_thin: "Too few abstracts matched this question to answer from.",
+    not_covered: "The corpus does not answer this question.",
+    nothing_selected: "Nothing in the corpus reports on this question.",
+  }[r.refusal] || "The corpus does not answer this question.";
+  return `<div class="card refused">
+    <span class="count">${esc(r.corpus_count || "")}</span>
+    <h2>Not answered</h2>
+    <p>${esc(why)}</p>
+    <p class="empty">${esc(r.answer || "")}</p>
+  </div>`;
+}
+
+function askCard(r, urls) {
+  const paras = String(r.answer || "").split(/\n{2,}/).filter(Boolean)
+    .map((p) => `<p>${esc(p)}</p>`).join("");
+  const claims = (r.claims || []).map((c) =>
+    `<li>${esc(c.text)} ${(c.cites || []).map((x) => citeChip(x, urls)).join(" ")}</li>`).join("");
+  const dropped = (r.dropped || []).map((d) =>
+    `<li>${esc(d.claim && d.claim.text ? d.claim.text : "")} <span class="empty">${esc(d.reason)}</span></li>`).join("");
+  const uncovered = (r.uncovered || []).length
+    ? `<div class="uncovered"><b>Not covered by this corpus</b><ul>${r.uncovered.map((u) => `<li>${esc(u)}</li>`).join("")}</ul></div>`
+    : "";
+  return `<div class="card">
+      <span class="count">${esc(r.corpus_count || "")} · ${esc(r.model || "")}</span>
+      <div class="answer">${paras || '<p class="empty">No answer text came back.</p>'}</div>
+      ${uncovered}
+    </div>
+    ${claims ? `<div class="card"><h2>Claims and sources</h2><ul class="claims">${claims}</ul></div>` : ""}
+    ${dropped ? `<div class="card"><h2>Checked and not used</h2>
+      <div class="drop">These statements were dropped because they did not survive the citation and number check. They are not part of the answer.
+      <ul>${dropped}</ul></div></div>` : ""}`;
+}
+
+function systematicCard(r, urls) {
+  const c = r.criteria || {};
+  const counts = r.counts || {};
+  const steps = [
+    ["Retrieved", counts.retrieved],
+    ["Screened", counts.screened],
+    ["Included", counts.included],
+    ["Excluded", counts.excluded],
+    ["Read in full", counts.read_in_full],
+  ].map(([k, v]) => `<div class="step"><b>${v == null ? "–" : v}</b>${k}</div>`).join("");
+
+  const included = (r.included || []).map((x) => {
+    const nums = (x.key_numbers || []).map((k) =>
+      `<div>${esc(k.text)} ${(k.cites || []).map((y) => citeChip(y, urls)).join(" ")}</div>`).join("");
+    return `<tr>
+      <td class="id">${esc(x.conf)}:${esc(x.abstract_id)}</td>
+      <td>${esc(x.title || "")}${nums ? `<div class="empty" style="margin-top:4px">${nums}</div>` : ""}</td>
+      <td>${esc(x.reason)}</td>
+    </tr>`;
+  }).join("");
+
+  const excluded = (r.excluded || []).map((x) =>
+    `<tr><td class="id">${esc(x.conf)}:${esc(x.abstract_id)}</td><td>${esc(x.title || "")}</td><td>${esc(x.reason)}</td></tr>`).join("");
+
+  const dropped = (r.dropped || []).map((d) =>
+    `<li>${esc(d.claim && d.claim.text ? d.claim.text : "")} <span class="empty">${esc(d.reason)}</span></li>`).join("");
+
+  return `<div class="card">
+      <span class="count">${esc(r.corpus_count || "")} · ${esc(r.model || "")}</span>
+      <div class="steps">${steps}</div>
+      <div class="crit">
+        <div><h2>Inclusion</h2><ul>${(c.inclusion || []).map((x) => `<li>${esc(x)}</li>`).join("") || '<li class="empty">none returned</li>'}</ul></div>
+        <div><h2>Exclusion</h2><ul>${(c.exclusion || []).map((x) => `<li>${esc(x)}</li>`).join("") || '<li class="empty">none returned</li>'}</ul></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Included (${(r.included || []).length})</h2>
+      ${included ? `<table><thead><tr><th>Abstract</th><th>Title</th><th>Why it was included</th></tr></thead><tbody>${included}</tbody></table>` : '<p class="empty">Nothing met the criteria.</p>'}
+    </div>
+    ${excluded ? `<div class="card"><details><summary>Near misses and why they were excluded (${(r.excluded || []).length})</summary>
+      <table style="margin-top:10px"><thead><tr><th>Abstract</th><th>Title</th><th>Why it was excluded</th></tr></thead><tbody>${excluded}</tbody></table></details></div>` : ""}
+    ${dropped ? `<div class="card"><h2>Checked and not used</h2><div class="drop"><ul>${dropped}</ul></div></div>` : ""}`;
+}
+
+// ---------------------------------------------------------------------------
+// demo: ?demo=ask or ?demo=systematic renders a fixed result with no network,
+// so the layout can be checked without a corpus or a model.
+// ---------------------------------------------------------------------------
+const params = new URLSearchParams(location.search);
+const demo = params.get("demo");
+if (demo) {
+  setMode(demo === "systematic" ? "systematic" : "ask");
+  const canned = demo === "systematic" ? {
+    mode: "systematic", refused: false, model: "gemini-3.8-flash", corpus_count: "4,000 abstracts (ash-2026 4,000)",
+    criteria: {
+      inclusion: ["Reports transplant outcomes by HLA locus, direction or molecular mismatch", "Uses post-transplant cyclophosphamide as the GVHD platform", "Adult or mixed-age cohort with at least 50 patients"],
+      exclusion: ["Review, editorial or trial-in-progress with no results", "No HLA variable reported", "ATG-only platform with no PTCy arm"],
+    },
+    counts: { retrieved: 120, screened: 118, included: 9, excluded: 109, read_in_full: 9 },
+    included: [
+      { conf: "ash-2026", abstract_id: "2518", title: "Directional eplet mismatch predicts improved outcomes in MMUD HCT with PTCy", reason: "reports direction-specific eplet effect on OS and relapse", key_numbers: [{ text: "High donor-unique eplet mismatch improved OS (HR 0.42, 0.21-0.84).", cites: [{ conf: "ash-2026", abstract_id: "2518" }] }] },
+      { conf: "ebmt-2026", abstract_id: "A050", title: "Influence of the HLA mismatched locus on outcomes in MMUD HCT using PTCy", reason: "1,255 patients, locus by locus, PTCy platform", key_numbers: [{ text: "HLA-B mismatch gave more grade II-IV aGVHD than HLA-A (HR 1.33, 1.03-1.73).", cites: [{ conf: "ebmt-2026", abstract_id: "A050" }] }] },
+      { conf: "ash-2026", abstract_id: "1060", title: "PTCy versus ATLG by HLA disparity: GRAPPA subgroup", reason: "randomised comparison stratified by 7/8 versus 8/8" },
+    ],
+    excluded: [
+      { conf: "ash-2026", abstract_id: "9", title: "Paediatric liver transplantation tacrolimus trough targets", reason: "no HLA variable and not a transplant platform in scope" },
+      { conf: "ebmt-2026", abstract_id: "B020", title: "ATG added to one-locus mismatched URD BMT", reason: "ATG-only platform, no PTCy arm" },
+    ],
+    dropped: [{ claim: { text: "Eplet mismatch reduced relapse by 62 per cent." }, reason: "number not in the cited abstract: 62" }],
+    citations: [{ conf: "ash-2026", abstract_id: "2518", url: "#" }],
+  } : {
+    mode: "ask", refused: false, model: "gemini-3.8-flash", corpus_count: "4,000 abstracts (ash-2026 4,000)",
+    answer: "Locus identity has largely stopped predicting survival under PTCy: the CIBMTR series of 1,255 patients found no difference across HLA-A, B, C or DRB1. Two locus effects survived: HLA-B mismatch gave more grade II-IV acute GVHD than HLA-A, and HLA-DRB1 mismatch gave more primary graft failure.\n\nThe signal has moved to the molecular layer. Donor-unique eplet burden was associated with better overall survival and less relapse with no GVHD cost, and class I peptide-binding motif mismatch predicted cytokine release syndrome.",
+    claims: [
+      { text: "No difference in survival across HLA-A, B, C or DRB1 in 1,255 patients on PTCy.", cites: [{ conf: "ebmt-2026", abstract_id: "A050" }] },
+      { text: "HLA-B mismatch gave more grade II-IV acute GVHD than HLA-A (HR 1.33).", cites: [{ conf: "ebmt-2026", abstract_id: "A050" }] },
+      { text: "Donor-unique eplet burden was associated with better overall survival (HR 0.42).", cites: [{ conf: "ash-2026", abstract_id: "2518" }] },
+    ],
+    dropped: [{ claim: { text: "Donor-unique eplet mismatch reduced relapse by 62 per cent." }, reason: "number not in the cited abstract: 62" }],
+    uncovered: ["No adult cohort reports HLA locus effects on an ATG-only platform."],
+    citations: [
+      { conf: "ebmt-2026", abstract_id: "A050", url: "#" },
+      { conf: "ash-2026", abstract_id: "2518", url: "#" },
+    ],
+  };
+  $("stages").innerHTML = '<span class="chip">retrieve <b>38ms</b></span><span class="chip">select <b>1,204ms</b></span><span class="chip">answer <b>2,910ms</b></span>';
+  render(canned);
+}
+</script>
+</body>
+</html>
