@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from version_write import bump_label, next_build, write_version
 
 ROOT = '/downloads/z299'
-BASE = '46be3059c738adafac2e2a834a80cbd9ab2221fef9f1a2c5d506b54ea9e50aeb'
+BASE = '2751384d21e9c3635656ed9e6ab02c2fa159a1fdf614563bedb80c111919a82c'
 
 
 def sha256(p):
@@ -35,6 +35,7 @@ def load_chunk(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--manifest', required=True)
+    ap.add_argument('--field', default='ask', help='the single field this run patches (ask, explanation, source_page, source_book)')
     ap.add_argument('--write', action='store_true')
     a = ap.parse_args()
 
@@ -65,13 +66,13 @@ def main():
         if it is None:
             refused.append((r['id'], 'id not in the served chunk'))
             continue
-        if it.get('ask') != r['before']:
-            refused.append((r['id'], 'current ask is not the recorded before: %r' % (it.get('ask') or '')[:70]))
+        if it.get(a.field) != r['before']:
+            refused.append((r['id'], 'current %s is not the recorded before: %r' % (a.field, (it.get(a.field) or '')[:70])))
             continue
-        if it.get('ask') == r['after']:
+        if it.get(a.field) == r['after']:
             refused.append((r['id'], 'already carries the after text'))
             continue
-        it['ask'] = r['after']
+        it[a.field] = r['after']
         applied += 1
         touched.add(r['id'])
     print('  rows in the manifest %d | applied %d | refused %d' % (len(man['rows']), applied, len(refused)))
@@ -85,13 +86,13 @@ def main():
 
     # reversal proof: restoring the before text must reproduce the served bytes exactly
     for r in man['rows']:
-        by_id[r['id']]['ask'] = r['before']
+        by_id[r['id']][a.field] = r['before']
     back_text = 'window.__UGDATA=' + json.dumps(items, separators=(',', ':'), ensure_ascii=False)
     print('  reversal reproduces the served bytes: %s' % (back_text == raw))
     if back_text != raw:
         raise SystemExit('REFUSING: restoring the before text does not reproduce the served chunk')
     for r in man['rows']:
-        by_id[r['id']]['ask'] = r['after']
+        by_id[r['id']][a.field] = r['after']
 
     hem = [x for x in items if x.get('chapter') == 'Hematology and Oncology']
     c = collections.Counter(x['answer'] for x in hem)
@@ -153,7 +154,7 @@ def main():
     _, back = load_chunk(os.path.join(ROOT, name))
     print('\nREAD BACK  %d items, %d ids unique, the eight asks read back: %s'
           % (len(back), len({x['id'] for x in back}),
-             all(x['ask'] == next(r['after'] for r in man['rows'] if r['id'] == x['id'])
+             all(x[a.field] == next(r['after'] for r in man['rows'] if r['id'] == x['id'])
                  for x in back if x['id'] in {r['id'] for r in man['rows']})))
     return 0
 
