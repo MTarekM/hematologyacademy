@@ -11,10 +11,18 @@ the served chunk already carries somewhere, plus `n` from the frozen map and `ak
 
 usage: fold_step1_2026-12-12.py --manifest F --new-items F [--write]
 """
-import argparse, collections, hashlib, json, os, re, sys
+import argparse, collections, hashlib, json, os, re, sys, zlib
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from version_write import bump_label, next_build, write_version
 
 ROOT = '/downloads/z299'
 STRUCT = {'n', 'ch', 'sec', 'qn'}
+# Fields the authoring envelope carries that the served chunk's key space does not. They are authoring
+# metadata, not display fields, so they are dropped rather than written into a record whose shape every
+# reader already knows. The refusal below still fires for anything NOT on this list, so a genuinely new
+# field cannot arrive unnoticed.
+AUTHORING_ONLY = {'existing_item', 'fact_source', 'run_8word_floor', 'teaching_point'}
 
 
 def sha256(p):
@@ -99,7 +107,12 @@ def main():
     print('\nAPPEND  the seven new items')
     new = json.load(open(a.new_items, encoding='utf-8'))
     union = set(k for x in items for k in x)
-    outside = set(k for x in new for k in x) - union
+    dropped = set()
+    for x in new:
+        dropped |= (set(x) - union) & AUTHORING_ONLY
+    if dropped:
+        print('  authoring-only fields dropped (not in the served key space): %s' % sorted(dropped))
+    outside = set(k for x in new for k in x) - union - AUTHORING_ONLY
     print('  fields on the new items that the served chunk does not already carry: %s' % (sorted(outside) or 'none'))
     if outside:
         raise SystemExit('REFUSING: new fields would change the chunk key space')
@@ -158,13 +171,15 @@ def main():
 
     body = json.dumps(items, separators=(',', ':'), ensure_ascii=False)
     chunk = 'window.__UGDATA=' + body
-    name = 'step1-%s.js' % hashlib.md5(chunk.encode()).hexdigest()[:8]
+    # the served chunk's own name is sha256('window.__UGDATA='+body)[:16] - verified against
+    # step1-a4da7e2a8ef1821f.js - so this names the same way rather than by md5[:8]
+    name = 'step1-%s.js' % hashlib.sha256(chunk.encode()).hexdigest()[:16]
     mods = [{'ch': k, 'count': v} for k, v in ch_count.most_common()]
     reg = {'generated_by': 'dev/fold_step1_2026-12-12.py', 'items': len(items),
            'banks': {'ug': {'bank': name, 'items': len(items), 'sections': [{'sec': 'ug', 'modules': mods, 'total': len(items)}],
                             'packed_by': 'dev/fold_step1_2026-12-12.py'}}}
     regtext = 'window.__REGISTRY=' + json.dumps(reg, separators=(',', ':'))
-    regname = 'registry-%s.js' % hashlib.md5(regtext.encode()).hexdigest()[:8]
+    regname = 'registry-%s.js' % hashlib.sha256(regtext.encode()).hexdigest()[:16]
     print('\nBUILD  chunk %s (%d chars), registry %s (%d chars)' % (name, len(chunk), regname, len(regtext)))
     print('  registry items %d, chapters %d' % (reg['items'], len(mods)))
 
@@ -178,18 +193,43 @@ def main():
     if len(set(oldreg)) != 1:
         raise SystemExit('REFUSING: index.html names %r registries' % sorted(set(oldreg)))
     html2 = html2.replace('./' + oldreg[0], './' + regname)
-    html2 = html2.replace('content="z315"', 'content="z316"')
-    if name not in html2 or regname not in html2 or served_name in html2 or 'z316' not in html2:
+
+    # The page carries a comment recording the sizes of the two bank files, and it names the chunk a
+    # second time there without a './' prefix. Both numbers are derived from the files this run writes,
+    # so they are rewritten here from the files rather than left to go stale - the page said 19,145,904 B
+    # for a chunk that had already changed, and the refusal below is what caught it.
+    new_bytes = os.path.getsize(os.path.join(ROOT, name))
+    banks = sorted(set(re.findall(r's2data-[0-9a-f]+\.js', html)))
+    if len(banks) != 1:
+        raise SystemExit('REFUSING: index.html names %r bank chunks' % banks)
+    bank_bytes = os.path.getsize(os.path.join(ROOT, banks[0]))
+    total = new_bytes + bank_bytes
+    gz = (len(zlib.compress(open(os.path.join(ROOT, name), 'rb').read(), 9))
+          + len(zlib.compress(open(os.path.join(ROOT, banks[0]), 'rb').read(), 9)))
+    pat = [
+        (r'step1-[0-9a-f]{16}\.js [\d,]+ B', '%s %s B' % (name, format(new_bytes, ','))),
+        (r'[\d,]+ B on disk, [\d,]+ B together',
+         '%s B on disk, %s B together' % (format(bank_bytes, ','), format(total, ','))),
+        (r'[\d,]+ B of that is what', '%s B of that is what' % format(gz, ',')),
+        (r'the [\d.]+ MB cannot compete', 'the %s B cannot compete' % format(total, ',')),
+    ]
+    for rx, rep in pat:
+        html2, n = re.subn(rx, rep, html2, count=1)
+        if n != 1:
+            raise SystemExit('REFUSING: the page comment no longer carries %r, so its sizes cannot be '
+                             'derived; fix the comment or the pattern before publishing' % rx)
+    print('  comment rewritten from the files: chunk %s B, bank %s B, together %s B, gzip -9 %s B'
+          % (format(new_bytes, ','), format(bank_bytes, ','), format(total, ','), format(gz, ',')))
+    if name not in html2 or regname not in html2 or served_name in html2:
         raise SystemExit('REFUSING: index.html rewrite failed')
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html2)
-    sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
-    sw2 = sw.replace("const BUILD = 'z315';", "const BUILD = 'z316';")
-    if "const BUILD = 'z316';" not in sw2:
-        raise SystemExit('REFUSING: sw.js BUILD not rewritten')
-    open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8').write(sw2)
-    nm['ids'] = ids
-    json.dump(nm, open(nmap_path, 'w', encoding='utf-8'), indent=1)
-    print('  written %s (%d B), %s (%d B), index.html, sw.js, the n map'
+    # the label moves through the one writer that owns it, not through a hardcoded pair of builds
+    nxt = next_build(ROOT)
+    bump_label(ROOT, nxt)
+    write_version(ROOT, nxt, __import__('datetime').datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
+    print('  label %s' % nxt)
+    print('  written %s (%d B), %s (%d B), index.html, sw.js; no n map is written because this tool '
+          'does not assign n'
           % (name, os.path.getsize(os.path.join(ROOT, name)), regname, os.path.getsize(os.path.join(ROOT, regname))))
 
     print('\nREAD BACK  the written chunk, parsed again')
