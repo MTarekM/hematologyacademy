@@ -165,3 +165,16 @@ Step 3 has 1,925 rows that exist only inside the `c:ug-items` pack.
    publish does not include the page, and the lane says so rather than shipping the previous cut.**
    The same rule applies to any artefact derived from the index or the bank set: the derivation runs in
    the publishing run, because a derivation that is a file on disk is a measurement of an older site.
+
+## The build gate (added 16 December 2026, after the owner could not open the site at 21:43)
+
+NEVER push while the Pages API reports a run in progress. Two overlapping deploys are how a
+tab ends up holding an index.html that names a chunk the edge has not got yet; the owner saw
+`TypeError: Failed to fetch dynamically imported module` and the module was fine.
+
+    T=$(cat /home/sandbox/.vault/github-pat-39b78a/password)
+    until curl -s -H "Authorization: token $T" \
+        https://api.github.com/repos/MTarekM/hematologyacademy/pages/builds/latest \
+        | grep -q '"status": "built"'; do sleep 10; done
+
+Also: a publish never deletes the previous chunk, entry or pack part. Old files are the rollback.
