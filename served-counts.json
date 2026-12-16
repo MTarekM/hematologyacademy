@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-16T18:03:44Z",
-  "generated_local": "2026-12-16 20:03 UTC+02:00",
-  "build": "z766",
+  "generated_utc": "2026-12-16T18:31:59Z",
+  "generated_local": "2026-12-16 20:31 UTC+02:00",
+  "build": "z767",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "measured_from": "the files in the commit that carries this record, not a fetch of the origin: a fetch taken before the push measures the previous build, which is how this file went stale at z734 while the site moved on. _dev/served_counts.py --check compares it to the origin afterwards.",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
@@ -20,10 +20,10 @@
     },
     "step2ck": {
       "label": "Step 2 CK items",
-      "source": "served file s2data-9be9a2e4.js",
-      "part": "s2data-9be9a2e4.js",
-      "bytes": 8073652,
-      "sha256": "9be9a2e447d7f341e3ff835503de4d442e9531063394f816ea2905f548d98f7d",
+      "source": "served file s2data-19dee311967b599a.js",
+      "part": "s2data-19dee311967b599a.js",
+      "bytes": 8050403,
+      "sha256": "19dee311967b599a15f35d0d66d6e10cf6ee0f4f6895698364761fbf0a1c5f9b",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 2971,
       "with_id_and_options": 2971,
@@ -117,7 +117,7 @@
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
   "index_scripts": [
     "registry-2ef92705cbcb8903.js",
-    "s2data-9be9a2e4.js",
+    "s2data-19dee311967b599a.js",
     "step1-2293864da24e2ed8.js",
     "step1-subtopics-4dab3bd0.js"
   ]
