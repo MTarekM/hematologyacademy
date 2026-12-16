@@ -150,6 +150,12 @@ nxt = next_build(ROOT)
 bump_label(ROOT, nxt)
 write_version(ROOT, nxt, datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
 print('  label %s' % nxt)
+# served-bank.json: the one machine-readable line a lane reads instead of deriving the name. Written at
+# publish time from the same values this run used, so it can only describe the chunk this commit carries.
+sb = {'build': nxt, 'bank': name, 'sha256': chunk_sha, 'rows': len(items),
+      'written_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')}
+open(os.path.join(ROOT, 'served-bank.json'), 'w', encoding='utf-8').write(json.dumps(sb, indent=2) + '\n')
+print('  served-bank.json %s' % json.dumps(sb))
 back = {x['id']: x for x in json.loads(open(os.path.join(ROOT, name), encoding='utf-8').read()[len('window.__UGDATA='):])}
 for rid, diff in changed:
     print('  READ BACK %-14s %s' % (rid, {k: (str(back[rid][k])[:60]) for k in diff}))
