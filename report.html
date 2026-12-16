@@ -1376,9 +1376,12 @@ $('go').onclick = async () => {
       headers: { 'content-type': 'application/json', authorization: 'Bearer ' + s.access_token },
       body: JSON.stringify({ image: picked.dataUrl.split(',')[1], mime: picked.mime }),
     });
-    const out = await res.json().catch(() => ({}));
+    const raw = await res.text().catch(() => '');
+    let out = {};
+    try { out = JSON.parse(raw); } catch (e) { out = {}; }
     if (!res.ok) {
-      $('err').hidden = false; $('err').textContent = out.error || 'Something went wrong.';
+      $('err').hidden = false;
+      $('err').textContent = (out.error ? out.error + ' - ' : '') + 'HTTP ' + res.status + ': ' + String(raw).slice(0, 500);
       if (out.limit) $('used').textContent = '';
       return;
     }
@@ -1387,7 +1390,8 @@ $('go').onclick = async () => {
     $('report').textContent = out.report || '';
     $('out').hidden = false;
   } catch (e) {
-    $('err').hidden = false; $('err').textContent = 'Could not reach the report service.';
+    $('err').hidden = false;
+    $('err').textContent = 'Exception: ' + ((e && e.name) || 'Error') + ': ' + ((e && e.message) || String(e));
   } finally {
     $('go').disabled = false; $('go').textContent = 'Write the report';
   }
