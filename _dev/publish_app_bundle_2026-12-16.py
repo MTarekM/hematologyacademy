@@ -30,6 +30,11 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--dist', required=True)
 ap.add_argument('--expect-app-sha', required=True)
 ap.add_argument('--write', action='store_true')
+ap.add_argument('--label', default=None,
+                help='write this label instead of the next one from version.json; used when a withdrawn build '
+                     'already spent the labels in between (z745 and z746 were withdrawn at the rollback, so the '
+                     'app fix ships as z747). Printed loudly, because a label that skips the counter is a '
+                     'deliberate override and must be visible in the run log.')
 a = ap.parse_args()
 
 dhtml = open(os.path.join(a.dist, 'index.html'), encoding='utf-8').read()
@@ -108,7 +113,14 @@ open(hp, 'w', encoding='utf-8').write(html2)
 back = open(hp, encoding='utf-8').read()
 if meta.group(1) not in back or 'var files = [' not in back or 'importmap' not in back:
     raise SystemExit('STOP: the page on disk is not the page that was written')
-nxt = next_build(ROOT)
+if a.label:
+    cur = json.load(open(os.path.join(ROOT, 'version.json')))['build']
+    if not re.match(r'^z\d+$', a.label):
+        raise SystemExit('STOP: --label %r is not of the form zNNN' % (a.label,))
+    nxt = a.label
+    print('  LABEL OVERRIDE: version.json says %s and this run writes %s instead, as ordered' % (cur, nxt))
+else:
+    nxt = next_build(ROOT)
 bump_label(ROOT, nxt)
 write_version(ROOT, nxt, datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
 sb = write_served_bank(ROOT, nxt)
