@@ -12,7 +12,7 @@ Writes:
 Run it after any deploy that changes one of these parts. If a part it expects is missing from the
 served meta.json it fails rather than printing a number with no base.
 """
-import base64, collections, gzip, hashlib, json, re, subprocess, sys, datetime
+import base64, collections, gzip, hashlib, json, os, re, subprocess, sys, datetime
 
 BASE = 'https://mtarekm.github.io/hematologyacademy/'
 ROOT = '/downloads/z299'
@@ -44,6 +44,9 @@ def count(rows, pred=None):
     return {'items': len(sel), 'with_id_and_options': len(good), 'distinct_ids': len({str(r.get('id')) for r in good})}
 
 
+CHECK = '--check' in sys.argv
+
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc)
     block = {'generated_utc': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -62,7 +65,12 @@ def main():
     ver = json.loads(fetch('version.json'))
     block['build'] = ver.get('build')
     block['entry'] = ver.get('entry')
-    block['index_scripts'] = sorted(set(re.findall(r'src="\./([a-z0-9-]+\.js)"', idx)))
+    # TWO WAYS index.html names a script, and the generator used to know only the first: a <script src>
+    # tag, and the preload array `var files=["./step1-....js","./s2data-....js"]`. When the bank chunks
+    # moved into that array the generator stopped finding them and raised IndexError instead of counting,
+    # which is why this file had not been regenerated since z556. Both shapes are read now.
+    block['index_scripts'] = sorted(set(re.findall(r'src="\./([a-z0-9-]+\.js)"', idx))
+                                    | set(re.findall(r'"\./((?:step1|s2data)-[0-9a-f]+\.js)"', idx)))
 
     step1_name = [n for n in block['index_scripts'] if n.startswith('step1-')][0]
     s2_name = [n for n in block['index_scripts'] if n.startswith('s2data-')][0]
@@ -134,9 +142,46 @@ def main():
               '', 'Old chunks and superseded parts are pruned on purpose (commit 85a7c01 deleted 448 files), so a '
               'previous build will 404 at the origin. Anything that needs id-level diffs must keep its own copy of '
               'the previous build.', '']
+    # THE STALENESS REFUSAL. A counts block that names its part and is never checked against the part
+    # actually served goes stale silently - this file was written at build z556 naming part 45e126ad and
+    # was still being quoted two days later while the served part was 560fcc68, 751 rows larger. So the
+    # generator compares what it just counted against what is on disk, by part sha and by row count, and
+    # --check exits non-zero when they disagree. A stale block becomes a failing check, not a quiet file.
+    on_disk = None
+    jp = ROOT + '/served-counts.json'
+    if os.path.exists(jp):
+        try:
+            on_disk = json.load(open(jp))
+        except Exception:
+            on_disk = None
+    stale = []
+    if on_disk:
+        for k, c in block['counts'].items():
+            d = (on_disk.get('counts') or {}).get(k)
+            if not d:
+                stale.append('%s: absent from the file on disk' % k)
+                continue
+            if d.get('part') and c.get('part') and d['part'] != c['part']:
+                stale.append('%s: part on disk %s, served part %s' % (k, d['part'], c['part']))
+            if d.get('items') is not None and c.get('items') is not None and d['items'] != c['items']:
+                stale.append('%s: %d on disk, %d served' % (k, d['items'], c['items']))
+    if CHECK:
+        if stale:
+            print('STALE: served-counts.json does not match the site as served now (%d difference(s)):' % len(stale))
+            for x in stale:
+                print('   ', x)
+            print('VERDICT: STALE - regenerate before quoting any number from this file')
+            return 2
+        print('VERDICT: CURRENT - served-counts.json matches the site as served now')
+        return 0
+    if stale:
+        print('NOTE: the file on disk disagreed with the site (%d difference(s)) and has been regenerated:' % len(stale))
+        for x in stale:
+            print('   ', x)
     open(ROOT + '/_dev/served-counts.md', 'w').write('\n'.join(lines))
     print('\n'.join(lines))
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
