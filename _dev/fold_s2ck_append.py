@@ -26,7 +26,7 @@ Guards, each refusing with the row named:
   * a payload row whose chapter disagrees with the manifest's chapter column
 The produced count must equal the served count plus the manifest's row count.
 """
-import argparse, base64, csv, datetime, glob, gzip, hashlib, json, os, re, sys
+import argparse, base64, csv, datetime, glob, gzip, hashlib, json, os, re, sys, zlib
 
 sys.path.insert(0, '/downloads/z299/_dev')
 from version_write import write_version, next_build
@@ -92,6 +92,8 @@ def main():
     ap.add_argument('--fill-n', action='store_true',
                     help='take a payload row\'s n from the manifest when the payload omits it; '
                          'off by default, so a payload that should have carried n still fails loudly')
+    ap.add_argument('--label', help='write this label instead of the next counter value; used when a '
+                                    'withdrawn build already spent the label in between')
     ap.add_argument('--check-only', action='store_true',
                     help='run every guard over the payloads present and stop; never writes')
     a = ap.parse_args()
@@ -101,7 +103,20 @@ def main():
         mpath, why = newest_manifest()
     if not mpath:
         raise SystemExit('STOP: no manifest')
-    man = list(csv.DictReader(open(mpath, encoding='utf-8')))
+    if mpath.lower().endswith('.json'):
+        # v2026-12-16: the lane emits JSON (parts[].rows[] with id, chapter, ak, n and the part's
+        # file_sha256). A hand conversion to CSV is a place a row can go missing, so read it here.
+        j = json.load(open(mpath, encoding='utf-8'))
+        man = []
+        for part in j.get('parts') or []:
+            for r in part.get('rows') or []:
+                man.append({'id': str(r['id']), 'chapter': str(r.get('chapter') or ''),
+                            'ak': str(r.get('ak') or ''), 'n': str(r.get('n') if r.get('n') is not None else ''),
+                            'file': part.get('file') or '', 'file_sha256': part.get('file_sha256') or ''})
+        if not man:
+            raise SystemExit('STOP: the JSON manifest carries no rows under parts[].rows[]')
+    else:
+        man = list(csv.DictReader(open(mpath, encoding='utf-8')))
     print('manifest   %s, %d rows, sha %s' % (os.path.basename(mpath), len(man), sha(mpath)[:16]))
     print('chosen     because it is %s' % why)
 
@@ -293,10 +308,32 @@ def main():
     # never against its name - see _dev/DEPLOY-RECORD-pack-parts-concatenate-2026-12-15.md.
     feed_new = 's2data-%s.js' % hashlib.sha256(chunk.encode()).hexdigest()[:8]
     build = re.search(r'ha-build" content="(z\d+)"', html).group(1)
-    nxt = next_build(ROOT)
-    html2 = (html.replace('./' + feed_name, './' + feed_new)
-                 .replace('content="%s"' % build, 'content="%s"' % nxt))
-    if html2.count(feed_new) != 1 or feed_name in html2 or build not in html and nxt not in html2:
+    nxt = a.label if a.label else next_build(ROOT)
+    if a.label:
+        print('  LABEL OVERRIDE: %s, as named on the command line' % a.label)
+    html2 = html.replace('./' + feed_name, './' + feed_new)
+    if feed_name in html2:
+        # the defer-loader comment names the bank without the './' prefix; rename it there too
+        html2 = html2.replace(feed_name, feed_new)
+    html2 = html2.replace('content="%s"' % build, 'content="%s"' % nxt)
+    # and the comment's byte figures must follow the chunk it now names: a page that quotes the old
+    # size of a chunk it no longer loads is the stale-budget defect in miniature.
+    step1_name = re.search(r'step1-[0-9a-f]+\.js', html2).group(0)
+    step1_bytes = os.path.getsize(os.path.join(ROOT, step1_name))
+    new_bytes = len(chunk.encode())
+    total_bytes = step1_bytes + new_bytes
+    gz1 = len(zlib.compress(open(os.path.join(ROOT, step1_name), 'rb').read(), 5))
+    gz2 = len(zlib.compress(chunk.encode(), 5))
+    for rx, rep in [(r's2data-[0-9a-f]{8}\.js [\d,]+ B on disk',
+                     '%s %s B on disk' % (feed_new, format(new_bytes, ','))),
+                    (r'[\d,]+ B on disk, [\d,]+ B together',
+                     '%s B on disk, %s B together' % (format(new_bytes, ','), format(total_bytes, ','))),
+                    (r'[\d,]+ B \+ [\d,]+ B = [\d,]+ B of that is what',
+                     '%s B + %s B = %s B of that is what' % (format(gz1, ','), format(gz2, ','), format(gz1 + gz2, ',')))]:
+        html2, n = re.subn(rx, rep, html2, count=1)
+        if n != 1:
+            raise SystemExit('STOP: the page comment no longer carries %r' % rx)
+    if html2.count(feed_new) < 2 or feed_name in html2:
         raise SystemExit('STOP: index.html rewrite failed')
     print('blob       %s -> %s (%d -> %d B)' % (ent['n'], bin_name, len(blob), len(ct)))
     print('feed       %s -> %s (%d -> %d B)' % (feed_name, feed_new, len(feed_raw), len(chunk)))
