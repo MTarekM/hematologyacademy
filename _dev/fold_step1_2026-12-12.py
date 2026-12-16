@@ -17,7 +17,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from version_write import bump_label, next_build, write_version
 
 ROOT = '/downloads/z299'
-STRUCT = {'n', 'ch', 'sec', 'qn'}
+# ch and sec used to be stripped here as "structure to re-derive", and that is how the first fold of
+# s1-hem-9407 lost them: the payload carried both and the row landed without them while every one of
+# its 347 peers carried them. Nothing is stripped now except n, which the assignment record owns.
+STRUCT = {'n'}
 # Fields the authoring envelope carries that the served chunk's key space does not. They are authoring
 # metadata, not display fields, so they are dropped rather than written into a record whose shape every
 # reader already knows. The refusal below still fires for anything NOT on this list, so a genuinely new
@@ -43,6 +46,8 @@ def main():
     ap.add_argument('--manifest', required=True)
     ap.add_argument('--new-items', required=True)
     ap.add_argument('--n-file', help='JSON {id: n or "absent"}: the assignment record for new items')
+    ap.add_argument('--replace', action='store_true',
+                    help='replace a row whose id is already served instead of refusing it')
     ap.add_argument('--write', action='store_true')
     a = ap.parse_args()
 
@@ -126,8 +131,12 @@ def main():
         nmap = {k: v for k, v in json.load(open(a.n_file, encoding='utf-8')).items()}
     added, filled_n, absent_n = [], [], []
     for r in new:
+        idx = None
         if r['id'] in by_id:
-            raise SystemExit('REFUSING: %s is already served' % r['id'])
+            if not a.replace:
+                raise SystemExit('REFUSING: %s is already served; pass --replace to correct it in place'
+                                 % r['id'])
+            idx = [n for n, x in enumerate(items) if x['id'] == r['id']][0]
         row = {k: v for k, v in r.items() if k in union and k not in STRUCT}
         man_n = nmap.get(r['id'], None)
         if man_n is None:
@@ -142,14 +151,45 @@ def main():
                 raise SystemExit('REFUSING: %s carries n %r, the record says %r' % (r['id'], r.get('n'), man_n))
             row['n'] = int(man_n) if str(man_n).isdigit() else man_n
             filled_n.append((r['id'], row['n']))
-        row['ak'] = 'aq' + r['id']
-        items.append(row)
-        by_id[row['id']] = row
-        added.append(row['id'])
+        if idx is None:
+            row['ak'] = 'aq' + r['id']
+            items.append(row); by_id[row['id']] = row
+        else:
+            old = items[idx]
+            row['ak'] = old.get('ak') or ('aq' + r['id'])
+            if 'n' not in row and 'n' in old: row['n'] = old['n']
+            items[idx] = row; by_id[row['id']] = row
+        added.append(r['id'])
+
+    # THE PEER CHECK: a row can arrive missing a field that every one of its neighbours carries and
+    # every other gate reports green, because none of them looks at the field set. So build the peer
+    # set from the served rows sharing the chapter and refuse when a field on 100 per cent of peers is
+    # absent from the folded row. The population is printed either way.
+    peer_fail = []
+    for rid in added:
+        row = by_id[rid]
+        peers = [x for x in items if x.get('chapter') == row.get('chapter') and x['id'] != rid]
+        if not peers:
+            print('  peer check %s: no peers in chapter %r, nothing to compare' % (rid, row.get('chapter')))
+            continue
+        cov = collections.Counter()
+        for x in peers:
+            for k in x: cov[k] += 1
+        must = {k for k, v in cov.items() if v == len(peers)}
+        missing = sorted(k for k in must if k not in row)
+        print('  peer check %s: %d peers in %r, %d fields on all of them, absent from the row: %s'
+              % (rid, len(peers), row.get('chapter'), len(must), missing or 'none'))
+        if missing:
+            peer_fail.append((rid, missing, len(peers)))
+    if peer_fail:
+        for rid, missing, npeer in peer_fail:
+            print('  REFUSED %s: absent %s, carried by all %d peers' % (rid, missing, npeer))
+        raise SystemExit('REFUSING: %d row(s) missing a field every peer carries. Nothing written.'
+                         % len(peer_fail))
     print('  n census: %d absent by the record%s, %d set from the record%s; no n was minted'
           % (len(absent_n), (' (%s)' % ', '.join(absent_n)) if absent_n else '',
              len(filled_n), (' (%s)' % ', '.join('%s=%s' % x for x in filled_n)) if filled_n else ''))
-    print('  appended %d: %s' % (len(added), ', '.join(added)))
+    print('  wrote %d row(s) %s: %s' % (len(added), '(replace)' if a.replace else '(append)', ', '.join(added)))
     shape = tuple(sorted(items[-1]))
     shapes = collections.Counter(tuple(sorted(x)) for x in items[:-len(added)])
     print('  new item shape: %s' % ','.join(shape))
@@ -211,7 +251,7 @@ def main():
         (r'[\d,]+ B on disk, [\d,]+ B together',
          '%s B on disk, %s B together' % (format(bank_bytes, ','), format(total, ','))),
         (r'[\d,]+ B of that is what', '%s B of that is what' % format(gz, ',')),
-        (r'the [\d.]+ MB cannot compete', 'the %s B cannot compete' % format(total, ',')),
+        (r'the [\d.,]+ (?:MB|B) cannot compete', 'the %s B cannot compete' % format(total, ',')),
     ]
     for rx, rep in pat:
         html2, n = re.subn(rx, rep, html2, count=1)
