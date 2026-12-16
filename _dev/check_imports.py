@@ -174,6 +174,22 @@ def main():
         else:
             problems.append("step1 chunk name must be its file hash: %s hashes to %s" % (n, got[:16]))
 
+    # the chunks must PARSE as modules, not merely reference files that exist.
+    # 16 Dec: a one-character nav edit left ")" next to "t(" and the bank was down for
+    # the owner; the import check passed because it never parsed anything.
+    import subprocess
+    for label, rel in (("entry", entry_rel), ("app chunk", app_rel)):
+        raw = read_bytes(rel)
+        if raw is None:
+            problems.append("%s %s could not be read for the parse check" % (label, rel))
+            continue
+        r = subprocess.run(["node", "--input-type=module", "--check"], input=raw, capture_output=True)
+        if r.returncode == 0:
+            notes.append("%s %s parses as a module" % (label, os.path.basename(rel)))
+        else:
+            problems.append("%s %s DOES NOT PARSE as a module: %s" % (label, os.path.basename(rel),
+                            r.stderr.decode("utf-8", "replace").strip().splitlines()[:3]))
+
     print("checked %d module references on %s (entry %s, app %s)" % (checked, where, entry_name, app_rel))
     for n in notes:
         print("  " + n)
