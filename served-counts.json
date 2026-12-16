@@ -1,20 +1,20 @@
 {
-  "generated_utc": "2026-12-16T19:46:21Z",
-  "generated_local": "2026-12-16 21:46 UTC+02:00",
+  "generated_utc": "2026-12-16T20:13:21Z",
+  "generated_local": "2026-12-16 22:13 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-5df1ebd46da23b88.js",
-      "part": "step1-5df1ebd46da23b88.js",
-      "bytes": 19035585,
-      "sha256": "5df1ebd46da23b8803a6c6c337333e808cf22c48ebe7e20d0c0a7aa25fca4d7e",
+      "source": "served file step1-d7702aec469a325b.js",
+      "part": "step1-d7702aec469a325b.js",
+      "bytes": 19030787,
+      "sha256": "d7702aec469a325b660209f74e6258fdc93f19e2cbf0fc3cadc0aece2872452b",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 5815,
-      "with_id_and_options": 5815,
-      "distinct_ids": 5815
+      "items": 5814,
+      "with_id_and_options": 5814,
+      "distinct_ids": 5814
     },
     "step2ck": {
       "label": "Step 2 CK items",
@@ -100,18 +100,18 @@
       "bytes": null,
       "sha256": null,
       "test": "sum only; no bytes of its own",
-      "items": 17888,
-      "with_id_and_options": 17888,
-      "distinct_ids": 17888
+      "items": 17887,
+      "with_id_and_options": 17887,
+      "distinct_ids": 17887
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
-  "build": "z779",
-  "entry": "assets/index-ab40ceaf.js",
+  "build": "z783",
+  "entry": "assets/index-1016640b.js",
   "index_scripts": [
     "registry-2ef92705cbcb8903.js",
     "s2data-19dee311967b599a.js",
-    "step1-5df1ebd46da23b88.js",
+    "step1-d7702aec469a325b.js",
     "step1-subtopics-4dab3bd0.js"
   ]
 }
