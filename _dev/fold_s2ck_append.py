@@ -281,6 +281,9 @@ def main():
     # s2data-713a907c.js (served, 7,926,092 B) is the one file in the estate whose name does not match its
     # sha256 (4d3687c6). It is correct and it is the rollback: do not treat a future audit finding it as
     # corruption, and do not rename it. Every fold after this one emits a sha256 name.
+    # The dl: part names carry the same known-accepted difference, measured at z710: 964 of 976 are
+    # sha256-named, 10 are md5-named and 2 are named by neither. Verify a part against its meta h,
+    # never against its name - see _dev/DEPLOY-RECORD-pack-parts-concatenate-2026-12-15.md.
     feed_new = 's2data-%s.js' % hashlib.sha256(chunk.encode()).hexdigest()[:8]
     build = re.search(r'ha-build" content="(z\d+)"', html).group(1)
     nxt = next_build(ROOT)
