@@ -117,6 +117,11 @@ def collect():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--max-rows', type=int, default=240)
+    ap.add_argument('--only', default=None, help='comma-separated payload labels to take rows from')
+    ap.add_argument('--exclude-ledger', default=None,
+                    help='withdraw ledger whose ids must never be folded again')
+    ap.add_argument('--extra', action='append', default=[],
+                    help="payload not named by a manifest, as 'path|sha8|label' (repeatable)")
     ap.add_argument('--write', action='store_true')
     a = ap.parse_args()
 
@@ -138,11 +143,33 @@ def main():
              sum(1 for i in by if i.startswith('MRCP2-PHARM-')), len(items)))
 
     verified, refused, missing = collect()
+    for spec in a.extra:
+        path, sha8, label = spec.split('|', 2)
+        raw = open(path, 'rb').read()
+        got = hashlib.sha256(raw).hexdigest()
+        if got[:8] != sha8:
+            raise SystemExit('STOP: extra payload %s sha256 %s is not the declared %s' % (label, got[:8], sha8))
+        rows = rows_of(path)
+        verified.append(dict(label=label, kind='extra', path=path, sha8=sha8, bytes=len(raw),
+                             n=len(rows), replacement=False, rows=rows))
+        print('extra      %-24s %3d rows, sha256 %s verified against the declared sha8' % (label, len(rows), got[:8]))
     print('not on disk: %d payload(s) the manifests name and this lane does not hold: %s'
           % (len(missing), ', '.join(missing[:20]) + (' ...' if len(missing) > 20 else '')))
     print('payloads   %d verified of %d offered, %d refused' % (len(verified), len(verified) + len(refused), len(refused)))
     for lbl, why in refused:
         print('  REFUSED %-24s %s' % (lbl, why))
+
+    withdrawn = set()
+    if a.exclude_ledger:
+        for line in open(a.exclude_ledger, encoding='utf-8').read().splitlines()[1:]:
+            if line.strip():
+                withdrawn.add(line.split('\t')[0].strip())
+        print('exclusion  %d withdrawn ids will not be folded again' % len(withdrawn))
+    if a.only:
+        keep = {x.strip() for x in a.only.split(',') if x.strip()}
+        before_n = len(verified)
+        verified = [p for p in verified if p['label'] in keep]
+        print('only       %d of %d payloads selected: %s' % (len(verified), before_n, sorted(keep)))
 
     rep_ids = set()
     for p in verified:
@@ -156,6 +183,8 @@ def main():
             i = str(r['id'])
             if i in by:
                 continue
+            if i in withdrawn:
+                continue          # a withdrawn id stays withdrawn; a fold must not resurrect it
             if i in rep_ids and not p['replacement']:
                 continue          # a superseded permuted copy never lands beside the replacement
             extra = set(r.keys()) - fields
