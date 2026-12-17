@@ -1,0 +1,12 @@
+/* Shared brand palette. One source of truth for the site and its standalone pages.
+   Values are the site's own light-theme accent, measured in assets/index-CP0sVxOR.css. */
+:root{
+  --brand:#b3141f;
+  --brand-soft:#b3141f0f;
+  --brand-line:#b3141f52;
+  /* semantic colours - deliberately NOT the brand accent */
+  --ok:#0f766e;
+  --ok-soft:#0b7d7512;
+  --ok-line:#0b7d7559;
+  --bad:#b00020;
+}
