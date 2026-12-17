@@ -252,3 +252,18 @@ belongs in the explanation, not in an option.
 
 s1-psy-10 itself is FROZEN in the step1 writer: a payload naming it is refused before any before-value is
 read unless it carries main's decision in a top-level main_decision or decision string.
+
+## The hook runs on a plain `git push` from the worktree
+
+17 December 2026. core.hooksPath in /downloads/z299 is set to /downloads/wt-s3/.git/hooks, so a
+plain `git push` from the worktree runs the four pre-push checks without anyone remembering to name
+them. It was previously /dev/null and the checks only ran when the push carried
+`-c core.hooksPath=...`, which is a hook that the next person in a hurry skips.
+
+The honest limit is unchanged and belongs beside it: this binds pushes made from this worktree. A
+push from another clone skips it, and binding every publish regardless of who pushes needs a token
+that can write a workflow file, which is the owner's decision.
+
+Proof the control bites, 17 December: a scratch commit whose index.html named
+assets/missing-probe-<id>.js, a file in neither the tree nor HEAD, was refused - exit 1, the missing
+file named, no ref updated. The scratch commit was then dropped; nothing reached main.

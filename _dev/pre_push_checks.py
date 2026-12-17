@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """The three checks a publish must pass, run as a git pre-push hook.
 
-1. Preload byte check (_dev/check_preloads.py): every file the entry preloads answers 200 at its committed size.
+1. Preload byte check (_dev/check_preloads.py --local-page): the page this push is about to publish,
+   read from the tree - every file its own version.json, entry and index.html name must be in the
+   tree at its committed size - and then the page already served, every file it names fetched and
+   compared. The local half is the one that can refuse a broken publish; the origin half can only
+   ever describe the build that is already live.
 2. Import resolution (_dev/check_imports_2026-12-17.py): every static import in the served entry and app chunk
    resolves 200, each specifier resolved against the URL of the file that imports it.
 3. Referenced-name inventory (_dev/inventory_hashed_2026-12-17.py): no content-hashed name the served page or its
@@ -13,13 +17,15 @@ actually happened on 14 December; a push from another clone skips it. Making it 
 that can write a workflow, which is the owner's decision and not this lane's.
 
 Install once per clone:  cp _dev/pre_push_checks.py .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+In /downloads/z299 core.hooksPath points at that hooks directory, so a plain `git push` from the
+worktree runs it; another clone still skips it until installed there.
 Exit 1 blocks the push. Every check prints its own population and verdict.
 """
 import os, subprocess, sys
 
 ROOT = '/downloads/z299'
 CHECKS = [
-    ('preload byte check', ['python3', '_dev/check_preloads.py']),
+    ('preload byte check', ['python3', '_dev/check_preloads.py', '--local-page']),
     ('import resolution', ['python3', '_dev/check_imports_2026-12-17.py']),
     ('referenced-name inventory', ['python3', '_dev/inventory_hashed_2026-12-17.py', '--compare',
                                    '/tmp/hashed-before-push.txt', '--origin']),
