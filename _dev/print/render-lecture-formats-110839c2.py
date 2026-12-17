@@ -764,12 +764,41 @@ def assert_font_coverage(rec):
     come out as a box, and the render stops here instead of shipping it.
     """
     bad = {}
+    def draws(ch):
+        """Does this character come out of the render pipeline as itself?
+
+        The guard used to reject anything above U+00FF, which is stricter than the renderer: reportlab
+        sets a glyph the core fonts lack through the base-14 Symbol font, and the served prints do
+        exactly that (cgvhd's 'greater than or equal' is drawn with Symbol, non-embedded). So the test
+        is the pipeline itself - set the character, read the page back, and see whether it survived -
+        not a table of what some font is supposed to carry.
+        """
+        cache = draws.__dict__.setdefault('cache', {})
+        if ch in cache:
+            return cache[ch]
+        try:
+            import io
+            from reportlab.pdfgen import canvas
+            import fitz
+            buf = io.BytesIO()
+            c = canvas.Canvas(buf)
+            c.setFont("Helvetica", 12)
+            c.drawString(20, 20, "A" + ch + "B")
+            c.save()
+            doc = fitz.open(stream=buf.getvalue(), filetype="pdf")
+            text = doc[0].get_text()
+            doc.close()
+            ok = ch in text
+        except Exception:
+            ok = False
+        cache[ch] = ok
+        return ok
     def walk(v):
         if isinstance(v, str):
             # check what will actually be set, not what the record happens to hold:
             # superscripts are transliterated to caret notation by esc() before layout
             for ch in _caret_scripts(v):
-                if ord(ch) > 0xFF:
+                if ord(ch) > 0xFF and not draws(ch):
                     bad.setdefault(ch, 0)
                     bad[ch] += 1
         elif isinstance(v, list):
@@ -781,7 +810,7 @@ def assert_font_coverage(rec):
     walk(rec)
     if bad:
         detail = ", ".join("U+%04X %r x%d" % (ord(c), c, n) for c, n in sorted(bad.items()))
-        raise AssertionError("characters the render font cannot draw (they would print as boxes): " + detail)
+        raise AssertionError("characters the render pipeline drops (they would print as boxes or vanish): " + detail)
 
 
 def count_images(path):
