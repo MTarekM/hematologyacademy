@@ -108,10 +108,16 @@
   .refused { border-left: 3px solid var(--warn); padding-left: 14px; }
   .err { border-left: 3px solid var(--bad); padding-left: 14px; color: var(--bad); }
   .empty { color: var(--muted); font-size: 13.5px; }
+.site-bar{display:flex;align-items:center;gap:8px;min-height:52px;box-sizing:border-box;margin:10px 0 16px;padding:6px 12px;background:var(--surface,#fff);border:1.5px solid var(--ds-hairline,#e3e6ea);border-radius:14px;color:var(--ds-ink,#2a1214);font-size:14px;font-weight:600;letter-spacing:.1px;line-height:1.2}
+.site-bar a{color:var(--ds-teal,#0b7d75);text-decoration:none}
+.site-bar a:hover,.site-bar a:focus-visible{text-decoration:underline}
+.site-sep{color:var(--ds-ink-2,#5b6470);font-weight:400}
+@media (max-width:380px){.site-bar{padding:6px 10px;font-size:13.5px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<header class="site-bar"><a href="./">Hematology Academy</a><span class="site-sep">/</span><span>Ask the abstracts</span></header>
   <h1>Ask the abstracts</h1>
   <p class="sub">Answers come only from the conference abstracts in the corpus, and every claim is cited to its meeting and abstract number. If the corpus does not answer something, it says so.</p>
 
