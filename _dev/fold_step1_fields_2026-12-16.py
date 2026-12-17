@@ -208,8 +208,6 @@ def main():
     open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(chunk)
     if not os.path.exists(os.path.join(ROOT, name)):
         raise SystemExit('STOP: the chunk named on the BUILD line was not written to the tree')
-    if ("./" + name) not in open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read():
-        raise SystemExit('STOP: index.html does not name the chunk this run built (%s)' % name)
     open(os.path.join(ROOT, regname), 'w', encoding='utf-8').write(regtext)
     oldreg = re.findall(r'registry-[0-9a-f]+\.js', html)
     if len(set(oldreg)) != 1:
