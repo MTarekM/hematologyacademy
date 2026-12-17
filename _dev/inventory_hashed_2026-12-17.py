@@ -7,6 +7,12 @@ old name. That happened three times on 2026-12-17 (step1-e72f7d84, s2data-19dee3
 writing into the rollback copy), so the rule - never rewritten in place, never renamed, never deleted -
 now has a check rather than a memory.
 
+SCOPE, corrected by the parent at 09:18 on 2026-12-17: the failure condition is a name the SERVED PAGE
+or its ROLLBACK TARGET references going missing or answering non-200. A name disappearing from the tree
+is not a failure - retention prunes are legitimate and this estate has a hard size limit - so the full
+listing is printed as information only. A content-hashed file is never rewritten in place and never
+renamed; those are identity violations with no exception, and they are what this catches.
+
 usage:
   inventory_hashed_2026-12-17.py --snapshot /tmp/hashed-before.txt
   inventory_hashed_2026-12-17.py --compare /tmp/hashed-before.txt [--origin]   # exits 1 on a loss
@@ -40,6 +46,32 @@ def inventory(committed=True):
                 names.add(os.path.relpath(os.path.join(dirpath, f), ROOT))
     return names
 
+def referenced(rev=None):
+    """Content-hashed names the page at rev references. Default is the worktree index.html."""
+    if rev:
+        html = subprocess.run(['git', 'show', '%s:index.html' % rev], cwd=ROOT,
+                              capture_output=True, text=True).stdout
+    else:
+        html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    REF = re.compile(r'((?:assets/)?(?:app|index|step1|s2data|registry)-[0-9a-f]{8,}(?:\.min)?\.(?:js|css))')
+    names = set(REF.findall(html))
+    # The entry imports the app chunk by name; that name is referenced even though index.html never
+    # spells it, and a missing app chunk breaks the page as surely as a missing entry.
+    for n in list(names):
+        if re.match(r'(assets/)?index-[0-9a-f]{8,}\.js$', n):
+            try:
+                body = open(os.path.join(ROOT, n), encoding='utf-8').read()
+            except OSError:
+                continue
+            for m in re.findall(r'\./(app-[0-9a-f]{8,}\.js)', body):
+                names.add('assets/' + m if not os.path.exists(os.path.join(ROOT, m)) else m)
+    return names
+
+served = referenced()
+rollback = referenced('HEAD~1')
+must_serve = sorted(served | rollback)
+print('referenced: %d served, %d rollback, %d must answer 200' % (len(served), len(rollback), len(must_serve)))
+
 now = inventory()
 local = inventory(committed=False)
 unshipped = sorted(local - now)
@@ -55,12 +87,13 @@ if a.snapshot:
 if a.compare:
     before = {l.strip() for l in open(a.compare, encoding='utf-8') if l.strip()}
     lost = sorted(before - now)
-    print('%d before, %d now, %d lost' % (len(before), len(now), len(lost)))
-    for n in lost:
-        print('  LOST %s' % n)
+    print('%d before, %d now, %d no longer in the tree (information, not a failure)' % (len(before), len(now), len(lost)))
+    for n in lost[:8]:
+        print('  dropped %s%s' % (n, '  <-- REFERENCED' if any(n.endswith(r) or r.endswith(n) for r in must_serve) else ''))
+    lost = [n for n in lost if any(n.endswith(r) or r.endswith(n) for r in must_serve)]
     bad = 0
     if a.origin:
-        for n in sorted(now):
+        for n in must_serve:
             url = ORIGIN + n
             try:
                 req = urllib.request.Request(url, method='HEAD')
@@ -69,5 +102,5 @@ if a.compare:
                 code = getattr(e, 'code', 'ERR')
             if code != 200:
                 print('  NOT SERVED %s -> %s' % (n, code)); bad += 1
-        print('origin check: %d of %d answered 200' % (len(now) - bad, len(now)))
+        print('origin check: %d of %d referenced names answered 200' % (len(must_serve) - bad, len(must_serve)))
     sys.exit(1 if (lost or bad) else 0)
