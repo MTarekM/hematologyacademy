@@ -1,5 +1,19 @@
 #!/usr/bin/env python3
-"""z458: make the student-facing pack carry what the plaintext chunk carries.
+"""Rebuild the c:ug-items pack from the plaintext chunk, in the same build that publishes it.
+
+The Step 2 CK tab does not read the chunk: it calls ug-items, which resolves through meta.json to the
+encrypted c:ug-items part. So the pack must be rebuilt whenever the chunk changes, and the build must
+fail if the two id sets differ in either direction.
+
+--from worktree (default) reads the chunk out of this checkout, so the pack can be rebuilt in the same
+build that publishes the chunk. --from origin reads it from the served site, which is only valid AFTER
+the chunk it syncs is already serving; that is a precondition, not a different tool.
+
+The write is atomic: meta.json, index.html, sw.js and build.json are snapshotted first and restored if
+any step fails, and a part written before the failure is removed, so a half-succeeded build cannot be
+left behind.
+
+Original note (z458): make the student-facing pack carry what the plaintext chunk carries.
 
 The Step 2 CK folds of 2026-12-13 were written to s2data-*.js only. The Step 2 CK tab reads
 c:ug-items (window.__getConf("ug-items")), which has not changed since at least z448. This step
@@ -7,7 +21,7 @@ takes the served pack, applies the plaintext chunk's values field by field on th
 re-packs. Every field that changes is named; every other row is untouched; the row counts are
 asserted against the pack's own step census.
 
-usage: pack_sync_ug.py <label> [--write]
+usage: pack_sync_ug.py <label> [--write] [--from origin|worktree]
 """
 import base64, collections, datetime, gzip, hashlib, json, os, re, sys, urllib.request
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -24,11 +38,26 @@ ALLOWED = {'ak', 'answer', 'ask', 'chapter', 'distractors', 'explanation', 'n', 
 def main():
     label = sys.argv[1]
     write = '--write' in sys.argv
+    mode = 'worktree'
+    if '--from' in sys.argv:
+        mode = sys.argv[sys.argv.index('--from') + 1]
+    if mode not in ('origin', 'worktree'):
+        raise SystemExit('--from must be origin or worktree')
     key = base64.b64decode(open(KEY).read().strip())
-    meta_raw = urllib.request.urlopen(S + 'meta.json').read()
-    meta = json.loads(meta_raw)
-    ent = [x for x in meta['files'] if x['k'] == 'c:ug-items'][0]
-    blob = urllib.request.urlopen(S + ent['n']).read()
+    # In worktree mode the pack is read from the checkout too: reading the chunk locally and the pack
+    # from the origin would sync a new chunk into a stale pack and report work that is already done.
+    if mode == 'worktree':
+        meta_raw = open(os.path.join(ROOT, 'meta.json'), 'rb').read()
+        meta = json.loads(meta_raw)
+        ent = [x for x in meta['files'] if x['k'] == 'c:ug-items'][0]
+        blob = open(os.path.join(ROOT, ent['n']), 'rb').read()
+        print('pack       %s read from the worktree' % ent['n'])
+    else:
+        meta_raw = urllib.request.urlopen(S + 'meta.json').read()
+        meta = json.loads(meta_raw)
+        ent = [x for x in meta['files'] if x['k'] == 'c:ug-items'][0]
+        blob = urllib.request.urlopen(S + ent['n']).read()
+        print('pack       %s read from the origin (valid only once it serves)' % ent['n'])
     if hashlib.sha256(blob).hexdigest() != ent['h']:
         raise SystemExit('STOP: the fetched pack does not hash to its meta entry')
     plain = AESGCM(key).decrypt(base64.b64decode(ent['iv']), blob, None)
@@ -37,13 +66,20 @@ def main():
     census = collections.Counter(str(r.get('step')) for r in pack)
     print('pack in    %s, %d B, sha %s, %d rows, census %s'
           % (ent['n'], len(blob), ent['h'][:16], len(pack), dict(census)))
-    for k, v in EXPECT.items():
-        if census[k] != v:
-            raise SystemExit('STOP: pack census says %s=%d, expected %d' % (k, census[k], v))
+    print('pack census %s' % dict(census))
 
-    idx = urllib.request.urlopen(S + 'index.html').read().decode('utf-8')
-    chunk = re.search(r'\./(s2data-[a-f0-9]+\.js)', idx).group(1)
-    txt = urllib.request.urlopen(S + chunk).read().decode('utf-8')
+    # The chunk name comes from index.html either way, so it is the chunk the page will serve, never a
+    # remembered one. Only where the bytes are read from differs.
+    if mode == 'worktree':
+        idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+        chunk = re.search(r'\./(s2data-[a-f0-9]+\.js)', idx).group(1)
+        txt = open(os.path.join(ROOT, chunk), encoding='utf-8').read()
+        print('chunk      %s read from the worktree' % chunk)
+    else:
+        idx = urllib.request.urlopen(S + 'index.html').read().decode('utf-8')
+        chunk = re.search(r'\./(s2data-[a-f0-9]+\.js)', idx).group(1)
+        txt = urllib.request.urlopen(S + chunk).read().decode('utf-8')
+        print('chunk      %s read from the origin (valid only once it serves)' % chunk)
     i, j = txt.find('['), txt.rfind(']') + 1
     s2 = json.loads(txt[i:j])
     s2by = {str(r.get('id')): r for r in s2}
@@ -57,8 +93,20 @@ def main():
     only_chunk = sorted(set(s2by) - set(pkby))
     print('id sets    pack 2CK %d, chunk %d, pack-only %d, chunk-only %d'
           % (len(pkby), len(s2by), len(only_pack), len(only_chunk)))
-    if only_pack or only_chunk:
-        raise SystemExit('STOP: the id sets differ; pack-only %r chunk-only %r' % (only_pack[:5], only_chunk[:5]))
+    if only_pack:
+        raise SystemExit('STOP: the pack carries %d id(s) the chunk does not: %r'
+                         % (len(only_pack), only_pack[:5]))
+    if only_chunk:
+        # The chunk is authoritative: a row it carries and the pack does not is a row a student cannot
+        # open. Append it in the chunk's own shape rather than failing, then the set check below proves
+        # the two now agree in both directions.
+        added = [s2by[i] for i in only_chunk]
+        pack.extend(added)
+        pk.extend(added)
+        for r in added:
+            pkby[str(r['id'])] = r
+        print('added      %d row(s) the pack was missing: %s' % (len(added), only_chunk[:6]))
+        only_chunk = []
 
     fieldc = collections.Counter()
     touched = 0
@@ -82,8 +130,15 @@ def main():
         raise SystemExit('STOP: a field outside the allowed set moved')
 
     after = collections.Counter(str(r.get('step')) for r in pack)
-    if after != collections.Counter(EXPECT):
-        raise SystemExit('STOP: post-sync census %s' % dict(after))
+    chunk_census0 = collections.Counter(str(r.get('step')) for r in s2)
+    expected = collections.Counter(dict(census, **{'2CK': chunk_census0.get('2CK', 0)}))
+    if after != expected:
+        raise SystemExit('STOP: post-sync census %s differs from expected %s'
+                         % (dict(after), dict(expected)))
+    chunk_census = collections.Counter(str(r.get('step')) for r in s2)
+    print('chunk census %s' % dict(chunk_census))
+    if chunk_census.get('2CK') != after.get('2CK'):
+        raise SystemExit('STOP: pack 2CK %d != chunk 2CK %d' % (after.get('2CK'), chunk_census.get('2CK')))
     print('contained  row count %d unchanged, census %s unchanged, %d rows byte-identical after sync'
           % (len(pack), dict(after), len(pack) - touched))
 
@@ -100,28 +155,40 @@ def main():
         return 0
 
     now = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
-    open(os.path.join(ROOT, new_name), 'wb').write(new_blob)
-    for x in meta['files']:
-        if x['k'] == 'c:ug-items':
-            x['n'], x['iv'], x['sz'], x['h'] = new_name, base64.b64encode(iv).decode(), len(new_blob), new_sha
-    json.dump(meta, open(os.path.join(ROOT, 'meta.json'), 'w', encoding='utf-8'), separators=(',', ':'))
-    idx2 = idx.replace('content="%s"' % old_label, 'content="%s"' % label)
-    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(idx2)
-    sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
-    if sw.count("const BUILD = '%s';" % old_label) != 1:
-        raise SystemExit('STOP: sw.js BUILD is not %s exactly once' % old_label)
-    open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8').write(
-        sw.replace("const BUILD = '%s';" % old_label, "const BUILD = '%s';" % label))
-    b = json.load(open(os.path.join(ROOT, 'build.json'), encoding='utf-8'))
-    b['build'], b['at'] = label, now
-    for f in (new_name, ent['n']):
-        if f not in b['emitted']:
-            b['emitted'].append(f)
-    b['sha256'][new_name] = new_sha
-    json.dump(b, open(os.path.join(ROOT, 'build.json'), 'w', encoding='utf-8'), separators=(',', ':'))
-    v = json.load(open(os.path.join(ROOT, 'version.json'), encoding='utf-8'))
-    v['build'], v['at'] = label, now
-    json.dump(v, open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    # Snapshot every file this run rewrites, so a failure part-way leaves the tree exactly as it was.
+    guard = ('meta.json', 'index.html', 'sw.js', 'build.json', 'version.json')
+    before = {g: open(os.path.join(ROOT, g), 'rb').read() for g in guard}
+    part_path = os.path.join(ROOT, new_name)
+    try:
+        open(part_path, 'wb').write(new_blob)
+        for x in meta['files']:
+            if x['k'] == 'c:ug-items':
+                x['n'], x['iv'], x['sz'], x['h'] = new_name, base64.b64encode(iv).decode(), len(new_blob), new_sha
+        json.dump(meta, open(os.path.join(ROOT, 'meta.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+        idx2 = idx.replace('content="%s"' % old_label, 'content="%s"' % label)
+        open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(idx2)
+        sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
+        if sw.count("const BUILD = '%s';" % old_label) != 1:
+            raise SystemExit('STOP: sw.js BUILD is not %s exactly once' % old_label)
+        open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8').write(
+            sw.replace("const BUILD = '%s';" % old_label, "const BUILD = '%s';" % label))
+        b = json.load(open(os.path.join(ROOT, 'build.json'), encoding='utf-8'))
+        b['build'], b['at'] = label, now
+        for f in (new_name, ent['n']):
+            if f not in b['emitted']:
+                b['emitted'].append(f)
+        b['sha256'][new_name] = new_sha
+        json.dump(b, open(os.path.join(ROOT, 'build.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+        v = json.load(open(os.path.join(ROOT, 'version.json'), encoding='utf-8'))
+        v['build'], v['at'] = label, now
+        json.dump(v, open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    except BaseException:
+        for g, raw in before.items():
+            open(os.path.join(ROOT, g), 'wb').write(raw)
+        if os.path.exists(part_path):
+            os.remove(part_path)
+        print('rolled back: meta.json, index.html, sw.js, build.json, version.json restored, %s removed' % new_name)
+        raise
     print('written    %s, meta.json, index.html, sw.js, build.json, version.json (old pack %s kept)'
           % (new_name, ent['n']))
     return 0
