@@ -54,10 +54,10 @@ small{color:var(--ink2)}
 
   <div class="card" id="panel" hidden>
     <div class="warn" id="warning">
-      This image is sent to an external AI provider to be read: Google's Gemini API on the free tier, or,
-      when Google's quota is exhausted, Groq's API running Qwen 3.8 27B, also on the free tier. Either may
-      use it to improve their products, and human reviewers may read it. Do not upload anything you do not
-      have permission to share.
+      This image is sent to a third-party language model on the free tier to be read. Which provider and
+      model answered is stated with each report. Free-tier capacity can occasionally be exhausted, which
+      may delay or refuse a report. Depending on the provider, the image may be used to improve their
+      products and human reviewers may read it. Do not upload anything you do not have permission to share.
     </div>
     <label class="tick" for="consent">
       <input type="checkbox" id="consent">
@@ -1441,10 +1441,12 @@ function showFail(stage, msg) {
 function showProvider(prov, model) {
   const p = String(prov || '').toLowerCase().trim();
   const m = String(model || '').trim();
+  const names = { groq: 'Groq', fallback: 'Groq', google: 'Google Gemini', gemini: 'Google Gemini' };
+  const who = names[p] || (p ? p.charAt(0).toUpperCase() + p.slice(1) : '');
   let line = '';
-  if (p === 'fallback') line = 'Provider: Groq' + (m ? ', model ' + m : '') + '.';
-  else if (p === 'google') line = 'Provider: Google Gemini.';
-  else if (m) line = 'Provider: ' + m + '.';
+  if (who && m) line = 'Provider: ' + who + ', model ' + m + '.';
+  else if (who) line = 'Provider: ' + who + '.';
+  else if (m) line = 'Provider: model ' + m + '.';
   $('prov').hidden = !line;
   $('prov').textContent = line;
 }
