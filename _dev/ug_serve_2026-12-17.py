@@ -81,6 +81,8 @@ def main():
     ap.add_argument('--write', action='store_true', help='write the bundle; default is a dry run')
     ap.add_argument('--out', help='write to this path instead of the bundle')
     ap.add_argument('--selftest', action='store_true', help='prove the round trip and stop')
+    ap.add_argument('--verify-served', action='store_true',
+                    help='for payload rows already served, compare the mapped row to the served row')
     a = ap.parse_args()
 
     spec = BANKS[a.bank]
@@ -96,6 +98,8 @@ def main():
         return 0
 
     served = {r['id'] for r in rows}
+    by_id = {r['id']: r for r in rows}
+    diffs = []
     wanted = spec['keys']
     mapped, refused, already = [], [], []
     skipped = []
@@ -111,13 +115,28 @@ def main():
             rid = r['id']
             if rid in served:
                 already.append(rid)
+                if a.verify_served:
+                    cur = by_id[rid]
+                    row = {k: r[k] for k in wanted if k in r}
+                    if 'reviewer' not in r:
+                        row['reviewer'] = None
+                    for k in wanted:
+                        if k in row and row[k] != cur.get(k):
+                            diffs.append((rid, k, row[k], cur.get(k)))
                 continue
-            missing = [k for k in wanted if k not in r]
+            # reviewer: the bank's own value. Every served row carries null or empty, so null is what a
+            # served row is here; it is written explicitly rather than omitted, and it is not a guess.
+            # status: never written by this script. A writer must state it, because a null status would
+            # claim nothing about a row's review state while looking like a value.
+            missing = [k for k in wanted if k not in r and k != 'reviewer']
             if missing:
                 for k in missing:
                     refused.append((rid, k, os.path.basename(p)))
                 continue
-            mapped.append({k: r[k] for k in wanted})
+            row = {k: r[k] for k in wanted}
+            if 'reviewer' not in r:
+                row['reviewer'] = None
+            mapped.append(row)
 
     print('payloads    %d file(s), %d row(s) mapped, %d refused, %d already served, %d file(s) carried no row list'
           % (len(a.payloads), len(mapped), len({r[0] for r in refused}), len(already), len(skipped)))
@@ -125,6 +144,11 @@ def main():
         print('  SKIPPED %s: no row list (not a row payload)' % s_)
     for rid, field, src in refused:
         print('  REFUSED %-24s missing %-14s (%s)' % (rid, field, src))
+    if a.verify_served:
+        print('verify      %d already-served row(s) compared field by field, %d field difference(s)'
+              % (len(already), len(diffs)))
+        for rid, k, got, cur in diffs[:20]:
+            print('  DIFF %-20s %-12s payload %r served %r' % (rid, k, got, cur))
     if not mapped:
         print('nothing to append')
         return 0 if not refused else 2

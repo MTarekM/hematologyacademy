@@ -248,6 +248,16 @@ def main():
     r = subprocess.run([sys.executable, os.path.join(ROOT, '_dev', 'stamp_build_meta.py')], capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit('STOP: stamp_build_meta.py failed: %s' % (r.stderr or r.stdout))
+    # The registry is a projection of the payload, so it is generated from the chunk in this worktree
+    # rather than hand-built: a registry that lags its own payload shows two Step 1 totals on the site.
+    # The bank records are stamped here for the same reason - a record that names a build it was not
+    # generated at is the defect this run exists to remove.
+    for script, args in (('stamp_bank_records.py', ['--write']),):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, '_dev', script)] + args,
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            raise SystemExit('STOP: %s failed: %s' % (script, r.stderr or r.stdout))
+        print('records    %s ok' % script)
     print('written    %s, meta.json (v4, measured_build %s, measured_at %s), version.json, build.json, index.html, sw.js'
           % (name, nxt, ts))
     return 0
