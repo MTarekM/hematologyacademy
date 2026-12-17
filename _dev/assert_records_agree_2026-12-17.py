@@ -200,52 +200,23 @@ if 'served-counts.json' in recs:
 
 print()
 
-# 5. the page comment's figures are claims about the files it names. A byte count printed beside a file
-# has the same standing as a file name: on 2026-12-17 the comment still printed 8,073,449 B for a chunk
-# the origin served at 8,073,347 B, one build after it had been verified exact.
-import subprocess
-cblock = re.search(r'Sizes measured from the served files.*?gzip-compressed\.', idx, re.S)
+# 5. THE PAGE COMMENT CARRIES NO MEASURABLE NUMBER (main's ruling, 2026-12-17 10:49). A size printed in a
+# comment is a second copy of a fact that has a home in served-bank.json, which is asserted; this copy went
+# stale by 26 bytes within one build (z880 printed 19,031,430 B for the Step 1 chunk, the served chunk at
+# z885 is 19,031,456 B). So the check is now the opposite of what it was: a byte figure in the comment is
+# the failure, not a mismatch in it. The comment may name the build it was last checked at and nothing a
+# build can measure.
+cblock = re.search(r'The two USMLE bank scripts are no longer fetched at boot.*?\*/', idx, re.S)
 if not cblock:
-    fail('the served index.html carries no bank size comment to check')
+    fail('the served index.html carries no bank comment block to check')
 else:
     ctext = cblock.group(0)
-    loader = re.search(r'var files = \[([^\]]+)\]', idx)
-    load_names = [x.strip().strip('"\'').lstrip('./') for x in loader.group(1).split(',') if x.strip()] if loader else []
-    # The comment no longer names files - each file is named once, in the loader - so the figures are
-    # matched to the loader's chunks by position: Step 1 chunk first, Step 2 CK chunk second.
-    pairs = [(n, b, g) for n, (b, g) in zip(load_names,
-             re.findall(r'(?:chunk) ([\d,]+) B, ([\d,]+) B gzipped', ctext))]
-    if not pairs:
-        fail('the page comment prints no file figures')
-    disk = gz = 0
-    for name, b_txt, g_txt in pairs:
-        if load_names and name not in load_names:
-            fail('the page comment prints %s, which the loader does not load (%s)' % (name, load_names))
-        b = fetch(name)
-        if b is None:
-            fail('the page comment prints %s, which the origin does not serve' % name)
-            continue
-        r = subprocess.run(['curl', '-s', '--compressed', '-o', '/dev/null', '-w', '%{size_download}',
-                            BASE + name], capture_output=True, text=True)
-        served_gz = int(r.stdout or 0)
-        claimed_b, claimed_gz = int(b_txt.replace(',', '')), int(g_txt.replace(',', ''))
-        disk += len(b)
-        gz += served_gz
-        if claimed_b != len(b):
-            fail('the page comment prints %s at %s B; the origin serves %d B' % (name, b_txt, len(b)))
-        elif claimed_gz != served_gz:
-            fail('the page comment prints %s at %s B gzipped; the origin sends %d B' % (name, g_txt, served_gz))
-        else:
-            ok('page comment %s: %s B and %s B gzipped, both measured at the origin' % (name, b_txt, g_txt))
-    tot = re.search(r'Together ([\d,]+) B on disk and ([\d,]+) B as the browser downloads', ctext)
-    if not tot:
-        fail('the page comment prints no total')
-    elif (int(tot.group(1).replace(',', '')), int(tot.group(2).replace(',', ''))) != (disk, gz):
-        fail('the page comment prints totals %s B / %s B; the origin measures %d B / %d B'
-             % (tot.group(1), tot.group(2), disk, gz))
+    figures = re.findall(r'[\d]{1,3}(?:,[\d]{3})+\s*B\b', ctext)
+    if figures:
+        fail('the page comment prints %d byte figure(s) %s; sizes belong in served-bank.json, which is asserted'
+             % (len(figures), figures[:3]))
     else:
-        ok('page comment totals %s B on disk and %s B gzipped, both measured at the origin'
-           % (tot.group(1), tot.group(2)))
+        ok('the page comment prints no byte figure - sizes live in served-bank.json only')
 
 # 6. the service worker's build stamp. sw.js states its own rule in its header - BUILD is baked in at
 # publish and must equal the build in version.json - and it had drifted three builds (z871 against z873).
