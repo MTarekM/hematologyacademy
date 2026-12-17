@@ -1429,6 +1429,19 @@ function showFail(stage, msg) {
   $('err').textContent = stage + ': ' + msg;
 }
 
+// The provider the function reports, in the footer's plain register. The model is named only when
+// the fallback answered, because "written by Gemini" was the sentence that turned out to be false.
+function showProvider(prov, model) {
+  const p = String(prov || '').toLowerCase().trim();
+  const m = String(model || '').trim();
+  let line = '';
+  if (p === 'fallback') line = 'Provider: Groq' + (m ? ', model ' + m : '') + '.';
+  else if (p === 'google') line = 'Provider: Google Gemini.';
+  else if (m) line = 'Provider: ' + m + '.';
+  $('prov').hidden = !line;
+  $('prov').textContent = line;
+}
+
 $('go').onclick = async () => {
   if (!picked) return;
   $('go').disabled = true; $('go').textContent = 'Reading the image...'; $('err').hidden = true; $('out').hidden = true;
@@ -1447,6 +1460,7 @@ $('go').onclick = async () => {
     if (canStream) {
       // Visible and empty from the first byte, then appended as the words arrive.
       $('out').hidden = false;
+      showProvider(res.headers.get('x-report-provider'), res.headers.get('x-report-model'));
       const reader = res.body.getReader();
       const dec = new TextDecoder();
       const hold = META_MARKER.length + 4;
@@ -1473,9 +1487,6 @@ $('go').onclick = async () => {
         if (meta) {
           $('mod').textContent = String(meta.modality || '').replaceAll('_', ' ');
           $('left').textContent = meta.limit ? (meta.used + ' of ' + meta.limit + ' today') : '';
-          const who = String(meta.model || meta.provider || '').trim();
-          $('prov').hidden = !who;
-          $('prov').textContent = who ? 'Provider: ' + who : '';
         }
         if (!text.trim()) {
           $('out').hidden = true;
@@ -1520,9 +1531,7 @@ $('go').onclick = async () => {
     }
     $('mod').textContent = (out.modality || '').replaceAll('_', ' ');
     $('left').textContent = out.limit ? (out.used + ' of ' + out.limit + ' today') : '';
-    const who = String(out.model || out.provider || '').trim();
-    $('prov').hidden = !who;
-    $('prov').textContent = who ? 'Provider: ' + who : '';
+    showProvider(out.provider, out.model);
     $('report').textContent = out.report || '';
     $('out').hidden = false;
   } catch (e) {
