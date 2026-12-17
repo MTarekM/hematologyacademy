@@ -9,6 +9,13 @@ fail if the two id sets differ in either direction.
 build that publishes the chunk. --from origin reads it from the served site, which is only valid AFTER
 the chunk it syncs is already serving; that is a precondition, not a different tool.
 
+CONTRACT, written here because it has now cost three defects in one day: an operation that reads and
+writes two artefacts reads BOTH from the same place, and a mode switch changes the source for all of
+them rather than one. This tool read the chunk from the worktree and the pack from the origin until
+09:28 on 2026-12-17, which would have synced a new chunk into a stale pack and reported work already
+done. Same shape as a record validated against the files it names, and as a page verified by reading a
+file that appears to feed it: each half correct alone, the pair wrong.
+
 The write is atomic: meta.json, index.html, sw.js and build.json are snapshotted first and restored if
 any step fails, and a part written before the failure is removed, so a half-succeeded build cannot be
 left behind.
