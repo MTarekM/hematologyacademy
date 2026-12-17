@@ -241,3 +241,14 @@ z909 and z910 commits, so the served meta.json carried a z908 build stamp while 
 z910 - the parts list was right in both, which is exactly why it went unnoticed for two publishes. The
 fold writer refuses to run when the worktree meta.json is not the served one, so the next fold would
 have caught it anyway; stage it and the refusal never fires.
+
+## A distractor is a wrong clinical belief, not a note about the item
+
+The test, settled on s1-psy-10 on 2026-12-17: would the sentence still make sense spoken by a clinician to a
+colleague about the patient? "The MAOI raises all three" passes. "Invites the muddle" does not - it is a
+sentence about the question, not about the medicine. Same class of fault as a build note in a served
+field: text about the item rather than about the case. Reasoning about why a class does what it does
+belongs in the explanation, not in an option.
+
+s1-psy-10 itself is FROZEN in the step1 writer: a payload naming it is refused before any before-value is
+read unless it carries main's decision in a top-level main_decision or decision string.
