@@ -103,23 +103,31 @@ def main():
 
     global CURRENT
     CURRENT = dict(BANKS[a.bank])
+    # THE PAGE IS THE AUTHORITY, ALWAYS. The bundle is content-addressed, so its name changes whenever its
+    # bytes do, and a same-shaped file can be sitting in the tree from an earlier or abandoned build. On
+    # 2026-12-17 this tool preferred the name baked into its own table because a stray
+    # s2data-acb206d1efb8290f.js happened to exist, and would have folded a block into a chunk nobody
+    # serves while reporting edits to fields the payload never touched. The name comes from index.html,
+    # exactly one name must match, the file must exist, and its bytes must hash to that name.
+    import re as _re
+    pat = r'(step1-[0-9a-f]{16}\.js)' if a.bank == 's1' else r'(s2data-[0-9a-f]{16}\.js)'
+    named = sorted(set(_re.findall(pat, open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read())))
+    if len(named) != 1:
+        raise SystemExit('index.html names %d %s bundle(s): %s' % (len(named), a.bank, named))
+    CURRENT['file'] = named[0]
     path = os.path.join(ROOT, CURRENT['file'])
     if not os.path.exists(path):
-        # The bundle is content-addressed, so its name changes whenever its bytes do. Resolve the name
-        # the served index.html actually names rather than trusting a name baked into this script:
-        # a stale name here once wrote a second append into the rollback copy.
-        import re as _re
-        pat = r'(step1-[0-9a-f]{16}\.js)' if a.bank == 's1' else r'(s2data-[0-9a-f]{16}\.js)'
-        named = _re.findall(pat, open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read())
-        if not named:
-            raise SystemExit('cannot find a %s bundle named by index.html' % a.bank)
-        CURRENT['file'] = sorted(named)[-1]
-        path = os.path.join(ROOT, CURRENT['file'])
-        print('resolved    %s (from index.html; the configured name no longer exists)' % CURRENT['file'])
+        raise SystemExit('index.html names %s, which is not in this tree' % CURRENT['file'])
+    print('resolved    %s (from index.html)' % CURRENT['file'])
     prefix, rows, suffix, raw = split_bundle(path, CURRENT['var'])
     rebuilt = (prefix + serialise(rows) + suffix).encode('utf-8')
     print('bundle      %s, %d rows, %d B, sha256 %s'
           % (CURRENT['file'], len(rows), len(raw), hashlib.sha256(raw).hexdigest()[:16]))
+    want_prefix = CURRENT['file'].split('-', 1)[1].split('.')[0]
+    got_prefix = hashlib.sha256(raw).hexdigest()[:len(want_prefix)]
+    if want_prefix != got_prefix:
+        raise SystemExit('%s holds bytes that hash to %s; a content-addressed name is an identity'
+                         % (CURRENT['file'], got_prefix))
     print('round trip  %s' % ('byte-identical' if rebuilt == raw else 'MISMATCH'))
     if rebuilt != raw:
         print('refusing to continue: the served bundle does not re-serialise to its own bytes')
@@ -213,9 +221,35 @@ def main():
     if not a.write:
         print('dry run: nothing written')
         return 0 if not refused else 2
-    target = a.out or path
+    new_sha = hashlib.sha256(new_bytes).hexdigest()
+    if a.out:
+        target = a.out
+    else:
+        # A CONTENT-ADDRESSED NAME IS AN IDENTITY. The new bytes go to the name their own sha256 gives them;
+        # they are never written over the file whose name is the old sha. This wrote in place until
+        # 2026-12-17 09:38, when it left s2data-6dd0fd6a0f2f09d8.js holding bytes that hash to b2ef04bc: the
+        # served chunk's identity destroyed in the worktree, and a fold that would have shipped a bundle whose
+        # name lied about its contents. And the page must name the bundle it loads, in the same build, or the
+        # build publishes a chunk nothing requests.
+        kind = 'step1' if a.bank == 's1' else 's2data'
+        target = os.path.join(ROOT, '%s-%s.js' % (kind, new_sha[:16]))
+        if os.path.exists(target) and open(target, 'rb').read() != new_bytes:
+            raise SystemExit('%s already exists with different bytes; refusing to write' % target)
+        import re as _re
+        html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+        m = _re.search(r'var files = \[([^\]]*)\]', html)
+        if not m:
+            raise SystemExit('index.html has no loader file list; refusing to write a bundle nothing loads')
+        if CURRENT['file'] not in m.group(1):
+            raise SystemExit('the loader does not name %s; refusing to guess' % CURRENT['file'])
+        newname = os.path.basename(target)
+        seg = m.group(1).replace(CURRENT['file'], newname)
+        html = html[:m.start(1)] + seg + html[m.end(1):]
+        open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html)
+        print('loader      index.html names %s in the loader now (comment regenerated after the build serves)'
+              % newname)
     open(target, 'wb').write(new_bytes)
-    print('written     %s' % target)
+    print('written     %s (%d B, sha256 %s)' % (target, len(new_bytes), new_sha[:16]))
     return 0 if not refused else 2
 
 

@@ -181,6 +181,12 @@ def main():
             sw.replace("const BUILD = '%s';" % old_label, "const BUILD = '%s';" % label))
         b = json.load(open(os.path.join(ROOT, 'build.json'), encoding='utf-8'))
         b['build'], b['at'] = label, now
+        # The merged tool's write path had never run end to end: every proof of it was a dry run, and the
+        # first real run stopped here with KeyError 'emitted' because build.json has never carried these two
+        # maps. The atomic guard rolled the whole write back, which is the guard doing its job; the shape is
+        # created rather than assumed.
+        b.setdefault('emitted', [])
+        b.setdefault('sha256', {})
         for f in (new_name, ent['n']):
             if f not in b['emitted']:
                 b['emitted'].append(f)

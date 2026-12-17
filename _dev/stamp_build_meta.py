@@ -51,4 +51,22 @@ for name, want in (('ha-build', build), ('ha-entry', './' + entry.lstrip('./')))
 out = open(IDX, 'w', encoding='utf-8')
 out.write(html)
 out.close()
+
+# sw.js states the same contract in its own header - "BUILD is baked in at publish and must equal the
+# build in version.json" - and it had drifted three builds behind (z871 while version.json said z873),
+# which is the same defect as the page comment and the records: a stamp written by its own path on its
+# own schedule. One stamping tool writes both.
+SW = ROOT + '/sw.js'
+try:
+    sw = open(SW, encoding='utf-8').read()
+except Exception as e:
+    die('cannot read %s: %s' % (SW, e))
+swpat = re.compile(r"(const BUILD = ')([^']*)(';)")
+hits = swpat.findall(sw)
+if len(hits) != 1:
+    die('expected exactly one const BUILD in sw.js, found %d' % len(hits))
+was = hits[0][1]
+sw = swpat.sub(lambda m: m.group(1) + build + m.group(3), sw, count=1)
+open(SW, 'w', encoding='utf-8').write(sw)
+print(json.dumps({'sw_js_bytes': len(sw.encode('utf-8')), 'sw_BUILD': {'was': was, 'now': build}}, indent=1))
 print(json.dumps({'index_html_bytes': len(html.encode('utf-8')), 'wrote': wrote, 'version': ver}, indent=1))
