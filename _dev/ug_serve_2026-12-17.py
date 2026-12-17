@@ -136,6 +136,16 @@ def main():
             row = {k: r[k] for k in wanted}
             if 'reviewer' not in r:
                 row['reviewer'] = None
+            # Carried through when the writer states them, never invented:
+            #   status      - required above, refused if absent
+            #   fact_source - the verbatim quote a row's fact comes from; the served shape has no slot for
+            #                 it, but the app reads rows by field name (__S2DATA forEach o.id, o.n, o.stem,
+            #                 o.ask ...), never by iterating the key set, so an extra key is inert to the
+            #                 renderer and the newest rows keep their provenance instead of being the only
+            #                 untraceable ones in the bank.
+            for extra in ('status', 'fact_source'):
+                if extra in r and extra not in row:
+                    row[extra] = r[extra]
             mapped.append(row)
 
     print('payloads    %d file(s), %d row(s) mapped, %d refused, %d already served, %d file(s) carried no row list'
