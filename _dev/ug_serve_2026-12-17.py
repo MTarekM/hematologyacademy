@@ -102,8 +102,20 @@ def main():
     a = ap.parse_args()
 
     global CURRENT
-    CURRENT = BANKS[a.bank]
+    CURRENT = dict(BANKS[a.bank])
     path = os.path.join(ROOT, CURRENT['file'])
+    if not os.path.exists(path):
+        # The bundle is content-addressed, so its name changes whenever its bytes do. Resolve the name
+        # the served index.html actually names rather than trusting a name baked into this script:
+        # a stale name here once wrote a second append into the rollback copy.
+        import re as _re
+        pat = r'(step1-[0-9a-f]{16}\.js)' if a.bank == 's1' else r'(s2data-[0-9a-f]{16}\.js)'
+        named = _re.findall(pat, open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read())
+        if not named:
+            raise SystemExit('cannot find a %s bundle named by index.html' % a.bank)
+        CURRENT['file'] = sorted(named)[-1]
+        path = os.path.join(ROOT, CURRENT['file'])
+        print('resolved    %s (from index.html; the configured name no longer exists)' % CURRENT['file'])
     prefix, rows, suffix, raw = split_bundle(path, CURRENT['var'])
     rebuilt = (prefix + serialise(rows) + suffix).encode('utf-8')
     print('bundle      %s, %d rows, %d B, sha256 %s'
