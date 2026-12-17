@@ -51,7 +51,7 @@ small{color:var(--ink2)}
     <div class="drop off" id="drop" aria-disabled="true">
       <span id="dropText">Tick the box above to choose an image</span>
       <div><small>JPEG, PNG, WEBP, HEIC, TIFF. We shrink it before sending. Nothing is kept on our side.</small></div>
-      <input type="file" id="file" accept="image/*,.tif,.tiff,image/tiff" hidden>
+      <input type="file" id="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif,.tif,.tiff,image/jpeg,image/png,image/webp,image/heic,image/heif,image/tiff" hidden>
     </div>
     <img class="prev" id="prev" hidden alt="">
     <p class="frames" id="frames" hidden></p>
@@ -1307,11 +1307,39 @@ async function toCanvas(file) {
     ctx.putImageData(img, 0, 0);
     return { canvas: c, frames: ifds.length };
   }
-  const bmp = await createImageBitmap(file);
+  const fmt = sniff(head);
+  let source = null, width = 0, height = 0;
+  try {
+    if (typeof createImageBitmap === 'function') {
+      source = await createImageBitmap(file);
+      width = source.width; height = source.height;
+    }
+  } catch (e) { source = null; }
+  if (!source) {
+    // Not every mobile browser can decode a JPEG through createImageBitmap; an <img> can.
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => {
+        const i = new Image();
+        i.onload = () => res(i);
+        i.onerror = () => rej(new Error('decode'));
+        i.src = url;
+      });
+      source = img; width = img.naturalWidth; height = img.naturalHeight;
+    } catch (e) {
+      URL.revokeObjectURL(url);
+      throw new Error('decode:' + fmt);
+    }
+    const c = document.createElement('canvas');
+    c.width = width; c.height = height;
+    c.getContext('2d').drawImage(source, 0, 0);
+    URL.revokeObjectURL(url);
+    return { canvas: c, frames: 1 };
+  }
   const c = document.createElement('canvas');
-  c.width = bmp.width; c.height = bmp.height;
-  c.getContext('2d').drawImage(bmp, 0, 0);
-  if (bmp.close) bmp.close();
+  c.width = width; c.height = height;
+  c.getContext('2d').drawImage(source, 0, 0);
+  if (source.close) source.close();
   return { canvas: c, frames: 1 };
 }
 
@@ -1359,7 +1387,12 @@ async function pick(f) {
   } catch (e) {
     picked = null;
     $('err').hidden = false;
-    $('err').textContent = 'This image could not be read. Try exporting it as PNG.';
+    const why = String((e && e.message) || e);
+    $('err').textContent = why.indexOf('too-big') >= 0
+      ? 'That image is too large to read here. Send a smaller copy.'
+      : why.indexOf('decode:heic') >= 0
+        ? 'This looks like a HEIC photo, which this browser cannot read. In Photos, share or export it as JPEG and try again.'
+        : 'This image could not be read here (' + (why.replace('decode:', '') || 'unknown format') + '). Try a JPEG or PNG copy.';
   } finally {
     $('go').textContent = label || 'Write the report';
   }
