@@ -12,7 +12,7 @@ as such in the output rather than left for silence to imply coverage.
 
 usage: verify_meta_parts.py --meta PATH [--origin URL] [--concurrency 4]
 """
-import argparse, concurrent.futures, hashlib, json, subprocess, sys, urllib.request
+import argparse, concurrent.futures, hashlib, json, subprocess, sys, time, urllib.request
 
 ORIGIN = 'https://mtarekm.github.io/hematologyacademy/'
 
@@ -65,8 +65,27 @@ def main():
             if got[:len(p['h'])] != p['h']:
                 fails.append('%s: sha256 %s served, %s recorded' % (name, got[:len(p['h'])], p['h'])); continue
             ok += 1
-    print('%d parts verified against %d named (%d entries, %d name(s) aliased to a second key)'
-          % (ok, named, len(entries), len(aliases)))
+    # ONE SPACED RETRY for a part that did not load, never a loop: the origin answers a lone 503 under
+    # a burst and then serves the same part fine, so a single non-200 is retried once before it is
+    # called a failure. A part that stays down still fails the run.
+    retried = []
+    if fails:
+        retry_names = [f.split(':')[0] for f in fails if ': unfetchable' in f or 'HTTP ' in f]
+        retry_names = [n for n in retry_names if n in by_name]
+        if retry_names:
+            time.sleep(2)
+            for name in retry_names:
+                nm, body, err = fetch(name, a.origin)
+                p = by_name[nm]
+                if err:
+                    continue
+                if len(body) != p['sz'] or hashlib.sha256(body).hexdigest()[:len(p['h'])] != p['h']:
+                    continue
+                fails = [f for f in fails if not f.startswith(nm + ':')]
+                retried.append(nm)
+                ok += 1
+    print('%d parts verified against %d named (%d entries, %d name(s) aliased to a second key)%s'
+          % (ok, named, len(entries), len(aliases), (', %d needed one retry' % len(retried)) if retried else ''))
     for n, k1, k2 in aliases:
         print('  alias: %s is named by both %r and %r, same hash' % (n, k1, k2))
     print('out of scope: parts served but not named by this record (the orphan class) are not checked here')
