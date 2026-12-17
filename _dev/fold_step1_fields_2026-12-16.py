@@ -48,6 +48,20 @@ def normalise(d):
     rows = d.get('rows')
     if isinstance(rows, list) and rows and isinstance(rows[0], dict) and 'changes' in rows[0]:
         return rows
+    if isinstance(rows, list) and rows and isinstance(rows[0], dict) and 'field' in rows[0] and 'before' in rows[0]:
+        # a flat list of per-row edits: [{id, field, before, after}]
+        out = {}
+        for c in rows:
+            slot = out.setdefault(c['id'], {'id': c['id'], 'changes': []})
+            b, af = c.get('before'), c.get('after')
+            fld = c['field']
+            # a row may carry its values bare or wrapped in a {field: value} map; both name the same edit
+            if isinstance(b, dict):
+                b = b.get(fld)
+            if isinstance(af, dict):
+                af = af.get(fld)
+            slot['changes'].append({'field': fld, 'before': b, 'after': af})
+        return list(out.values())
     out = {}
     for c in d.get('changes') or []:
         rid = c['id']
