@@ -233,3 +233,11 @@ served. So the records are written in the SAME commit as the fold, before the pu
 --source local reads the built tree on disk, not the origin, because at that moment the origin is still
 the previous build. The tool then asserts, after writing, that the record equals the page on disk on
 name, size, sha and the counts record, and exits 1 without the caller committing if it does not.
+
+## meta.json ships with the records
+
+meta.json is rewritten by every records pass and MUST be staged with them. It was left unstaged in the
+z909 and z910 commits, so the served meta.json carried a z908 build stamp while the worktree copy said
+z910 - the parts list was right in both, which is exactly why it went unnoticed for two publishes. The
+fold writer refuses to run when the worktree meta.json is not the served one, so the next fold would
+have caught it anyway; stage it and the refusal never fires.
