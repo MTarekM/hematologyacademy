@@ -1,0 +1,49 @@
+Hematology Academy app build, z903-r1, from the re-derived source tree.
+
+WHAT THIS IS
+The dist/ output of the source tree re-derived from the app chunk the site serves today
+(assets/app-0446b21d.js, build z903), with two changes applied on top:
+
+  1. 97414fe  style and origin filters: a recovery click is a session override, not a rewrite
+  2. fe9d9d1  card: carry the pack id through oa(), and stop two controls vanishing
+
+It replaces the whole app chunk. It is not a splice.
+
+FILES AND SIZES
+
+  dist/index.html                          27,845 chars   sha256 e976d062e4519ac0
+  dist/assets/app-vvt1gz4h.js          15,206,650 B       sha256 2cfe23a3145c5b13
+  dist/assets/index-zOO5fCK_.js            83,109 B       sha256 0f5d51e91dc00de3
+  dist/assets/vendor-Q3MMG5jO.js          223,639 B       sha256 686f7c9a5ff41a99
+  dist/assets/index-CP0sVxOR.css           24,686 B
+  dist/assets/app-DnmnapCJ.css              1,698 B
+  dist/assets/lhimg-BLJsT809-BLJsT809.js      107 B
+
+AGAINST WHAT THE SITE SERVES NOW
+
+  app chunk   15,206,650 B  vs served 15,206,672 B    -22 B
+  entry           83,109 B  vs served     80,957 B    +2,152 B
+  vendor         223,639 B  vs served    223,639 B    identical
+
+Containment: 58,823 of the served app chunk's 58,829 string literals are present, 99.99 per cent.
+The six absent are the two chunk filenames with new hashes, two dead stores rollup drops, and the
+two button labels the filter fix replaces.
+
+THE HEAD IS NOT VITE'S
+dist/index.html is index.template.html, the served head verbatim, with three values substituted by
+scripts/head.mjs: the build label, meta ha-entry and the entry stylesheet. The served head carries
+the startup error capture, the registry script, the ha-defer-loader, the import map, theme.css and
+presence.js, and a bare Vite head has none of them. scripts/assert-build.mjs fails the build if any
+of that is missing.
+
+NOT DEPLOYED
+Nothing here has been published. It is for a signed-in preview walk, not for the live site.
+
+META.JSON IS DELIBERATELY ABSENT, AND THE WALK WILL FAIL WITHOUT IT
+public/meta.json is 9,078 B and the site serves a 155,322 B meta.json built by the payload
+pipeline (sha256 f8481c33...). They are not the same file and the bank does not load from the
+small one. deploy.sh never copies meta.json or the *.bin payload chunks for that reason.
+
+So a preview must be assembled, not served straight from this folder: this dist/ as the root, plus
+the served meta.json and the served *.bin chunks copied in beside it. Serving dist/ on its own will
+show an empty bank and read as a regression in the walk.
