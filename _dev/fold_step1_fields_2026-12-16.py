@@ -37,6 +37,31 @@ def build_registry(items):
     return 'window.__REGISTRY=' + json.dumps(reg, separators=(',', ':'))
 
 
+def normalise(d):
+    """Accept the three payload shapes this lane has been handed, and return rows[] of {id, changes[]}.
+
+    A: rows = [{id, changes:[{field, ...}]}]                        the original shape
+    B: changes = [{id, field, before, after}]                       a flat list, one change per entry
+    C: changes = [{id, fields:{name:{before, after}}}]              one entry per row, fields named
+    Nothing is rewritten on disk; the payload's own bytes are what the gates below read.
+    """
+    rows = d.get('rows')
+    if isinstance(rows, list) and rows and isinstance(rows[0], dict) and 'changes' in rows[0]:
+        return rows
+    out = {}
+    for c in d.get('changes') or []:
+        rid = c['id']
+        slot = out.setdefault(rid, {'id': rid, 'changes': []})
+        if 'fields' in c and isinstance(c['fields'], dict):
+            for f, v in c['fields'].items():
+                slot['changes'].append({'field': f, 'before': v.get('before'), 'after': v.get('after')})
+        elif 'field' in c:
+            slot['changes'].append({'field': c['field'], 'before': c.get('before'), 'after': c.get('after')})
+    if not out:
+        raise SystemExit('STOP: payload carries neither rows[] nor a readable changes[]')
+    return list(out.values())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--payload', action='append', required=True)
@@ -70,7 +95,7 @@ def main():
     plan = []
     for p in a.payload:
         d = json.load(open(p, encoding='utf-8'))
-        rows = d.get('rows') or d.get('items')
+        rows = normalise(d)
         print('  payload %s sha %s rows %d' % (os.path.basename(p)[:44], sha256(p)[:16], len(rows)))
         for r in rows:
             rid = r['id']
@@ -157,7 +182,13 @@ def main():
                     (r'the [\d.,]+ (?:MB|B) cannot compete', 'the %s B cannot compete' % format(total, ','))]:
         html2, n = re.subn(rx, rep, html2, count=1)
         if n != 1:
-            raise SystemExit('STOP: the page comment no longer carries %r' % rx)
+            # At z885 the page stopped printing bank sizes in this comment on purpose: a number in a comment
+            # is a second copy of a fact whose home is served-bank.json. A pattern that is not there is
+            # therefore skipped, not fatal - but the NAME substitution below is fatal if it does not land.
+            print('  comment pattern absent from this page, skipped: %r' % rx)
+    if ('./' + name) not in html2 or ('./' + served_name) in html2:
+        raise SystemExit('STOP: index.html does not name %s and drop %s' % (name, served_name))
+    print('  page names ./%s and no longer names ./%s' % (name, served_name))
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html2)
     nxt = next_build(ROOT)
     bump_label(ROOT, nxt)
