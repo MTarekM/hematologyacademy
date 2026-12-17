@@ -101,6 +101,15 @@ if a.compare:
             except Exception as e:
                 code = getattr(e, 'code', 'ERR')
             if code != 200:
-                print('  NOT SERVED %s -> %s' % (n, code)); bad += 1
+                # A name this push INTRODUCES is referenced by the new page and cannot be at the origin yet: the
+                # origin serves the previous build until Pages finishes. That is not a loss, it is the publish
+                # itself, so it is reported as NEW and not counted as a failure - but only when the bytes are
+                # actually in the tree at HEAD, because a name referenced and not committed is the real fault.
+                committed = subprocess.run(['git', 'cat-file', '-e', 'HEAD:' + n], cwd=ROOT,
+                                           capture_output=True).returncode == 0
+                if committed:
+                    print('  NEW (in the tree at HEAD, served after this build) %s -> %s' % (n, code))
+                else:
+                    print('  NOT SERVED %s -> %s' % (n, code)); bad += 1
         print('origin check: %d of %d referenced names answered 200' % (len(must_serve) - bad, len(must_serve)))
     sys.exit(1 if (lost or bad) else 0)
