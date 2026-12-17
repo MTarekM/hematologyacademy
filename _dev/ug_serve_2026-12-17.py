@@ -161,8 +161,16 @@ def main():
                     if src_k in patched and dst_k not in patched:
                         patched[dst_k] = patched[src_k]
                 changed = {k: v for k, v in patched.items() if k in by_id[rid] and by_id[rid][k] != v}
-                if changed:
-                    edits.append((rid, changed))
+                # A KEY THE SERVED ROW DOES NOT CARRY IS STILL A CHANGE. This loop used to take only keys that
+                # already existed, so a payload that fills a field the row never had was silently dropped: the
+                # four-page block's s2ck-neuro-201 gains `page` (18 keys -> 19, declared in its manifest) and
+                # the fold reported only its `source`, leaving the approved page absent and the row unchanged
+                # in the field the repair exists for. Added keys are applied and reported as ADDED, and no key
+                # is ever removed because update() cannot remove one.
+                added = {k: v for k, v in patched.items()
+                         if k not in by_id[rid] and k in CURRENT['keys'] and not k.endswith('_corrected')}
+                if changed or added:
+                    edits.append((rid, changed, added))
                 continue
             if rid in by_id:
                 already.append(rid)
@@ -192,8 +200,9 @@ def main():
 
     if a.update:
         print('update      %d row(s) change, %d id(s) not in the bundle' % (len(edits), len(not_found)))
-        for rid, ch in edits[:15]:
-            print('  EDIT %-20s %s' % (rid, ','.join(sorted(ch))))
+        for rid, ch, ad in edits[:15]:
+            print('  EDIT %-20s %s%s' % (rid, ','.join(sorted(ch)) or '-',
+                                         ('  ADDED ' + ','.join(sorted(ad))) if ad else ''))
         for rid, src in not_found[:15]:
             print('  NOT FOUND %-20s (%s)' % (rid, src))
         if not a.write:
@@ -202,8 +211,9 @@ def main():
         if not_found:
             print('refusing to write: %d payload id(s) are not in the bundle' % len(not_found))
             return 2
-        for rid, ch in edits:
+        for rid, ch, ad in edits:
             by_id[rid].update(ch)
+            by_id[rid].update(ad)
         out_rows = rows
     else:
         if not mapped:
