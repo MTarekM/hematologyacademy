@@ -24,6 +24,32 @@ def sha256(p):
     return h.hexdigest()
 
 
+# Rows this lane will not fold without an explicit decision from main naming the row. A freeze is a
+# deploy refusal, not a gate refusal: it happens before any before-value is read, and it exists because
+# two payloads from two lanes disagreed about one row three times in one day (z898 removed a lure
+# sentence, z909 put a reworded one back, z910 deleted it again) and nothing arbitrated between them.
+# A payload may lift a freeze only by carrying main's decision itself, in a top-level "main_decision"
+# or "decision" string that names the row id. Silence is a refusal.
+FROZEN = {
+    's1-psy-10': 'distractors moved three times on 2026-12-17 (z898 trim, z909 lure re-added reworded, '
+                 'z910 delete); main froze the row and owns the next decision',
+}
+
+
+def frozen_refusal(d, rid):
+    """Return the refusal line for a frozen row, or None when this payload carries main's decision."""
+    if rid not in FROZEN:
+        return None
+    for k in ('main_decision', 'decision'):
+        v = d.get(k)
+        if isinstance(v, str) and rid in v:
+            print('FROZEN LIFTED  %s: the payload carries a decision naming it' % rid)
+            return None
+    return ('REFUSED: %s is FROZEN in this lane - %s. A payload may fold it only when it carries main\'s '
+            'decision in a top-level "main_decision" or "decision" string naming the row. Take it to main.'
+            % (rid, FROZEN[rid]))
+
+
 def build_registry(items):
     counts = collections.Counter(x.get('chapter') for x in items)
     modules = [{'ch': k, 'count': v} for k, v in counts.most_common()]
@@ -170,6 +196,9 @@ def main():
         print('  payload %s sha %s rows %d' % (os.path.basename(p)[:44], sha256(p)[:16], len(rows)))
         for r in rows:
             rid = r['id']
+            why = frozen_refusal(d, rid)
+            if why:
+                raise SystemExit(why)
             row = by.get(rid)
             if row is None:
                 raise SystemExit('STOP: %s is not in the served chunk' % rid)
