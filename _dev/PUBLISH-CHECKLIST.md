@@ -166,6 +166,17 @@ Step 3 has 1,925 rows that exist only inside the `c:ug-items` pack.
    The same rule applies to any artefact derived from the index or the bank set: the derivation runs in
    the publishing run, because a derivation that is a file on disk is a measurement of an older site.
 
+20. **Old builds are pruned on purpose, so a previous build cannot be read back from the origin.**
+   A publish does not delete, but a pruning pass does: commit 85a7c01 deleted 448 files, the published
+   set is about 0.66 GB, and a previous build's chunk or pack part returns the app shell or 404 at the
+   origin. `meta.json` names the current set only (974 parts at z834), so the origin cannot answer "what
+   changed since the build I compared against". Any lane that needs an id-level diff across builds keeps
+   its own copy of the previous build - the plaintext it folded from, or the part it read - before the
+   next pruning pass. The deploy lane states this in the `pruning_note` of `served-counts.json`; this is
+   the rule that note points to. The cost of skipping it is not hypothetical: on 17 December a lane ran a
+   signed-in browser scan of the live packs against a two-build-old export whose part had already been
+   pruned, and spent the scan looking for a bank that was never in the families it read.
+
 ## The build gate (added 16 December 2026, after the owner could not open the site at 21:43)
 
 NEVER push while the Pages API reports a run in progress. Two overlapping deploys are how a
