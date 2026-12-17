@@ -13,14 +13,19 @@ Two properties, in this order, both fail-closed:
    added. If the round trip is not identical the run stops: a converter that cannot reproduce what is
    already there cannot be trusted to add to it.
 
-2. REFUSE RATHER THAN DEFAULT. Every appended row must carry every key the served shape carries, in the
-   served key order. A row missing any of them is refused with its id and the field name, so a writer
-   lane can act on the refusal without asking anyone. No field is invented, normalised or filled with a
-   default; a row that cannot be stated in full is not served.
+2. REFUSE RATHER THAN DEFAULT. Every appended row must carry every key the served shape carries. A row
+   missing any of them is refused with its id and the field name, so a writer lane can act on the
+   refusal without asking anyone. No field is invented, normalised or filled with a default.
+
+MODES
+  (default)        append new rows; rows already served are skipped
+  --update         edit existing rows in place by id (repair blocks). The row count must not move and
+                   any payload id the bundle does not carry is a refusal, not a silent skip.
+  --verify-served  compare each payload row to the served row of the same id, field by field
+  --selftest       prove the round trip and stop
 
 usage:
-    ug_serve_2026-12-17.py --bank s1 payload.json [payload.json ...] [--write] [--out PATH]
-    ug_serve_2026-12-17.py --bank s1 --selftest
+    ug_serve_2026-12-17.py --bank s1 payload.json [...] [--write] [--update] [--verify-served]
 """
 import argparse, hashlib, json, os, sys
 
@@ -30,35 +35,32 @@ BANKS = {
            'keys': ['id', 'ak', 'step', 'chapter', 'topic', 'stem', 'ask', 'options', 'answer',
                     'explanation', 'source', 'source_book', 'source_page', 'reviewer', 'status',
                     'distractors', 'ch', 'faS', 'faL', 'faC', 'faH', 'sec']},
-    's2ck': {'file': 's2data-19dee311967b599a.js', 'var': 'window.__S2DATA=',
+    's2ck': {'file': 's2data-acb206d1efb8290f.js', 'var': 'window.__S2DATA=',
              'keys': ['answer', 'ask', 'chapter', 'distractors', 'explanation', 'id', 'options',
                       'page', 'pdf_page', 'source', 'source_book', 'stem', 'step', 'tag', 'topic',
                       'objective', 'n', 'sec', 'ak']},
 }
+# Carried through when the writer states them, never invented:
+#   status      - required of the writer; a null status would claim nothing about review state
+#   fact_source - the verbatim quote a row's fact comes from. The served shape has no slot for it, but
+#                 the app reads rows by field name (__S2DATA forEach o.id, o.n, o.stem, o.ask ...) and
+#                 never iterates the key set, so an extra key is inert to the renderer and the newest
+#                 rows keep their provenance instead of being the least traceable in the bank.
+CARRY = ('status', 'fact_source')
 
 
 def split_bundle(path, var):
-    """Return (prefix, rows, suffix, raw_bytes). The prefix is everything up to and including '['."""
     raw = open(path, 'rb').read()
     txt = raw.decode('utf-8')
     i = txt.index(var) + len(var)
-    if not txt[i:i + 1] == '[':
+    if txt[i:i + 1] != '[':
         raise SystemExit('bundle %s does not open its array right after %s' % (path, var))
-    start = i
     end = txt.rindex(']') + 1
-    rows = json.loads(txt[start:end])
-    return txt[:start], rows, txt[end:], raw
+    return txt[:i], json.loads(txt[i:end]), txt[end:], raw
 
 
 def serialise(rows):
     return json.dumps(rows, ensure_ascii=False, separators=(',', ':'))
-
-
-def prove_roundtrip(path, var):
-    prefix, rows, suffix, raw = split_bundle(path, var)
-    rebuilt = (prefix + serialise(rows) + suffix).encode('utf-8')
-    ok = rebuilt == raw
-    return ok, prefix, rows, suffix, raw
 
 
 def load_payload_rows(path):
@@ -68,10 +70,23 @@ def load_payload_rows(path):
         return None
     if isinstance(d, list):
         return d
-    for k in ('rows', 'items', 'questions', 'data'):
+    for k in ('items', 'rows', 'questions', 'data'):
         if isinstance(d.get(k), list):
             return d[k]
     return None
+
+
+def shape(r):
+    """Map a payload row into the served key order, then carry the stated extras."""
+    row = {k: r[k] for k in CURRENT['keys'] if k in r}
+    if 'reviewer' not in row:
+        # reviewer: the bank's own value. Every served Step 1 row carries null or empty, so null is
+        # what a served row is; written explicitly rather than omitted, and not a guess.
+        row['reviewer'] = None
+    for extra in CARRY:
+        if extra in r and extra not in row:
+            row[extra] = r[extra]
+    return row
 
 
 def main():
@@ -80,29 +95,29 @@ def main():
     ap.add_argument('payloads', nargs='*')
     ap.add_argument('--write', action='store_true', help='write the bundle; default is a dry run')
     ap.add_argument('--out', help='write to this path instead of the bundle')
-    ap.add_argument('--selftest', action='store_true', help='prove the round trip and stop')
+    ap.add_argument('--update', action='store_true', help='edit existing rows in place by id')
     ap.add_argument('--verify-served', action='store_true',
-                    help='for payload rows already served, compare the mapped row to the served row')
+                    help='compare payload rows already served against the served row')
+    ap.add_argument('--selftest', action='store_true', help='prove the round trip and stop')
     a = ap.parse_args()
 
-    spec = BANKS[a.bank]
-    path = os.path.join(ROOT, spec['file'])
-    ok, prefix, rows, suffix, raw = prove_roundtrip(path, spec['var'])
+    global CURRENT
+    CURRENT = BANKS[a.bank]
+    path = os.path.join(ROOT, CURRENT['file'])
+    prefix, rows, suffix, raw = split_bundle(path, CURRENT['var'])
+    rebuilt = (prefix + serialise(rows) + suffix).encode('utf-8')
     print('bundle      %s, %d rows, %d B, sha256 %s'
-          % (spec['file'], len(rows), len(raw), hashlib.sha256(raw).hexdigest()[:16]))
-    print('round trip  %s' % ('byte-identical' if ok else 'MISMATCH'))
-    if not ok:
+          % (CURRENT['file'], len(rows), len(raw), hashlib.sha256(raw).hexdigest()[:16]))
+    print('round trip  %s' % ('byte-identical' if rebuilt == raw else 'MISMATCH'))
+    if rebuilt != raw:
         print('refusing to continue: the served bundle does not re-serialise to its own bytes')
         return 1
     if a.selftest or not a.payloads:
         return 0
 
-    served = {r['id'] for r in rows}
     by_id = {r['id']: r for r in rows}
-    diffs = []
-    wanted = spec['keys']
-    mapped, refused, already = [], [], []
-    skipped = []
+    mapped, refused, already, skipped, edits, not_found, diffs = [], [], [], [], [], [], []
+
     for p in a.payloads:
         rows_in = load_payload_rows(p)
         if rows_in is None:
@@ -113,62 +128,67 @@ def main():
                 refused.append(('(no id)', 'id', os.path.basename(p)))
                 continue
             rid = r['id']
-            if rid in served:
+            if a.update:
+                if rid not in by_id:
+                    not_found.append((rid, os.path.basename(p)))
+                    continue
+                changed = {k: v for k, v in r.items() if k in by_id[rid] and by_id[rid][k] != v}
+                if changed:
+                    edits.append((rid, changed))
+                continue
+            if rid in by_id:
                 already.append(rid)
                 if a.verify_served:
-                    cur = by_id[rid]
-                    row = {k: r[k] for k in wanted if k in r}
-                    if 'reviewer' not in r:
-                        row['reviewer'] = None
-                    for k in wanted:
-                        if k in row and row[k] != cur.get(k):
-                            diffs.append((rid, k, row[k], cur.get(k)))
+                    row = shape(r)
+                    for k in CURRENT['keys']:
+                        if k in row and row[k] != by_id[rid].get(k):
+                            diffs.append((rid, k, row[k], by_id[rid].get(k)))
                 continue
-            # reviewer: the bank's own value. Every served row carries null or empty, so null is what a
-            # served row is here; it is written explicitly rather than omitted, and it is not a guess.
-            # status: never written by this script. A writer must state it, because a null status would
-            # claim nothing about a row's review state while looking like a value.
-            missing = [k for k in wanted if k not in r and k != 'reviewer']
+            missing = [k for k in CURRENT['keys'] if k not in r and k != 'reviewer']
             if missing:
                 for k in missing:
                     refused.append((rid, k, os.path.basename(p)))
                 continue
-            row = {k: r[k] for k in wanted}
-            if 'reviewer' not in r:
-                row['reviewer'] = None
-            # Carried through when the writer states them, never invented:
-            #   status      - required above, refused if absent
-            #   fact_source - the verbatim quote a row's fact comes from; the served shape has no slot for
-            #                 it, but the app reads rows by field name (__S2DATA forEach o.id, o.n, o.stem,
-            #                 o.ask ...), never by iterating the key set, so an extra key is inert to the
-            #                 renderer and the newest rows keep their provenance instead of being the only
-            #                 untraceable ones in the bank.
-            for extra in ('status', 'fact_source'):
-                if extra in r and extra not in row:
-                    row[extra] = r[extra]
-            mapped.append(row)
+            mapped.append(shape(r))
 
-    print('payloads    %d file(s), %d row(s) mapped, %d refused, %d already served, %d file(s) carried no row list'
+    print('payloads    %d file(s), %d mapped, %d refused, %d already served, %d file(s) with no row list'
           % (len(a.payloads), len(mapped), len({r[0] for r in refused}), len(already), len(skipped)))
-    for s_ in skipped:
-        print('  SKIPPED %s: no row list (not a row payload)' % s_)
     for rid, field, src in refused:
         print('  REFUSED %-24s missing %-14s (%s)' % (rid, field, src))
+
     if a.verify_served:
-        print('verify      %d already-served row(s) compared field by field, %d field difference(s)'
+        print('verify      %d row(s) compared field by field, %d difference(s)'
               % (len(already), len(diffs)))
         for rid, k, got, cur in diffs[:20]:
             print('  DIFF %-20s %-12s payload %r served %r' % (rid, k, got, cur))
-    if not mapped:
-        print('nothing to append')
-        return 0 if not refused else 2
 
-    out_rows = rows + mapped
-    body = serialise(out_rows)
-    new_bytes = (prefix + body + suffix).encode('utf-8')
-    print('append      %d row(s): %s .. %s' % (len(mapped), mapped[0]['id'], mapped[-1]['id']))
-    print('bundle      %d -> %d rows, %d -> %d B, new sha256 %s'
-          % (len(rows), len(out_rows), len(raw), len(new_bytes),
+    if a.update:
+        print('update      %d row(s) change, %d id(s) not in the bundle' % (len(edits), len(not_found)))
+        for rid, ch in edits[:15]:
+            print('  EDIT %-20s %s' % (rid, ','.join(sorted(ch))))
+        for rid, src in not_found[:15]:
+            print('  NOT FOUND %-20s (%s)' % (rid, src))
+        if not a.write:
+            print('dry run: nothing written')
+            return 0 if not not_found else 2
+        if not_found:
+            print('refusing to write: %d payload id(s) are not in the bundle' % len(not_found))
+            return 2
+        for rid, ch in edits:
+            by_id[rid].update(ch)
+        out_rows = rows
+    else:
+        if not mapped:
+            print('nothing to append')
+            return 0 if not refused else 2
+        out_rows = rows + mapped
+        print('append      %d row(s): %s .. %s' % (len(mapped), mapped[0]['id'], mapped[-1]['id']))
+
+    new_bytes = (prefix + serialise(out_rows) + suffix).encode('utf-8')
+    if len(out_rows) != len(rows) and a.update:
+        raise SystemExit('row count moved under --update; refusing to write')
+    print('bundle      %d -> %d rows, %d -> %d B (delta %+d), new sha256 %s'
+          % (len(rows), len(out_rows), len(raw), len(new_bytes), len(new_bytes) - len(raw),
              hashlib.sha256(new_bytes).hexdigest()[:16]))
     if not a.write:
         print('dry run: nothing written')
