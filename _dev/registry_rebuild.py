@@ -19,7 +19,7 @@ enc = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 CHAP_FIELD = 'chapter'
 
 
-def rebuild(rows, chunk_name, served_reg_text):
+def rebuild(rows, chunk_name, served_reg_text, chunk_sha=None):
     obj, end = json.JSONDecoder().raw_decode(served_reg_text[len(SITE_REG):])
     tail = served_reg_text[len(SITE_REG) + end:]
     counts = {}
@@ -31,7 +31,10 @@ def rebuild(rows, chunk_name, served_reg_text):
             order.append(c)
         counts[c] += 1
     ug = obj['banks']['ug']
-    ug['bank'] = chunk_name
+    if 'bank' in ug:
+        ug['bank'] = chunk_name
+    if chunk_sha:
+        obj['built_against'] = chunk_sha
     ug['items'] = len(rows)
     modules = ug['sections'][0]['modules']
     known = {m['ch'] for m in modules}
@@ -58,7 +61,8 @@ def main():
     if served is None:
         print('need the served registry at /tmp/reg_served.js')
         return 2
-    out, counts = rebuild(rows, chunk_name, served)
+    chunk_sha = hashlib.sha256(open(chunk_path, 'rb').read()).hexdigest()
+    out, counts = rebuild(rows, chunk_name, served, chunk_sha)
     same = out == served
     print('rows %d | chapters %d | reproduces the served registry byte for byte: %s'
           % (len(rows), len(counts), same))
