@@ -199,7 +199,7 @@ function setMode(next) {
   $("hint").textContent =
     next === "ask"
       ? "Every answer shows the count of matching abstracts across the whole corpus, and lists any claim it refused to use."
-      : "Returns criteria, every included abstract with its reason, the near misses with theirs, and counts at each step. Uses three of your daily searches.";
+      : "Screens the corpus without a model: the count of matching abstracts by meeting and year, then the abstracts themselves with their opening lines. No written answer, and nothing is taken from your daily searches.";
   $("q").placeholder =
     next === "ask"
       ? "Which HLA mismatches still affect outcomes when post-transplant cyclophosphamide is used?"
@@ -221,7 +221,8 @@ async function run() {
   $("stages").innerHTML = "";
   $("out").innerHTML = '<div class="card empty">Searching the corpus…</div>';
 
-  const body = { question, mode };
+  // The screening tab never touches a model: the function's search mode is retrieval and counts only.
+  const body = { question, mode: mode === "systematic" ? "search" : "ask" };
   const conf = $("conf").value.split(",").map((s) => s.trim()).filter(Boolean);
   const year = $("year").value.split(",").map((s) => parseInt(s.trim(), 10)).filter((n) => Number.isInteger(n));
   if (conf.length) body.conf = conf;
@@ -240,6 +241,14 @@ async function run() {
       return;
     }
     if (!res.body) { $("out").innerHTML = '<div class="card err">Could not read the answer stream.</div>'; return; }
+
+    // The shape follows the request, not a promise: a JSON body is parsed, an event stream is read.
+    if (String(res.headers.get("content-type") || "").includes("application/json")) {
+      const j = await res.json().catch(() => null);
+      if (j) { render(j); return; }
+      $("out").innerHTML = '<div class="card err">Could not read the answer.</div>';
+      return;
+    }
 
     const reader = res.body.getReader();
     const dec = new TextDecoder();
@@ -293,7 +302,26 @@ function citeChip(c, urls) {
     : `<span class="cite">${esc(id)}</span>`;
 }
 
+function searchCard(r) {
+  const c = r.count || {};
+  const byConf = Object.entries(c.by_conf || {}).map(([k, v]) => `${esc(k)} ${v}`).join(" \u00b7 ");
+  const byYear = Object.entries(c.by_year || {}).map(([k, v]) => `${esc(k)} ${v}`).join(" \u00b7 ");
+  const ms = r.ms || {};
+  const timing = [ms.retrieve != null ? `retrieve ${Math.round(ms.retrieve)}ms` : "",
+                  ms.count != null ? `count ${Math.round(ms.count)}ms` : "",
+                  ms.total != null ? `total ${Math.round(ms.total)}ms` : ""].filter(Boolean).join(" \u00b7 ");
+  const rows = (r.results || []).map((x) => {
+    const id = `${esc(x.conf)}:${esc(x.abstract_id)}`;
+    const link = x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title || x.abstract_id)}</a>` : esc(x.title || x.abstract_id);
+    return `<li>${link} <span class="cite">${id}</span>${x.head ? `<div class="empty">${esc(x.head)}</div>` : ""}</li>`;
+  }).join("");
+  const total = c.total != null ? `<div><b>${esc(String(c.total))}</b> matching abstracts</div>` : "";
+  const shown = r.returned != null && c.total != null && r.returned < c.total ? `<div class="empty">Showing the first ${esc(String(r.returned))} of ${esc(String(c.total))}.</div>` : "";
+  $("out").innerHTML = `<div class="card">${total}${byConf ? `<div class="empty">${byConf}</div>` : ""}${byYear ? `<div class="empty">${byYear}</div>` : ""}${timing ? `<div class="empty">${esc(timing)}</div>` : ""}${shown}${rows ? `<ol class="results">${rows}</ol>` : '<div class="empty">Nothing matched.</div>'}</div>`;
+}
+
 function render(r) {
+  if (r && (r.mode === "search" || (r.count && r.results))) { searchCard(r); return; }
   const urls = {};
   (r.citations || []).forEach((c) => { if (c.url) urls[`${c.conf}:${c.abstract_id}`] = c.url; });
   if (r.refused) { $("out").innerHTML = refusalCard(r); return; }
