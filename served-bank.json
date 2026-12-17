@@ -1,1 +1,23 @@
-{"build":"z859","bank":"step1-e72f7d846b20b94b.js","sha256":"e72f7d846b20b94b9932d368fbbb112a36b1c8fe211dad11e9616e10b05e3fd1","rows":5814,"banks":{"ug":{"name":"step1-e72f7d846b20b94b.js","bytes":19031601,"sha256":"e72f7d846b20b94b9932d368fbbb112a36b1c8fe211dad11e9616e10b05e3fd1","rows":5814},"s2ck":{"name":"s2data-19dee311967b599a.js","bytes":8050403,"sha256":"19dee311967b599a15f35d0d66d6e10cf6ee0f4f6895698364761fbf0a1c5f9b","rows":2971}},"derived_from":"index.html's defer-loader `var files`; bytes, sha256 and rows measured from the files in the commit that carries this record, not declared","written_at":"2026-12-17T06:34:42Z","measured_build":"z859"}
+{
+ "build": "z867",
+ "bank": "step1-7d6f197d86105ee1.js",
+ "sha256": "7d6f197d86105ee1fa424b4e7bce83b22b708ee8b6d4a3b01e46a8661c671eec",
+ "rows": 5814,
+ "banks": {
+  "ug": {
+   "name": "step1-7d6f197d86105ee1.js",
+   "bytes": 19031312,
+   "sha256": "7d6f197d86105ee1fa424b4e7bce83b22b708ee8b6d4a3b01e46a8661c671eec",
+   "rows": 5814
+  },
+  "s2ck": {
+   "name": "s2data-717b7242b1b31c28.js",
+   "bytes": 8073449,
+   "sha256": "717b7242b1b31c2876911fc901478bdfc4954cb7e9f33e6eff87f786d16b5ab2",
+   "rows": 2971
+  }
+ },
+ "derived_from": "index.html's defer-loader `var files`; bytes, sha256 and rows measured from the files in the commit that carries this record, not declared",
+ "written_at": "2026-12-17T07:12:29Z",
+ "measured_build": "z867"
+}
