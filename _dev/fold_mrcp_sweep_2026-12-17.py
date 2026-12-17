@@ -124,6 +124,11 @@ def main():
                     help="payload not named by a manifest, as 'path|sha8|label' (repeatable)")
     ap.add_argument('--write', action='store_true')
     a = ap.parse_args()
+    # THE WITHDRAWAL CHECK COMES FIRST - see _dev/withdrawn_guard.py. Runs over every payload file named on
+    # the command line and every --extra before any of them is parsed for rows or for a gate verdict.
+    import withdrawn_guard
+    for _p in [x for x in getattr(a, 'payloads', []) or []] + list(a.extra or []):
+        withdrawn_guard.refuse_if_withdrawn(_p)
 
     meta = json.load(open(os.path.join(ROOT, 'meta.json'), encoding='utf-8'))
     row = [r for r in meta['files'] if r['k'] == 'c:mrcp-items'][0]

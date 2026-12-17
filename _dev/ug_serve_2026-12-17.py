@@ -100,6 +100,12 @@ def main():
                     help='compare payload rows already served against the served row')
     ap.add_argument('--selftest', action='store_true', help='prove the round trip and stop')
     a = ap.parse_args()
+    # THE WITHDRAWAL CHECK COMES FIRST (main, 2026-12-17 10:57). Before a payload is parsed for a verdict and
+    # before any gate status is read, so a replay, a retry and a backlog run all hit it. A withdrawn payload that
+    # gates clean is exactly the case it is for.
+    import withdrawn_guard
+    for _p in a.payloads:
+        withdrawn_guard.refuse_if_withdrawn(_p)
 
     global CURRENT
     CURRENT = dict(BANKS[a.bank])
