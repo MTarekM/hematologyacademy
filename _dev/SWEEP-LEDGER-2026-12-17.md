@@ -14,6 +14,9 @@ origin, not estimated. Where a number was published wrongly, both figures are sh
 | z838 | 98314bd | 240 | 8,129 | 1,505 | 374 | ed26fba23dac7277.bin, 2,459,470 B |
 | z839 | aafdf08 | 78 | 8,207 | 1,583 | 374 | bba9a719519ea0bd.bin, 2,480,837 B |
 | z840 (withdraw) | 5195f1e | -14 | 8,193 | 1,583 | 360 | 302cebd91da98880.bin, 2,474,244 B |
+| z841 | 59deb0e | 3 | 8,196 | 1,583 | 363 | 5b69068864624db1.bin, 2,475,756 B |
+| z842 | 9b58330 | 12 | 8,208 | 1,583 | 375 | 9aae58d4b5a69fa8.bin, 2,482,395 B |
+| z843 (withdraw) | 45c709f | -2 | 8,206 | 1,583 | 373 | 0dfef36d12e6f3ff.bin, 2,481,395 B |
 
 ## Correction carried in the z836 commit message
 
@@ -91,3 +94,25 @@ would also collide in a map, which keeps the first mapping and silently drops th
 
 Measured after the build: pack 8,207 -> 8,193, MRCP2-PHARM 374 -> 360, MRCP1-PHARM unchanged at 1,583,
 every dropped id absent, every survivor present, 278 present, previous part still served as rollback.
+
+## After the withdraw: absence has two meanings
+
+A fold rule that reads "absent from the pack" as "fold it" was correct until a row could legitimately be
+absent. The z840 withdraw made absence ambiguous - never delivered, or deliberately removed - and the
+first dry run after it offered fifteen rows, twelve of them ids that had just been withdrawn. The fold
+now takes `--exclude-ledger` (the fourteen z840 ids plus 473) and never folds one, and an extra payload
+is named by path and must match its declared sha256.
+
+The list was tested rather than assumed: a payload identical to the 475 row but carrying id 473 offered
+zero candidates.
+
+The same shape appeared four times in one night - a screen scoring a row against itself, this fold rule,
+the withdrawal ledger that could not tell a withdrawn id from one never delivered, and the coverage
+manifest's verdict column. Each compared a thing to a property that can coincide instead of to an
+identity, and each was found by a lane reading its own output rather than by a check firing.
+
+## z843: the third withdrawal named had nothing to remove
+
+MRCP2-PHARM-312 is not served, at z841 or z842, so the 312 -> 204 withdrawal was not run: the tool
+refuses a drop of an id that is not served, and its survivor 204 is served. 403 -> 294 and 232 -> 295
+both ran. Pack 8,208 -> 8,206.
