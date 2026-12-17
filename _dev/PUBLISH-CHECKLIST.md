@@ -191,3 +191,25 @@ tab ends up holding an index.html that names a chunk the edge has not got yet; t
         | grep -q '"status": "built"'; do sleep 10; done
 
 Also: a publish never deletes the previous chunk, entry or pack part. Old files are the rollback.
+
+## The three pre-push checks, and what they are not
+
+Before every publish, run `python3 _dev/pre_push_checks.py` (exit 1 refuses the push). It runs:
+
+1. `_dev/check_preloads.py` — every file the entry preloads answers 200 at its committed byte count.
+2. `_dev/check_imports_2026-12-17.py` — every static import in the served entry and app chunk resolves 200, each
+   specifier resolved against the URL of the file that imports it. (A probe that resolved against the origin root
+   reported two false 404s on 17 December for files that serve fine under assets/.)
+3. `_dev/inventory_hashed_2026-12-17.py --compare ... --origin` — no content-hashed name the served page or its
+   rollback target references has gone missing or non-200. A name leaving the tree is information; a referenced one
+   is a failure.
+
+THE SAME SCRIPT IS INSTALLED AS A GIT PRE-PUSH HOOK, and this clone has `core.hooksPath=/dev/null`, which disables
+hooks. To let it fire, push with the hooks path named:
+
+    git -c core.hooksPath=/downloads/wt-s3/.git/hooks -c credential.helper=... push origin HEAD:main
+
+WHAT THAT IS, STATED SO NOBODY LATER READS IT AS MORE: a wrapper is discipline, not a control. A push from another
+clone, or any invocation that forgets the flag, skips the hook entirely. Binding every publish needs a token that can
+write a workflow file, which is the owner's decision and has not been granted. Until then, "hook installed" does not
+mean "cannot be bypassed".
