@@ -47,10 +47,10 @@ small{color:var(--ink2)}
 
   <div class="card" id="panel" hidden>
     <div class="warn" id="warning">
-      This image goes to one of two AI services, and which one depends on availability.
-      Google's Gemini API on the free tier may use it to improve their products, and human reviewers may read it.
-      Groq, which runs the backup model, does not train on it and keeps it only briefly for reliability checks.
-      Do not upload anything you do not have permission to share.
+      This image is sent to an external AI provider to be read: Google's Gemini API on the free tier, or,
+      when Google's quota is exhausted, Groq's API running Qwen 3.8 27B, also on the free tier. Either may
+      use it to improve their products, and human reviewers may read it. Do not upload anything you do not
+      have permission to share.
     </div>
     <label class="tick" for="consent">
       <input type="checkbox" id="consent">
@@ -70,7 +70,8 @@ small{color:var(--ink2)}
   <div class="card" id="out" hidden>
     <p><span class="tag" id="mod"></span><span class="tag" id="left"></span></p>
     <div class="report" id="report"></div>
-    <p class="foot">Written by Gemini on the free tier. Not checked by a haematologist.</p>
+    <p class="foot">Written by an AI model on a free tier, not checked by a haematologist. The provider is named in the response.</p>
+    <p class="foot" id="prov" hidden></p>
   </div>
 </main>
 
@@ -1472,6 +1473,9 @@ $('go').onclick = async () => {
         if (meta) {
           $('mod').textContent = String(meta.modality || '').replaceAll('_', ' ');
           $('left').textContent = meta.limit ? (meta.used + ' of ' + meta.limit + ' today') : '';
+          const who = String(meta.model || meta.provider || '').trim();
+          $('prov').hidden = !who;
+          $('prov').textContent = who ? 'Provider: ' + who : '';
         }
         if (!text.trim()) {
           $('out').hidden = true;
@@ -1516,6 +1520,9 @@ $('go').onclick = async () => {
     }
     $('mod').textContent = (out.modality || '').replaceAll('_', ' ');
     $('left').textContent = out.limit ? (out.used + ' of ' + out.limit + ' today') : '';
+    const who = String(out.model || out.provider || '').trim();
+    $('prov').hidden = !who;
+    $('prov').textContent = who ? 'Provider: ' + who : '';
     $('report').textContent = out.report || '';
     $('out').hidden = false;
   } catch (e) {
