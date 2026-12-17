@@ -91,7 +91,7 @@ def main():
     meta = json.loads(fetch('meta.json'))
     key = base64.b64decode(open(KEYFILE).read().strip())
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-    for fam, keyname, label in (('c:ug-items', 'step3', 'Step 3 items'),
+    for fam, keyname, label in (('c:ug-items', 'step3', 'Step 3 rows in the c:ug-items pack'),
                                 ('c:mrcp-items', 'mrcp', 'MRCP items (Part 1 and Part 2)')):
         parts = [x for x in meta['files'] if x['k'] == fam]
         if not parts:
@@ -102,24 +102,34 @@ def main():
         d = json.loads(gzip.decompress(plain))
         lst = d if isinstance(d, list) else [v for v in d.values() if isinstance(v, list)][0]
         base = dict(source='served pack part ' + p['n'] + ' for ' + fam, part=p['n'], bytes=len(raw),
-                    sha256=sha(raw), test=TEST_PACK)
+                    sha256=sha(raw), test=TEST_PACK, pack_rows=len(lst))
+        def coverage(entry):
+            # A count over a subset of a pack must carry the pack's own row count beside it: a reader who
+            # sees 1925 beside a pack of 4919 rows is entitled to know which is which.
+            n = entry.get('items')
+            entry['pack_coverage'] = ('%d of the %d rows in this pack; the other %d are counted elsewhere or not counted'
+                                      % (n, len(lst), len(lst) - n)) if n is not None and n != len(lst) else 'all %d rows in this pack' % len(lst)
+            return entry
         if keyname == 'step3':
-            block['counts']['step3'] = dict(label=label, **base, **count(lst, lambda r: str(r.get('step')) == '3'))
+            block['counts']['step3'] = coverage(dict(label=label, **base, **count(lst, lambda r: str(r.get('step')) == '3')))
             block['counts']['step3_also_in_pack'] = dict(label='Step 2 CK rows inside the same pack (cross-check only)',
                                                          **base, **count(lst, lambda r: str(r.get('step')) == '2CK'))
             block['counts']['step1_also_in_pack'] = dict(label='Step 1 rows inside the same pack (cross-check only)',
                                                          **base, **count(lst, lambda r: str(r.get('step')) == '1'))
         else:
-            block['counts']['mrcp_p1'] = dict(label='MRCP Part 1 items', **base, **count(lst, lambda r: str(r.get('part')) == '1'))
-            block['counts']['mrcp_p2'] = dict(label='MRCP Part 2 items', **base, **count(lst, lambda r: str(r.get('part')) == '2'))
-            block['counts']['mrcp_pack_total'] = dict(label='MRCP rows in the pack (all parts)', **base, **count(lst))
+            block['counts']['mrcp_p1'] = coverage(dict(label='MRCP Part 1 rows in the c:mrcp-items pack', **base, **count(lst, lambda r: str(r.get('part')) == '1')))
+            block['counts']['mrcp_p2'] = coverage(dict(label='MRCP Part 2 rows in the c:mrcp-items pack', **base, **count(lst, lambda r: str(r.get('part')) == '2')))
+            block['counts']['mrcp_pack_total'] = coverage(dict(label='MRCP rows in the pack (all parts)', **base, **count(lst)))
 
     total = sum(block['counts'][k]['items'] for k in ('step1', 'step2ck', 'step3', 'mrcp_p1', 'mrcp_p2'))
     block['counts']['total'] = {'label': 'Total of the five counted banks',
                                 'source': 'sum of the five entries above, each from its own part',
                                 'part': 'n/a', 'bytes': None, 'sha256': None,
                                 'test': 'sum only; no bytes of its own', 'items': total,
-                                'with_id_and_options': total, 'distinct_ids': total}
+                                'with_id_and_options': total, 'distinct_ids': total,
+                                'coverage_note': 'sum of the five counted populations above; three of them are '
+                                                 'subsets of a pack (step 3 and both MRCP parts), so this is the sum '
+                                                 'of five counted populations and not the sum of five whole files'}
 
     # --- standalone pages: served files that are not banks and must never be read as content
     block['pages'] = {}
@@ -142,13 +152,16 @@ def main():
              '', '| bank | items | distinct ids | part | bytes | sha256 |', '| --- | --- | --- | --- | --- | --- |']
     for k in ('step1', 'step2ck', 'step3', 'mrcp_p1', 'mrcp_p2', 'total'):
         c = block['counts'][k]
-        lines.append('| %s | %s | %s | %s | %s | %s |' % (c['label'], c['items'], c['distinct_ids'], c['part'],
+        items_cell = str(c['items'])
+        if c.get('pack_rows') and c['items'] != c['pack_rows']:
+            items_cell = '%s of %s in the pack' % (c['items'], c['pack_rows'])
+        lines.append('| %s | %s | %s | %s | %s | %s |' % (c['label'], items_cell, c['distinct_ids'], c['part'],
                                                           c['bytes'] if c['bytes'] is not None else '-',
                                                           (c['sha256'][:16] + '...') if c['sha256'] else '-'))
     lines += ['', 'Sources and tests:', '']
     for k in ('step1', 'step2ck', 'step3', 'mrcp_p1', 'mrcp_p2'):
         c = block['counts'][k]
-        lines.append('- **%s**: %s, %s B, sha256 %s. Test: %s' % (c['label'], c['source'], c['bytes'], c['sha256'], c['test']))
+        lines.append('- **%s**: %s, %s B, sha256 %s. Test: %s. Coverage: %s' % (c['label'], c['source'], c['bytes'], c['sha256'], c['test'], c.get('pack_coverage', 'the whole file')))
     lines += ['', 'Cross-checks carried in served-counts.json: ' +
               ', '.join('%s %d' % (block['counts'][k]['label'], block['counts'][k]['items'])
                         for k in ('step3_also_in_pack', 'step1_also_in_pack', 'mrcp_pack_total') if k in block['counts']),
