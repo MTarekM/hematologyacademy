@@ -37,7 +37,17 @@ for r in rows:
         raise SystemExit('fetch failed for %s: http %s, %d B' % (r['name'], r['http'], r['bytes']))
 total = sum(r['bytes'] for r in rows)
 gztotal = sum(r['gzip'] for r in rows)
-build = json.load(open(ROOT + '/version.json'))['build']
+# The stamp names the build that SERVED these bytes, so it comes from the origin, not from the worktree:
+# a comment written before a push with the worktree's next build would claim a measurement of a build that
+# had not served yet. The figures are measured from the served files either way; the stamp says which build.
+subprocess.run(['curl', '-s', '--max-time', '60', '-o', '/tmp/_bank_ver.json', ORIGIN + 'version.json'],
+               capture_output=True, text=True)
+try:
+    build = json.load(open('/tmp/_bank_ver.json', encoding='utf-8')).get('build')
+except Exception as e:
+    raise SystemExit('cannot read the origin version.json: %s' % e)
+if not build:
+    raise SystemExit('the origin version.json has no build; refusing to stamp the comment')
 stamp = datetime.datetime.now().astimezone().strftime('%Y-%m-%d %H:%M %Z')
 new = ('     Sizes measured from the served files by _dev/measure_bank_comment.py at %s (build %s):\n'
        '     %s %s B, %s B gzipped; %s %s B, %s B gzipped.\n'

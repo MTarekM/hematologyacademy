@@ -37,8 +37,10 @@ this programme has actually had, so they are not optional and their output goes 
    z490 and z492 folds missed this and the pointer named step1-8edc3281.js while the site loaded
    step1-4a77068bb4bda573.js and then step1-b90ac41847935431.js. Removing the field is the end state;
    until then it is kept true by hand.
-9. **Read the served counts back, on every deploy, in the same run.** `_dev/refresh_served_counts.py`
-   regenerates `served-counts.json` and `_dev/served-counts.md` from the origin and commits only if the
+9. **Read the served counts back, on every deploy, in the same run.** `_dev/served_records_2026-12-17.py --write`
+   regenerates meta.json, banks.json, served-bank.json and served-counts.json in one pass over the origin
+   with one stamp, `_dev/assert_records_agree_2026-12-17.py` fails naming any disagreement with the served
+   page, and the commit happens only if the
    block changed. Run it after every deploy, not only when a counted part changed, because the block
    also names the build it was generated from and that label goes stale on a deploy that touches no
    bank. The counts cannot honestly ride in the label-bump commit: they are read from the origin, and

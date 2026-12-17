@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """One measurement, three served records: served-bank.json, served-counts.json and banks.json.
 
+SUPERSEDED ON 2026-12-17. This module measured the worktree and wrote three records from it, which is
+how served-bank.json came to carry s2ck 2971 rows beside the 2,977 rows in the chunk it named. The single
+writer is now _dev/served_records_2026-12-17.py: one pass over the served origin, one stamp, nothing
+inherited. The measuring helpers stay importable for the historical one-off scripts that use them; the two
+write paths refuse.
+
+
 WHY THIS EXISTS. The site published three files that each claimed to name the current bank, and they were
 written by three different tools from three different readings. On 16 December 2026 served-counts.json named
 the Step 1 chunk step1-5997f89833f8f845.js with 5,720 items while the page loaded step1-2293864da24e2ed8.js
@@ -365,6 +372,9 @@ def _write_verified(path, doc, compact=False):
 
 
 def write_all(root, build=None, bank=False, packs=True):
+    raise SystemExit(
+        'served_bank_write is superseded: run _dev/served_records_2026-12-17.py --write, which measures '
+        'the served origin once and writes all four records with one stamp.')
     """Measure once, write the served records from that measurement. Returns the documents written."""
     m = measure(root, packs=packs)
     m['root'] = root
@@ -388,6 +398,9 @@ def write_all(root, build=None, bank=False, packs=True):
 
 
 def write_served_bank(root, build, ug_name=None, ug_sha=None, ug_rows=None, records=True):
+    raise SystemExit(
+        'served_bank_write is superseded: run _dev/served_records_2026-12-17.py --write, which measures '
+        'the served origin once and writes all four records with one stamp.')
     """Write served-bank.json from one measurement, and by default the other two served records with it.
 
     Called by the fold and publish tools, so this is the build step: all three records move together, in the

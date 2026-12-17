@@ -1,5 +1,5 @@
 {
- "build": "z871",
+ "build": "z872",
  "bank": "step1-7d6f197d86105ee1.js",
  "sha256": "7d6f197d86105ee1fa424b4e7bce83b22b708ee8b6d4a3b01e46a8661c671eec",
  "rows": 5814,
@@ -8,16 +8,19 @@
    "name": "step1-7d6f197d86105ee1.js",
    "bytes": 19031312,
    "sha256": "7d6f197d86105ee1fa424b4e7bce83b22b708ee8b6d4a3b01e46a8661c671eec",
-   "rows": 5814
+   "rows": 5814,
+   "distinct_ids": 5814
   },
   "s2ck": {
    "name": "s2data-6dd0fd6a0f2f09d8.js",
    "bytes": 8073347,
    "sha256": "6dd0fd6a0f2f09d8ecec55123c147d49a9d2865aa35db3993abe2b8eb1671b1c",
-   "rows": 2971
+   "rows": 2977,
+   "distinct_ids": 2977
   }
  },
- "derived_from": "index.html's defer-loader `var files`; bytes, sha256 and rows measured from the files in the commit that carries this record, not declared",
- "written_at": "2026-12-17T07:23:32Z",
- "measured_build": "z871"
+ "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+ "derived_from": "one pass over https://mtarekm.github.io/hematologyacademy/ at build z872: bytes, sha256 and row counts measured from the fetched bytes, file names taken from the served index.html and meta.json, nothing inherited",
+ "measured_build": "z872",
+ "written_at": "2026-12-17T07:37:29Z"
 }

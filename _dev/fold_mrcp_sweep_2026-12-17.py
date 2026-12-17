@@ -250,9 +250,10 @@ def main():
         raise SystemExit('STOP: stamp_build_meta.py failed: %s' % (r.stderr or r.stdout))
     # The registry is a projection of the payload, so it is generated from the chunk in this worktree
     # rather than hand-built: a registry that lags its own payload shows two Step 1 totals on the site.
-    # The bank records are stamped here for the same reason - a record that names a build it was not
-    # generated at is the defect this run exists to remove.
-    for script, args in (('stamp_bank_records.py', ['--write']),):
+    # The served records are no longer stamped from the worktree: one tool measures the origin and writes
+    # all four with one stamp (served_records_2026-12-17.py). Run it once this build serves, or the stamp
+    # will name the build the origin was serving when it ran.
+    for script, args in (('served_records_2026-12-17.py', ['--write']),):
         r = subprocess.run([sys.executable, os.path.join(ROOT, '_dev', script)] + args,
                            capture_output=True, text=True)
         if r.returncode != 0:
