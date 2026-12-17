@@ -78,6 +78,13 @@ def main():
     if a.write:
         open(os.path.join(ROOT, name), 'wb').write(ct)
         ent.update({'n': name, 'iv': base64.b64encode(iv).decode(), 'sz': len(ct), 'h': hashlib.sha256(ct).hexdigest()})
+        # A store part list states which build it was measured against and when, written in the same
+        # run that writes the list: a field added by a second step can disagree with the list it
+        # describes. v=4 is the schema that carries them.
+        ver = json.load(open(os.path.join(ROOT, 'version.json'), encoding='utf-8'))
+        meta['v'] = 4
+        meta['measured_build'] = ver['build']
+        meta['measured_at'] = __import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         json.dump(meta, open(META, 'w', encoding='utf-8'), separators=(',', ':'))
         print('wrote %s and updated meta.json' % name)
         print(json.dumps({'old_part': PART, 'new_part': name, 'rows': len(rows), 'rows_changed': changed,
