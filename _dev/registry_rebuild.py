@@ -69,7 +69,7 @@ def main():
     if not same:
         print('served sha %s' % hashlib.sha256(served.encode()).hexdigest()[:16])
         print('rebuilt sha %s' % hashlib.sha256(out.encode()).hexdigest()[:16])
-    name = 'registry-%s.js' % hashlib.sha256(out.encode()).hexdigest()[:8]
+    name = 'registry-%s.js' % hashlib.sha256(out.encode()).hexdigest()[:16]
     print('would be %s' % name)
     if write:
         open('/tmp/registry_rebuilt.js', 'w', encoding='utf-8').write(out)
