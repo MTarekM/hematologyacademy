@@ -129,9 +129,21 @@ if not isinstance(build, str) or not build.strip():
     die('the origin version.json has no usable build: %r' % (ver,))
 idx = fetch('index.html').decode('utf-8', 'replace')
 
+# WHAT THE PAGE LOADS, not every name the document prints. The size comment beside the loader also names a
+# chunk, and on 2026-12-17 09:47 it still named the previous one while the loader named the new one: scanning
+# the whole document for a chunk name therefore saw two served chunks and refused. A name in the comment is a
+# claim about a file, not a reference the page fetches, so the reference set is the loader array plus the
+# script tags, and nothing else.
+_load = re.search(r'var files = \[([^\]]*)\]', idx)
+_load_seg = _load.group(1) if _load else ''
+_src_seg = ' '.join(re.findall(r'src="\./([a-z0-9.\-]+\.js)"', idx))
+REFS = _load_seg + ' ' + _src_seg
+if not _load_seg:
+    die('index.html carries no loader file list')
+
 names = {}
 for key, pat, what, var in BANKS:
-    found = sorted(set(re.findall(pat, idx)))
+    found = sorted(set(re.findall(pat, REFS)))
     if len(found) != 1:
         die('index.html names %d %s file(s): %s' % (len(found), key, found))
     names[key] = found[0]
@@ -318,7 +330,7 @@ counts_out = {
     'written_at': ts,
     'entry': ver.get('entry'),
     'index_scripts': sorted(set(re.findall(r'src="\./([a-z0-9-]+\.js)"', idx))
-                            | set(re.findall(r'"\./((?:step1|s2data|step1-subtopics)-[0-9a-f]+\.js)"', idx))),
+                            | set(re.findall(r'"\./((?:step1|s2data|step1-subtopics)-[0-9a-f]+\.js)"', _load_seg))),
     'pages': pages,
 }
 

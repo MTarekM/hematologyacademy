@@ -236,6 +236,20 @@ else:
         ok('page comment totals %s B on disk and %s B gzipped, both measured at the origin'
            % (tot.group(1), tot.group(2)))
 
+# 6. the service worker's build stamp. sw.js states its own rule in its header - BUILD is baked in at
+# publish and must equal the build in version.json - and it had drifted three builds (z871 against z873).
+sw = fetch('sw.js')
+if sw is None:
+    fail('sw.js does not answer at the origin')
+else:
+    m2 = re.search(rb"const BUILD = '([^']*)';", sw)
+    if not m2:
+        fail('sw.js carries no const BUILD')
+    elif m2.group(1).decode() != served_build:
+        fail('sw.js says BUILD %s; version.json says %s' % (m2.group(1).decode(), served_build))
+    else:
+        ok('sw.js BUILD %s matches version.json' % served_build)
+
 print()
 if fails:
     print('assert_records: %d disagreement(s)' % len(fails))
