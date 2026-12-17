@@ -57,4 +57,4 @@ print('registry and subtopics still defer:',
 code, sw = get(BASE + 'sw.js')
 print('sw.js', code, re.findall(r"BUILD = '([^']+)'", sw.decode('utf-8', 'replace')))
 code, sc = get(BASE + 'served-counts.json')
-print('served-counts.json', code, json.loads(sc)['build'])
+print('served-counts.json', code, json.loads(sc)['measured_build'])

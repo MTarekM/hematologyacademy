@@ -65,7 +65,7 @@ def main():
     # --- served root files
     idx = fetch('index.html').decode('utf-8', 'replace')
     ver = json.loads(fetch('version.json'))
-    block['build'] = ver.get('build')
+    block['measured_build'] = ver.get('build')
     block['entry'] = ver.get('entry')
     # TWO WAYS index.html names a script, and the generator used to know only the first: a <script src>
     # tag, and the preload array `var files=["./step1-....js","./s2data-....js"]`. When the bank chunks
@@ -136,7 +136,7 @@ def main():
     open(ROOT + '/served-counts.json', 'w').write(out + '\n')
 
     lines = ['# Served counts', '',
-             'Generated %s (%s) from %s at build %s.' % (block['generated_local'], block['generated_utc'], BASE, block['build']),
+             'Generated %s (%s) from %s at build %s.' % (block['generated_local'], block['generated_utc'], BASE, block['measured_build']),
              '', 'Every number below is counted from bytes fetched from the origin, not from the working copy.',
              '', 'A row counts as an item when: ' + TEST_ROW + '.',
              '', '| bank | items | distinct ids | part | bytes | sha256 |', '| --- | --- | --- | --- | --- | --- |']

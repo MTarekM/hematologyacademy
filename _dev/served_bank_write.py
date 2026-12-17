@@ -303,7 +303,7 @@ def build_counts_record(m, build, now=None):
     block = {
         'generated_utc': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
         'generated_local': now.astimezone(datetime.timezone(datetime.timedelta(hours=2))).strftime('%Y-%m-%d %H:%M %Z'),
-        'build': build,
+        'measured_build': build,
         'origin': ORIGIN,
         'measured_from': 'the files in the commit that carries this record, not a fetch of the origin: a fetch '
                          'taken before the push measures the previous build, which is how this file went stale '

@@ -32,7 +32,7 @@ def main():
            'Regenerated from the origin, not from the working copy: Step 1 %d, Step 2 CK %d, Step 3 %d, '
            'MRCP Part 1 %d, MRCP Part 2 %d, total %d. Every entry carries the part it was counted from with that '
            "part's size and sha256, and the test used to count a row.\n"
-           % (d['build'], d['counts']['total']['items'], d['counts']['step1']['items'],
+           % (d['measured_build'], d['counts']['total']['items'], d['counts']['step1']['items'],
               d['counts']['step2ck']['items'], d['counts']['step3']['items'],
               d['counts']['mrcp_p1']['items'], d['counts']['mrcp_p2']['items'],
               d['counts']['total']['items']))
