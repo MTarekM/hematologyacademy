@@ -132,7 +132,8 @@
    473
   ],
   "control": "a payload carrying MRCP2-PHARM-267 was refused with the withdrawal message before any row was added",
-  "finding": "MRCP2-PHARM-278 is LIVE in the pack (part 2, Clinical pharmacology, answer 1) although the ledger lists it as withdrawn. It was already served before this fold and this fold neither added nor removed it. 21 of the 22 are absent as the inventory says; 278 is the exception. Removal is a delete operation and was not taken without an order."
+  "finding": "MRCP2-PHARM-278 is LIVE in the pack (part 2, Clinical pharmacology, answer 1, ask 'Which change allows the analogue to act for days?') although the ledger lists a 278 as withdrawn. RESOLVED 17 Dec 22:35 as an ID COLLISION, not a withdrawal of this row: the writing lane's 278 was a trastuzumab volume-of-distribution item that duplicated served MRCP2-PHARM-305, and its ledger says in terms that the served 278 is another lane's GLP-1 row and must not be removed. Verified from the pack: 278 is the GLP-1 row above, 305 is the trastuzumab row ('What does that volume of distribution tell you about the drug?'), and both are live and distinct. So the number 278 is burned on both sides - the withdrawn row must never be folded, the live row must never be removed. No delete follows. The writer keeps 278 in its refusal set, which refuses a PAYLOAD carrying it and never touches the served row.",
+  "resolution": "no delete; 278 stays live; the refusal set stays as it is"
  },
  "payloads": {
   "files": 20,
