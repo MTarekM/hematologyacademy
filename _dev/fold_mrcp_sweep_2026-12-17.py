@@ -179,10 +179,20 @@ def main():
     items.extend(added)
     for r in added:
         by[r['id']] = r
-    bad = [o['id'] for o, n in zip(before, items) if enc(o) != enc(n)]
+    # Containment by ID, plus an explicit length check. zip() alone stops at the shorter list, so a
+    # truncation would pass a zip-based comparison in silence; the length check is what makes the
+    # "untouched" claim cover removals as well as edits.
+    if len(items) != len(before) + len(added):
+        raise SystemExit('STOP: row count %d is not %d + %d' % (len(items), len(before), len(added)))
+    after_by = {x['id']: x for x in items}
+    missing = [o['id'] for o in before if o['id'] not in after_by]
+    if missing:
+        raise SystemExit('STOP: pre-existing records disappeared: %r' % missing[:5])
+    bad = [o['id'] for o in before if enc(o) != enc(after_by[o['id']])]
     if bad:
         raise SystemExit('STOP: a pre-existing record changed: %r' % bad[:5])
-    print('containment: %d of %d pre-existing records untouched, %d appended' % (len(before), len(before), len(added)))
+    print('containment: %d of %d pre-existing records present and byte-identical, %d appended, row count checked'
+          % (len(before), len(before), len(added)))
 
     iv = os.urandom(12)
     ct = AESGCM(KEY).encrypt(iv, gzip.compress(enc(items).encode(), mtime=0), None)
