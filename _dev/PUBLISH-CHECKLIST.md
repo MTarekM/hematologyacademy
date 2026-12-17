@@ -255,10 +255,19 @@ read unless it carries main's decision in a top-level main_decision or decision 
 
 ## The hook runs on a plain `git push` from the worktree
 
-17 December 2026. core.hooksPath in /downloads/z299 is set to /downloads/wt-s3/.git/hooks, so a
-plain `git push` from the worktree runs the four pre-push checks without anyone remembering to name
-them. It was previously /dev/null and the checks only ran when the push carried
-`-c core.hooksPath=...`, which is a hook that the next person in a hurry skips.
+17 December 2026. core.hooksPath in /downloads/z299 is set to /downloads/wt-s3/.git/hooks, so the
+worktree's own configuration names the hook. It was /dev/null before, and the checks ran only when
+the push carried `-c core.hooksPath=...`, which is a hook the next person in a hurry skips.
+
+One thing still overrides it here, and it is not ours: this environment injects
+GIT_CONFIG_PARAMETERS with core.hookspath=/dev/null on every command, and a command-line setting
+beats the config file. So in this sandbox the hook runs on a push written as
+
+    env -u GIT_CONFIG_PARAMETERS git push origin deploy-lane:main
+
+(or with `-c core.hooksPath=/downloads/wt-s3/.git/hooks`, which beats the injected value). A push
+written as a bare `git push` still skips it here, and nothing in the repository can change that. On
+a machine without that override the config alone is enough.
 
 The honest limit is unchanged and belongs beside it: this binds pushes made from this worktree. A
 push from another clone skips it, and binding every publish regardless of who pushes needs a token
