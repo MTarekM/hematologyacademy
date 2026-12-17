@@ -1,33 +1,34 @@
-Hematology Academy app build, z903-r1, from the re-derived source tree.
+Hematology Academy app build, z903-r2, from the re-derived source tree.
 
 WHAT THIS IS
 The dist/ output of the source tree re-derived from the app chunk the site serves today
-(assets/app-0446b21d.js, build z903), with three changes applied on top:
+(assets/app-0446b21d.js, build z903), with three changes applied on top, commit 8743d5f:
 
   1. 97414fe  style and origin filters: a recovery click is a session override, not a rewrite
   2. fe9d9d1  card: carry the pack id through oa(), and stop two controls vanishing
-  3. this one  migrateAk: re-point hash-keyed saved state to ak when a pack arrives
+  3. 8743d5f  migrateAk: re-point hash-keyed saved state to ak when a pack arrives
 
 It replaces the whole app chunk. It is not a splice.
 
 FILES AND SIZES
 
-  dist/index.html                          27,845 chars   sha256 0509967f425398bb
-  dist/assets/app-zY76CHDe.js          15,207,655 B       sha256 c7509964b14f019c
-  dist/assets/index-IBhc6l8V.js            83,109 B       sha256 743803ac43aa4829
-  dist/assets/vendor-Q3MMG5jO.js          223,639 B       sha256 686f7c9a5ff41a99
+  dist/index.html                          27,845 chars   sha256 0cc2f6d75f56cfa02a0343808020f3744a7f1c287e8b8f3c396324f07a621f67
+  dist/assets/app-BOLfENei.js          15,207,677 B       sha256 8ddaafb11b92d4caedd499775fe04bf2cb2f8fecf6f06995719525498d6628b0
+  dist/assets/index-BLihkx_S.js            83,109 B       sha256 c65c7ed29732f6d6d079fb6ce8c86d6a0c5191f8e01cd1e2cf5bbaa4317793b1
+  dist/assets/vendor-Q3MMG5jO.js          223,639 B       sha256 686f7c9a5ff41a992b4d2006425b7ec343c117929088d35029649e81231775ee
   dist/assets/index-CP0sVxOR.css           24,686 B
   dist/assets/app-DnmnapCJ.css              1,698 B
   dist/assets/lhimg-BLJsT809-BLJsT809.js      107 B
 
 AGAINST WHAT THE SITE SERVES NOW
 
-  app chunk   15,207,655 B  vs served 15,206,672 B    +983 B
+  app chunk   15,207,677 B  vs served 15,206,672 B    +1,005 B
   entry           83,109 B  vs served     80,957 B    +2,152 B
   vendor         223,639 B  vs served    223,639 B    identical
 
-Against the earlier build the deploy lane holds, the filter fix only at 15,206,209 B, this is
-+1,446 B and it contains all three changes. That is the number to tell them apart.
+Against the build the deploy lane holds, the filter fix only at 15,206,209 B, this is +1,468 B and
+it contains all three changes. Against the first three-change build (app-zY76CHDe.js, 15,207,655 B)
+this is +22 B: the versioned migration guard. Those two numbers are how to tell the builds apart.
 
 Containment: 58,823 of the served app chunk's 58,829 string literals are present, 99.99 per cent.
 The six absent are the two chunk filenames with new hashes, two dead stores rollup drops, and the
@@ -35,25 +36,38 @@ two button labels the filter fix replaces.
 
 THE MIGRATION RUNS ON THIS BUILD
 migrateAk fires when the mrcp or ug pack arrives, before the items reach the card. It is idempotent
-per profile and per pack, keeps the legacy keys as the rollback, and skips a legacy key that maps to
-more than one ak rather than asserting a bookmark onto a question the student never saved. It reports
-window.__haMigAk[pack] = {moved, ambiguous}. See MIGRATION-ak.md in the source tree.
+per profile, per pack and per key-space version: the profile records mig[pack] = AK_MIG_VERSION, so a
+pack whose ak coverage grows is migrated again for the rows that arrived later. It keeps the legacy
+keys as the rollback, and skips a legacy key that maps to more than one ak rather than asserting a
+bookmark onto a question the student never saved. It reports
+window.__haMigAk[pack] = {v, moved, ambiguous}.
+The guard is versioned for the backfill: mrcp-items carries ak on 2,961 of 8,236 rows tonight, and a
+boolean guard would fire once over that partial key space and never again, leaving the rows that
+arrive later keyed on a hash the card has stopped using. Bump AK_MIG_VERSION in shared-10.js when a
+pack's ak coverage grows. scripts/ak-mig-test.mjs proves both halves of that, and that a re-run does
+not double count.
+See MIGRATION-ak.md in the source tree.
 
-THE HEAD IS NOT VITE'S
-dist/index.html is index.template.html, the served head verbatim, with three values substituted by
-scripts/head.mjs: the build label, meta ha-entry and the entry stylesheet. The served head carries
-the startup error capture, the registry script, the ha-defer-loader, the import map, theme.css and
-presence.js, and a bare Vite head has none of them. scripts/assert-build.mjs fails the build if any
-of that is missing.
+WHERE THINGS ARE IN THE ARCHIVES
 
-NOT DEPLOYED
-Nothing here has been published. It is for a signed-in preview walk, not for the live site.
+  source archive (ha-z903-source-three-fixes.tar.gz):
+    hematology-academy/MIGRATION-ak.md            how the migration works, and the version rule
+    hematology-academy/scripts/ak-audit.mjs       the counts, run against items.json and a profile
+    hematology-academy/scripts/ak-mig-test.mjs    the migration's behavioural test, 13 assertions, passing
+    hematology-academy/scripts/assert-build.mjs   the head guard
+    hematology-academy/scripts/head.mjs           the served-head substitution
+    hematology-academy/index.template.html        the served head, as a template
+    hematology-academy/PATCH-migration.diff       the migration commit alone
+    hematology-academy/PATCH-card-fix.diff        the card fixes alone
+    hematology-academy/PATCH-filter-fix.diff      the filter fix alone
+    hematology-academy/FIELD-TABLE.md             the item-card field table
+    hematology-academy/GIT-LOG.txt                the four commits
+    hematology-academy/DEPLOY.md                  deploy notes
+  dist archive (ha-z903-dist-three-fixes.tar.gz):
+    dist/                                         everything, except meta.json, see below
+    dist/BUILD.txt                                this file
 
-META.JSON IS DELIBERATELY ABSENT, AND THE WALK WILL FAIL WITHOUT IT
-public/meta.json is 9,078 B and the site serves a 155,322 B meta.json built by the payload
-pipeline (sha256 f8481c33...). They are not the same file and the bank does not load from the
-small one. deploy.sh never copies meta.json or the *.bin payload chunks for that reason.
-
-So a preview must be assembled, not served straight from this folder: this dist/ as the root, plus
-the served meta.json and the served *.bin chunks copied in beside it. Serving dist/ on its own will
-show an empty bank and read as a regression in the walk.
+NOT IN THIS ARCHIVE, ON PURPOSE
+  dist/meta.json is not shipped. The copy in the source tree is 9,078 B and is not the 155,322 B
+  meta.json the site serves. Assemble a preview with the served meta.json and the served *.bin
+  chunks, or the bank comes up empty and it will look like the app is broken.
