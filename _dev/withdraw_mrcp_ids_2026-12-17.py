@@ -50,12 +50,25 @@ def read_ledger(path):
         head = [h.strip().lower() for h in lines[0].split('\t')]
         rows = [dict(zip(head, [c.strip() for c in l.split('\t')])) for l in lines[1:]]
     out = []
+    refused_sections = []
     for r in rows:
         drop = (r.get('drop') or r.get('id') or '').strip()
         keep = (r.get('keep') or r.get('survivor') or '').strip() or None
         if not drop:
             raise SystemExit('STOP: a ledger row names no id to drop: %r' % (r,))
+        # A ledger may carry a section column, and a section that is not SAME-PART is not a removal:
+        # the duplicate ledger of 2026-12-17 carries 18 CROSS-PART rows that are the same fact taught in
+        # both banks, every id of them served and valid, so a tool that read the ids and ignored the
+        # column would delete eighteen live rows without refusing anything. The column a person must
+        # read is a column the tool reads too.
+        section = (r.get('section') or '').strip().upper()
+        if section and section != 'SAME-PART':
+            refused_sections.append((drop, section))
+            continue
         out.append({'drop': drop, 'keep': keep, 'reason': (r.get('reason') or '').strip()})
+    if refused_sections:
+        print('refused    %d ledger row(s) whose section is not SAME-PART: %s'
+              % (len(refused_sections), ', '.join('%s (%s)' % (d, s) for d, s in refused_sections[:6])))
     if not out:
         raise SystemExit('STOP: the ledger names no removals')
     return out
