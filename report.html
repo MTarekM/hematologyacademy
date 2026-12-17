@@ -1386,13 +1386,12 @@ async function pick(f) {
     $('go').disabled = false;
   } catch (e) {
     picked = null;
-    $('err').hidden = false;
     const why = String((e && e.message) || e);
-    $('err').textContent = why.indexOf('too-big') >= 0
-      ? 'That image is too large to read here. Send a smaller copy.'
+    showFail('Read', why.indexOf('too-big') >= 0
+      ? 'that image is too large to read on this device. Send a smaller copy.'
       : why.indexOf('decode:heic') >= 0
-        ? 'This looks like a HEIC photo, which this browser cannot read. In Photos, share or export it as JPEG and try again.'
-        : 'This image could not be read here (' + (why.replace('decode:', '') || 'unknown format') + '). Try a JPEG or PNG copy.';
+        ? 'this looks like a HEIC photo and this browser cannot read it. In Photos, share or export it as JPEG, then try again.'
+        : 'this device could not read that image (' + (why.replace('decode:', '') || 'unknown format') + '). Try a JPEG or PNG copy.');
   } finally {
     $('go').textContent = label || 'Write the report';
   }
@@ -1404,6 +1403,22 @@ async function pick(f) {
 // means the stream was cut, so the text that arrived is shown with the cut-short warning.
 const META_MARKER = '[[MORPH-META]]';
 const CUT_SENTENCE = '[The report stopped early. Nothing was used from your allowance. Try again.]';
+
+// Every failure names its stage, so no reader can mistake one for another. The sentence shown is
+// the service's own; the HTTP status and the raw upstream body never reach the page.
+function stageOf(out, status) {
+  const c = String((out && out.code) || '');
+  if (/session/.test(c)) return 'Sign-in';
+  if (/model/.test(c)) return 'Model';
+  if (/too_large|bad_mime|no_image/.test(c)) return 'Image';
+  if (/not_allowed/.test(c)) return 'Access';
+  if (/quota|cap|limit/.test(c) || status === 429) return 'Allowance';
+  return 'Service';
+}
+function showFail(stage, msg) {
+  $('err').hidden = false;
+  $('err').textContent = stage + ': ' + msg;
+}
 
 $('go').onclick = async () => {
   if (!picked) return;
@@ -1453,7 +1468,7 @@ $('go').onclick = async () => {
         if (!text.trim()) {
           $('out').hidden = true;
           $('err').hidden = false;
-          $('err').textContent = 'The report came back empty. Try again.';
+          showFail('Service', 'the report came back empty. Try again.');
           return;
         }
         $('report').textContent = text;
@@ -1464,7 +1479,7 @@ $('go').onclick = async () => {
         $('report').textContent = '';
         $('out').hidden = true;
         $('err').hidden = false;
-        $('err').textContent = CUT_SENTENCE;
+        showFail('Model', CUT_SENTENCE.replace(/^\[|\]$/g, ''));
         return;
       }
       // No marker and no sentence: the stream was cut. Show what arrived, then say so.
@@ -1472,14 +1487,14 @@ $('go').onclick = async () => {
       if (!partial.trim()) {
         $('out').hidden = true;
         $('err').hidden = false;
-        $('err').textContent = 'The report could not be read. Try again.';
+        showFail('Service', 'the answer could not be read. Try again.');
         return;
       }
       $('report').textContent = partial;
       $('err').hidden = false;
       $('err').textContent = cut
-        ? 'The connection dropped while the report was being written, so the text above is incomplete. Press Write the report to try again.'
-        : 'The report stopped before it was finished, so the text above is incomplete. Press Write the report to try again.';
+        ? 'Connection: it dropped while the report was being written, so the text above is incomplete. Press Write the report to try again.'
+        : 'Model: the report stopped before it was finished, so the text above is incomplete. Press Write the report to try again.';
       return;
     }
     // Not a stream: parse the JSON exactly as before.
@@ -1487,8 +1502,7 @@ $('go').onclick = async () => {
     let out = {};
     try { out = JSON.parse(raw); } catch (e) { out = {}; }
     if (!res.ok) {
-      $('err').hidden = false;
-      $('err').textContent = out.error || 'The report could not be written just now. Try again.';
+      showFail(stageOf(out, res.status), out.error || 'the service did not say why. Try again.');
       if (out.limit) $('used').textContent = '';
       return;
     }
@@ -1498,8 +1512,7 @@ $('go').onclick = async () => {
     $('out').hidden = false;
   } catch (e) {
     try { console.error(e); } catch (_) {}
-    $('err').hidden = false;
-    $('err').textContent = 'Something went wrong while writing the report. Try again.';
+    showFail('Request', 'the request did not reach the report service. Check the connection and try again.');
   } finally {
     $('go').disabled = false; $('go').textContent = 'Write the report';
   }

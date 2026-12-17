@@ -260,7 +260,9 @@ async function run() {
         } else if (name === "result") {
           render(data);
         } else if (name === "error") {
-          $("out").innerHTML = `<div class="card err">${esc(data.error)}<br><span class="empty">${esc(data.detail || "")}</span></div>`;
+          const code = String((data && data.code) || "");
+          const stage = /model/.test(code) ? "Model" : /session/.test(code) ? "Sign-in" : /quota|cap|limit/.test(code) ? "Allowance" : "Service";
+          $("out").innerHTML = `<div class="card err">${esc(stage)}: ${esc((data && data.error) || "the service reported an error")}</div>`;
           done = true;
         }
       }
