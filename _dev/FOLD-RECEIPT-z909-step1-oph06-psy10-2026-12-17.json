@@ -1,0 +1,23 @@
+{
+  "receipt": "FOLD-RECEIPT-z909-step1-oph06-psy10",
+  "written": "2026-12-17T14:09:16Z",
+  "lane": "deploy-lane (academy deploy 3)",
+  "build": "z909",
+  "base_build": "z908",
+  "base_chunk": "step1-0f120501315203bc.js",
+  "new_chunk": "step1-ff789ac65d5d4493.js",
+  "gate": {"name": "n149", "sha": "5623b591", "record": "v189 ada49829", "guard": "v5.9 0fb17dca", "store": "13cdcdc7"},
+  "payloads": [
+    {"file": "step1-OPH06-OPTION-RUN-1row-v1-2026-12-17-7da8b2dd.json", "sha256": "7da8b2dd8c239c6a4aaed6b7f2d25678934148c500a16f6db64f7f558f99c94b", "bytes": 12650, "drive_id": "1BFcRekNy3bkjn3cB01E1DvmMF6jcsRuj", "rows": 1},
+    {"file": "step1-PSY10-LURE-1row-v1-2026-12-17-25a8df23.json", "sha256": "25a8df232a9fffdb2ccde20bfb5404f6ac8c0ba89839bd6bae8ab0cfcc007b76", "bytes": 9369, "drive_id": "1hCMT1hHBCjcNwi-MfCRsJpF3SfOalhXT", "rows": 1}
+  ],
+  "changes": [
+    {"id": "s1-oph-06", "field": "stem", "kind": "text", "before_len": 875, "after_len": 875, "change": "the option-run repair; 'localising' corrected"},
+    {"id": "s1-oph-06", "field": "options", "kind": "list", "before_len": 5, "after_len": 5, "change": "five shared pairs removed; longest surviving run 6 words (B/D); answer index unchanged at 1"},
+    {"id": "s1-psy-10", "field": "distractors", "kind": "list", "before_len": 0, "after_len": 0, "change": "the lure sentence"}
+  ],
+  "counts": {"rows_in_payloads": 2, "fields_changed": 3, "attributed": 3, "unattributed": 0, "rows_added": 0, "rows_removed": 0, "key_sets_changed": 0},
+  "gates": {"before_values_held": "PASS", "reversal_reproduces_served_chunk": "PASS", "read_back_from_built_chunk": true},
+  "writer_note": "unwrap() now accepts both {text, sha256} hash conventions in use on 17 December - utf8 of the text (ECHO payload) and json.dumps with default separators (OPH-06 payload) - and refuses a value that matches neither.",
+  "records": "served-bank.json, banks.json and served-counts.json written from the BUILT TREE with --source local --build z909 and asserted equal to the built page before commit"
+}

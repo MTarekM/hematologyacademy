@@ -47,10 +47,20 @@ def unwrap(v):
     """
     if isinstance(v, dict) and set(v) == {'text', 'sha256'}:
         t = v['text']
-        b = t.encode() if isinstance(t, str) else json.dumps(t, ensure_ascii=False, separators=(',', ':')).encode()
-        if hashlib.sha256(b).hexdigest() != v['sha256']:
-            raise SystemExit('STOP: a wrapped value does not hash to its own sha256: %r' % (str(t)[:70],))
-        return t
+        # Two conventions are in use on 17 December: the ECHO payload hashes the text's utf-8 bytes,
+        # the OPH-06 payload hashes json.dumps of the value with default separators. Both are accepted
+        # and nothing else is: a wrapped value that matches NEITHER is refused, because that is what a
+        # payload edited after it was quoted looks like.
+        cands = []
+        if isinstance(t, str):
+            cands.append(('utf8', t.encode()))
+        cands.append(('json-default', json.dumps(t, ensure_ascii=False).encode()))
+        cands.append(('json-compact', json.dumps(t, ensure_ascii=False, separators=(',', ':')).encode()))
+        for label, b in cands:
+            if hashlib.sha256(b).hexdigest() == v['sha256']:
+                return t
+        raise SystemExit('STOP: a wrapped value does not hash to its own sha256 under any known '
+                         'convention (utf8, json-default, json-compact): %r' % (str(t)[:70],))
     return v
 
 
