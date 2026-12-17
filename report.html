@@ -55,9 +55,10 @@ small{color:var(--ink2)}
   <div class="card" id="panel" hidden>
     <div class="warn" id="warning">
       This image is sent to a third-party language model on the free tier to be read. Which provider and
-      model answered is stated with each report. Free-tier capacity can occasionally be exhausted, which
-      may delay or refuse a report. Depending on the provider, the image may be used to improve their
-      products and human reviewers may read it. Do not upload anything you do not have permission to share.
+      model answered is stated with each report. The free allowance is shared and limited: about 25 reports
+      a day for the whole site, one a minute, so it can run out and then it comes back the next day.
+      Depending on the provider, the image may be used to improve their products and human reviewers may
+      read it. Do not upload anything you do not have permission to share.
     </div>
     <label class="tick" for="consent">
       <input type="checkbox" id="consent">
@@ -77,7 +78,7 @@ small{color:var(--ink2)}
   <div class="card" id="out" hidden>
     <p><span class="tag" id="mod"></span><span class="tag" id="left"></span></p>
     <div class="report" id="report"></div>
-    <p class="foot">Written by an AI model on a free tier, not checked by a haematologist. The provider is named in the response.</p>
+    <p class="foot">Written by a third-party AI model on a free tier, not checked by a haematologist. The model that wrote this report is named below. The free allowance is shared and limited, so reports can run out for a while and come back the next day.</p>
     <p class="foot" id="prov" hidden></p>
   </div>
 </main>
