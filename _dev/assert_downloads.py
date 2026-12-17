@@ -25,6 +25,8 @@ KEY = base64.b64decode(open(os.environ.get('HAP_CONTENT_KEY', '/home/sandbox/.va
 BASE = os.environ.get('HAP_ORIGIN', 'https://mtarekm.github.io/hematologyacademy/')
 ap = argparse.ArgumentParser()
 ap.add_argument('--expect-build', default=None)
+ap.add_argument('--dl-hashes', type=int, default=25)
+ap.add_argument('--dl-all', action='store_true')
 a = ap.parse_args()
 cb = '?cb=%d' % int(time.time() * 1000)
 
@@ -69,6 +71,41 @@ if miss_p:
 if miss_d:
     print('  missing deck:  %s' % ', '.join(miss_d[:20]))
 print('  dl: parts with no record key (served, unreachable): %d' % len(orphans))
+
+# Every dl: part must hash to the h its record names. h is either the full sha256 (64 hex) or a 20-hex
+# prefix; a short hash is verified as a prefix and reported as its own state. Comparing the 64-character
+# digest to a 20-character prefix by equality fails on every short row, which is how a short hash gets
+# read as a mismatch instead of as a short hash. All short hashes are checked every run; the full ones
+# are sampled, because they are the large artefacts.
+def hash_state(raw, h):
+    got = hashlib.sha256(raw).hexdigest()
+    if len(h) == 64:
+        return 'full', got == h
+    if len(h) == 20:
+        return 'short', got.startswith(h)
+    return 'bad-length', False
+
+dls_rows = [f for f in meta['files'] if str(f['k']).startswith('dl:')]
+short_rows = [f for f in dls_rows if len(f['h']) == 20]
+full_rows = [f for f in dls_rows if len(f['h']) == 64]
+sample_full = full_rows if a.dl_all else full_rows[:a.dl_hashes]
+s_ok = s_bad = f_ok = f_bad = 0
+bad_rows = []
+for row in short_rows + sample_full:
+    raw = get(row['n'])
+    state, ok = hash_state(raw, row['h'])
+    if state == 'short':
+        s_ok, s_bad = s_ok + ok, s_bad + (not ok)
+    elif state == 'full':
+        f_ok, f_bad = f_ok + ok, f_bad + (not ok)
+    if not ok or len(raw) != row['sz']:
+        bad_rows.append((row['k'], row['n'], state, len(raw), row['sz']))
+print('  dl: hash state: short 20-hex prefix %d ok / %d bad (all %d checked) | full sha256 %d ok / %d bad (%d of %d checked)'
+      % (s_ok, s_bad, len(short_rows), f_ok, f_bad, len(sample_full), len(full_rows)))
+for b in bad_rows[:10]:
+    print('    %s %s %s size %d vs %d' % b)
+if s_bad or f_bad or bad_rows:
+    print('VERDICT: FAIL - a dl: part does not match the hash its record names'); sys.exit(1)
 if miss_p or miss_d:
     print('VERDICT: FAIL - the record set has landed without its files'); sys.exit(1)
 print('VERDICT: PASS - every record has a print and a deck')

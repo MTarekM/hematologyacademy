@@ -23,6 +23,10 @@ CHECKS = [
     ('import resolution', ['python3', '_dev/check_imports_2026-12-17.py']),
     ('referenced-name inventory', ['python3', '_dev/inventory_hashed_2026-12-17.py', '--compare',
                                    '/tmp/hashed-before-push.txt', '--origin']),
+    # The downloads invariant, including the dl: hash state. A dl: record names either the full sha256 of
+    # its part or a 20-hex prefix; the check reports those two states separately rather than comparing a
+    # 64-character digest to a 20-character prefix, which reads every short hash as a mismatch.
+    ('downloads invariant and dl: hashes', ['python3', '_dev/assert_downloads.py', '--dl-hashes', '10']),
 ]
 
 
@@ -48,7 +52,7 @@ def main():
         print('PRE-PUSH REFUSED: %s' % ', '.join(failed))
         print('A publish that fails a check is not made by hand; fix it or say why in the commit and push with --no-verify.')
         return 1
-    print('PRE-PUSH PASS: preloads, imports and referenced names all clean')
+    print('PRE-PUSH PASS: preloads, imports, referenced names and the downloads invariant all clean')
     return 0
 
 
