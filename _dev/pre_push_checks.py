@@ -51,7 +51,12 @@ def main():
         print('%-28s exit %d | %s' % (name, r.returncode, tail[0][:120]))
         if r.returncode != 0:
             failed.append(name)
-            print(r.stdout[-1500:])
+            # Both ends: the failing line is often at the top (a named file that is missing), and a
+            # tail-only excerpt hid exactly that on the first refusal, 17 December.
+            print('--- first lines ---')
+            print(r.stdout[:1600])
+            print('--- last lines ---')
+            print(r.stdout[-1200:])
             print(r.stderr[-500:])
     print()
     if failed:
