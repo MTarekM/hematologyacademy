@@ -211,7 +211,10 @@ else:
     ctext = cblock.group(0)
     loader = re.search(r'var files = \[([^\]]+)\]', idx)
     load_names = [x.strip().strip('"\'').lstrip('./') for x in loader.group(1).split(',') if x.strip()] if loader else []
-    pairs = re.findall(r'([a-z0-9-]+\.js) ([\d,]+) B, ([\d,]+) B gzipped', ctext)
+    # The comment no longer names files - each file is named once, in the loader - so the figures are
+    # matched to the loader's chunks by position: Step 1 chunk first, Step 2 CK chunk second.
+    pairs = [(n, b, g) for n, (b, g) in zip(load_names,
+             re.findall(r'(?:chunk) ([\d,]+) B, ([\d,]+) B gzipped', ctext))]
     if not pairs:
         fail('the page comment prints no file figures')
     disk = gz = 0

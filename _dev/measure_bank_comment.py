@@ -49,11 +49,17 @@ except Exception as e:
 if not build:
     raise SystemExit('the origin version.json has no build; refusing to stamp the comment')
 stamp = datetime.datetime.now().astimezone().strftime('%Y-%m-%d %H:%M %Z')
+# NO FILENAMES IN THE COMMENT. A page that names a hashed file twice is a grep trap: on 2026-12-17 the
+# loader named step1-13d9a490 and this comment still named step1-6b380b4f, both 19 MB with the same row
+# count, so a lane grepping for the first match picked the stale name and could not tell. Each file is
+# named exactly once, in the place that loads it; the build-to-file mapping lives in served-bank.json,
+# which is the record that exists for it. The sizes stay, labelled by which chunk they belong to, in the
+# loader's order.
 new = ('     Sizes measured from the served files by _dev/measure_bank_comment.py at %s (build %s):\n'
-       '     %s %s B, %s B gzipped; %s %s B, %s B gzipped.\n'
+       '     Step 1 chunk %s B, %s B gzipped; Step 2 CK chunk %s B, %s B gzipped.\n'
        '     Together %s B on disk and %s B as the browser downloads them, gzip-compressed.\n'
-       % (stamp, build, rows[0]['name'], format(rows[0]['bytes'], ','), format(rows[0]['gzip'], ','),
-          rows[1]['name'], format(rows[1]['bytes'], ','), format(rows[1]['gzip'], ','),
+       % (stamp, build, format(rows[0]['bytes'], ','), format(rows[0]['gzip'], ','),
+          format(rows[1]['bytes'], ','), format(rows[1]['gzip'], ','),
           format(total, ','), format(gztotal, ',')))
 pat = re.compile(r'     Sizes measured from the served files[^\n]*\n     [^\n]*gzipped\.\n     Together [^\n]*\n')
 if not pat.search(html):
