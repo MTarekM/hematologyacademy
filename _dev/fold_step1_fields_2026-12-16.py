@@ -60,6 +60,12 @@ def normalise(d):
                     continue
             out.append(r)
         return out
+    if isinstance(rows, list) and rows and isinstance(rows[0], dict) and 'fields_changed' in rows[0] \
+            and isinstance(rows[0].get('before'), dict) and isinstance(rows[0].get('after'), dict):
+        # rows[] carrying the changed field names beside whole-field before/after maps
+        return [{'id': r['id'], 'changes': [
+            {'field': f, 'before': (r['before'] or {}).get(f), 'after': (r['after'] or {}).get(f)}
+            for f in (r.get('fields_changed') or list(r['after']))]} for r in rows]
     if isinstance(rows, list) and rows and isinstance(rows[0], dict) and 'field' in rows[0] and 'before' in rows[0]:
         # a flat list of per-row edits: [{id, field, before, after}]
         out = {}
@@ -119,6 +125,7 @@ def main():
     print('served chunk %s, %d items, sha256 %s' % (served_name, len(items), sha256(os.path.join(ROOT, served_name))[:16]))
 
     plan = []
+    satisfied = []
     for p in a.payload:
         d = json.load(open(p, encoding='utf-8'))
         rows = normalise(d)
@@ -142,8 +149,17 @@ def main():
                         if ('gained:' + f) not in allowed:
                             raise SystemExit('STOP: %s would gain %r and this run did not declare it' % (rid, f))
                     elif row.get(f) != c['before']:
+                        if row.get(f) == c['after']:
+                            # the edit is already in place: a later fold applied it first. Proving that the
+                            # served value IS the payload's after is stronger than skipping on absence.
+                            print('  ALREADY SATISFIED  %s %s reads the payload\'s after-value; not re-applied' % (rid, f))
+                            satisfied.append((rid, f))
+                            continue
                         raise SystemExit('STOP: %s %s does not read the recorded before' % (rid, f))
                     plan.append((rid, 'field', f, c['before'], c['after']))
+    if not plan and satisfied:
+        raise SystemExit('STOP: every change in this payload is ALREADY SATISFIED and none applies - that is a '
+                         'stale payload to be re-cut, not a fold to be receipted as complete')
     print('GATES  %d changes across %d rows: every before-value held, every addition declared: PASS'
           % (len(plan), len({p[0] for p in plan})))
 
@@ -190,6 +206,10 @@ def main():
         return 0
 
     open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(chunk)
+    if not os.path.exists(os.path.join(ROOT, name)):
+        raise SystemExit('STOP: the chunk named on the BUILD line was not written to the tree')
+    if ("./" + name) not in open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read():
+        raise SystemExit('STOP: index.html does not name the chunk this run built (%s)' % name)
     open(os.path.join(ROOT, regname), 'w', encoding='utf-8').write(regtext)
     oldreg = re.findall(r'registry-[0-9a-f]+\.js', html)
     if len(set(oldreg)) != 1:
