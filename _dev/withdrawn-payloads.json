@@ -22,7 +22,10 @@
    "reason": "Eight of its twelve rows carry an answer index that the row's own explanation contradicts (2300, 2307, 2308, 2310, 2311, 2301, 2303, 2305). The other four rows are correct and 2304 is separately retired.",
    "superseded_by": "regate51_bank.json, written 16 December 2026 12:09, re-gated as regate51_bank_n117.json; the served rows match it byte for byte in options and distractors on all eight.",
    "recorded": "2026-12-17T10:43:00+02:00",
-   "source": "the writer lane's withdrawn-payloads.md, relayed by main at 10:44 on 17 December"
+   "source": "the writer lane's withdrawn-payloads.md, relayed by main at 10:44 on 17 December",
+   "ids_in_payload": 12,
+   "ids_named": 8,
+   "ids_state": "PARTIAL - 8 of 12 row ids named; the sha256 key covers the file, the unnamed ids are a gap only for a re-cut that omits the named rows"
   }
  ],
  "retired_ids": [
@@ -34,5 +37,6 @@
    "reason": "The label asked the modality question twice; s1-hem-2271 already asks it and keys the same argument. A removal record, executed and confirmed absent in z879, z880 and z883.",
    "note": "A payload that would RE-ADD this id is refused. The retirement payload itself is not withdrawn: it was folded correctly and a replay of it is a no-op, so it is listed by id, not by sha."
   }
- ]
+ ],
+ "rule": "Every entry states how many row ids its payload has and how many the entry names. If the two differ the entry says PARTIAL on its face, so a partial entry is visible as partial rather than needing someone to notice the arithmetic (main, 2026-12-17 10:58)."
 }
