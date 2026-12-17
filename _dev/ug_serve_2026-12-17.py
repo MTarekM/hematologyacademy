@@ -144,7 +144,15 @@ def main():
                 if rid not in by_id:
                     not_found.append((rid, os.path.basename(p)))
                     continue
-                changed = {k: v for k, v in r.items() if k in by_id[rid] and by_id[rid][k] != v}
+                # Some blocks ship a patch rather than a whole row: an id plus <field>_corrected.
+                # Map those onto the served field so a patch is applied, not silently skipped.
+                PATCHES = {'distractors_corrected': 'distractors', 'explanation_corrected': 'explanation',
+                           'stem_corrected': 'stem', 'source_corrected': 'source'}
+                patched = dict(r)
+                for src_k, dst_k in PATCHES.items():
+                    if src_k in patched and dst_k not in patched:
+                        patched[dst_k] = patched[src_k]
+                changed = {k: v for k, v in patched.items() if k in by_id[rid] and by_id[rid][k] != v}
                 if changed:
                     edits.append((rid, changed))
                 continue
