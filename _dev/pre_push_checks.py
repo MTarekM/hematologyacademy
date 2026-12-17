@@ -6,9 +6,12 @@
    tree at its committed size - and then the page already served, every file it names fetched and
    compared. The local half is the one that can refuse a broken publish; the origin half can only
    ever describe the build that is already live.
-2. Import resolution (_dev/check_imports_2026-12-17.py): every static import in the served entry and app chunk
+2. Registry describes its chunk (_dev/check_registry.py): the registry index.html names must declare the
+   item count and chapter counts of the step1 chunk index.html names. The registry is a second artefact
+   carrying those numbers baked in, and at z913 it was 57 rows behind the chunk it shipped beside.
+3. Import resolution (_dev/check_imports_2026-12-17.py): every static import in the served entry and app chunk
    resolves 200, each specifier resolved against the URL of the file that imports it.
-3. Referenced-name inventory (_dev/inventory_hashed_2026-12-17.py): no content-hashed name the served page or its
+4. Referenced-name inventory (_dev/inventory_hashed_2026-12-17.py): no content-hashed name the served page or its
    rollback target references has gone missing or non-200. A name disappearing from the tree is information; only a
    referenced one is a failure.
 
@@ -26,6 +29,7 @@ import os, subprocess, sys
 ROOT = '/downloads/z299'
 CHECKS = [
     ('preload byte check', ['python3', '_dev/check_preloads.py', '--local-page']),
+    ('registry describes its chunk', ['python3', '_dev/check_registry.py']),
     ('import resolution', ['python3', '_dev/check_imports_2026-12-17.py']),
     ('referenced-name inventory', ['python3', '_dev/inventory_hashed_2026-12-17.py', '--compare',
                                    '/tmp/hashed-before-push.txt', '--origin']),

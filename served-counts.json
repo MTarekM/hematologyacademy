@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-17T18:13:47Z",
-  "generated_local": "2026-12-17 20:13 UTC+02:00",
+  "generated_utc": "2026-12-17T19:06:53Z",
+  "generated_local": "2026-12-17 21:06 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
@@ -117,12 +117,12 @@
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build.",
-  "build": "z913",
-  "measured_from_build": "z913",
-  "written_at": "2026-12-17T18:13:47Z",
+  "build": "z914",
+  "measured_from_build": "z914",
+  "written_at": "2026-12-17T19:06:53Z",
   "entry": "assets/index-a0d9bfda.js",
   "index_scripts": [
-    "registry-dcae5fbe958c0169.js",
+    "registry-fb75ac41aff97d65.js",
     "s2data-aed005fb78b36204.js",
     "step1-4434a98ac2016eca.js",
     "step1-subtopics-4dab3bd0.js"

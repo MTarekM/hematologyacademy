@@ -81,18 +81,21 @@ def main():
         op = os.path.join(ROOT, old.group(1))
         o = json.loads(re.search(r'=\s*(\{.*\})\s*;?\s*$', open(op, encoding='utf-8').read(), re.S).group(1))
         ob = o['banks']['ug']
-        print('registry says %s, %d items' % (ob['bank'], ob['items']))
-        if ob['bank'] == bank and ob['items'] == len(items):
+        # A registry written before the bank key existed carries no bank name; compare what it
+        # does carry rather than crash on the key, and say which fields were compared.
+        ob_bank = ob.get('bank')
+        print('registry says %s, %d items' % (ob_bank or '(no bank key)', ob['items']))
+        if (ob_bank is None or ob_bank == bank) and ob['items'] == len(items):
             print('AGREED - nothing to do')
             return 0
-        print('DISAGREED: bank %s, items %+d' % ('same' if ob['bank'] == bank else 'differs',
+        print('DISAGREED: bank %s, items %+d' % ('same' if (ob_bank in (None, bank)) else 'differs',
                                                  len(items) - ob['items']))
     else:
         print('registry   not named in index.html')
 
     reg = build_registry(items, bank, os.path.basename(__file__), 'derived from the packed chunk', 'ug')
     body = 'window.__REGISTRY=%s;\n' % json.dumps(reg, ensure_ascii=False, separators=(',', ':'))
-    h = hashlib.sha256(body.encode()).hexdigest()[:8]
+    h = hashlib.sha256(body.encode()).hexdigest()[:16]
     name = 'registry-%s.js' % h
     print('derived      %s, %d items, %d sections, %d modules' % (
         name, reg['items'], len(reg['banks']['ug']['sections']),
