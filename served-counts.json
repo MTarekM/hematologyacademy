@@ -1,16 +1,16 @@
 {
-  "generated_utc": "2026-12-17T02:24:37Z",
-  "generated_local": "2026-12-17 04:24 UTC+02:00",
+  "generated_utc": "2026-12-17T02:58:08Z",
+  "generated_local": "2026-12-17 04:58 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-5c72bc579e103840.js",
-      "part": "step1-5c72bc579e103840.js",
-      "bytes": 19030297,
-      "sha256": "5c72bc579e1038409c7a20de60e1142bff6144dc700dd00d446c15ce741a8473",
+      "source": "served file step1-e72f7d846b20b94b.js",
+      "part": "step1-e72f7d846b20b94b.js",
+      "bytes": 19031601,
+      "sha256": "e72f7d846b20b94b9932d368fbbb112a36b1c8fe211dad11e9616e10b05e3fd1",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 5814,
       "with_id_and_options": 5814,
@@ -117,12 +117,12 @@
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
-  "measured_build": "z829",
+  "measured_build": "z833",
   "entry": "assets/index-247a92ee.js",
   "index_scripts": [
     "registry-2ef92705cbcb8903.js",
     "s2data-19dee311967b599a.js",
-    "step1-5c72bc579e103840.js",
+    "step1-e72f7d846b20b94b.js",
     "step1-subtopics-4dab3bd0.js"
   ],
   "pages": {
