@@ -47,7 +47,19 @@ def normalise(d):
     """
     rows = d.get('rows')
     if isinstance(rows, list) and rows and isinstance(rows[0], dict) and 'changes' in rows[0]:
-        return rows
+        # a row may carry human-readable 'changes' beside whole-field before/after maps; when the change
+        # entries have no before/after of their own, the edit is the row's before -> after per changed field
+        out = []
+        for r in rows:
+            chs = r['changes']
+            if chs and not any('before' in c or 'from' in c for c in chs) or (chs and all('before' not in c for c in chs)):
+                if isinstance(r.get('before'), dict) and isinstance(r.get('after'), dict):
+                    fields = r.get('fields_changed') or list(r['after'])
+                    out.append({'id': r['id'], 'changes': [
+                        {'field': f, 'before': r['before'].get(f), 'after': r['after'].get(f)} for f in fields]})
+                    continue
+            out.append(r)
+        return out
     if isinstance(rows, list) and rows and isinstance(rows[0], dict) and 'field' in rows[0] and 'before' in rows[0]:
         # a flat list of per-row edits: [{id, field, before, after}]
         out = {}
