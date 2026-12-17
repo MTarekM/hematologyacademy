@@ -56,8 +56,24 @@ def die(msg):
     raise SystemExit(1)
 
 
+def local_path(path):
+    return os.path.join(ROOT, path.split('?')[0].lstrip('./'))
+
+
 def fetch(path, attempts=3):
-    """Bytes from the origin, retried on a transport error. A 404 is an answer, not a retry."""
+    """Bytes from the origin, retried on a transport error. A 404 is an answer, not a retry.
+
+    With --source local the same bytes come from the BUILT TREE on disk instead, which is what a pass
+    that runs before a push must read: the origin still serves the previous build at that moment, so an
+    origin pass before a push measures the old chunk and stamps it with the new build - the exact fault
+    that made served-bank.json describe z906 while z908 was served. One measurement, one source, named.
+    """
+    if SOURCE == 'local':
+        f = local_path(path)
+        if not os.path.exists(f):
+            die('the built tree has no %s (--source local)' % path)
+        with open(f, 'rb') as fh:
+            return fh.read()
     last = None
     for i in range(attempts):
         try:
@@ -79,6 +95,9 @@ def head(path, attempts=5):
     keeps that apart from a real fault - a 404 is returned at once, and a 5xx that survives every attempt
     is refused rather than reported as missing, because 'could not verify' is not 'not served'.
     """
+    if SOURCE == 'local':
+        f = local_path(path)
+        return (200, str(os.path.getsize(f))) if os.path.exists(f) else (404, None)
     last = None
     for i in range(attempts):
         try:
@@ -118,9 +137,15 @@ def count(rows, pred=None):
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--write', action='store_true')
+ap.add_argument('--source', choices=('origin', 'local'), default='origin',
+                help="where the bytes are measured. 'origin' (default) is a pass over what is served now. "
+                     "'local' reads the built tree on disk, which is the only correct source for a pass that "
+                     "runs BEFORE a push: the origin at that moment still serves the previous build, so an "
+                     "origin pass would measure the old chunk and stamp it with the new build.")
 ap.add_argument('--build', default=None,
                 help='the build label these records will SHIP in; defaults to the origin build. The records\'\n                     build field must equal the build that serves them, so a pass that runs before a push\n                     names the build the push will create, and measured_from_build keeps the provenance of\n                     the bytes. Two records of one fact with nothing comparing them is what drifted today.')
 a = ap.parse_args()
+SOURCE = a.source
 
 ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
@@ -386,3 +411,26 @@ for name, rec in (('meta.json', meta_out), ('banks.json', banks_out),
     with open(os.path.join(ROOT, name), 'w', encoding='utf-8') as fh:
         fh.write(text)
     print('written %s (%d B)' % (name, len(text.encode('utf-8'))))
+
+# --- the record must describe the page it ships with ---------------------------------------------
+# Runs after the write, against the files on disk, and reads the page rather than a variable: the page
+# on disk is the last word. Three records today named something other than what was served, each time
+# because a value was captured before the thing it described existed. If this fails, the records were
+# written and the exit code is 1 - so the caller must not commit them.
+if a.write:
+    page = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    named = sorted(set(re.findall(r'step1-[0-9a-f]{16}\.js', page)))
+    bank = json.load(open(os.path.join(ROOT, 'served-bank.json'), encoding='utf-8'))
+    counts = json.load(open(os.path.join(ROOT, 'served-counts.json'), encoding='utf-8'))
+    rec_name = bank.get('bank')
+    rec_bytes = bank.get('banks', {}).get('ug', {}).get('bytes')
+    rec_sha = bank.get('banks', {}).get('ug', {}).get('sha256')
+    disk = open(os.path.join(ROOT, rec_name or ''), 'rb').read() if rec_name else b''
+    print('ASSERT page names        %s' % (named,))
+    print('ASSERT record names      %s at %s B sha %s' % (rec_name, rec_bytes, (rec_sha or '')[:16]))
+    ok = (named == [rec_name] and len(disk) == rec_bytes
+          and hashlib.sha256(disk).hexdigest() == rec_sha
+          and counts.get('counts', {}).get('step1', {}).get('part') == rec_name)
+    print('ASSERT record == page on name, size, sha and the counts record: %s' % ('PASS' if ok else 'FAIL'))
+    if not ok:
+        raise SystemExit('served_records: the records do not describe the page on disk; do not commit them')

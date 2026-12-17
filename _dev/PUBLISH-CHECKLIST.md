@@ -221,3 +221,15 @@ the origin still serves the PREVIOUS build, so a name the new page introduces an
 predicate is whether its bytes are committed at HEAD: if they are, it is reported as NEW and is not a failure; if they
 are not, it is NOT SERVED and refuses the push. This bit z888 on 17 December and cost one push attempt. A check that
 fails for the right reason in the wrong direction is still a check that lies about the state.
+
+## The record is written last, from the built page
+
+A record that is regenerated AFTER the publish lands in its own build, so during that build the origin
+still serves the previous records - which is how served-bank.json came to name z906 while z908 was
+served. So the records are written in the SAME commit as the fold, before the push, with
+
+    _dev/served_records_2026-12-17.py --source local --build <the build the push will create> --write
+
+--source local reads the built tree on disk, not the origin, because at that moment the origin is still
+the previous build. The tool then asserts, after writing, that the record equals the page on disk on
+name, size, sha and the counts record, and exits 1 without the caller committing if it does not.
