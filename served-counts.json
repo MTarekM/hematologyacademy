@@ -1,125 +1,125 @@
 {
-  "generated_utc": "2026-12-16T21:51:42Z",
-  "generated_local": "2026-12-16 23:51 UTC+02:00",
-  "origin": "https://mtarekm.github.io/hematologyacademy/",
-  "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-  "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-  "counts": {
-    "step1": {
-      "label": "Step 1 items",
-      "source": "served file step1-bbfdcc1c27ad8caa.js",
-      "part": "step1-bbfdcc1c27ad8caa.js",
-      "bytes": 19030168,
-      "sha256": "15bdd70c0a79a763bd9427a8d05a5a4591ede7c897a448fcef6ef08229059223",
-      "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 5814,
-      "with_id_and_options": 5814,
-      "distinct_ids": 5814
-    },
-    "step2ck": {
-      "label": "Step 2 CK items",
-      "source": "served file s2data-19dee311967b599a.js",
-      "part": "s2data-19dee311967b599a.js",
-      "bytes": 8050403,
-      "sha256": "19dee311967b599a15f35d0d66d6e10cf6ee0f4f6895698364761fbf0a1c5f9b",
-      "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 2971,
-      "with_id_and_options": 2971,
-      "distinct_ids": 2971
-    },
-    "step3": {
-      "label": "Step 3 items",
-      "source": "served pack part 0a2b77725a715e86.bin for c:ug-items",
-      "part": "0a2b77725a715e86.bin",
-      "bytes": 2973495,
-      "sha256": "0a2b77725a715e8611fa707e47251e7bb2ced59ce0c8b40ed5b4aec7f78b37bd",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 1925,
-      "with_id_and_options": 1925,
-      "distinct_ids": 1925
-    },
-    "step3_also_in_pack": {
-      "label": "Step 2 CK rows inside the same pack (cross-check only)",
-      "source": "served pack part 0a2b77725a715e86.bin for c:ug-items",
-      "part": "0a2b77725a715e86.bin",
-      "bytes": 2973495,
-      "sha256": "0a2b77725a715e8611fa707e47251e7bb2ced59ce0c8b40ed5b4aec7f78b37bd",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 2971,
-      "with_id_and_options": 2971,
-      "distinct_ids": 2971
-    },
-    "step1_also_in_pack": {
-      "label": "Step 1 rows inside the same pack (cross-check only)",
-      "source": "served pack part 0a2b77725a715e86.bin for c:ug-items",
-      "part": "0a2b77725a715e86.bin",
-      "bytes": 2973495,
-      "sha256": "0a2b77725a715e8611fa707e47251e7bb2ced59ce0c8b40ed5b4aec7f78b37bd",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 23,
-      "with_id_and_options": 23,
-      "distinct_ids": 23
-    },
-    "mrcp_p1": {
-      "label": "MRCP Part 1 items",
-      "source": "served pack part 9df014e74301d1f1.bin for c:mrcp-items",
-      "part": "9df014e74301d1f1.bin",
-      "bytes": 2153936,
-      "sha256": "9df014e74301d1f19a703db608eaeb9a7a99cb3d9b04cf106919823891ca4138",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 4773,
-      "with_id_and_options": 4773,
-      "distinct_ids": 4773
-    },
-    "mrcp_p2": {
-      "label": "MRCP Part 2 items",
-      "source": "served pack part 9df014e74301d1f1.bin for c:mrcp-items",
-      "part": "9df014e74301d1f1.bin",
-      "bytes": 2153936,
-      "sha256": "9df014e74301d1f19a703db608eaeb9a7a99cb3d9b04cf106919823891ca4138",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 2404,
-      "with_id_and_options": 2404,
-      "distinct_ids": 2404
-    },
-    "mrcp_pack_total": {
-      "label": "MRCP rows in the pack (all parts)",
-      "source": "served pack part 9df014e74301d1f1.bin for c:mrcp-items",
-      "part": "9df014e74301d1f1.bin",
-      "bytes": 2153936,
-      "sha256": "9df014e74301d1f19a703db608eaeb9a7a99cb3d9b04cf106919823891ca4138",
-      "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 7177,
-      "with_id_and_options": 7177,
-      "distinct_ids": 7177
-    },
-    "total": {
-      "label": "Total of the five counted banks",
-      "source": "sum of the five entries above, each from its own part",
-      "part": "n/a",
-      "bytes": null,
-      "sha256": null,
-      "test": "sum only; no bytes of its own",
-      "items": 17887,
-      "with_id_and_options": 17887,
-      "distinct_ids": 17887
-    }
+ "generated_utc": "2026-12-17T01:05:36Z",
+ "generated_local": "2026-12-17 03:05 UTC+02:00",
+ "origin": "https://mtarekm.github.io/hematologyacademy/",
+ "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+ "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+ "counts": {
+  "step1": {
+   "label": "Step 1 items",
+   "source": "served file step1-f732d66fbc763881.js",
+   "part": "step1-f732d66fbc763881.js",
+   "bytes": 19030140,
+   "sha256": "f732d66fbc763881b29db0ff60d78bb3db4269afcfe906dee2ab03d7775c656d",
+   "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+   "items": 5814,
+   "with_id_and_options": 5814,
+   "distinct_ids": 5814
   },
-  "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
-  "build": "z799",
-  "entry": "assets/index-60a07dbe.js",
-  "index_scripts": [
-    "registry-2ef92705cbcb8903.js",
-    "s2data-19dee311967b599a.js",
-    "step1-bbfdcc1c27ad8caa.js",
-    "step1-subtopics-4dab3bd0.js"
-  ],
-  "pages": {
-    "report.html": {
-      "url": "https://mtarekm.github.io/hematologyacademy/report.html",
-      "bytes": 114952,
-      "sha256": "9c1a44bb1a0067136e23ef7c441a90a6c1ef649a9ed03ef8c1dcaa3195b3a996",
-      "status": "served"
-    }
+  "step2ck": {
+   "label": "Step 2 CK items",
+   "source": "served file s2data-19dee311967b599a.js",
+   "part": "s2data-19dee311967b599a.js",
+   "bytes": 8050403,
+   "sha256": "19dee311967b599a15f35d0d66d6e10cf6ee0f4f6895698364761fbf0a1c5f9b",
+   "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+   "items": 2971,
+   "with_id_and_options": 2971,
+   "distinct_ids": 2971
+  },
+  "step3": {
+   "label": "Step 3 items",
+   "source": "served pack part 0a2b77725a715e86.bin for c:ug-items",
+   "part": "0a2b77725a715e86.bin",
+   "bytes": 2973495,
+   "sha256": "0a2b77725a715e8611fa707e47251e7bb2ced59ce0c8b40ed5b4aec7f78b37bd",
+   "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+   "items": 1925,
+   "with_id_and_options": 1925,
+   "distinct_ids": 1925
+  },
+  "step3_also_in_pack": {
+   "label": "Step 2 CK rows inside the same pack (cross-check only)",
+   "source": "served pack part 0a2b77725a715e86.bin for c:ug-items",
+   "part": "0a2b77725a715e86.bin",
+   "bytes": 2973495,
+   "sha256": "0a2b77725a715e8611fa707e47251e7bb2ced59ce0c8b40ed5b4aec7f78b37bd",
+   "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+   "items": 2971,
+   "with_id_and_options": 2971,
+   "distinct_ids": 2971
+  },
+  "step1_also_in_pack": {
+   "label": "Step 1 rows inside the same pack (cross-check only)",
+   "source": "served pack part 0a2b77725a715e86.bin for c:ug-items",
+   "part": "0a2b77725a715e86.bin",
+   "bytes": 2973495,
+   "sha256": "0a2b77725a715e8611fa707e47251e7bb2ced59ce0c8b40ed5b4aec7f78b37bd",
+   "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+   "items": 23,
+   "with_id_and_options": 23,
+   "distinct_ids": 23
+  },
+  "mrcp_p1": {
+   "label": "MRCP Part 1 items",
+   "source": "served pack part 9df014e74301d1f1.bin for c:mrcp-items",
+   "part": "9df014e74301d1f1.bin",
+   "bytes": 2153936,
+   "sha256": "9df014e74301d1f19a703db608eaeb9a7a99cb3d9b04cf106919823891ca4138",
+   "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+   "items": 4773,
+   "with_id_and_options": 4773,
+   "distinct_ids": 4773
+  },
+  "mrcp_p2": {
+   "label": "MRCP Part 2 items",
+   "source": "served pack part 9df014e74301d1f1.bin for c:mrcp-items",
+   "part": "9df014e74301d1f1.bin",
+   "bytes": 2153936,
+   "sha256": "9df014e74301d1f19a703db608eaeb9a7a99cb3d9b04cf106919823891ca4138",
+   "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+   "items": 2404,
+   "with_id_and_options": 2404,
+   "distinct_ids": 2404
+  },
+  "mrcp_pack_total": {
+   "label": "MRCP rows in the pack (all parts)",
+   "source": "served pack part 9df014e74301d1f1.bin for c:mrcp-items",
+   "part": "9df014e74301d1f1.bin",
+   "bytes": 2153936,
+   "sha256": "9df014e74301d1f19a703db608eaeb9a7a99cb3d9b04cf106919823891ca4138",
+   "test": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
+   "items": 7177,
+   "with_id_and_options": 7177,
+   "distinct_ids": 7177
+  },
+  "total": {
+   "label": "Total of the five counted banks",
+   "source": "sum of the five entries above, each from its own part",
+   "part": "n/a",
+   "bytes": null,
+   "sha256": null,
+   "test": "sum only; no bytes of its own",
+   "items": 17887,
+   "with_id_and_options": 17887,
+   "distinct_ids": 17887
   }
+ },
+ "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build. This is the deploy lane telling the growth keeper directly, in the block it reads.",
+ "build": "z820",
+ "entry": "assets/index-40fbc476.js",
+ "index_scripts": [
+  "registry-2ef92705cbcb8903.js",
+  "s2data-19dee311967b599a.js",
+  "step1-f732d66fbc763881.js",
+  "step1-subtopics-4dab3bd0.js"
+ ],
+ "pages": {
+  "report.html": {
+   "url": "https://mtarekm.github.io/hematologyacademy/report.html",
+   "bytes": 123345,
+   "sha256": "2d6a30b9f7483f3fc49f20df0c87b105f4ec08f272ac9a8c3f9f4da1223e913e",
+   "status": "served"
+  }
+ }
 }
