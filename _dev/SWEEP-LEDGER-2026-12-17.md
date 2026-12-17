@@ -13,6 +13,7 @@ origin, not estimated. Where a number was published wrongly, both figures are sh
 | z837 | a2735f5 | 240 | 7,889 | 1,265 | 374 | 05ca8c7e427e1940.bin, 2,385,450 B |
 | z838 | 98314bd | 240 | 8,129 | 1,505 | 374 | ed26fba23dac7277.bin, 2,459,470 B |
 | z839 | aafdf08 | 78 | 8,207 | 1,583 | 374 | bba9a719519ea0bd.bin, 2,480,837 B |
+| z840 (withdraw) | 5195f1e | -14 | 8,193 | 1,583 | 360 | 302cebd91da98880.bin, 2,474,244 B |
 
 ## Correction carried in the z836 commit message
 
@@ -69,3 +70,24 @@ A defect found in the sweep fold's own guard on the same night: its containment 
 zip(), which stops at the shorter list, so it was exact about changes and silent about length. Fixed in
 _dev/fold_mrcp_sweep_2026-12-17.py by comparing by id with an explicit row-count check. The fold never
 removes, so no publish is affected.
+
+## The withdraw, z840
+
+Fourteen served duplicates removed from c:mrcp-items, each with its surviving sibling printed by the
+tool and checked on the served pack afterwards: 277->410, 411->292, 412->289, 415->304, 417->301,
+425->296, 426->402, 429->276, 442->MRCP2-ENDO-065, 451->292, 454->432, 455->414, 456->289,
+267->201.
+
+267 was added on the parent's instruction after the withdrawal ledger marked it served_today = no when
+the pack serves it (ask "Which of his drugs does haemodialysis meaningfully remove?"). Nineteen of the
+ledger's twenty served cells matched the pack; 267 was the one that did not. 278 was left alone: the
+ledger's prose flagged it as another lane's row that the duplicate list would have deleted wrongly.
+
+NO ALIAS-MAP ENTRIES were written for any of the fourteen. The parent's decision and its reason: an
+alias asserts that a student who answered the dropped row has answered the survivor, which is not
+established, and crediting a student with an answer to a question they never saw makes their own review
+statistics wrong in a way they cannot detect. Two of the pairs (411 and 451 to 292, 412 and 456 to 289)
+would also collide in a map, which keeps the first mapping and silently drops the second.
+
+Measured after the build: pack 8,207 -> 8,193, MRCP2-PHARM 374 -> 360, MRCP1-PHARM unchanged at 1,583,
+every dropped id absent, every survivor present, 278 present, previous part still served as rollback.
