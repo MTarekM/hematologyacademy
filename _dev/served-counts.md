@@ -1,6 +1,6 @@
 # Served counts
 
-Generated 2026-12-17 03:05 UTC+02:00 (2026-12-17T01:05:36Z) from https://mtarekm.github.io/hematologyacademy/ at build z819.
+Generated 2026-12-17 03:30 UTC+02:00 (2026-12-17T01:30:43Z) from https://mtarekm.github.io/hematologyacademy/ at build z823.
 
 Every number below is counted from bytes fetched from the origin, not from the working copy.
 
@@ -8,7 +8,7 @@ A row counts as an item when: a row object with a non-empty id and a non-empty o
 
 | bank | items | distinct ids | part | bytes | sha256 |
 | --- | --- | --- | --- | --- | --- |
-| Step 1 items | 5814 | 5814 | step1-f732d66fbc763881.js | 19030140 | f732d66fbc763881... |
+| Step 1 items | 5814 | 5814 | step1-ae0d8b7b6e3b405b.js | 19030448 | ae0d8b7b6e3b405b... |
 | Step 2 CK items | 2971 | 2971 | s2data-19dee311967b599a.js | 8050403 | 19dee311967b599a... |
 | Step 3 items | 1925 | 1925 | 0a2b77725a715e86.bin | 2973495 | 0a2b77725a715e86... |
 | MRCP Part 1 items | 4773 | 4773 | 9df014e74301d1f1.bin | 2153936 | 9df014e74301d1f1... |
@@ -17,7 +17,7 @@ A row counts as an item when: a row object with a non-empty id and a non-empty o
 
 Sources and tests:
 
-- **Step 1 items**: served file step1-f732d66fbc763881.js, 19030140 B, sha256 f732d66fbc763881b29db0ff60d78bb3db4269afcfe906dee2ab03d7775c656d. Test: a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
+- **Step 1 items**: served file step1-ae0d8b7b6e3b405b.js, 19030448 B, sha256 ae0d8b7b6e3b405baee68812f001e171f52587fbe4ee127fb3ca5ff7a50b2e5e. Test: a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
 - **Step 2 CK items**: served file s2data-19dee311967b599a.js, 8050403 B, sha256 19dee311967b599a15f35d0d66d6e10cf6ee0f4f6895698364761fbf0a1c5f9b. Test: a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
 - **Step 3 items**: served pack part 0a2b77725a715e86.bin for c:ug-items, 2973495 B, sha256 0a2b77725a715e8611fa707e47251e7bb2ced59ce0c8b40ed5b4aec7f78b37bd. Test: decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
 - **MRCP Part 1 items**: served pack part 9df014e74301d1f1.bin for c:mrcp-items, 2153936 B, sha256 9df014e74301d1f19a703db608eaeb9a7a99cb3d9b04cf106919823891ca4138. Test: decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it
