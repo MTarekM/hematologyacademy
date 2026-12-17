@@ -1381,17 +1381,24 @@ $('consent').onchange = () => {
 $('drop').onclick = () => { if (consented()) $('file').click(); };
 $('drop').ondragover = (e) => { e.preventDefault(); $('drop').classList.add('hot'); };
 $('drop').ondragleave = () => $('drop').classList.remove('hot');
-$('drop').ondrop = (e) => { e.preventDefault(); $('drop').classList.remove('hot'); if (consented() && e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]); };
-$('file').onchange = (e) => { if (consented() && e.target.files[0]) pick(e.target.files[0]); };
+$('drop').ondrop = (e) => { e.preventDefault(); $('drop').classList.remove('hot'); const f = e.dataTransfer.files[0]; if (consented() && f) pick(f, f.arrayBuffer()); };
+// The bytes are pulled here, in the same task as the selection, and everything after this point works
+// from the buffer we own. On Android the picker hands back a File over a content:// URI whose read
+// grant is tied to the picking activity: hold the File across an await and the read fails later with
+// "The requested file could not be read, typically due to permission problems". A retry on that same
+// reference fails the same way, so the read must not be deferred.
+$('file').onchange = (e) => { const f = e.target.files[0]; if (consented() && f) pick(f, f.arrayBuffer()); };
 
-async function pick(f) {
+async function pick(f, bytesP) {
   if (!consented()) return;
   $('err').hidden = true; $('frames').hidden = true;
   $('go').disabled = true;
   const label = $('go').textContent;
   $('go').textContent = 'Reading the image...';
   try {
-    const { canvas, frames } = await toCanvas(f);
+    const bytes = await bytesP;
+    const blob = new Blob([bytes], { type: f.type || 'application/octet-stream' });
+    const { canvas, frames } = await toCanvas(blob);
     const small = downscale(canvas);
     picked = { dataUrl: small.toDataURL('image/jpeg', 0.85), mime: 'image/jpeg' };
     $('prev').src = picked.dataUrl; $('prev').hidden = false;
@@ -1407,7 +1414,9 @@ async function pick(f) {
       ? 'that image is too large to read on this device. Send a smaller copy.'
       : why.indexOf('decode:heic') >= 0
         ? 'this looks like a HEIC photo and this browser cannot read it. In Photos, share or export it as JPEG, then try again.'
-        : 'this device could not read that image (' + (why.replace('decode:', '') || 'unknown format') + '). Try a JPEG or PNG copy.');
+        : why.indexOf('decode:') >= 0
+          ? 'this device could not read that image. Try a JPEG or PNG copy.'
+          : 'the browser could not open the file you chose (' + why + '). Choose the image again; if it happens every time, close and reopen the page.');
   } finally {
     $('go').textContent = label || 'Write the report';
   }
