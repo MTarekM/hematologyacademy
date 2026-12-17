@@ -1,10 +1,28 @@
-# Fold receipt schema: the gate verdict is a field, not a sentence
+# Fold receipt schema: guards and a gate are two different words
+
+A GUARD is a structural check: the fold applied exactly what the payload said and nothing else moved.
+A GATE is a content instrument with its own sha, record, exit code and verdict, run over rows.
+A receipt says which one ran, by name. Using "gate" for a guard is how a byte-level pass was read as a
+content verdict on 17 December, and it is the same fault as reading FOLDED-EXACT as approval.
+
+The structural checks live under `guards`, and every receipt carries them:
+
+    "guards": {
+      "before_values_held": "PASS",
+      "reversal_reproduces_served_chunk": "PASS",
+      "row_count_and_id_order_unchanged": "PASS",
+      "read_back_from_built_chunk": true
+    }
+
+Nothing in `guards` is a statement about content quality, and a receipt whose guards all pass may carry a
+failing gate below it.
 
 Written 17 December 2026, after the deploy lane was asked whether a fold records the gate verdict for
 its payload. It does - sometimes, in three different key names, as free prose, and nothing has ever read
 the set back as a series. This makes the verdict a fixed object so that it can be counted.
 
-Every receipt carries a `gate` object with these keys and no others:
+
+The content verdict lives under `gate`, when one ran, with these keys and no others:
 
     "gate": {
       "name":        "n149",                     // the instrument, as the lane names it
