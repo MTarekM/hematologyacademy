@@ -118,6 +118,8 @@ def count(rows, pred=None):
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--write', action='store_true')
+ap.add_argument('--build', default=None,
+                help='the build label these records will SHIP in; defaults to the origin build. The records\'\n                     build field must equal the build that serves them, so a pass that runs before a push\n                     names the build the push will create, and measured_from_build keeps the provenance of\n                     the bytes. Two records of one fact with nothing comparing them is what drifted today.')
 a = ap.parse_args()
 
 ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -276,14 +278,20 @@ for name in PAGES:
                    'status': 'served' if ok else 'served but not an html document'}
 
 # --- the four records, one stamp -----------------------------------------------------------------
-stamp = {'measured_build': build, 'written_at': ts}
+# TWO NAMES, TWO FACTS. `build` is the build that carries these records, and must equal the build serving
+# them, which is what a reader compares against version.json. `measured_from_build` is the build whose bytes
+# were fetched and counted. On 2026-12-17 served-bank.json read z874 while version.json read z876 and neither
+# file could say which publish was live; the pair had no check comparing them.
+ship_build = a.build or build
+stamp = {'build': ship_build, 'measured_from_build': build, 'written_at': ts}
 derived = ('one pass over %s at build %s: bytes, sha256 and row counts measured from the fetched bytes, '
            'file names taken from the served index.html and meta.json, nothing inherited' % (BASE, build))
 
 meta_out = {
     'v': meta.get('v', 4),
     'files': files,
-    'measured_build': build,
+    'build': ship_build,
+    'measured_from_build': build,
     'measured_at': ts,
     'verified_against': BASE,
     'verified_utc': ts,
@@ -297,7 +305,8 @@ banks_out = {
     'derived_from': derived,
     'banks': {k: {'file': v['file'], 'bytes': v['bytes'], 'sha256': v['sha256'], 'what': v['what']}
               for k, v in measured.items()},
-    'measured_build': build,
+    'build': ship_build,
+    'measured_from_build': build,
     'written_at': ts,
 }
 
@@ -311,7 +320,8 @@ served_bank_out = {
                   'distinct_ids': measured[k]['distinct_ids']} for k in ('ug', 's2ck')},
     'test_for_a_row': TEST_ROW,
     'derived_from': derived,
-    'measured_build': build,
+    'build': ship_build,
+    'measured_from_build': build,
     'written_at': ts,
 }
 
@@ -326,7 +336,8 @@ counts_out = {
                      'and the published set is about 0.66 GB. A previous build will 404 at the origin, so any '
                      'consumer that needs id-level diffs across builds must keep its own copy of the previous '
                      'build.'),
-    'measured_build': build,
+    'build': ship_build,
+    'measured_from_build': build,
     'written_at': ts,
     'entry': ver.get('entry'),
     'index_scripts': sorted(set(re.findall(r'src="\./([a-z0-9-]+\.js)"', idx))
@@ -335,7 +346,7 @@ counts_out = {
 }
 
 summary = {
-    'stamp': build, 'written_at': ts,
+    'build': ship_build, 'measured_from_build': build, 'written_at': ts,
     'chunks': {k: {kk: v[kk] for kk in ('file', 'bytes', 'sha256', 'rows', 'distinct_ids') if kk in v}
                for k, v in measured.items()},
     'packs': packs,

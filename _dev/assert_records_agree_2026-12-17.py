@@ -84,13 +84,21 @@ for name in RECORDS:
     else:
         ok('%s read from %s' % (name, 'the origin' if a.origin else 'the worktree'))
 
-# 1. one stamp
-stamps = {n: r.get('measured_build') for n, r in recs.items()}
+# 1. one stamp, and it must be the build that serves these records. The page is read from the same source
+# as the records - worktree before a push, origin with --origin - so the pair is always comparable.
+page_build = served_build if a.origin else json.load(open(ROOT + '/version.json', encoding='utf-8')).get('build')
+stamps = {n: r.get('build') for n, r in recs.items()}
 if len(set(stamps.values())) != 1 or not list(stamps.values())[0]:
-    fail('the records do not carry one measured_build: %s' % stamps)
+    fail('the records do not carry one build: %s' % stamps)
+elif list(stamps.values())[0] != page_build:
+    fail('the records name build %s; the page names %s' % (list(stamps.values())[0], page_build))
 else:
-    ok('one stamp on all %d records: measured_build %s (served version.json says %s)'
-       % (len(stamps), list(stamps.values())[0], served_build))
+    ok('one build on all %d records and it is the page\'s: %s' % (len(stamps), page_build))
+measured = {n: r.get('measured_from_build') for n, r in recs.items()}
+if len(set(measured.values())) != 1 or not list(measured.values())[0]:
+    fail('the records do not carry one measured_from_build: %s' % measured)
+else:
+    ok('one measured_from_build on all %d records: %s' % (len(measured), list(measured.values())[0]))
 
 # 2. the file set, both directions
 named = {}
