@@ -1,20 +1,20 @@
 {
-  "generated_utc": "2026-12-17T15:28:56Z",
-  "generated_local": "2026-12-17 17:28 UTC+02:00",
+  "generated_utc": "2026-12-17T18:13:47Z",
+  "generated_local": "2026-12-17 20:13 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-e33e21c1c1fc6fce.js",
-      "part": "step1-e33e21c1c1fc6fce.js",
-      "bytes": 19028840,
-      "sha256": "e33e21c1c1fc6fce22327718095c648ffc8353eccd8bbda4323d94814a64985e",
+      "source": "served file step1-4434a98ac2016eca.js",
+      "part": "step1-4434a98ac2016eca.js",
+      "bytes": 19255089,
+      "sha256": "4434a98ac2016eca650af043c218d2166b0e5bba745b371511103688eb76fd0f",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
-      "items": 5814,
-      "with_id_and_options": 5814,
-      "distinct_ids": 5814
+      "items": 5871,
+      "with_id_and_options": 5871,
+      "distinct_ids": 5871
     },
     "step2ck": {
       "label": "Step 2 CK items",
@@ -110,21 +110,21 @@
       "bytes": null,
       "sha256": null,
       "test": "sum only; no bytes of its own",
-      "items": 18952,
-      "with_id_and_options": 18952,
-      "distinct_ids": 18952,
+      "items": 19009,
+      "with_id_and_options": 19009,
+      "distinct_ids": 19009,
       "coverage_note": "sum of the five counted populations above; three of them are subsets of a pack (step 3 and both MRCP parts), so this is the sum of five counted populations and not the sum of five whole files"
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build.",
-  "build": "z912",
-  "measured_from_build": "z912",
-  "written_at": "2026-12-17T15:28:56Z",
+  "build": "z913",
+  "measured_from_build": "z913",
+  "written_at": "2026-12-17T18:13:47Z",
   "entry": "assets/index-a0d9bfda.js",
   "index_scripts": [
     "registry-dcae5fbe958c0169.js",
     "s2data-aed005fb78b36204.js",
-    "step1-e33e21c1c1fc6fce.js",
+    "step1-4434a98ac2016eca.js",
     "step1-subtopics-4dab3bd0.js"
   ],
   "pages": {
