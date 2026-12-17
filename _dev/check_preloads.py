@@ -23,8 +23,13 @@ WHAT IT CANNOT DO, stated on every run: a signed-out load proves only the shell.
 cannot sign in, so it says nothing about anything past the auth gate, and it says so rather
 than calling the open verified.
 
+  --local-page adds the half that can refuse a push: the tree's own version.json, entry and
+  index.html are read, and every file they name must be in the tree at its committed size.
+  Without it this check describes only the page already published, because it reads the
+  origin, which at push time still serves the previous build.
+
 USAGE
-  python3 check_preloads.py [--origin https://mtarekm.github.io/hematologyacademy] [--json]
+  python3 check_preloads.py [--origin https://mtarekm.github.io/hematologyacademy] [--local-page] [--json]
 EXIT
   0 every named file served; 1 a file failed; 3 the entry or index could not be read
 """
@@ -65,7 +70,85 @@ def get(path):
     except Exception as e:
         return None, str(e), b'', url
 
+
+def committed_size(path):
+    """The byte count this path is committed at in HEAD, or None when it is not in HEAD."""
+    import subprocess
+    rel = path.lstrip('./')
+    try:
+        out = subprocess.run(['git', '-C', ROOT, 'cat-file', '-s', 'HEAD:' + rel],
+                             capture_output=True, text=True, timeout=30)
+        if out.returncode == 0 and out.stdout.strip().isdigit():
+            return int(out.stdout.strip())
+    except Exception:
+        pass
+    return None
+
+
+def local_page():
+    """The page the tree is about to publish, read from the tree, before it goes out.
+
+    WHY THIS MODE EXISTS. Until 17 December this check read version.json, the entry and
+    index.html from the ORIGIN. That can only ever describe the page already published: at
+    push time the origin still serves the previous build, and because every old chunk stays
+    in the tree, every file the live page names is present at its committed size, so the
+    check passed no matter what the commit was about to publish. It described z913 only
+    after z913 was live - the same missing half as 14 December, when assets/app-DnmnapCJ.css
+    was deleted from a build and nothing looked at the page being published before it went
+    out. This mode does, and it refuses: every file the tree's own version.json and
+    index.html name must be in the tree at its committed size.
+    """
+    import os
+    vpath = os.path.join(ROOT, 'version.json')
+    ipath = os.path.join(ROOT, 'index.html')
+    for need, path in (('version.json', vpath), ('index.html', ipath)):
+        if not os.path.exists(path):
+            print('LOCAL PAGE FAULT: %s is not in the tree; refusing' % need)
+            return 1
+    entry = json.load(open(vpath, encoding='utf-8'))['entry']
+    epath = os.path.join(ROOT, entry.lstrip('./'))
+    if not os.path.exists(epath):
+        print('LOCAL PAGE FAULT: the page names entry %s and the tree does not carry it; refusing' % entry)
+        return 1
+    etext = open(epath, encoding='utf-8').read()
+    ihtml = open(ipath, encoding='utf-8').read()
+    named = []
+    for m in re.finditer(r'["\'](\.?/?assets/[A-Za-z0-9._-]+\.(?:js|css|json|webmanifest))["\']', etext):
+        named.append(m.group(1))
+    for m in re.finditer(r'(?:src|href)="([^"]+\.(?:js|css|json|webmanifest))"', ihtml):
+        named.append(m.group(1))
+    for m in re.finditer(r'"(\./?[A-Za-z0-9._/-]+\.(?:js|css))"', ihtml):
+        named.append(m.group(1))
+    keys = set(re.findall(r'"(\./?[A-Za-z0-9._/-]*entry-[0-9a-f]+\.js)"', ihtml))
+    keys.discard(entry if entry.startswith('./') else './' + entry)
+    keys.discard(entry)
+    named = [p for p in named if p not in keys and not p.startswith('http')]
+    bad = 0
+    for p in sorted(set(named)):
+        rel = p.lstrip('./')
+        fp = os.path.join(ROOT, rel)
+        have = os.path.getsize(fp) if os.path.exists(fp) else None
+        com = committed_size(p)
+        if com is None:
+            verdict, bad = 'NOT COMMITTED', bad + 1
+        elif have is None:
+            verdict, bad = 'NOT IN TREE', bad + 1
+        elif have != com:
+            verdict, bad = 'SIZE', bad + 1
+        else:
+            verdict = 'OK'
+        print('%-13s %-44s in tree %9s  committed %9s' % (verdict, p,
+              have if have is not None else 'absent', com if com is not None else 'absent'))
+    print('LOCAL PAGE: entry %s | files the page being published names: %d | missing or not at their committed size: %d'
+          % (entry, len(set(named)), bad))
+    return bad
+
+
 def main():
+    local_bad = 0
+    if '--local-page' in sys.argv:
+        local_bad = local_page()
+        print()
     st, _, body, _ = get('version.json')
     if st != 200:
         print('ENTRY FAULT: version.json returned %s' % st); return 3
@@ -140,10 +223,15 @@ def main():
           'no committed size to compare %d' % (len(seen) - nunk, len(seen), nshort, nlong, nunk))
     print('SCOPE: signed-out load only. This proves the shell and says nothing past the auth gate; '
           'a signed-in check is owed by the lane that can sign in.')
+    if '--local-page' in sys.argv:
+        print('LOCAL PAGE VERDICT: %s' % ('PASS - every file the page being published names is in the tree '
+                                          'at its committed size' if not local_bad
+                                          else 'FAIL - %d file(s) the page being published names are missing '
+                                               'from the tree or not at their committed size' % local_bad))
     print('VERDICT: %s' % ('PASS - every named file served at its committed byte count' if not bad
                            else 'FAIL - %d file(s) did not serve, or served a body that disagrees with the committed size' % bad))
     if '--json' in sys.argv:
         print(json.dumps(seen))
-    return 0 if not bad else 1
+    return 0 if (not bad and not local_bad) else 1
 
 sys.exit(main())
