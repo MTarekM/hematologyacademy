@@ -37,7 +37,34 @@ def build_registry(items):
     return 'window.__REGISTRY=' + json.dumps(reg, separators=(',', ':'))
 
 
+def unwrap(v):
+    """Take a payload value that the toolchain lane wrapped as {text, sha256}.
+
+    The 17 December OPH payloads carry every field value as {text, sha256}: the text the lane means,
+    beside the hash of that text, so a payload can prove its own copy is intact. The bank stores the
+    text itself, so the wrapper is stripped here and its hash is checked on the way through - a
+    wrapped value that does not hash to its own sha256 is a corrupted payload, not a shape to accept.
+    """
+    if isinstance(v, dict) and set(v) == {'text', 'sha256'}:
+        t = v['text']
+        b = t.encode() if isinstance(t, str) else json.dumps(t, ensure_ascii=False, separators=(',', ':')).encode()
+        if hashlib.sha256(b).hexdigest() != v['sha256']:
+            raise SystemExit('STOP: a wrapped value does not hash to its own sha256: %r' % (str(t)[:70],))
+        return t
+    return v
+
+
 def normalise(d):
+    """Normalise the payload shapes, then strip the {text, sha256} wrapper off every value."""
+    rows = _normalise(d)
+    for r in rows:
+        for c in r['changes']:
+            c['before'] = unwrap(c.get('before'))
+            c['after'] = unwrap(c.get('after'))
+    return rows
+
+
+def _normalise(d):
     """Accept the three payload shapes this lane has been handed, and return rows[] of {id, changes[]}.
 
     A: rows = [{id, changes:[{field, ...}]}]                        the original shape
@@ -92,6 +119,7 @@ def normalise(d):
     if not out:
         raise SystemExit('STOP: payload carries neither rows[] nor a readable changes[]')
     return list(out.values())
+
 
 
 def main():
