@@ -47,8 +47,10 @@ small{color:var(--ink2)}
 
   <div class="card" id="panel" hidden>
     <div class="warn" id="warning">
-      This image is sent to Google's Gemini API on the free tier. Google may use it to improve their products,
-      and human reviewers may read it. Do not upload anything you do not have permission to share.
+      This image goes to one of two AI services, and which one depends on availability.
+      Google's Gemini API on the free tier may use it to improve their products, and human reviewers may read it.
+      Groq, which runs the backup model, does not train on it and keeps it only briefly for reliability checks.
+      Do not upload anything you do not have permission to share.
     </div>
     <label class="tick" for="consent">
       <input type="checkbox" id="consent">
