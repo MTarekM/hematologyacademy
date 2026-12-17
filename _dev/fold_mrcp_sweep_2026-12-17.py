@@ -43,16 +43,28 @@ def rows_of(path):
     raise SystemExit('STOP: %s carries no row list' % path)
 
 
-def payload_for(name_or_block, kind):
+def payload_candidates(name_or_block, kind):
+    """Every file on disk that could be the payload for this manifest row, best first.
+
+    A block can have several copies on disk: a stale revision and the manifest-matching one. The
+    caller picks by sha256 against the manifest, never by name order, because a name is not evidence
+    of the bytes behind it.
+    """
     if kind == 'pharm':
         hits = [f for f in os.listdir(D) if re.match(r'^pharm-%s-fold-delivery.*\.json$' % re.escape(name_or_block), f)]
         hits.sort(key=lambda f: ('(1)' in f, f))
     else:
         base = name_or_block.rsplit('.js', 1)[0]
         hits = sorted((f for f in os.listdir(D) if f.startswith(base) and f.endswith('.json')), key=len)
-    if not hits:
-        raise SystemExit('STOP: no payload on disk for %s' % name_or_block)
-    return os.path.join(D, hits[0])
+    return [os.path.join(D, f) for f in hits]
+
+
+def pick_payload(cands, sha8):
+    """The candidate whose sha256 prefix is the manifest's, or None."""
+    for c in cands:
+        if hashlib.sha256(open(c, 'rb').read()).hexdigest()[:8] == sha8:
+            return c
+    return None
 
 
 def collect():
@@ -61,25 +73,30 @@ def collect():
     for x in csv.DictReader(open(PHARM_MAN, encoding='utf-8-sig')):
         if x['verdict'] != 'NOT SERVED':
             continue
-        try:
-            path = payload_for(x['block'], 'pharm')
-        except SystemExit:
+        cands = payload_candidates(x['block'], 'pharm')
+        if not cands:
             missing.append(x['block'])
             continue
-        out.append(dict(label=x['block'], kind='pharm', path=path,
+        out.append(dict(label=x['block'], kind='pharm', path=cands,
                         sha8=x['payload_sha8'], bytes=int(x['payload_bytes']), n=int(x['rows_written']),
                         replacement=False))
     for x in csv.DictReader(open(MRC2_MAN, encoding='utf-8-sig')):
-        try:
-            path = payload_for(x['payload'], 'mrc2')
-        except SystemExit:
+        cands = payload_candidates(x['payload'], 'mrc2')
+        if not cands:
             missing.append(x['id_range'])
             continue
-        out.append(dict(label=x['id_range'], kind='mrc2', path=path,
+        out.append(dict(label=x['id_range'], kind='mrc2', path=cands,
                         sha8=x['sha8'], bytes=int(x['bytes']), n=int(x['rows']),
                         replacement=x['id_range'] == '421-456 replacement'))
     verified = []
     for p in out:
+        chosen = pick_payload(p['path'], p['sha8'])
+        if chosen is None:
+            raw = open(p['path'][0], 'rb').read()
+            refused.append((p['label'], 'no copy on disk matches the manifest sha8 %s (best has %s)'
+                            % (p['sha8'], hashlib.sha256(raw).hexdigest()[:8])))
+            continue
+        p['path'] = chosen
         raw = open(p['path'], 'rb').read()
         sha = hashlib.sha256(raw).hexdigest()
         if sha[:8] != p['sha8']:
