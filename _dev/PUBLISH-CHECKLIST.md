@@ -213,3 +213,11 @@ WHAT THAT IS, STATED SO NOBODY LATER READS IT AS MORE: a wrapper is discipline, 
 clone, or any invocation that forgets the flag, skips the hook entirely. Binding every publish needs a token that can
 write a workflow file, which is the owner's decision and has not been granted. Until then, "hook installed" does not
 mean "cannot be bypassed".
+
+### A name this push introduces is not a missing name
+
+`inventory_hashed_2026-12-17.py --origin` compares the names the served page references against the origin. Mid-push
+the origin still serves the PREVIOUS build, so a name the new page introduces answers 404 by definition. The correct
+predicate is whether its bytes are committed at HEAD: if they are, it is reported as NEW and is not a failure; if they
+are not, it is NOT SERVED and refuses the push. This bit z888 on 17 December and cost one push attempt. A check that
+fails for the right reason in the wrong direction is still a check that lies about the state.
