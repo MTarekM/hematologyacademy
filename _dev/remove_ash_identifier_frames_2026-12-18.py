@@ -144,10 +144,15 @@ def main():
         ct2 = G(KEY).encrypt(iv, comp, None)
         name = '%s.bin' % hashlib.sha256(ct2).hexdigest()[:16]
         open(os.path.join(ROOT, name), 'wb').write(ct2)
+        # the row shape the loader reads: n, iv, k, sz (the part's byte size), h. A first attempt wrote
+        # 's' and left 'sz' stale; served_records refused the part on the size and that is why the shape
+        # is now asserted rather than assumed.
         row['n'] = name
         row['iv'] = base64.b64encode(iv).decode()
-        row['s'] = len(ct2)
+        row.pop('s', None)
+        row['sz'] = len(ct2)
         row['h'] = hashlib.sha256(ct2).hexdigest()
+        assert set(row) == {'n', 'iv', 'k', 'sz', 'h'}, sorted(row)
         json.dump(meta, open(os.path.join(ROOT, 'meta.json'), 'w', encoding='utf-8'), separators=(',', ':'))
         print('pack       new part %s (%d B), meta.json updated for k=L13' % (name, len(ct2)))
     else:
