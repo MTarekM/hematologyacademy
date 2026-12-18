@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T09:13:40Z",
+  "generated_utc": "2026-12-18T09:13:58Z",
   "generated_local": "2026-12-18 11:13 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
@@ -7,10 +7,10 @@
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-9d3308e8cb62e227.js",
-      "part": "step1-9d3308e8cb62e227.js",
-      "bytes": 19215125,
-      "sha256": "9d3308e8cb62e2277435b2a30b7b189b0ac357764887d005d835b5785e485bf7",
+      "source": "served file step1-c2531903facb1121.js",
+      "part": "step1-c2531903facb1121.js",
+      "bytes": 19215609,
+      "sha256": "c2531903facb112178dbee0a09c7f44947e7d7c7013167708b7c396f9bfd3340",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 5871,
       "with_id_and_options": 5871,
@@ -117,14 +117,14 @@
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build.",
-  "build": "z927",
-  "measured_from_build": "z927",
-  "written_at": "2026-12-18T09:13:40Z",
+  "build": "z928",
+  "measured_from_build": "z928",
+  "written_at": "2026-12-18T09:13:58Z",
   "entry": "assets/index-e206cfe9.js",
   "index_scripts": [
-    "registry-d59b22a2c0475355.js",
+    "registry-a2d67e96368eb435.js",
     "s2data-aed005fb78b36204.js",
-    "step1-9d3308e8cb62e227.js",
+    "step1-c2531903facb1121.js",
     "step1-subtopics-4dab3bd0.js"
   ],
   "pages": {
