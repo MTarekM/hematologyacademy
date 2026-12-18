@@ -326,3 +326,17 @@ So the rule is not "keep one old chunk" but "keep every chunk younger than a day
 This costs a few megabytes of already-served files and removes the whole class: a cached pointer to a
 chunk that no longer exists. Recorded with the same caveat as the service worker gap - retention makes
 the stale-entry window harmless, it does not remove the window.
+
+### Publish the source lane's own filenames. Never rename a handover file.
+
+18 December, the last hour of the outage: this lane renamed the source lane's `vendor-Q3MMG5jO.js` to
+`vendor-BSIaP5qf.js` because a file of that name was already served and the sizes matched to the byte.
+They were not the same file. Both are 223,639 B; ten characters differ, all of them in the final export
+list. The served one exports a,c,h,j,r; the entry imports b,c,j and the app chunk imports b,r,y. So the
+page could not link - no chunk request, no console error, no service worker - for two hours, and every
+size check in the estate passed because the size was right.
+
+THE RULE: publish what the lane hands over, under the name it hands it over with. If a stable entry name
+is wanted, add a wrapper that re-exports it; do not rename, do not substitute, do not "alias because the
+bytes match". A content-hashed name is a claim about the bytes; a renamed file is a claim this lane
+cannot keep.
