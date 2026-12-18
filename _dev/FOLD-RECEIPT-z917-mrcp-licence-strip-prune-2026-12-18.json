@@ -1,6 +1,6 @@
 {
  "receipt": "FOLD-RECEIPT-z917-mrcp-items-licence-strip-plus-superseded-part-prune",
- "written": "2026-12-18T00:47:53Z",
+ "written": "2026-12-18T00:53:53Z",
  "lane": "deploy-lane (academy deploy 3)",
  "build": "z917",
  "base_build": "z916",
@@ -51,13 +51,13 @@
   "note": "this is why distractors is inside the allowed set for combined mode: the field moves because the derivation writes it, and the writer proves the text came from the notes rather than allowing the field to change freely"
  },
  "gate": {
-  "name": "eighteen-chapter gate on n153 (as named in the go)",
-  "sha256": null,
-  "record": "v191",
-  "exit_code": null,
+  "name": "n153 eighteen-chapter gate (pipeline lane)",
+  "sha256": "2ae763c707de60fbddf36610516eb9246b5fd04a237229c7eeb4d99721af30c3",
+  "record": "v191 6ba5bc68",
+  "exit_code": 1,
   "verdict": "coverage complete, nothing unrun or refused, fact_source fails 0, hold-label fails 0, and no class appearing that was not there before",
   "fail_rows": 42,
-  "not_claimed": "the verdict is quoted from the go message. sha256 and exit_code were not supplied there, and this lane did not re-run the gate on the folded rows. The 42 fail rows are named in fail_rows_named, not re-adjudicated here.",
+  "not_claimed": "verdict supplied by the pipeline lane, gate identity as given, not re-run by the deploy lane. The gate's store is 13cdcdc7 and its record sha is 6ba5bc68681d663429bb251da8f580d1550f5264c226cb10f9d99651b4141630; exit 1 is the 42 pre-existing fail rows named below. Quality not established by a gate on the folded rows by this lane.",
   "ran_on": "payload"
  },
  "fail_rows_named": {
@@ -381,5 +381,11 @@
   ]
  },
  "records": "served-bank.json, banks.json, served-counts.json and meta.json written from the built tree with --source local --build z917 and asserted equal to the built page; total 19,050 rows, unchanged",
- "not_claimed": "no content gate ran in this lane on the folded rows; quality not established by a gate on the folded rows. The verdict above is the authoring lane's, quoted. The prune removes served copies from the tree and does not un-publish bytes already in git history."
+ "not_claimed": "no content gate ran in this lane on the folded rows; quality not established by a gate on the folded rows. The verdict above is the authoring lane's, quoted. The prune removes served copies from the tree and does not un-publish bytes already in git history.",
+ "sentence_retention": {
+  "question": "where the stripped sentence survives",
+  "corrected": "the sentence survives in the pre-fold part at HEAD~1 and in the authoring store, not in the payload. The payload drops fact_source entirely; only 1 of the 1,328 sentences appears anywhere in it, by coincidence. What the served rows keep is provenance: source_page and source on all 3,596, source_url on 819 of part 2.",
+  "withdrawn_wording": "an earlier instruction said the pack keeps the sentence and the served row drops it. The pack is the served bytes, so that sentence cannot be true; it is withdrawn and replaced by the sentence above.",
+  "verified": "all 1,328 sentences present and decryptable in 0592e74174198861.bin at HEAD~1, checked one by one against the payload text on 2026-12-18"
+ }
 }
