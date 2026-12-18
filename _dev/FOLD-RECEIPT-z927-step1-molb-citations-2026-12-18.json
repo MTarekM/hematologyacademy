@@ -1,0 +1,36 @@
+{
+ "receipt": "FOLD-RECEIPT-z927-step1-molb-citations-3rows",
+ "written": "2026-12-18T09:13:44Z",
+ "lane": "deploy-lane (academy deploy 3)",
+ "build": "z927",
+ "base_build": "z926",
+ "payload": {
+  "file": "step1-SRC-MOLB-3rows-v1-2026-12-18-d2408a0d.json",
+  "bytes": 15612,
+  "sha256": "d2408a0dafae490b34f77a5e92f5fd4ce739a9c33aa767d833f5a7ba3d99129e",
+  "declared_base": "z924 chunk step1-8f0d88a718945b5e.js - two chunks behind this build"
+ },
+ "applied": {
+  "count": 3,
+  "ids": [
+   "s1-mol-17",
+   "s1-mol-42",
+   "s1-mol-48"
+  ],
+  "fields": [
+   "source",
+   "source_page",
+   "source_book"
+  ],
+  "refused": []
+ },
+ "identity": "the payload declares a base two chunks behind the one it was folded onto (z926 had already changed ten other Molecular Biology rows). Every field outside the three editable ones was compared against the served row and all three passed, so the drift in the base is real but did not reach these rows.",
+ "unchanged": "5,868 rows byte-identical; the ten rows folded at z926 untouched; options, answers and explanations untouched; answer-index check passed.",
+ "chunk": {
+  "before": "step1-c67b4c052e8d5c96.js 19,214,748 B",
+  "after": "step1-9d3308e8cb62e227.js 19,215,125 B"
+ },
+ "registry": "re-derived to registry-d59b22a2c0475355.js with built_against measured in the same run",
+ "bookkeeping": "the page comment was recomputed again by the check rather than by hand: 27,287,917 -> 27,288,294. Two builds, two recomputations, neither typed.",
+ "not_claimed": "no content gate ran on these three citations in this lane; two of the three carry a wording caveat recorded in the payload."
+}
