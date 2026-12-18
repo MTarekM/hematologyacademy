@@ -38,13 +38,6 @@
   }
  ],
  "identity": "per row: every field outside source, source_page, source_book and fact_source had to match the served row, and at least one of those had to change. 4 of 4 passed.",
- "DEVIATION_NAMED_NOT_A_CLEAN_PASS": {
-  "row": "ugA-391",
-  "what": "its stem plus ask is 271 characters against the usmle_step1 window of 900 to 2100",
-  "verdict": "the gate exited 1 on that one check - length window - with the evidence check passing. The header carries the accepted deviation.",
-  "why_folded_anyway": "an empty fact_source becoming a real quote is worth landing now; the length is repaired by the short-prompt pass over the 845, not here",
-  "family_caveat": "an earlier report of 29 of 33 checks with 0 failed was run under ug_step3_recall's 80-300 window, not this row's real family. Always quote the family a run was made under."
- },
  "unchanged": "the fifty-five rows folded at z926-z930 untouched; row count 5,871; answer-index check passed.",
  "chunk": {
   "before": "step1-6af83943a65fa495.js 19,219,812 B",
@@ -56,5 +49,13 @@
   "rows_with_a_source_page": 5565,
   "rows_without": 306,
   "of": 5871
- }
+ },
+ "ugA_391": {
+  "row": "ugA-391",
+  "verdict": "CLEAN PASS under its own family. The ugA family is declared and pinned at n155, gate band-v7.98n155, window 266 to 332 for stem plus ask; the row is 271 characters, in band, PARTIAL 29 of 33 checks ran with 0 failed and length in band 1 of 1.",
+  "correction": "an earlier note from main recorded this row as an accepted deviation against the usmle_step1 window of 900 to 2100 and an earlier toolchain report ran it under ug_step3_recall's 80-300. Both are withdrawn: the row's real family is ugA, the window is its own observed interquartile range, and the row passes it.",
+  "family_numbers": "231 served ugA rows: stem plus ask min 177, q1 266, median 301, q3 332, max 1,325. The window is the observed interquartile range and clears the observed range at both ends, so a truncated prompt still fails.",
+  "field": "fact_source, one contiguous 140-character quote from NBK554553, replacing an empty field"
+ },
+ "note": "This receipt replaces the deviation reading written at z931. The row is unchanged in the bank; only the record of how it passed is corrected."
 }

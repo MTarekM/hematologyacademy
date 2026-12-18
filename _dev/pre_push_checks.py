@@ -31,6 +31,9 @@ CHECKS = [
     ('preload byte check', ['python3', '_dev/check_preloads.py', '--local-page']),
     ('registry describes its chunk', ['python3', '_dev/check_registry.py']),
     ('import resolution', ['python3', '_dev/check_imports_2026-12-17.py']),
+    # The origin-reading import check can only see an origin that is not yet broken: on 18 December it
+    # refused the push AFTER the one that shipped two dangling static imports. This one reads the tree.
+    ('local import resolution', ['python3', '_dev/check_local_imports.py']),
     ('referenced-name inventory', ['python3', '_dev/inventory_hashed_2026-12-17.py', '--compare',
                                    '/tmp/hashed-before-push.txt', '--origin']),
     # The downloads invariant, including the dl: hash state. A dl: record names either the full sha256 of
