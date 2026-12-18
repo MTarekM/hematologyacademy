@@ -122,6 +122,10 @@
   "other_rows_untouched": "PASS - every container and array compared row by row"
  },
  "readback_owed": "from the origin after deploy: the served d and s parts decrypt to 0 placeholder rows, the 33 new asks are present, and the old segments are 404",
- "not_claimed": "no content gate ran on the 33 questions in this lane. The questions are folded as delivered. The writer flagged that on 30 of 33 the correct option is the longest option - a test-wiseness defect that belongs to the length population and was NOT touched here; no option was changed while folding an ask.",
- "untouched": "the 183 rows of the form \"What does the chapter say about <subject>\" are questions with a named subject and were left alone by instruction."
+ "not_claimed": "no content gate ran on the 33 questions in this lane. The questions are folded as delivered. A length claim in the writer's first report - that the correct option is longest on 30 of 33 - was WITHDRAWN by the writer at 09:30: its parser had captured the trailing answer-index marker into the option text. Measured properly it is 3 of 33 (items 29, 30, 33) against a bank base rate of 21.2 per cent, so there is no length finding on these items. What does hold, and belongs to the existing length population: 7 of the 33 sit inside the 87-row length population against a base rate of 1.48 per cent, short-side heavy 5 to 2. No option was changed while folding an ask.",
+ "untouched": "the 183 rows of the form \"What does the chapter say about <subject>\" are questions with a named subject and were left alone by instruction.",
+ "report_correction": {
+  "what": "the writer's first report (sha a4ccb51b) is superseded by the corrected report (sha b6c91877); the payload is byte-identical, so the fold stands",
+  "lesson": "a claim about option text produced by a regex over a rendered markdown file is a claim about the markdown, not the bank"
+ }
 }
