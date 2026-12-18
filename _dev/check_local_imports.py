@@ -11,6 +11,10 @@ The existing import check reads the ORIGIN, so it can only see an origin that is
 refused the NEXT push instead of the one that did the damage. This one reads the tree, so it can refuse
 the push that would break the site, whatever the origin is serving.
 
+NAMED EXCEPTION: assets/index-live.js is the entry at a STABLE name - its name does not describe its
+bytes, and that is correct, because the app chunk imports it and a content-addressed name would move
+under that import. It is in the same exception list as step1-subtopics-*.
+
 usage: check_local_imports.py [--root DIR]
 """
 import argparse, os, re, sys

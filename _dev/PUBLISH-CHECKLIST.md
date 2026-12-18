@@ -276,3 +276,35 @@ that can write a workflow file, which is the owner's decision.
 Proof the control bites, 17 December: a scratch commit whose index.html named
 assets/missing-probe-<id>.js, a file in neither the tree nor HEAD, was refused - exit 1, the missing
 file named, no ref updated. The scratch commit was then dropped; nothing reached main.
+
+## Two rules added 18 December 2026, after the app-chunk import outage
+
+### The entry is published at a stable name and the chunk imports that name
+
+The app chunk statically imports the entry, and the entry loads the chunk through Vite's
+`__vite__mapDeps` array. Each named the other, and each name was the other's content hash, so renaming
+either dangled the other. z926 shipped two dangling static imports and the app did not boot for a
+signed-in student; z929 repaired one literal and its own rename reintroduced the other.
+
+The fix, in force from z932: the entry is published at **assets/index-live.js**, the chunk imports
+`./index-live.js`, and index.html loads that same URL. One URL per module, imported once.
+
+- `index-live.js` IS A NAMED EXCEPTION to the hash-in-name check, in the same list as
+  `step1-subtopics-*`. Its name does not describe its bytes and that is correct.
+- `_dev/check_local_imports.py` enforces the graph from the tree, not from the origin: it follows
+  index.html -> entry -> chunk and reads both static import statements and the mapDeps array. The
+  origin-reading check can only see an origin that is not yet broken.
+
+### The app chunk is pruned two builds back, never the one just superseded
+
+The origin sets `max-age=600` on the entry and the page, and sw.js activates late, so a returning
+student's first load after a deploy can be served from a cache holding the previous entry. If the
+previous chunk was deleted in the same commit, that cached entry imports a file that no longer exists -
+the same outage, one build later, for exactly the people who visited before.
+
+So: when publishing a new app chunk, delete the chunk two builds back and keep the one just superseded.
+It costs a file that is already served, closes both windows, and gives the app the same rollback chunk
+the rest of the estate keeps.
+
+The service worker's one-load gap is INHERENT to sw.js activating late. Retaining the chunk makes it
+HARMLESS, not absent. Do not record it as fixed.
