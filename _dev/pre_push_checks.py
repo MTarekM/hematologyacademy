@@ -42,6 +42,10 @@ CHECKS = [
     # bad value disappears from the list and a count taken before the drop overstates what can be drawn.
     # The population is empty today and this is what keeps that a fact rather than a coincidence.
     ('answer index invariant', ['python3', '_dev/check_answer_indices.py']),
+    # Two numbers that describe the page and both drifted at z924: the loader comment's byte figure
+    # (3,383 B over) and meta.json's build (one behind). Neither is kept by hand any more.
+    ('page comment figure', ['python3', '_dev/check_page_comment.py']),
+    ('meta build matches the page', ['python3', '_dev/check_meta_build.py']),
 ]
 
 
