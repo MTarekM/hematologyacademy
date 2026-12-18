@@ -308,3 +308,21 @@ the rest of the estate keeps.
 
 The service worker's one-load gap is INHERENT to sw.js activating late. Retaining the chunk makes it
 HARMLESS, not absent. Do not record it as fixed.
+
+### A superseded app chunk is pruned by AGE, not by count (18 December 2026, evening)
+
+GitHub Pages does not let us set headers, so index-live.js is served with `max-age=600` and cannot be
+made `no-cache`. That makes the retention window the only lever we have: while a student's browser may
+still hold an entry from the last ten minutes, every chunk that entry can import must still exist.
+
+So the rule is not "keep one old chunk" but "keep every chunk younger than a day":
+
+- When publishing a new app chunk, delete only chunks whose replacement is more than 24 hours old.
+- Never delete the chunk the currently cached entry imports - which, for ten minutes after a publish,
+  is the previous one.
+- The entry name is stable (index-live.js), so the browser's cached entry is always the previous
+  build's entry; that entry imports the previous build's chunk, and that chunk is what must survive.
+
+This costs a few megabytes of already-served files and removes the whole class: a cached pointer to a
+chunk that no longer exists. Recorded with the same caveat as the service worker gap - retention makes
+the stale-entry window harmless, it does not remove the window.
