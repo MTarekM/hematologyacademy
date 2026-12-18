@@ -1,16 +1,16 @@
 {
-  "generated_utc": "2026-12-18T09:14:50Z",
-  "generated_local": "2026-12-18 11:14 UTC+02:00",
+  "generated_utc": "2026-12-18T09:16:45Z",
+  "generated_local": "2026-12-18 11:16 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-c2531903facb1121.js",
-      "part": "step1-c2531903facb1121.js",
-      "bytes": 19215609,
-      "sha256": "c2531903facb112178dbee0a09c7f44947e7d7c7013167708b7c396f9bfd3340",
+      "source": "served file step1-6af83943a65fa495.js",
+      "part": "step1-6af83943a65fa495.js",
+      "bytes": 19219812,
+      "sha256": "6af83943a65fa495365ea015f7358a5d64ce1f5a2c0652768fe9805684f28eed",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 5871,
       "with_id_and_options": 5871,
@@ -117,14 +117,14 @@
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build.",
-  "build": "z929",
-  "measured_from_build": "z929",
-  "written_at": "2026-12-18T09:14:50Z",
+  "build": "z930",
+  "measured_from_build": "z930",
+  "written_at": "2026-12-18T09:16:45Z",
   "entry": "assets/index-e932abcd.js",
   "index_scripts": [
-    "registry-a2d67e96368eb435.js",
+    "registry-27d15eca61a8e22f.js",
     "s2data-aed005fb78b36204.js",
-    "step1-c2531903facb1121.js",
+    "step1-6af83943a65fa495.js",
     "step1-subtopics-4dab3bd0.js"
   ],
   "pages": {
