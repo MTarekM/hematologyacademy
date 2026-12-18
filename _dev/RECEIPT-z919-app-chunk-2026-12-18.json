@@ -43,7 +43,9 @@
   "what_they_are": "the same image stored twice, byte-identical sha256 12b10af5e10164f58770ea92017cbd1467c4d7216177b9b7fa2168b56315db31, a radiology workstation capture of two sagittal spine panels",
   "verified_by_opening": "extracted both slices from the served L13 pack and viewed them: two sagittal spine panels, MRI left and colour overlay right, with a machine-text header block top-left. The control file's description is accurate in kind. The characters are NOT legible at the served 800x494 size, and the original at imagebank.hematology.org is behind an Okta sign-in, so the patient name itself could not be read from here - this is a removal on the class (a workstation capture with a patient banner), not on a confirmed reading of the name.",
   "removed_from_module": "both pool rows and both caption entries; pool 6,817 -> 6,815 rows; image keys 6,179 -> 6,177",
-  "image_key_gate": "PASS - 0 refused, 3 recorded (two published_face, one institution_label)"
+  "image_key_gate": "PASS - 0 refused, 3 recorded (two published_face, one institution_label)",
+  "counted_honestly": "two keys, ONE distinct image: byte-identical sha256 12b10af5..., so the bank lost one picture and one duplicate, and two entries. Not \"two plates removed\".",
+  "what_remained_after_z919": "the slices were still in the L13 pack until z920; see RECEIPT-z920."
  },
  "held_pack_scrub": {
   "what": "the two image slices in the L13 pack are still served. Removing the row does not remove the bytes: they can be sliced out by offset by anyone with the content key the app fetches.",
@@ -51,5 +53,9 @@
   "why_held": "the meta row for L13 carries an iv and sz that the app's decrypt path reads; my first attempt wrote s/sz in the wrong shape and served_records refused it. The correct shape is n, iv, k, sz = the part's byte size, h. That is now known, but publishing a re-encrypted 8.4 MB pack that carries 4,000 morphology images without an end-to-end decrypt check at the end of a run is not a risk worth taking. Next run: rebuild the part, fix the row shape, confirm the app decrypts L13 and a sample of plates render, then publish.",
   "exposure_until_then": "unchanged from before tonight: the two slices remain fetchable by offset from the served L13 part."
  },
- "not_claimed": "no content gate ran on the app chunk beyond the image-key gate, the acorn parse and the 23 executed behaviour checks. No signed-in render check was made."
+ "not_claimed": "no content gate ran on the app chunk beyond the image-key gate, the acorn parse and the 23 executed behaviour checks. No signed-in render check was made.",
+ "deploy_note": {
+  "what": "the Pages build for 08afd2f (z919) ERRORED with \"Page build failed\" while the API reported the run and the origin kept serving z918. The identical tree plus the pack scrub (19a0ae0, z920) built and deployed clean at 08:35.",
+  "why_it_matters": "a 15 MB asset swap failed once and passed the next time with no tree defect to find. The origin serving the bytes is the only statement that counts; a build status is not evidence either way."
+ }
 }
