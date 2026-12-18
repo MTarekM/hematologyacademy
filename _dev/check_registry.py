@@ -19,7 +19,7 @@ usage: check_registry.py [--root /downloads/z299]
 """
 import json, os, re, sys
 
-ROOT = '/downloads/z299'
+ROOT = os.environ.get('HA_ROOT', '/downloads/z299')
 if '--root' in sys.argv:
     ROOT = sys.argv[sys.argv.index('--root') + 1]
 
@@ -57,6 +57,18 @@ def main():
     print('chunk     %s  %d rows' % (bank.group(1), rows))
     print('registry  %s  items %s | banks.ug.items %s | chapters sum %d'
           % (reg.group(1), items, bank_items, chapter_sum))
+    # the bank field names the chunk the page loads. It is inert at runtime - the app never reads it -
+    # so a stale value cannot break anything and cannot be noticed either: at z915 the counts were right
+    # and banks.ug.bank still named the z913 chunk. The check refuses rather than reports, because a
+    # field nobody reads is exactly the field that stays wrong.
+    bank_name = ug.get('bank')
+    print('bank field banks.ug.bank %s | page loads %s'
+          % (bank_name if bank_name else '(absent)', bank.group(1)))
+    if bank_name != bank.group(1):
+        print('REGISTRY FAIL: banks.ug.bank is %s but index.html loads %s. Re-derive the registry:'
+              ' _dev/derive_registry_2026-12-12.py --write'
+              % (bank_name if bank_name else '(absent)', bank.group(1)))
+        return 1
     bad = [n for n, v in (('items', items), ('banks.ug.items', bank_items), ('chapter sum', chapter_sum))
            if v != rows]
     if bad:
