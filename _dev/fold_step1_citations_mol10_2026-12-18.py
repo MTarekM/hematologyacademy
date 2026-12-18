@@ -11,7 +11,7 @@ usage: fold_step1_citations_mol10_2026-12-18.py --payload F --expect-sha SHA [--
 import argparse, hashlib, json, os, re, sys
 
 ROOT = '/downloads/z299'
-EDITABLE = ('source', 'source_page', 'source_book')
+EDITABLE = ('source', 'source_page', 'source_book', 'fact_source')
 
 
 def main():

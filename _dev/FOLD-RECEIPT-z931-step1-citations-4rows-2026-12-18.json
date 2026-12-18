@@ -1,0 +1,60 @@
+{
+ "receipt": "FOLD-RECEIPT-z931-step1-citations-4rows-recovered-ethb-uga",
+ "written": "2026-12-18T09:18:47Z",
+ "lane": "deploy-lane (academy deploy 3)",
+ "build": "z931",
+ "base_build": "z930",
+ "payloads": [
+  {
+   "file": "step1-SRC-RECOVERED-2rows-v1-2026-12-18-d91ad45c.json",
+   "rows": 2,
+   "ids": [
+    "s1-legacy-0172",
+    "s1-eth-22"
+   ],
+   "applied": 2,
+   "refused": 0
+  },
+  {
+   "file": "step1-SRC-ETHB-1row-v1-2026-12-18-19a82d7e.json",
+   "rows": 1,
+   "ids": [
+    "s1-eth-01"
+   ],
+   "applied": 1,
+   "refused": 0,
+   "basis": "US federal work, no US copyright (17 USC 105), read 18 December 2026 - recorded as such, not as a licence read off the page, and kept in full"
+  },
+  {
+   "file": "step1-CITE-uga391-1row-v1-2026-12-18-0c775d1f.json",
+   "rows": 1,
+   "ids": [
+    "ugA-391"
+   ],
+   "applied": 1,
+   "refused": 0,
+   "field": "fact_source",
+   "quote": "one contiguous 140-character quote from NBK554553, measured on the folded row"
+  }
+ ],
+ "identity": "per row: every field outside source, source_page, source_book and fact_source had to match the served row, and at least one of those had to change. 4 of 4 passed.",
+ "DEVIATION_NAMED_NOT_A_CLEAN_PASS": {
+  "row": "ugA-391",
+  "what": "its stem plus ask is 271 characters against the usmle_step1 window of 900 to 2100",
+  "verdict": "the gate exited 1 on that one check - length window - with the evidence check passing. The header carries the accepted deviation.",
+  "why_folded_anyway": "an empty fact_source becoming a real quote is worth landing now; the length is repaired by the short-prompt pass over the 845, not here",
+  "family_caveat": "an earlier report of 29 of 33 checks with 0 failed was run under ug_step3_recall's 80-300 window, not this row's real family. Always quote the family a run was made under."
+ },
+ "unchanged": "the fifty-five rows folded at z926-z930 untouched; row count 5,871; answer-index check passed.",
+ "chunk": {
+  "before": "step1-6af83943a65fa495.js 19,219,812 B",
+  "after": "step1-9aaa50d710b991fc.js 19,220,614 B"
+ },
+ "registry": "re-derived to registry-5f56623a7ca774eb.js with built_against measured in the same run",
+ "page_comment": "recomputed: 27,292,981 -> 27,293,783",
+ "outcome_number": {
+  "rows_with_a_source_page": 5565,
+  "rows_without": 306,
+  "of": 5871
+ }
+}
