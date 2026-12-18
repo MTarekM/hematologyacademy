@@ -1,6 +1,6 @@
 {
- "build": "z935",
- "derived_from": "one pass over https://mtarekm.github.io/hematologyacademy/ at build z935: bytes, sha256 and row counts measured from the fetched bytes, file names taken from the served index.html and meta.json, nothing inherited",
+ "build": "z936",
+ "derived_from": "one pass over https://mtarekm.github.io/hematologyacademy/ at build z936: bytes, sha256 and row counts measured from the fetched bytes, file names taken from the served index.html and meta.json, nothing inherited",
  "banks": {
   "registry": {
    "file": "registry-c6cad04505a21a97.js",
@@ -27,6 +27,6 @@
    "what": "Step 1 subtopic map"
   }
  },
- "measured_from_build": "z935",
- "written_at": "2026-12-18T10:16:35Z"
+ "measured_from_build": "z936",
+ "written_at": "2026-12-18T10:21:20Z"
 }
