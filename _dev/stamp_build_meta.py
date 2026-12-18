@@ -39,8 +39,10 @@ except Exception as e:
 wrote = {}
 for name, want in (('ha-build', build), ('ha-entry', './' + entry.lstrip('./'))):
     # A real tag only: the document also contains JS selectors and a regex literal that spell
-    # meta name="ha-build", so the tag must be preceded by a '>' (it follows </script>).
-    pat = re.compile(r'(?<=>)(<meta\s+name="%s"\s+content=")([^"]*)(")' % re.escape(name))
+    # meta name="ha-build", so the tag must be preceded by a '>' or by a line start. Since 18 December
+    # the two stamps sit on their own lines, so the tag follows a newline rather than </script>, and a
+    # lookbehind of '>' alone silently stopped matching - which is what this tool exists to prevent.
+    pat = re.compile(r'(?:(?<=>)|(?<=\n))(<meta\s+name="%s"\s+content=")([^"]*)(")' % re.escape(name))
     hits = pat.findall(html)
     if len(hits) != 1:
         die('expected exactly one meta name="%s" in index.html, found %d' % (name, len(hits)))
