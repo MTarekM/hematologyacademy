@@ -327,8 +327,7 @@ var self=local.split('/').pop(),bm=document.querySelector('meta[name=ha-build]')
 function note(){try{sessionStorage.removeItem(KEY)}catch(e){}}
 function boot(){if(BOOTED)return;BOOTED=true;
 var s=document.createElement('script');s.type='module';s.crossOrigin='anonymous';
-var old='./assets/entry-4ce9ba657d8b.js';
-s.textContent='const p='+JSON.stringify(local)+', old='+JSON.stringify(old)+'; if(typeof import.meta.resolve!=="function"||import.meta.resolve(old)!==new URL(p,import.meta.url).href){const e=document.getElementById("boot-status");if(e){e.dataset.entryBlocked="1";e.textContent="This browser could not resolve the Academy startup files. Try an updated browser.";}}else{import(p).catch(e=>window.__haStartupError?.(e?.message||String(e),""));}';
+s.textContent='const p='+JSON.stringify(local)+';try{var im=document.querySelector(\'script[type=importmap]\');var m=im?JSON.parse(im.textContent||\'{}\'):{};var ts=Object.values((m&&m.imports)||{});if(typeof import.meta.resolve==="function"&&import.meta.resolve(p)!==new URL(p,import.meta.url).href){console.warn("[academy] entry resolves differently through the import map; starting anyway")}if(ts.length&&!ts.every(function(t){return new URL(t,import.meta.url).href===new URL(p,import.meta.url).href})){console.warn("[academy] import map targets do not all equal the entry; starting anyway")}}catch(e){console.warn("[academy] startup check unavailable: "+(e&&e.message||e))}import(p).catch(function(e){window.__haStartupError?.(e&&e.message||String(e),"")});';
 document.head.appendChild(s);}
 function whenReady(fn){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fn,{once:true})}else{fn()}}
 function go(){whenReady(boot)}
