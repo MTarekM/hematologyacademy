@@ -1,16 +1,16 @@
 {
-  "generated_utc": "2026-12-18T09:40:56Z",
-  "generated_local": "2026-12-18 11:40 UTC+02:00",
+  "generated_utc": "2026-12-18T09:58:06Z",
+  "generated_local": "2026-12-18 11:58 UTC+02:00",
   "origin": "https://mtarekm.github.io/hematologyacademy/",
   "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "test_for_a_pack_row": "decrypt the part with the content key (AESGCM, iv from the served meta.json), gunzip, take the row list, then a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
   "counts": {
     "step1": {
       "label": "Step 1 items",
-      "source": "served file step1-9aaa50d710b991fc.js",
-      "part": "step1-9aaa50d710b991fc.js",
-      "bytes": 19220614,
-      "sha256": "9aaa50d710b991fc9f71890d496ebfc4f0518fbde63d68482f2153691689acb6",
+      "source": "served file step1-3d7838090e74991e.js",
+      "part": "step1-3d7838090e74991e.js",
+      "bytes": 19220457,
+      "sha256": "3d7838090e74991e01ff92572fd57a0e00874f0ed2c3004419fbd0d3b71db151",
       "test": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
       "items": 5871,
       "with_id_and_options": 5871,
@@ -117,14 +117,14 @@
     }
   },
   "pruning_note": "Old chunks and superseded parts are pruned on purpose: commit 85a7c01 deleted 448 files and the published set is about 0.66 GB. A previous build will 404 at the origin, so any consumer that needs id-level diffs across builds must keep its own copy of the previous build.",
-  "build": "z933",
-  "measured_from_build": "z933",
-  "written_at": "2026-12-18T09:40:56Z",
+  "build": "z934",
+  "measured_from_build": "z934",
+  "written_at": "2026-12-18T09:58:06Z",
   "entry": "assets/index-live.js",
   "index_scripts": [
-    "registry-5f56623a7ca774eb.js",
+    "registry-c6cad04505a21a97.js",
     "s2data-aed005fb78b36204.js",
-    "step1-9aaa50d710b991fc.js",
+    "step1-3d7838090e74991e.js",
     "step1-subtopics-4dab3bd0.js"
   ],
   "pages": {
