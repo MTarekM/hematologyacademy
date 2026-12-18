@@ -85,15 +85,44 @@ def main():
         # does carry rather than crash on the key, and say which fields were compared.
         ob_bank = ob.get('bank')
         print('registry says %s, %d items' % (ob_bank or '(no bank key)', ob['items']))
-        if (ob_bank is None or ob_bank == bank) and ob['items'] == len(items):
+        # AGREED is not enough any more: the counts can agree while the registry carries no evidence of
+        # which chunk it was derived from. A registry without a built_against that names THIS chunk is
+        # regenerated even when every count matches.
+        cbytes = open(os.path.join(ROOT, bank), 'rb').read()
+        csha = hashlib.sha256(cbytes).hexdigest()
+        ba = o.get('built_against') or {}
+        prov_ok = (ba.get('chunk') == bank and ba.get('sha256') == csha
+                   and ba.get('bytes') == len(cbytes) and ba.get('rows') == len(items))
+        if (ob_bank is None or ob_bank == bank) and ob['items'] == len(items) and prov_ok:
             print('AGREED - nothing to do')
             return 0
+        if not prov_ok:
+            print('provenance  the registry carries no built_against for %s - regenerating even though the counts agree' % bank)
         print('DISAGREED: bank %s, items %+d' % ('same' if (ob_bank in (None, bank)) else 'differs',
                                                  len(items) - ob['items']))
     else:
         print('registry   not named in index.html')
 
     reg = build_registry(items, bank, os.path.basename(__file__), 'derived from the packed chunk', 'ug')
+    # PROVENANCE, measured in this same run and written into the artefact it describes. No flag supplies
+    # any of it: the name, the sha, the size and the row count are read from the chunk on disk here, so a
+    # registry cannot claim a chunk it was not derived from. A registry without this field is refused by
+    # check_registry, because at z921 the served registry named the right chunk and carried no evidence
+    # that it had been derived from it at all.
+    cbytes = open(os.path.join(ROOT, bank), 'rb').read()
+    csha = hashlib.sha256(cbytes).hexdigest()
+    if not bank.startswith('step1-%s' % csha[:16]):
+        raise SystemExit('STOP: the chunk %s is not named by its own hash (%s)' % (bank, csha[:16]))
+    reg['built_against'] = {
+        'chunk': bank,
+        'sha256': csha,
+        'bytes': len(cbytes),
+        'rows': len(items),
+        'measured_by': os.path.basename(__file__),
+        'measured_at': __import__('datetime').datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+    }
+    print('built_against %s %s... %d B %d rows, measured in this run'
+          % (bank, csha[:16], len(cbytes), len(items)))
     body = 'window.__REGISTRY=%s;\n' % json.dumps(reg, ensure_ascii=False, separators=(',', ':'))
     h = hashlib.sha256(body.encode()).hexdigest()[:16]
     name = 'registry-%s.js' % h

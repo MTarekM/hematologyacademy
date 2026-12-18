@@ -17,7 +17,7 @@ WHAT IT IS NOT: it does not judge the rows, only that the two artefacts describe
 
 usage: check_registry.py [--root /downloads/z299]
 """
-import json, os, re, sys
+import hashlib, json, os, re, sys
 
 ROOT = os.environ.get('HA_ROOT', '/downloads/z299')
 if '--root' in sys.argv:
@@ -61,6 +61,32 @@ def main():
     # so a stale value cannot break anything and cannot be noticed either: at z915 the counts were right
     # and banks.ug.bank still named the z913 chunk. The check refuses rather than reports, because a
     # field nobody reads is exactly the field that stays wrong.
+    # PROVENANCE IS A HARD FAIL, not a printed note. The counts can be right about a chunk the registry
+    # was never derived from - at z921 the served registry named step1-87c2e5c28f545140.js and carried no
+    # built_against at all, and every count-based check passed. Identity and quantity are two claims.
+    ba = body.get('built_against')
+    if not isinstance(ba, dict):
+        print('REGISTRY FAIL: built_against is ABSENT. The registry names %s but carries no evidence it '
+              'was derived from it. Re-derive: _dev/derive_registry_2026-12-12.py --write' % bank.group(1))
+        return 1
+    cbytes = open(os.path.join(ROOT, bank.group(1)), 'rb').read()
+    csha = hashlib.sha256(cbytes).hexdigest()
+    problems = []
+    if ba.get('chunk') != bank.group(1):
+        problems.append('chunk %r != %r' % (ba.get('chunk'), bank.group(1)))
+    if ba.get('sha256') != csha:
+        problems.append('sha256 %r != measured %s' % (str(ba.get('sha256'))[:16], csha[:16]))
+    if ba.get('bytes') != len(cbytes):
+        problems.append('bytes %r != measured %d' % (ba.get('bytes'), len(cbytes)))
+    if ba.get('rows') != rows:
+        problems.append('rows %r != counted %d' % (ba.get('rows'), rows))
+    if not ba.get('measured_by') or not ba.get('measured_at'):
+        problems.append('measured_by/measured_at missing')
+    if problems:
+        print('REGISTRY FAIL: built_against disagrees with the chunk: %s' % '; '.join(problems))
+        return 1
+    print('provenance   built_against %s %s... %d B %d rows, measured by %s at %s'
+          % (ba['chunk'], str(ba['sha256'])[:16], ba['bytes'], ba['rows'], ba['measured_by'], ba['measured_at']))
     bank_name = ug.get('bank')
     print('bank field banks.ug.bank %s | page loads %s'
           % (bank_name if bank_name else '(absent)', bank.group(1)))

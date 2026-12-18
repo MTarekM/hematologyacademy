@@ -37,6 +37,11 @@ CHECKS = [
     # its part or a 20-hex prefix; the check reports those two states separately rather than comparing a
     # 64-character digest to a 20-character prefix, which reads every short hash as a mismatch.
     ('downloads invariant and dl: hashes', ['python3', '_dev/assert_downloads.py', '--dl-hashes', '10']),
+    # The answer-index invariant. Until z916, 238 MRCP rows carried the answer as a string '0'..'4' and
+    # the view model defaulted a bad value to option A; since z919 the view model refuses instead, so a
+    # bad value disappears from the list and a count taken before the drop overstates what can be drawn.
+    # The population is empty today and this is what keeps that a fact rather than a coincidence.
+    ('answer index invariant', ['python3', '_dev/check_answer_indices.py']),
 ]
 
 
