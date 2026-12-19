@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Payload applier with the 19 December schema enforced.
+
+Checks, in this order, before a single field is written:
+  1. the payload declares derived_from, applied_to and build_strip_fields
+  2. applied_to matches the tip chunk (name, rows, sha256) - a mismatch is a refusal
+  3. build_strip_fields covers the family's known strip fields
+  4. every before-value matches the tip exactly, addressed by PATH (options[4] works)
+Exit 0 clean, 3 refused by schema or applied_to, 1 a guard dropped.
+"""
+import json,hashlib,os,re,sys,argparse
+ROOT=os.environ.get('ACADEMY_ROOT','/downloads/z299')
+SCHEMA=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'payload-schema-2026-12-19-v1.json')))
+sha=lambda b: hashlib.sha256(b).hexdigest()
+enc=lambda o: json.dumps(o,ensure_ascii=False,separators=(',',':')).encode()
+
+def refuse(msg):
+    print('REFUSED: '+msg); sys.exit(3)
+
+def check_schema(p):
+    for f in SCHEMA['required']:
+        if f not in p: refuse('payload has no %s (schema v1 requires %s)'%(f,', '.join(SCHEMA['required'])))
+    for f in ('derived_from','applied_to'):
+        for k in ('chunk','rows','sha256'):
+            if k not in p[f]: refuse('%s has no %s'%(f,k))
+    fam=p['family']; known=SCHEMA['family_strip_fields'].get(fam)
+    if known is None: refuse('unknown family %r; known: %s'%(fam,', '.join(SCHEMA['family_strip_fields'])))
+    strip=set(p['build_strip_fields'] or [])
+    missing=set(known)-strip
+    if missing:
+        refuse('build_strip_fields is %r but family %s has known strip fields %r; a payload that does not declare them ships a field the student can see'%(sorted(strip),fam,sorted(missing)))
+
+def load_chunk(name):
+    path=os.path.join(ROOT,name)
+    if not os.path.exists(path): refuse('chunk %s is not in the tree'%name)
+    raw=open(path,'rb').read(); t=raw.decode('utf-8')
+    m=re.search(r'window\.__[A-Z0-9]+=',t); j=t.index('[',m.start()); k=t.rindex(']')
+    return raw,t[:j],json.loads(t[j:k+1]),t[k+1:]
+
+def get_path(row,path):
+    m=re.match(r'^(\w+)\[(\d+)\]$',path)
+    if m:
+        arr=row.get(m.group(1)) or []; i=int(m.group(2))
+        return arr[i] if i<len(arr) else None
+    return row.get(path)
+
+def set_path(row,path,val):
+    m=re.match(r'^(\w+)\[(\d+)\]$',path)
+    if m: row[m.group(1)][int(m.group(2))]=val
+    else: row[path]=val
+
+def apply_payload(p, write=False, tipname=None):
+    check_schema(p)
+    at=p['applied_to']
+    tipname=tipname or os.environ.get('ACADEMY_TIP')
+    if not tipname: refuse('no tip given: pass --tip <chunk> or set ACADEMY_TIP; the applier will not guess which chunk is the lane tip')
+    if at['chunk']!=tipname: refuse('applied_to names %s but the lane tip is %s; a payload applies to the tip, never to the chunk it was derived from'%(at['chunk'],tipname))
+    tip=os.path.join(ROOT,at['chunk'])
+    if not os.path.exists(tip): refuse('applied_to.chunk %s is not in the tree'%at['chunk'])
+    raw,prefix,rows,suffix=load_chunk(at['chunk'])
+    if sha(raw)!=at['sha256'] or len(rows)!=at['rows']:
+        refuse('applied_to says %s %d rows %s; the tip is %d rows %s'%(at['chunk'],at['rows'],at['sha256'][:16],len(rows),sha(raw)[:16]))
+    d=p['derived_from']; print('derived_from %s %d rows -> applied_to %s %d rows; delta %+d'%(d['chunk'],d['rows'],at['chunk'],at['rows'],at['rows']-d['rows']))
+    idx={r['id']:r for r in rows}
+    for it in (p.get('items') or []):
+        if it['id'] in idx: refuse('item %s is already in the chunk'%it['id'])
+        for k in p['build_strip_fields']:
+            if k in it: it.pop(k); print('stripped %s from incoming item %s'%(k,it['id']))
+        rows.append(it); idx[it['id']]=it
+    patches=p.get('patches') or []
+    drops=[]
+    for q in patches:
+        r=idx.get(q['id'])
+        if r is None: drops.append((q['id'],'no such row')); continue
+        cur=get_path(r,q['field'])
+        if cur!=q['before']: drops.append((q['id']+'.'+q['field'],'before mismatch')); continue
+        set_path(r,q['field'],q['after'])
+    for k in p['build_strip_fields']:
+        n=0
+        for r in rows:
+            if k in r: r.pop(k); n+=1
+        print('stripped %s from %d rows'%(k,n))
+    if drops:
+        print('DROPS %d:'%len(drops)); [print(' ',d) for d in drops]
+        if write: sys.exit(1)
+    if write:
+        out=(prefix+enc(rows).decode()+suffix).encode('utf-8'); h=sha(out); name=at['chunk'].split('-')[0]+'-'+h[:16]+'.js'
+        open(os.path.join(ROOT,name),'wb').write(out)
+        print('wrote %s %d B %d rows'%(name,os.path.getsize(os.path.join(ROOT,name)),len(rows)))
+    else:
+        print('dry run: %d patches, %d drops, nothing written'%(len(patches),len(drops)))
+    return len(drops)
+
+def selftest():
+    print('== case 1: the Step 2 CK payload as delivered at 11:28 (no schema fields)')
+    a=json.load(open('/downloads/S2CK-SPELLING-BLOCK2-2026-12-19-58baee85.json'))
+    a.setdefault('family','usmle_step2ck'); a['derived_from']={'chunk':'s2data-1dd61ca4ebfab210.js','rows':2977,'sha256':'x'*64}
+    a['applied_to']={'chunk':'s2data-ebbd286cc500e238.js','rows':2996,'sha256':sha(open(os.path.join(ROOT,'s2data-ebbd286cc500e238.js'),'rb').read())}
+    a['build_strip_fields']=[]
+    try: apply_payload(a,tipname='s2data-ebbd286cc500e238.js')
+    except SystemExit as e: print('exit',e.code)
+    print('== case 2: same payload, applied_to left at the SERVED chunk (the real drift)')
+    b=dict(a); b['applied_to']={'chunk':'s2data-1dd61ca4ebfab210.js','rows':2977,'sha256':sha(open(os.path.join(ROOT,'s2data-1dd61ca4ebfab210.js'),'rb').read())}
+    try: apply_payload(b,tipname='s2data-ebbd286cc500e238.js')
+    except SystemExit as e: print('exit',e.code)
+    print('== case 3: Step 1 family with build_strip_fields empty (the fact_source defect)')
+    c=json.load(open('/downloads/STEP1-HOC-BATCH5-2026-12-19-26ba5094.json'))
+    c['family']='usmle_step1'; c['derived_from']={'chunk':c['base_chunk'],'rows':c['base_items'],'sha256':c['base_head']}
+    c['applied_to']={'chunk':'step1-2486ed3f95b71514.js','rows':5881,'sha256':sha(open(os.path.join(ROOT,'step1-2486ed3f95b71514.js'),'rb').read())}
+    c['build_strip_fields']=[]
+    try: apply_payload(c,tipname='step1-2486ed3f95b71514.js')
+    except SystemExit as e: print('exit',e.code)
+    print('== case 4: same, with build_strip_fields declared')
+    c2=dict(c); c2['build_strip_fields']=['fact_source']
+    apply_payload(c2,tipname='step1-2486ed3f95b71514.js')
+    print('== case 5: path addressing, options[4]')
+    d=json.load(open('/downloads/S2CK-SPELLING-BLOCK2-2026-12-19-58baee85.json'))
+    d['family']='usmle_step2ck'; d['build_strip_fields']=[]
+    d['derived_from']={'chunk':'s2data-ebbd286cc500e238.js','rows':2996,'sha256':'x'*64}
+    d['applied_to']={'chunk':'s2data-ebbd286cc500e238.js','rows':2996,'sha256':sha(open(os.path.join(ROOT,'s2data-ebbd286cc500e238.js'),'rb').read())}
+    apply_payload(d,tipname='s2data-ebbd286cc500e238.js')
+    print('== selftest done')
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser(); ap.add_argument('payload',nargs='?'); ap.add_argument('--write',action='store_true'); ap.add_argument('--tip'); ap.add_argument('--selftest',action='store_true')
+    a=ap.parse_args()
+    if a.selftest: selftest()
+    elif a.payload: apply_payload(json.load(open(a.payload)),a.write,a.tip)
+    else: ap.error('give a payload or --selftest')
