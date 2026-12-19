@@ -86,6 +86,13 @@ the toolchain lane became nine because three MSK rows were authored and folded a
   s2ck-en-4005, s2ck-en-4006, s2ck-en-4007
   s2ck-msk-4008, s2ck-msk-4009, s2ck-msk-4010
 
+WHAT A READER WILL FIND IN SERVED BYTES UNTIL A WINDOW, stated here so it is not discovered as a
+failure: the served Step 2 CK form carries fact_source on SIX rows - s2ck-eth-4001, -4002, -4004 and
+s2ck-en-4005, -4006, -4007. That is provenance rather than an answer, so it is not a leak and not a
+correctness fault, but it is a form that is wrong, and it cannot be corrected without a push. The fix
+is built and waiting in the tree (s2data-9c9e52d3b93c0b2d.js, 0 fact_source rows). Six is the served
+count; the folded build holds zero. Two columns.
+
 THE STRIP IS IN THE PACKER, NOT IN THE ROWS. A hand-strip of nine rows in the served bank is the strip
 the next build undoes; the Step 1 evidence is precisely that a strip in the packer survives a rebuild
 that rewrote every row. It is applied to both halves - the pack writer and the chunk writer - because
