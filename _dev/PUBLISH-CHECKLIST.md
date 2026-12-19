@@ -192,6 +192,15 @@ tab ends up holding an index.html that names a chunk the edge has not got yet; t
 
 Also: a publish never deletes the previous chunk, entry or pack part. Old files are the rollback.
 
+## The live tab checks, run at the gate before any publish
+
+Two checks that a static read cannot make, both against the release gate (local serve, QA backend, real packs, key read at request time) and not against the origin. They sit here because both concern what a person sees when a stored preference meets new data, and both are cheap:
+
+1. THE DOWNLOAD SWEEP. Every lecture and guideline row's Download control opens a file: 985 of 985 on the served build (19 December). A sweep that reports a count, not a sample.
+2. THE STORED-FILTER EMPTY TAB. Load the gate with a stored style filter that hides everything - set `qb-style-filter` to `short` (or `qb-origin-filter` to `supplied`) where no row matches - and confirm the question bank says `0 shown: N hidden by Question style` and offers "Show all styles this session", that the button restores the view in one click, that it writes nothing to storage, and that a reload brings the stored filter back. Then confirm the same notice does NOT appear while the bank is still loading, and does not appear on a filter that merely narrows.
+
+Why the second is a check rather than a proof: the served bytes are proven read-only on this (`_dev/SERVED-STYLE-FILTER-PROOF-2026-12-19.md`, four parts, byte offsets, app-DJAKIyx-.js sha 96290d3e) - one read per key at module evaluation, closed-set validation, one write per key inside the explicit setter, recovery session-only, notice gated on a non-empty list with zero shown. What the bytes cannot prove is that the buttons are visible on every screen that calls the renderer, and that is what the tab shows.
+
 ## The three pre-push checks, and what they are not
 
 Before every publish, run `python3 _dev/pre_push_checks.py` (exit 1 refuses the push). It runs:
