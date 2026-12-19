@@ -100,3 +100,22 @@ both carried the field.
 Still not published: index.html names s2data-1dd61ca4ebfab210.js. s2data-87e22ed3eecbb0b7.js and
 ad780091e88b26c3.bin were the pre-strip versions of this same build, never a pointer in any commit,
 and are deleted as dead intermediates on the same rule as 3151af81 and e13dc97e.
+
+## THE STRIP'S FIRST TEST: the Infectious Disease block, 19 Dec 11:05
+
+Payload 7a630d3a, 11,526 B, rows s2ck-id-4015, -4016, -4017. Received from main 11:05, folded after the
+strip by design: the three rows arrived carrying fact_source on all three, and the fold produced a
+build with ZERO fact_source rows without anyone stripping them by hand. That is the pass - a fold that
+adds three clean rows, not a count that stayed at nine.
+
+  chunk  s2data-9c9e52d3b93c0b2d.js   8,093,480 B   2,983 rows   Infectious Disease 95, Musculoskeletal 75, fact_source 0
+  pack   1b07641c69238f62.bin         2,964,267 B   4,908 rows   fact_source 0
+  block  rows 2983, sibling 1b07641c69238f62.bin, 1,925 S3- of 4,908 - regenerated without refusal
+  ids    s2ck-id-4015, -4016, -4017 present
+
+Still not published: index.html names s2data-1dd61ca4ebfab210.js. The pre-ID build's chunk and pack
+(s2data-2408800a4309dd3f.js, 9ef60d5242d726e9.bin) were never pointers in any commit and are deleted.
+
+TWO COLUMNS, NEVER ONE: the SERVED chunk 1dd61ca4 reads Musculoskeletal 72 and Infectious Disease 92;
+the FOLDED build 9c9e52d3 reads 75 and 95. A sentence that mixes them is right about its sum and wrong
+about what it summed - which is what happened at 11:03 when 75 was quoted as a served count.
