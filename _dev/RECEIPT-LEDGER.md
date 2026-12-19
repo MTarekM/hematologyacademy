@@ -310,3 +310,23 @@ SO THE SECOND DUPLICATE-FOLD NEAR MISS OF THE DAY, same shape as the ASH 134: a 
 THE POPULATION TODAY, measured on the folded chunk rather than quoted from the 18 December base: 1 row of 5,871 fires any of the six patterns - s1-hem-2211, F3 ("this item" / "this question"). The 18 December measurement was 44 live hits at z885; the bank has been rewritten since and the number is now 1.
 
 OVERLAP WITH THE SOURCE-REPAIR BLOCK: exactly one id, ugA-237, is in both the 43 and the 104. Since the 43 are already live and the 104 just folded, ugA-237 now carries both a workbench repair and a source_page, and any future fold of the 43 would have to assert field-by-field identity on a row whose source_page has moved.
+
+## s2ck-he-4007..4009 - folded 11:20, Haematology/Oncology 112, and the first checks array whose denominator went DOWN
+
+FOLDED chunk s2data-ebbd286cc500e238.js 8,133,908 B 2,996 rows; pack 5d833148d9239938.bin 2,975,714 B 4,921 rows. Hematology/Oncology 112 FOLDED against 103 SERVED. fact_source 3 on arrival, 0 after the strip. Gated under n162, exit 0, 0 fail rows.
+
+THE ARRAY NOW READS 31 OF 34, not 32, and the writer shipped it that way rather than chasing the gap: the same two parser gaps (guideline overlap, sec/step agreement) plus a third row whose state string the parser drops. RECORDED AS KNOWN AND UNFIXED, not as absent. A number that names its own shortfall can be checked; a number that hides one cannot, and a bare "34" over 31 entries is exactly the arithmetic this estate has spent the morning catching.
+
+COVERAGE LINES ON THIS BLOCK: id set, section name, explanation-argues - three COVERAGE NOT MEASURED rather than the previous four, because drug-claim coverage measured here. Same structural shape otherwise, and still UNMEASURED on note container alignment.
+
+THE CLOSEST CHAPTER CALL YET, and the first of its kind: the writer declined the myeloproliferative neoplasms page because it overlaps its OWN essential thrombocythemia row in the block it was writing. Declining a page because it would duplicate a row in the same block is the chapter-boundary rule applied one level down, to the block, and it is the same principle as refusing thrombocytopenia in pregnancy: content that duplicates is not growth.
+
+ALSO DECLINED against named rows: polycythemia (s2ck-he-16), lymphoplasmacytic lymphoma (s2ck-he-38 Waldenstrom), sickle cell trait as counselling rather than a decision, Diamond-Blackfan as a paediatric diagnosis with no Step 2 CK decision, and the transfusion reaction pages (s2ck-he-17, -40, -n006 to -n010) - which is why the acute anaemia page carries the threshold question.
+
+HEADROOM STATED AND HELD TO: 9 of 28 fresh decision-bearing pages used, about six blocks left, and the count re-runs at block five rather than six so the warning arrives before the wall.
+
+## Image-bank distractor lift repair 2 - the two lettered cards, folded 11:20
+
+FOLDED onto the s family rebuilt at 11:19. New parts 586fcb671fed21bd.bin, 1a662846c5926ad3.bin, d8387a04d3a26699.bin (3 x 4,194,320 B) + 6672c8692b3d92c3.bin 16,561 B. 6 writes on 2 rows (3616 options[1..3], 63952 options[2..4]), 0 dropped, 21,829 rows before and after with 21,827 identical and only those 2 changed.
+
+AND THE KEY QUESTION ANSWERED FROM THE ROWS, because it decides which lane owns the card: 60855 AND 60856 CARRY NO ANSWER FIELD AT ALL. Both have five options, option 0 carries the card's own title ("Strongicoides Stercoralis (Image A)" and "(image B)"), and neither row has an answer index - so they are KEYLESS, not wrong-keyed. A wrong key would put the key on another option; there is no key. That is the keyless class the caption lane already counts, and it belongs to the key/render lanes rather than to the distractor repair. The ruling in the payload - leave them, the label sits on the title - stands on the bytes.
