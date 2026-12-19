@@ -1,13 +1,13 @@
 {
  "build": "z944",
- "bank": "step1-3d7838090e74991e.js",
- "sha256": "3d7838090e74991e01ff92572fd57a0e00874f0ed2c3004419fbd0d3b71db151",
+ "bank": "step1-5ba8a365a3371a02.js",
+ "sha256": "5ba8a365a3371a0201f9f9d68183d4742de6e76af82fbaeb3239fb5487573de1",
  "rows": 5871,
  "banks": {
   "ug": {
-   "name": "step1-3d7838090e74991e.js",
-   "bytes": 19220457,
-   "sha256": "3d7838090e74991e01ff92572fd57a0e00874f0ed2c3004419fbd0d3b71db151",
+   "name": "step1-5ba8a365a3371a02.js",
+   "bytes": 20856599,
+   "sha256": "5ba8a365a3371a0201f9f9d68183d4742de6e76af82fbaeb3239fb5487573de1",
    "rows": 5871,
    "distinct_ids": 5871
   },
@@ -22,5 +22,5 @@
  "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
  "derived_from": "one pass over https://mtarekm.github.io/hematologyacademy/ at build z944: bytes, sha256 and row counts measured from the fetched bytes, file names taken from the served index.html and meta.json, nothing inherited",
  "measured_from_build": "z944",
- "written_at": "2026-12-18T12:47:42Z"
+ "written_at": "2026-12-19T07:34:06Z"
 }

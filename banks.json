@@ -15,9 +15,9 @@
    "what": "USMLE Step 2 CK items (window.__S2DATA)"
   },
   "ug": {
-   "file": "step1-3d7838090e74991e.js",
-   "bytes": 19220457,
-   "sha256": "3d7838090e74991e01ff92572fd57a0e00874f0ed2c3004419fbd0d3b71db151",
+   "file": "step1-5ba8a365a3371a02.js",
+   "bytes": 20856599,
+   "sha256": "5ba8a365a3371a0201f9f9d68183d4742de6e76af82fbaeb3239fb5487573de1",
    "what": "USMLE Step 1 items (window.__UGDATA)"
   },
   "ug_subtopics": {
@@ -28,5 +28,5 @@
   }
  },
  "measured_from_build": "z944",
- "written_at": "2026-12-18T12:47:42Z"
+ "written_at": "2026-12-19T07:34:06Z"
 }
