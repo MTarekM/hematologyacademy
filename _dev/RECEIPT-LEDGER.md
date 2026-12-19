@@ -500,3 +500,11 @@ Chunk step1-ee6ffd04b4906466.js, 20,899,426 B, 5,882 rows. On the rows whose sou
 105 pins still disagree with source_page. They belong to the re-pin job, which recomputes against the current store head rather than carrying the build a row was written in.
 
 RULE: a pin that names a page the row no longer cites is a false provenance claim and goes. A pin that says "no page key" is a fact and stays.
+
+## step1-CLEAR-109bare 75760970 - NO-OP, checked 12:10
+
+repair_payload_sha256 757609705172c0684eae267b62051b02d26cb8efbfe55a80f9e909262d963b99, 109 items, header declares fields_written ['source_page','page_pin'] and a fields_silent line. Compared row by row against the tip step1-ee6ffd04b4906466: 109 of 109 identical, zero differing fields. NOT FOLDED.
+
+It is a no-op because 9e3afe3 already did exactly this: the 109 cleared rows have source_page null and page_pin null, which is what the rebuilt payload now carries. Two payloads, one change, and the second one moves nothing - recorded rather than re-applied, because a second application of an identical change reads as a fold in a receipt and is not one.
+
+STANDING RULE FROM THIS LANE'S PAYLOADS: every payload from the citation lane is a WHOLE-ROW IMAGE built on z924, so it is silent about every field added after that head. Read it as a FIELD WRITE on the fields named in its header, never as a row image - and say so in the fold record. The headers now carry fields_written and fields_silent, which makes the declaration machine-readable rather than a matter of trust.
