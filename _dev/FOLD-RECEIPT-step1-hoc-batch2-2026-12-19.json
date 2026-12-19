@@ -1,0 +1,44 @@
+{
+ "_note": "per-row fold receipt, written from the built tree last",
+ "fold": "Step 1 Haematology/Oncology batch 2 - 3 added",
+ "folded_at": "2026-12-19T11:23+02:00",
+ "identity": {
+  "family": "step1",
+  "build": "z946"
+ },
+ "payload": {
+  "file": "STEP1-HOC-BATCH2-2026-12-19-765c26f8.json",
+  "bytes": 13789,
+  "sha256_prefix": "765c26f8",
+  "revision": "block 2 - three items, gated at exit 0",
+  "gate": "n163",
+  "record": "v223",
+  "store": "112295a9",
+  "declared": 34,
+  "failed": 0,
+  "did_not_run": 0,
+  "not_applicable": 1,
+  "instrument_absent": 1
+ },
+ "base": {
+  "file": "step1-2071828e075da37a.js",
+  "rows": 5875
+ },
+ "built": {
+  "file": "step1-a77e0b393176c102.js",
+  "sha256": "a77e0b393176c1026a2ab46d712e8e49e79f264c8d916c48179408e72be77387",
+  "bytes": 20894563,
+  "rows": 5878
+ },
+ "verification": {
+  "rows_byte_identical": 5875,
+  "added": 3,
+  "fact_source_on_arrival": 3,
+  "fact_source_after": 0,
+  "zero_based_key": "every row's keyed option is the one its explanation argues for - 9412 answer 1 at 0.71, 9413 answer 0 at 0.94, 9414 answer 0 at 0.80, measured on the built bytes",
+  "wrapper": "prefix and footer byte-identical"
+ },
+ "judgement_recorded": "three rather than four: the DLBCL chapter in the store is an EBMT chapter whose body carries no single sentence at a Step 1 level, so the writer shipped three that pass rather than a fourth with a paraphrased fact. A block padded to four with an invented fact_source would have gated clean and been wrong.",
+ "column": "FOLDED",
+ "pushed": false
+}

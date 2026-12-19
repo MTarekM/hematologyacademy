@@ -340,3 +340,11 @@ THE ANSWER FIELD IS ZERO-BASED, and this fold is where that would have gone wron
 ID ALLOCATION followed the ruling: s1-hem-9408..9411 append above s1-hem-'s maximum of 9407 rather than opening a fifth slug for a chapter that already has four.
 
 EXIT 2 IS THE CORRECT PERMANENT STATE HERE, not a defect: the check that did not run is evidence-on-the-page, which cannot run on a served-form row because fact_source is stripped by the packer. exit 2 with 0 failed is what a served-form payload should print.
+
+## Step 1 Haematology/Oncology batch 2 - folded 11:23, 5,878 rows
+
+FOLDED on top of batch 1: base step1-2071828e075da37a.js 5,875 rows -> step1-a77e0b393176c102.js 20,894,563 B, sha a77e0b393176c1026a2ab46d712e8e49e79f264c8d916c48179408e72be77387, 5,878 rows. 5,875 rows byte-identical, 3 added (s1-hem-9412..9414). fact_source 3 on arrival, 0 in the chunk.
+
+ZERO-BASED KEY, on the built bytes: 9412 answer 1 at 0.71 overlap with its explanation, 9413 answer 0 at 0.94, 9414 answer 0 at 0.80. All three key the option their explanation argues for.
+
+THREE RATHER THAN FOUR, recorded as a judgement rather than a shortfall: the DLBCL chapter in the store is an EBMT chapter whose body carries no single sentence at the level a Step 1 item needs, so the writer shipped three that pass rather than a fourth carrying a paraphrased fact_source. A block padded to four with an invented fact would have gated clean and been wrong, which is the failure mode this ruling exists to prevent.
