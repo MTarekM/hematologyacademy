@@ -88,6 +88,13 @@ def main():
     rows = json.loads(rows_txt)
     if pre + rows_txt + post != txt:
         raise SystemExit('STOP: the chunk is not exactly wrapper + array + wrapper')
+    if pre.startswith('window.__S2DATA_BANK='):
+        # a re-run: drop the block already in front of the array and rebuild it
+        cut = pre.find(';\n') + 2
+        if cut < 2:
+            raise SystemExit('STOP: an existing block has no terminator')
+        pre = pre[cut:]
+        txt = pre + rows_txt + post          # drop the old block from the text being rebuilt
     if pre != 'window.__S2DATA=':
         raise SystemExit('STOP: the chunk wrapper is not the expected single assignment: %r' % pre)
 
