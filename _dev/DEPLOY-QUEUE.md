@@ -80,7 +80,10 @@ files on the publish checklist beside version.json so they cannot drift again.
      29d1766 and superseded by 6f7e01c before the push. It was never the pointer in any pushed
      commit, so it was never the served chunk - but it is fetchable, and it differs from the live
      chunk by one byte at offset 214, the build string, which is a trap for any lane that reads a
-     chunk name. aed005fb STAYS: that one was served at z944 and is the one-step rollback.
+     chunk name. aed005fb STAYS: that one was served at z944 and is the one-step rollback - it is
+     NOT a dead intermediate and must not be deleted by the same reasoning. The distinction to keep:
+     a file that was once the served pointer is rollback and is retained; a file that was never the
+     pointer in a pushed commit is a dead intermediate and goes.
   b. served-bank.json and banks.json are the two files that need 1c. meta.json needs nothing: at the
      origin it carries 0 occurrences of aed005fb and 1 of 1dd61ca4, so the old name is not in it.
      The disagreement is across three files, not inside one.
@@ -98,7 +101,12 @@ Two preconditions the fold does not currently check, both of which shipped a def
      and FOLDED only when a read-back from the built chunk finds every one of its ids. A publish
      refuses when a payload another lane recorded as gated is in neither state. This is the check the
      MSK block needed: it was gated at sha 7463170f and never reached this lane at all, and nothing
-     between the gate and the publish was in a position to notice.
+     between the gate and the publish was in a position to notice. The MSK payload stopped with main,
+     who read it as delivered and never handed it on - so the ledger's job is to make a payload that
+     sits in neither state visible at the publish rather than at another lane's measurement.
+     EACH STATE NAMES WHO RECORDED IT AND WHEN. "Gated by another lane" with no name is exactly how
+     a payload sits in neither state while two lanes each believe the other has it; main's own would
+     have read "gated by the writer lane 19 Dec 10:50, received never".
 
 ## 2. MRCP2-PHARM 170-265 key-position reshuffle, v2  (QUEUED behind z946)
 
