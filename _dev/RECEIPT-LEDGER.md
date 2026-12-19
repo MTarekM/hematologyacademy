@@ -272,3 +272,19 @@ THE PRECONDITION WAS APPLIED, NOT READ. Each item carries expected_source_contai
 REFERENCE STATE: index.html, banks.json, served-bank.json and served-counts.json all still name step1-5ba8a365a3371a02.js. The folded chunk is unreferenced and unpublished, the same state as the five Step 2 CK folds. Flipping the pointer is a publish-time act and has not happened.
 
 THE WRITER'S OWN CATCH, recorded as the pattern because it is general: its first cut wrote a row id instead of a URL into the 51 rows whose value the bank already serves, because it reused a map that had been overwritten with id lists. The self-check caught it before the file left the lane, and it caught it because it compared the after value against its EXPECTED SHAPE rather than against the code that produced it. A check that compares output to its generator agrees with itself no matter what it generates; a check that compares output to what the world requires catches a generator gone wrong.
+
+## RULE: an id is not a row locator in the image base (19 December)
+
+Six of the 134 repaired ASH ids exist in TWO packs each - 60777, 60970, 62767, 1356, 18538, 66339. A read-back keyed on id alone takes the first match it finds and reports the other pack's row. On 19 December that produced "6 of 134 untouched" at three historical commits when all 134 were live at every one of them: a false negative of exactly the shape that would have justified folding a repair a second time on top of itself.
+
+THE LOCATOR IS pack_key + id + qn. The payload's own addressing block says so and names index_in_pack as a human locator that must never be used to resolve a fold. Every read-back, set-difference and census over this base keys on all three, or states that it keyed on fewer.
+
+## THE ASH 134: ALREADY LIVE, AND A FOLD WOULD HAVE DOUBLED THEM (19 December)
+
+Read from the served s pack at HEAD and at three historical commits (a677b09 17 Dec 16:01, 2d16737, 576d402): all 134 ids carry their after-values at their indices, 0 carry a before-value, 0 partial. The repair entered the s pack on 17 December and has been served since; the s family last moved at 576d402 on 18 Dec 10:42 (atlas 1348 retopied), after the repair, which is why today's pack carries it.
+
+WHY THIS NEARLY WENT WRONG, recorded because every control would have passed: a repair payload asserts before-values, and the before-values are gone from the served bytes - which reads as "not applied" to a fold that applies blindly, and reads as "already applied" only if someone looks. Nothing in the payload, the manifest or the gate would have objected to a second application. What settled it was decrypting three historical commits rather than one, and the caption lane refusing to hand over before-values it could not vouch for as current.
+
+WHOLE-BASE DISTRACTOR SCAN, same day, read from the served rows over the 21 base packs (5,813 rows), key option excluded: 45 rows carry a panel/figure/plate/image/subfigure/trailing-number pattern inside a distractor, 58 matched strings, none of them one of the 134. By category: figure label 27, lettered subfigure 12, image number 9, panel label 4, title with trailing number 6. Files: /downloads/ash-134-served-extract-2026-12-19.json and /downloads/ash-base-distractor-scan-2026-12-19.json, both handed to the caption lane. The pattern test is mechanical; the caption lane judges what each match means, which is why the strings travel with the ids rather than a count.
+
+ALSO WORTH KNOWING ABOUT THE ASH CARDS: native option counts are 5 for 130 of the 134 and 4 for 4. They are five-option cards. A four-option assumption misaligns nearly every row and reports differences that are index shifts.
