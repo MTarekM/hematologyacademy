@@ -348,3 +348,13 @@ FOLDED on top of batch 1: base step1-2071828e075da37a.js 5,875 rows -> step1-a77
 ZERO-BASED KEY, on the built bytes: 9412 answer 1 at 0.71 overlap with its explanation, 9413 answer 0 at 0.94, 9414 answer 0 at 0.80. All three key the option their explanation argues for.
 
 THREE RATHER THAN FOUR, recorded as a judgement rather than a shortfall: the DLBCL chapter in the store is an EBMT chapter whose body carries no single sentence at the level a Step 1 item needs, so the writer shipped three that pass rather than a fourth carrying a paraphrased fact_source. A block padded to four with an invented fact would have gated clean and been wrong, which is the failure mode this ruling exists to prevent.
+
+## Step 1 Haematology/Oncology batches 3 and 4 - folded 11:24, 5,881 rows
+
+BATCH 3 (two items, s1-hem-9415 DLBCL stage III and -9416 Hodgkin with the biopsy-pattern question): base step1-a77e0b393176c102.js 5,878 rows -> step1-724be275b9c148a7.js 20901889 B, sha 724be275b9c148a76d05f139f5b057805621abc30a7124d78214b67f1d3aea4d, 5,880 rows. 5,878 rows byte-identical, 2 added, fact_source 2 on arrival and 0 after. Zero-based key on the built bytes: 9415 answer 0 at 0.79 overlap with its explanation, 9416 answer 0 at 0.73.
+
+BATCH 4 (one item, s1-hem-9417 acute intermittent porphyria): base step1-724be275b9c148a7.js 5,880 rows -> step1-2486ed3f95b71514.js 20905801 B, sha 2486ed3f95b715146e8eb89dce3874fe9b68a2f16293fec5c16a4244bd5f2723, 5,881 rows. 5,880 rows byte-identical, 1 added, fact_source 1 on arrival and 0 after. Key answer 0 at 0.92 overlap, and the keyed option is the FOURTH longest of five - the "key never shortest or longest" rule holds on this row.
+
+NEW GATE RULE, recorded because it changed a verdict: THE EIGHT-WORD RULE APPLIES TO THE EXPLANATION AS WELL AS TO THE STEM AND THE SOURCE QUOTE. On batch 3, 9415 shared "cycles of r chop is the preferred treatment" with its cited page and 9416 shared "on a background of non neoplastic inflammatory cells"; both were reworded rather than trimmed and the block went exit 1 -> exit 0 on that alone. A writer reading an older manifest would believe the rule governs the quote only.
+
+THE SOURCE, NOT THE WRITER, SET THE SIZE OF THREE BLOCKS RUNNING: batch 3 shipped two rather than four (the paraneoplastic and tumour-marker pages carry no single verbatim Step 1 sentence), batch 4 shipped one (no methemoglobinemia article among the 3,052 pages). Padding to a block size with a paraphrased fact_source would gate clean and be wrong. The lane is approaching its source ceiling at the fact_source standard, which is a fact about the store rather than about the writer, and it will read as slower blocks from here.
