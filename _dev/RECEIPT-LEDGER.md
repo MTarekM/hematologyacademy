@@ -44,3 +44,31 @@ TWO THINGS THIS BUILD NEEDS BEFORE IT CAN PUBLISH, both of which the fold delibe
   2. THE BANK BLOCK IS STALE. It still reads rows 2977 in front of a 2,980-row array. The writer
      refuses to regenerate it while the chunk holds ids the pack does not, which is correct: the
      block and the pack have to move together.
+
+## THE ONE-PASS BUILD, 19 Dec 11:02, deploy lane
+
+FOLDED, PACKED and BLOCKED now carry ONE build identity, which is the artefact-identity todo closing
+in miniature - the plaintext half, the encrypted half and the annotation that names them both were
+written from the same fold and agree:
+
+  chunk   s2data-87e22ed3eecbb0b7.js   8,085,984 B   2,980 rows   Musculoskeletal 75
+  pack    ad780091e88b26c3.bin         2,962,130 B   4,905 rows   (2,980 s2ck- + 1,925 S3-)
+  block   {"bank":"c:ug-items","half":"plaintext","rows":2980,"id_prefix":"s2ck-",
+           "sibling":{"key":"c:ug-items","bin":"ad780091e88b26c3.bin","rows":1925,
+           "rows_total":4905,"id_prefix":"S3-"},"build":"z946"}
+  meta    the c:ug-items entry names ad780091e88b26c3.bin with its new iv, sz and h, and carries the
+          mirror block whose sibling is s2data-87e22ed3eecbb0b7.js
+  store   112295a9, the cut the rows were gated against
+
+CHECKS THAT MAKE IT CONVERGED RATHER THAN MERELY WRITTEN: the block regenerated without refusal,
+which it does only when every chunk id is in the pack - and the set comparison says every one of the
+2,980 is; the pack decrypts from disk to 4,905 rows with the three present; the chunk reads back from
+disk at 2,980 rows with Musculoskeletal 75.
+
+NOT PUBLISHED: index.html still names s2data-1dd61ca4ebfab210.js, so nothing here is served. The
+publish step re-points the page, bumps the label and regenerates the block with the new label; until
+then the block's "build":"z946" is the label in force, not the label it will ship under.
+
+s2data-e13dc97e348d2b9a.js was the first fold of the same three rows, made before the pack moved. It
+was never the pointer in any commit, so it is a dead intermediate and is deleted, on the same rule
+that removed 3151af81.
