@@ -48,3 +48,24 @@ which looks exactly like the guard working. The applier resolves the path.
   the 19-row delta), the same payload pointed at the served chunk (exit 3 on the tip), the Step 1 payload with an
   empty strip list (exit 3 on fact_source), the same with the strip declared (strips the field from the incoming
   item), and path addressing on options[N].
+
+## v1.1: changes and rows are two fields
+
+One change, from the writer lane that had to populate the field for the first time. `count` was one name for two
+quantities: the Step 2 CK blocks are 31 field-level changes over 24 rows, the Step 1 blocks are 1 over 1. So on one
+family `count` meant patches and on the other it meant rows, and a payload that declared 31 would have been read as
+31 rows on a family where the two differ.
+
+v1.1 replaces it with `changes` (field-level changes) and `rows` (distinct rows touched), both required, and the
+applier asserts each against the body independently: applied changes against declared changes, distinct ids against
+declared rows. Plus the check that would have caught the original confusion in one line: **changes < rows cannot be
+true**, so it is exit 3 with both numbers named.
+
+Selftest, eight cases, from the committed file: the CK payload as delivered (delta +19, 31 changes over 24 rows),
+applied_to pointed at the served chunk (exit 3 on the tip), Step 1 with an empty strip list (exit 3 on fact_source),
+the same with the strip declared (strips the field from the incoming item), path addressing on options[N],
+applied_to null at authoring (filled from the tip, delta +10), changes < rows (exit 3), and changes one short of the
+body (FAULT, exit 1).
+
+The lesson is the one this schema exists for, found inside the schema: a field whose name does not say which
+quantity it holds will be filled two ways by two lanes, and both will look right.
