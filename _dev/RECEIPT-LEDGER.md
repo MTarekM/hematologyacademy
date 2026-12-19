@@ -394,3 +394,69 @@ ZERO-BASED KEY, on the built bytes: answer 0 keys "Pancreatic adenocarcinoma, fo
 FACT_SOURCE IS STRIPPED AT BUILD, and this fold is where that would have gone unnoticed: the payload arrives with fact_source set, because the gate reads it, and no served Step 1 row carries one. Appending the item as delivered put a field into the chunk that no other row has and that the packer does not expect. Dropped at build, so the built chunk carries 0, which is what batches 1 to 4 also report.
 
 THE PAYLOAD NAMES base_chunk step1-5ba8a365a3371a02.js at 5,871 items, which is the served chunk; the lane's tip was 2486ed3f at 5,881. Ten rows of drift, and the fold asserts against the tip. Same defect main recorded on the Step 2 CK fold an hour ago, now seen on a second lane in the same day.
+
+# 19 December: twelve rules, consolidated
+
+Written at the end of a day that produced twenty folded commits and four near-misses, all caught by the lane that made
+them. Read this section alone and you will not repeat them. Each rule carries what it cost.
+
+**1. A number is quoted from the line that states it, with the line's own words, or it is not reported.**
+Cost: "14 of the 45" was 14 matches on 9 rows; a count was relayed as rows and a lane was told to pull 14 out. If you
+cannot paste the line, you do not have the number.
+
+**2. Every measurement names the artefact id and the fetch time it was taken against.**
+Cost: a census taken on a pre-z940 pack described a defect z940 had already fixed, twice in twenty minutes on two
+lanes. Receipts now carry artefact_id, fetched_at, build, rows, sha256. A number without them is a claim about an
+unknown part at an unknown time.
+
+**3. A hash is named for its object: served_pack_sha256, repair_payload_sha256, base_file_sha256. Never bare.**
+Cost: one word, "payload", did two jobs and two lanes spent time reconciling hashes that were both correct.
+
+**4. A field is read by its full path, never by a leaf-name match.**
+Cost: three of 38 patches addressed options[4], options[1], options[3]; a leaf-name read dropped all three as
+before-mismatch. Same shape as reading validated_by.record_sha256 when the wanted field was current_record_sha256.
+
+**5. A payload declares derived_from, applied_to, build_strip_fields, ops, count, rows and expect.**
+count and rows are different numbers; ops is what makes a mixed block expressible. applied_to is the applier's field,
+filled from the tip, not the writer's prediction. Cost: base_chunk named the served chunk while the lane tip was 19
+rows ahead on Step 2 CK and 10 on Step 1, from two different writers in one day.
+
+**6. expect=absent refuses a row already in its after-state.**
+Cost: a 96-row repair was re-applied on top of itself and passed every before-value guard, because the after-values
+satisfy them too. It was caught only because the changed-row count came back 0 instead of 96.
+
+**7. A summary asserts it agrees with its own detail, or refuses to be quoted.**
+Cost: a block reported "31 of 34 checks" while its own array named a third gap; the summary and the detail were both
+true and disagreed.
+
+**8. WARNED, NOT COUNTED is its own state.**
+Cost: adding a warned row to a fail count overstates a defect; dropping it hides one. Both are wrong. It gets its own
+line and its own number.
+
+**9. A guard that fires on a legitimate difference and a guard that fires on a real fault look identical. The safe
+default is the drop.**
+Cost: 64984's guard failed on a shorter wording of the same finding. Dropping it was right. A false drop is worse than
+a false pass because it looks exactly like the guard working.
+
+**10. A print window's edge is not the data's edge.**
+Print len() beside the slice, and assert the last line of the slice is not the last line of the block. Cost: a page
+appeared to end mid-sentence twice before the window, not the bank, was named as the cause.
+
+**11. The end of the bank is not the end of the sentence.**
+A page that ends mid-word or inside a cross-reference is a cut, and the field that would have told you its route was
+never recorded. Cost: a truncated token (pseudophae for pseudohyphae) passed a spellchecker, a gate and a hash, and was
+found by a reader.
+
+**12. A shuffle can create the fault it fixes. Check direction, not length alone.**
+Cost: an image-bank re-cut made 32 of 33 rewritten keys the unique longest option. The check that catches it is "no key
+is the unique longest option, and the per-row length margin is unchanged" - run on the served bytes after the cut.
+
+## Two more, learned the same day and worth the same standing
+
+**A row leaving the bank silently is a change no check noticed.** Twelve rows left the image packs between 14 and 19
+December; two of them were the only explanation writes in a payload built the day before. A repair aimed at a row that
+no longer exists is a repair to nothing.
+
+**Position is not identity on the image bank.** The displayed option order is shuffled per page load: three loads of
+62340 gave three orders and the option carrying pack index 0 sat at A, then B, then D. A verification that names a
+letter is not a verification. Writes key the pack index; the grader follows the text.
