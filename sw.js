@@ -18,7 +18,7 @@
 //
 // BUILD is baked in at publish and must equal the build in version.json.
 const CACHE_PREFIX = 'ha-';
-const BUILD = 'z957';
+const BUILD = 'z958';
 const ROOT = new URL(self.registration.scope).pathname;
 const BARE = ROOT.replace(/\/$/, '');
 
