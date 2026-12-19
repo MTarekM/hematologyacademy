@@ -87,6 +87,12 @@ files on the publish checklist beside version.json so they cannot drift again.
   b. served-bank.json and banks.json are the two files that need 1c. meta.json needs nothing: at the
      origin it carries 0 occurrences of aed005fb and 1 of 1dd61ca4, so the old name is not in it.
      The disagreement is across three files, not inside one.
+  c. THE HASH SWEEP GOES ON THE PUBLISH CHECKLIST. Re-run at z946 on 19 Dec: 985 files fetched and
+     hashed, 985 clean, zero sha mismatches, zero size mismatches, 0.32 GB in 13 seconds at 12
+     concurrent fetches. The 34 mismatches of 16 Dec were all dl: and are gone because that family
+     was rewritten and meta regenerated with it - closed by being rebuilt, not by being fixed, which
+     means the class reopens on the next rewrite of that family. 13 seconds is not a cost argument.
+
 
 ### 1d. Fold preconditions: a verdict belongs to the bytes it was made on  (RIDES WITH THE NEXT PUBLISH)
 
