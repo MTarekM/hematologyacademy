@@ -173,3 +173,35 @@ THE FOLDED BUILD s2data-5ba1328fe2005062.js, by the chapter field, 2,985 rows, 1
 SERVED chunk 1dd61ca4, the same field: Ethics and Legal Issues 72, Endocrinology 75.
 No second field carries a chapter: tag is question style (Clinical case / Mechanism), sec is usmle2 on
 every row, topic is free text and effectively unique per row.
+
+## THE GATE VERSION PER BLOCK, and the record moved mid-morning
+
+Blocks folded before 11:07 were gated by n161 with record v205; blocks after by n162 with record v220.
+Both are correct - each was gated under the record in force when it ran - and a reader seeing two gate
+versions across one build should not read it as a fault. Blocks either side:
+  n161 / v205   MSK 4008-4010 (ba9fdf3e), Infectious Disease 4015-4017 (7a630d3a), Endocrinology
+                4018-4019 (fcfb8d84)
+  n162 / v220   Ethics 4005 (586edf63) - the first block gated by the new instrument
+NOTE ON THE ETHICS PAYLOAD AS IT ARRIVED: its own header still reads gate_band-v7.98n161 with gate
+sha 34360f70 and record_version v205, not n162/d42e3ad8/v220 as it was announced. The rows are gated
+and folded; the header line is a record defect and is reported rather than reconciled.
+
+## THE ETHICS BLOCK, 19 Dec 11:09
+
+s2ck-eth-4005, chapter Ethics and Legal Issues, page NBK542236 (Duty to Warn). Folded with zero
+fact_source rows although the row arrived carrying it - the strip's third catch of the morning.
+
+  chunk  s2data-8c6db2af376b5671.js   8,102,879 B   2,986 rows
+  pack   859edc94c561002b.bin         2,967,086 B   4,911 rows
+  block  rows 2986, sibling 859edc94c561002b.bin, 1,925 S3- of 4,911
+  chapters by the chapter field, FOLDED: Ethics and Legal Issues 73, Endocrinology 77,
+          Musculoskeletal 75, Infectious Disease 95
+  SERVED 1dd61ca4 for the same: Ethics 72, Endocrinology 75, MSK 72, ID 92
+
+WHY THE TWO THINNEST CHAPTERS CANNOT GROW: the writer swept all 2,451 uncited store pages for the
+vocabulary of Ethics - consent, capacity, confidentiality, duty to warn, organ donation, research
+ethics, IRB, minors, abuse, reporting, quarantine, allocation, futility, palliative sedation - and
+found exactly one page carrying an ethics decision, which is the row just folded. Endocrinology gave
+the same answer earlier: every usable endocrine page is already cited. So Ethics 72 and Endocrinology
+75 are thin because the store has nothing to write them from, not because nobody wrote them, and the
+next block is Hematology/Oncology (103) instead.
