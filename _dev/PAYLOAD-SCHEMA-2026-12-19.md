@@ -87,3 +87,34 @@ path addressing on options[N], applied_to null at authoring (filled from the tip
 short of the body (FAULT), ops.patch one short of the body (FAULT), and an add_rows block.
 
 The wrapper is done at v1.2. The lane stays empty until a push.
+
+## v1.3: expect, and two additions that are not fields
+
+`expect` is required and is `absent` or `applied`.
+
+- `absent`: the repair has not been applied; every patched field must still differ from its after-value. If any row is
+  already in its after-state the applier exits 3 naming the rows. That is a second application of an applied repair,
+  and it passes every before-value guard because the after-values satisfy them too.
+- `applied`: the repair is in place and the run is a verification. Rows not in their after-state are exit 3. Nothing
+  is written.
+
+This exists because it happened twice in twenty minutes on two lanes: a 96-row key-position payload re-applied on top
+of itself, and an MRCP lane about to re-cut three tranches z941 had already fixed. The first was caught only because
+the changed-row count came back 0 instead of 96.
+
+### Receipt shape (schema field `receipt_shape`)
+
+Every measurement records `artefact_id`, `fetched_at`, `build`, `rows`, `sha256` - the part it was taken against and
+when. A census without them is a claim about an unknown part at an unknown time, which is how a pre-z940 part was
+measured this morning while the lane's own log held the fix.
+
+### folded-query.py
+
+`python3 _dev/folded-query.py <keyword> [--since '3 days ago']` answers "what has this lane folded for this family" from
+the git log, matching all tokens of the keyword. Run against `pharm-170` it returns d4232a0 ("z940: MRCP2-PHARM 170-265
+re-keyed") and today's no-fold record. That one line is the query that would have prevented both near-misses.
+
+### Selftest
+
+Thirteen cases now, from the committed file. 11: `expect=absent` on a row already in its after-state, exit 3 naming
+the row. 12: `expect=applied` on the same row, verified, nothing written. 13: `expect` missing, exit 3.

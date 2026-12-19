@@ -1,0 +1,107 @@
+{
+ "schema": "academy-payload",
+ "version": 1.3,
+ "issued": "2026-12-19",
+ "why": "Two payload-schema defects reached the applier in one day from two different writers: base_chunk named the chunk a payload was written against rather than the chunk it must be applied to (19 rows of drift on Step 2 CK, 10 on Step 1), and a field the gate reads but the student must never see travelled into the chunk because the strip lived in one applier rather than in the payload. Both are properties of the payload, so both belong in the payload. v1.1 splits the single count field: the Step 2 CK blocks are 31 changes over 24 rows and the Step 1 blocks are 1 over 1, so one field named two different quantities on two families. One name with two referents, inside the schema that exists to stop exactly that. v1.2 adds ops: a block that mixes an add with a patch cannot express itself in one total, and the totals have to be checkable against the operations that produce them. v1.3 adds expect, because a repair asserts before-values and an already-applied repair satisfies them, so re-applying one passes every guard the payload carries. Twice in twenty minutes on two lanes.",
+ "required": [
+  "op",
+  "family",
+  "derived_from",
+  "applied_to",
+  "build_strip_fields",
+  "ops",
+  "count",
+  "rows",
+  "expect"
+ ],
+ "fields": {
+  "op": {
+   "type": "string",
+   "note": "add_rows | patch_fields | answer_writes | spelling_block | truncation_block"
+  },
+  "family": {
+   "type": "string",
+   "note": "usmle_step1 | usmle_step2ck | usmle_step3 | mrcp_part1 | mrcp_part2 | image_bank | lectures"
+  },
+  "derived_from": {
+   "type": "object",
+   "required": [
+    "chunk",
+    "rows",
+    "sha256"
+   ],
+   "note": "the chunk the writer read when it built the payload, with its row count and hash"
+  },
+  "applied_to": {
+   "type": "object|null",
+   "required": [
+    "chunk",
+    "rows",
+    "sha256"
+   ],
+   "note": "NULL at authoring is correct: a writer does not know the lane tip and must not guess it. The applier fills it from the tip it is given and refuses a WRONG one. The field's purpose is met by the derived_from-to-tip delta being printed on every run."
+  },
+  "build_strip_fields": {
+   "type": "array",
+   "items": "string",
+   "note": "Fields present in the payload that must NOT reach the chunk. The applier PRINTS the list it applied on every run, next to the delta: a run that strips silently is a run where nobody can tell whether the strip was declared or assumed. Empty is legal only for a family with no known strip fields."
+  },
+  "changes": {
+   "type": "integer",
+   "note": "the number of field-level changes the payload makes. 31 for the Step 2 CK spelling block, 1 for a one-item Step 1 block."
+  },
+  "rows": {
+   "type": "integer",
+   "note": "total distinct rows touched. changes < rows cannot be true."
+  },
+  "ops": {
+   "type": "object",
+   "required": [
+    "add_rows",
+    "patch"
+   ],
+   "note": "per-operation counts: how many rows the payload adds and how many field patches it makes. Block 1 is {add_rows: 4, patch: 1}, count 5, rows 5."
+  },
+  "count": {
+   "type": "integer",
+   "note": "total field-level changes: ops.add_rows + ops.patch. Must equal that sum, and must be >= rows."
+  },
+  "expect": {
+   "type": "string",
+   "enum": [
+    "absent",
+    "applied"
+   ],
+   "note": "what state the target rows must be in BEFORE the write. absent: the repair has not been applied and every patched field must still differ from its after-value. applied: the repair is already in place and the run is a verification, not a write. A run with expect=absent that finds a row already in its after-state is exit 3 naming the rows - that is a second application of an applied repair, which passes every before-value guard because the after-values satisfy them too."
+  }
+ },
+ "family_strip_fields": {
+  "usmle_step1": [
+   "fact_source"
+  ],
+  "usmle_step2ck": [],
+  "usmle_step3": [],
+  "mrcp_part1": [],
+  "mrcp_part2": [],
+  "image_bank": [],
+  "lectures": []
+ },
+ "applier_duties": [
+  "take the tip as an argument and fill a null applied_to from it; refuse a WRONG applied_to",
+  "report the row delta between derived_from and the tip on every run, pass or fail",
+  "print the build_strip_fields list it applied on every run, next to the delta",
+  "fail loudly when build_strip_fields is empty or missing for a family with known strip fields",
+  "address fields by PATH, not leaf name: options[4] is an array element, not a row key",
+  "assert every before-value exactly on the tip; a mismatch is a drop that comes back to the writer"
+ ],
+ "receipt_shape": {
+  "required": [
+   "artefact_id",
+   "fetched_at",
+   "build",
+   "rows",
+   "sha256"
+  ],
+  "note": "every measurement records the artefact it was taken against and when it was fetched, so a number cannot outlive its base without saying so. A census without these four is a claim about an unknown part at an unknown time."
+ }
+}
