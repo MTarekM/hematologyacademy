@@ -237,3 +237,22 @@ AND THE CORRECTION TO MY OWN LINE ABOVE: what I wrote as "the two separated chec
 n161-ON-ETHICS REMAINS OPEN. The Ethics payload 586edf63 carries no per-check output either, so if n162 finds on s2ck-eth-4005 a fail the fold would not have caught, it will come from the writer re-running the row, not from these bytes. A fold does not depend on it: a gate refuses or passes and never rewrites, so the rows are identical under either instrument.
 
 FOLDED at 11:10, commit 1402287: chunk s2data-87f2ccd83235c8c5.js 8,106,730 B 2,987 rows; pack 11039a127d535fdd.bin 2,968,097 B 4,912 rows. s2ck-en-4011 present, fact_source 1 on arrival stripped to 0 in chunk and pack. Endocrinology 78 FOLDED against 75 SERVED. SERVED remains 1dd61ca4, 2,977 rows, index.html unchanged.
+
+## s2ck-he-4001..4003 - folded 11:14, checks array present, header says n162
+
+FOLDED: chunk s2data-29b0244cf8a51cc4.js 8,115,851 B 2,990 rows; pack 11afa46a8d4c2da4.bin 2,970,782 B 4,915 rows. Hematology/Oncology 106 FOLDED against 103 SERVED; 17 distinct chapters. fact_source 3 on arrival, 0 in chunk and pack after the strip. SERVED remains 1dd61ca4, 2,977 rows.
+
+THE CHECKS ARRAY EXISTS, and this is the first payload that carries one. Top level `checks`: source_log gateHE3.log, declared 32, states {PASSED 23, COUNTING/NOT-GATED 1, READ (runs) 1, READ (pairs) 1, READ (option texts) 1, COVERAGE NOT MEASURED 4, UNMEASURED 1}, ran_with_input 33, fail_rows 0, and 32 entries each with name, items, read, failed, not_applicable, not_run, state and the gate's own why string. It carries 32 of the 34 declared checks; the two it misses are "guideline overlap" and "sec/step agreement", whose state strings contain parentheses the writer's parser does not yet handle. The writer named the two rather than printing 34.
+
+THE METHOD IS RECORDED WITH ITS CAVEAT, because an array that was generated rather than observed is worse than no array: gate pass 1 on the rows alone, parse that log into the array, embed it, gate pass 2, and confirm pass 2 prints the same verdict. Both passes exited 0 with the same states, so the array describes these bytes rather than a neighbouring run. Any future array whose two passes are not compared, or whose pass 2 disagrees, is not evidence and must not be cited as a fold's justification.
+
+THE FIVE COVERAGE LINES ON THIS BLOCK, verbatim in effect:
+- id set - COVERAGE NOT MEASURED - "no --ids-before/--ids-after pair was named, so this run cannot speak about ids that disappeared between two payloads"
+- drug-claim coverage - COVERAGE NOT MEASURED - "read 0 of 3 item(s) that name a drug-shaped word ... 1 NO CLAIM PRESENT"
+- section name in page against the section index - COVERAGE NOT MEASURED - "no page store was resolved in this run, so no page text existed to compare against"
+- explanation argues for the key - COVERAGE NOT MEASURED - "3 n/a: no sentence carries a verdict word"
+- note container alignment - UNMEASURED - "this run named no note-alignment input, and the build names no counter for this check"
+
+WHAT THAT MEANS FOR n163's TALLY FAULT, and it is the reason this block is worth a paragraph: three of those five are STRUCTURAL TO A FRESH BLOCK rather than omissions - a first payload of a chapter has no ids-before/ids-after pair to name, a run that resolves no page store cannot compare page text, and an explanation with no verdict word has nothing for the check to read. If n163 keeps a run off exit 0 for every COVERAGE NOT MEASURED, it will refuse every first block of every chapter, and the fault will be worked around rather than obeyed. The distinction the fault needs is "input was named and not read" (a real hole) versus "no input was named because this payload shape has none" (a stated blind spot). The drug-claim line is the one genuine content observation among them: one of the three items names a drug-shaped word and carries no claim, so the check could not screen it.
+
+AND THE HEADER ON THIS PAYLOAD READS n162 d42e3ad8 / record v220, NOT n163 96c04d3d / v221. The gate of record moved at 11:13; this payload carries the retired instrument's pins. So folding it is not a live test of n163's tally fault - the array it carries was produced by the instrument under repair. Recorded as "gated under n162, exit 0, checks array present, verdict stands", and the first genuine n163 block will be the next one.
