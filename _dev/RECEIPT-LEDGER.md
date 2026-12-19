@@ -7,7 +7,7 @@ A publish refuses when a payload another lane recorded as gated is in neither st
 | payload sha | what | gated by | received | folded |
 |---|---|---|---|---|
 | 7463170f | s2ck-msk-4008/4009/4010 | writer lane, 19 Dec 10:50 | NEVER - stopped with main, never reached this directory | never |
-| ba9fdf3e | s2ck-msk-4008/4009/4010, re-headed for z946 | writer lane, 19 Dec (re-gated) | main, 19 Dec 11:02, forwarded to the lane; file /downloads/s2ck-msk-4008-4010-rows-v205-z946-2026-12-19-6d00be8a.json, 14,544 B, sha256 verified ba9fdf3e | PENDING |
+| ba9fdf3e | s2ck-msk-4008/4009/4010, re-headed for z946 | writer lane, 19 Dec (re-gated) | main, 19 Dec 11:02; file /downloads/s2ck-msk-4008-4010-rows-v205-z946-2026-12-19-6d00be8a.json, 14,544 B, sha256 verified ba9fdf3e | FOLDED 19 Dec 11:02 by the deploy lane into s2data-e13dc97e348d2b9a.js |
 
 ## ba9fdf3e, checked on arrival 19 Dec 11:02 (deploy lane)
 
@@ -26,3 +26,21 @@ SERVED chunk will still read 72, because nothing may be pushed - the fold is loc
 
 Superseded and must never be folded, even if it turns up. It is kept as the record of a payload that
 was gated and never delivered.
+
+## FOLDED, 19 Dec 11:02, deploy lane
+
+  built chunk  s2data-e13dc97e348d2b9a.js, 8,085,984 B, sha256 e13dc97e348d2b9a...
+  base         s2data-1dd61ca4ebfab210.js, 2,977 rows, Musculoskeletal 72
+  built        2,980 rows, Musculoskeletal 75
+  the three ids present: s2ck-msk-4008, -4009, -4010
+  every base row preserved in its original order, the three appended at the end
+  index.html NOT re-pointed: the chunk sits in the tree unreferenced, so nothing is served from it
+
+TWO THINGS THIS BUILD NEEDS BEFORE IT CAN PUBLISH, both of which the fold deliberately did not touch:
+  1. THE PACK IS NOT REPACKED. c:ug-items still holds 4,902 rows and does not contain the three, so
+     the plaintext half now holds three rows the encrypted half lacks. That is the exact divergence
+     todo 01M9QY13JC8EH463BXNTSXVN3R exists to end, so the pack must be rebuilt with these rows in
+     the same build - not the old behaviour of writing only the plaintext.
+  2. THE BANK BLOCK IS STALE. It still reads rows 2977 in front of a 2,980-row array. The writer
+     refuses to regenerate it while the chunk holds ids the pack does not, which is correct: the
+     block and the pack have to move together.
