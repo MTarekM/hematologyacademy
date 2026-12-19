@@ -358,3 +358,19 @@ BATCH 4 (one item, s1-hem-9417 acute intermittent porphyria): base step1-724be27
 NEW GATE RULE, recorded because it changed a verdict: THE EIGHT-WORD RULE APPLIES TO THE EXPLANATION AS WELL AS TO THE STEM AND THE SOURCE QUOTE. On batch 3, 9415 shared "cycles of r chop is the preferred treatment" with its cited page and 9416 shared "on a background of non neoplastic inflammatory cells"; both were reworded rather than trimmed and the block went exit 1 -> exit 0 on that alone. A writer reading an older manifest would believe the rule governs the quote only.
 
 THE SOURCE, NOT THE WRITER, SET THE SIZE OF THREE BLOCKS RUNNING: batch 3 shipped two rather than four (the paraneoplastic and tumour-marker pages carry no single verbatim Step 1 sentence), batch 4 shipped one (no methemoglobinemia article among the 3,052 pages). Padding to a block size with a paraphrased fact_source would gate clean and be wrong. The lane is approaching its source ceiling at the fact_source standard, which is a fact about the store rather than about the writer, and it will read as slower blocks from here.
+
+## Image bank: label-answer-restore-2 - folded 11:34, 30 answer writes, 210 unstored / 208 derivable / 2 computing -1
+
+FOLDED as card data in the s group, no chunk and no pointer touched. Base served_pack_sha256 ea15a14d856eb459225e5d96f7e40581ef1d74fa9286b1f48527a9164bb90423 -> 07e879d97c166e9fd02be07c05e69de8a42e97bb59389ae260aa9a8d88b7b89c. New s parts f46740e761382e44.bin 4,194,336 B, b304c82e74bf3df7.bin 4,194,336 B, 373d2479ebb7a9df.bin 4,194,336 B, cf6206b33db4f41b.bin 16,534 B. Rows 22,303 before and after, exactly 30 rows changed, every one an answer field added, no option list touched, no row added or removed.
+
+PROOF SHAPE: take the built tree, delete the answer field from those 30 rows again, and the payload bytes equal HEAD's byte for byte. That is stronger than a diff count, because it proves nothing else moved.
+
+TWO PRECONDITIONS PER ROW, BOTH ASSERTED AGAINST THE BUILT BASE: no answer field present, and the option text at the guarded index equal to the payload's expected text. 30 of 30 held. The first cut of this payload had one precondition only, the option text, and would have overwritten four rows that already carried a key (2343, 64984 among them); the answer-absence precondition is what stops a no-op dressed as a repair.
+
+THE THREE NUMBERS, now the estate's words for this class: 240 unstored before the fold, 210 after. 208 derivable by the app's caption rule before and after, because none of the 30 was in that group. 32 computing -1 before, 2 after: 63609 (imgsbaAsh11) and 62122 (imgsbaAsh3), both awaiting a plate or a caption before a key can be written.
+
+WHAT THE TAB READ SETTLED FIRST, because the fold waited on it: the card has a branch for a keyless row and says so in words. "Answer under repair." heads the reveal, then the explanation. No option is marked right or wrong, the picked option only takes a grey highlight, and the counter stays at 0 answered through every pick. So these cards were dead ends, not wrong graders, and no student was told option 0 was correct. Screenshots in the run record at 09:30 to 09:33.
+
+POSITION IS NOT IDENTITY ON THIS BANK. The displayed option order is shuffled per page load: three loads of 62345 gave three orders and the option carrying pack index 0 sat at A, then B, then D. Any check written as "pick option A" tests nothing, and a screenshot is not evidence of position. A write targets the pack index, never the displayed one.
+
+BOTH PLATES RENDER. 62345 at 800 by 602, 63225's gel at 444 by 800. The gel appears a few seconds after the card, with an empty grey panel in between, so the honest statement is that both render and one is slow enough to look missing for a moment.
