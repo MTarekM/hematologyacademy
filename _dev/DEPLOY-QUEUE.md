@@ -15,6 +15,41 @@ Two changes in one build:
 Pre-push check on this exact candidate: BOOTMAP OK, 11 files named, 11 fetched, 0 failing,
 11 of 11 at committed byte count, VERDICT PASS, scope signed-out only.
 
+## 1b. Bank block on both halves of the USMLE bank  (RIDES WITH THE NEXT PUBLISH, committed 29d1766, NOT PUSHED)
+
+Changes no student-visible content, so it does not take a slot of its own: it rides with
+whatever publishes next. Built on main's instruction of 19 Dec 10:41.
+
+The bank is served twice in two encryption shapes and neither artefact said the other
+existed, so audits ran over the plaintext half and reported on a bank that is 60.7 per cent
+of what is served. Each half now names the other, in the artefact itself.
+
+  s2data-3151af8126c91c65.js  window.__S2DATA_BANK={"bank":"c:ug-items","half":"plaintext",
+    "rows":2977,"id_prefix":"s2ck-","sibling":{"key":"c:ug-items","bin":"5f5827254d2c3ab8.bin",
+    "rows":1925,"rows_total":4902,"id_prefix":"S3-"},"build":"z944"};  then the unchanged
+    window.__S2DATA=[...].  Rows byte-identical to the served chunk; one assignment added.
+
+  meta.json, on the c:ug-items entry: "bank":"c:ug-items","half":"encrypted","rows":4902,
+    "id_prefixes":["S3-","s2ck-"],"sibling":{"key":"s2data",
+    "bin":"s2data-3151af8126c91c65.js","rows":0,"rows_total":2977}
+
+READING THE BLOCK: rows is the artefact's own row count. sibling.rows is the rows the sibling
+holds that this artefact does not carry - 1,925 on the chunk (the step-3 half), 0 on the pack
+(the plaintext chunk is a strict subset). sibling.rows_total is the sibling's own count.
+
+EVERY NUMBER IS DERIVED AT FOLD TIME, NONE TYPED: the pack is decrypted and counted in the
+writer (_dev/bank_block_2026-12-19.py), the chunk read and counted, and the writer refuses if
+any id in the chunk is absent from the pack. A block that says 2,977 while the chunk holds
+another number cannot be produced by it.
+
+VERIFIED: node evaluates the new chunk, window.__S2DATA identical to the served array; meta.json
+parses with 985 entries of which exactly one changed and stays on one line; index.html names the
+new chunk once, old chunk retained; release gate PASS on this tree, the bank rendered. Label not
+bumped - the publish step owns that.
+
+WHEN THIS PUBLISHES: re-run the pre-push check on the new tip, because the candidate is no longer
+the tree bbab53c was checked on.
+
 ## 2. MRCP2-PHARM 170-265 key-position reshuffle, v2  (QUEUED behind z946)
 
   file     mrcp2-pharm-170-265-KEYPOS-reshuffle-v2-2026-12-19.json, 591,142 B
