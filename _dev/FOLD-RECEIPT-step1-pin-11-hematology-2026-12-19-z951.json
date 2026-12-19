@@ -1,0 +1,51 @@
+{
+ "receipt": "FOLD-RECEIPT-step1-pin-11-hematology-2026-12-19-z951.json",
+ "build": "z951",
+ "folded_at": "2026-12-19T13:32+02:00",
+ "payload": {
+  "path": "/downloads/step1-pin-11-hematology-rows-2026-12-19-v2-68a1c9ec.json",
+  "sha256_16": "9362cfbadac6620f",
+  "items": 11
+ },
+ "base": {
+  "chunk": "step1-ee6ffd04b4906466.js",
+  "sha256": "ee6ffd04b49064667ee227fafdd7cc1f74a8ccc97015b39ce62bc6d57980f865",
+  "bytes": 20899426
+ },
+ "folded": {
+  "chunk": "step1-9f3d7d37fdf35cb1.js",
+  "sha256": "9f3d7d37fdf35cb1ea5c22d2b95883a2c5b977d68e8baa2f6b9324666d27a1e2",
+  "bytes": 20902462
+ },
+ "rows": [
+  "s1-hem-9408",
+  "s1-hem-9409",
+  "s1-hem-9410",
+  "s1-hem-9411",
+  "s1-hem-9412",
+  "s1-hem-9413",
+  "s1-hem-9414",
+  "s1-hem-9415",
+  "s1-hem-9416",
+  "s1-hem-9417",
+  "s1-hem-9418"
+ ],
+ "field_written": "page_pin only",
+ "guards": {
+  "before_values_held": "PASS - none of the eleven rows carried a page_pin in the base chunk",
+  "reversal_reproduces_served_chunk": "PASS - stripping the eleven inserted fragments reproduces the base chunk byte for byte",
+  "row_count_and_id_order_unchanged": "PASS - 3746 rows in THIS CHUNK before and after (the payload's 5882 counts the bank's Step 1 rows, which span chunks), id order identical, exactly 11 rows differ",
+  "read_back_from_built_chunk": true
+ },
+ "gate": {
+  "name": "none",
+  "sha256": "",
+  "record": "",
+  "exit_code": 0,
+  "verdict": "no gate ran on the folded rows",
+  "fail_rows": 0,
+  "not_claimed": "any content verdict on the pins themselves; the payload's own attestation was not re-run here",
+  "ran_on": "none"
+ },
+ "prose": "quality not established by a gate on the folded rows"
+}
