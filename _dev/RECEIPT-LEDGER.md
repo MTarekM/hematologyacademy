@@ -492,3 +492,11 @@ THREE OF THE NINE WOULD NOW WRITE ONLY page_pin. LEGA-13 (13 rows), RECOVERED-2 
 PAGE_PIN NOW DISAGREES WITH source_page ON 214 ROWS: 5,657 of 5,871 pins carry the same key as the row, 214 do not, and the 109 cleared rows are among them because their pin still says key 105 while the field says null. The payloads cannot fix this - they predate the field - so it is a decision, not a fold: does page_pin follow source_page, and if so who re-pins.
 
 PARTITION AFTER THIS FOLD, all three numbers together: 5,660 rows hold a key, 1 holds another non-key value (s1-eth-01, a WEB-hhs.gov URL), 221 hold none. 5,660 + 1 + 221 = 5,882. A check that alarms on "rows with no source_page" growing will fire on the 109 and be right about the alarm and wrong about the cause.
+
+## page_pin follows source_page - folded 12:09
+
+Chunk step1-ee6ffd04b4906466.js, 20,899,426 B, 5,882 rows. On the rows whose source_page is null, the pin is nulled ONLY where the pin named a page (key not null): 109 rows, which are exactly the cleared ones. The 111 rows whose pin already carried key null are honest no_page_key records and were left in place - nulling those would have deleted a true statement rather than a false one.
+
+105 pins still disagree with source_page. They belong to the re-pin job, which recomputes against the current store head rather than carrying the build a row was written in.
+
+RULE: a pin that names a page the row no longer cites is a false provenance claim and goes. A pin that says "no page key" is a fact and stays.
