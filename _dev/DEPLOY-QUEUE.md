@@ -25,9 +25,18 @@ Pre-push check on this exact candidate: BOOTMAP OK, 11 files named, 11 fetched, 
   Gated on n161 at v202 with zero fail rows; the gate's note-index check read the
   distractors string on all 96 and failed none.
 
-  THE FILE HAS NOT REACHED THIS LANE YET. It is not in /downloads and not in Drive under
-  either name; it lives in the MRCP2-PHARM lane's workspace. Ask for it as an attachment
-  before this fold, and verify its sha256 against the manifest above on arrival.
+  ARRIVED 19 Dec 10:15 as attachments and verified on arrival, not by name:
+    mrcp2-pharm-170-265-KEYPOS-reshuffle-v2-2026-12-19.json  591,292 B
+      sha256 f5c70c6500ad2436a895af79ebf34324238edd1adb49eb11e1bd111d7fc31fd0
+    mrcp2-pharm-170-265-KEYPOS-manifest-v2-2026-12-19.csv    68,509 B
+      sha256 9f63069081429a42bbbd58e13a1b1ec6996a56b13f0aae56fcbc1d18ef63a577
+  Checked against the served image myself: 96 items, all 96 present in the served MRCP pack,
+  none missing, and zero fields differ outside options, answer and distractors - so "every
+  other field byte-identical" holds. Distractors carry A to E in order on all 96 rows,
+  matching the option count. Answer index distribution 0:16 1:21 2:24 3:18 4:17, longest
+  same-answer run 3 in file order.
+  The payload also carries row_diffs for the 3,596-row served base it was built on; that is
+  context, not a second fold - the fold is the 96 items.
 
 ### SUPERSEDED - MUST NOT BE FOLDED
 
