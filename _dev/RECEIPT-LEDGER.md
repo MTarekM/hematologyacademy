@@ -296,3 +296,17 @@ FOLDED chunk s2data-e1baeb5d4662a333.js 8,124,872 B 2,993 rows; pack 2de679dbe4f
 A CHAPTER-BOUNDARY JUDGEMENT, RECORDED AS A JUDGEMENT AND NOT AS AN OMISSION: the writer declined to write thrombocytopenia in pregnancy because that content belongs to the obstetric chapter, and writing it here "would put a pregnancy case in the wrong chapter to make this chapter's number move". That is the right call and it is the shape of decision this ledger exists to keep: a chapter that grows by taking another chapter's content makes the taxonomy lie, and the taxonomy is what every count in this estate is built on. Declining a row is cheaper than a miscounted chapter.
 
 ALSO DECLINED, against named served rows: polycythemia vera (s2ck-he-16, -55), sickle cell disease and crisis (s2ck-he-14, -47), macrocytic anaemia and B12 versus folate (s2ck-he-09, -11). The pernicious anaemia item therefore asks which test confirms the cause rather than what the cause is. Same standard as the spinal epidural abscess call, and the ids are in block_notes.
+
+## The workbench-language payload is ALREADY APPLIED - do not fold it (19 December)
+
+step1-buildnote-repairs-z885-9316743c.json, 67,705 B, sha 6877078e, 43 changes, built against z885 chunk fdbc94f6. Read against the folded Step 1 chunk step1-a50eb8bd485d4b82.js, 5,871 rows:
+
+- 42 of the 43 rows: the current field text EQUALS the payload's after-value exactly.
+- 1 of the 43, s1-oph-05: the payload's after-value is present with a later re-emit on top - option A ("New vessels on the disc are what makes the stage proliferative...") was prepended to the distractors string by a subsequent fold, so the row is 805 B where the payload's after was 677 B. The repair landed; the row moved after it.
+- 0 of the 43 rows fire any of the six patterns in the folded chunk.
+
+SO THE SECOND DUPLICATE-FOLD NEAR MISS OF THE DAY, same shape as the ASH 134: a repair payload whose before-values are gone because the repair is live. The payload must not be folded; it is evidence that the repair happened, not a pending change.
+
+THE POPULATION TODAY, measured on the folded chunk rather than quoted from the 18 December base: 1 row of 5,871 fires any of the six patterns - s1-hem-2211, F3 ("this item" / "this question"). The 18 December measurement was 44 live hits at z885; the bank has been rewritten since and the number is now 1.
+
+OVERLAP WITH THE SOURCE-REPAIR BLOCK: exactly one id, ugA-237, is in both the 43 and the 104. Since the 43 are already live and the 104 just folded, ugA-237 now carries both a workbench repair and a source_page, and any future fold of the 43 would have to assert field-by-field identity on a row whose source_page has moved.
