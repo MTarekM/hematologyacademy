@@ -152,3 +152,24 @@ re-cut at 601c2b91 with a top-level block_notes field; THE ROWS ARE IDENTICAL to
 already folded and verified, so the re-cut is not to be folded. Its block_notes say what the chapter
 deliberately does not cover - s2ck-id-59 is almost certainly the spinal epidural abscess item, so that
 one was left alone rather than duplicated.
+
+## CHAPTER COUNTS COME FROM THE chapter FIELD, NEVER FROM AN ID PREFIX
+
+Recorded 19 Dec 11:07 after I made the error myself and it produced a number eight times wrong on the
+chapter another lane was about to be sent into. I counted ids starting "s2ck-eth-" - 9 - and reported
+Ethics as 9 when the chapter "Ethics and Legal Issues" holds 72 rows, the other 63 carrying different
+id prefixes. The same error on Endocrinology: "s2ck-en-" is 65, but 12 rows are prefixed "s2ck-end-"
+and are chapter Endocrinology too, so the chapter was 77 and I said 65.
+
+An id prefix is a naming convention a writer chose. The chapter is data, it is on every row, and it is
+the only thing a chapter count may read.
+
+THE FOLDED BUILD s2data-5ba1328fe2005062.js, by the chapter field, 2,985 rows, 17 chapters:
+  Psychiatry 326, Neurology 302, Gastrointestinal 288, Selected Topics in Emergency Medicine 283,
+  Pulmonary 281, Cardiovascular 274, Dermatology 207, Epidemiology 153, Pediatrics 146, Obstetrics 111,
+  Gynecology 107, Hematology/Oncology 103, Infectious Disease 95, Renal/Genitourinary 85,
+  Endocrinology 77, Musculoskeletal 75, Ethics and Legal Issues 72
+
+SERVED chunk 1dd61ca4, the same field: Ethics and Legal Issues 72, Endocrinology 75.
+No second field carries a chapter: tag is question style (Clinical case / Mechanism), sec is usmle2 on
+every row, topic is free text and effectively unique per row.
