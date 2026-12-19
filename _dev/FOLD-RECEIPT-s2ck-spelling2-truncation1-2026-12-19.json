@@ -1,0 +1,416 @@
+{
+ "fold": "step2ck spelling block 2 + truncation block 1",
+ "at": "2026-12-19T09:38:41Z",
+ "base_chunk": "s2data-ebbd286cc500e238.js",
+ "base_rows": 2996,
+ "base_sha256": "ebbd286cc500e238b51468708269ef19789978c399f50d9b331361d6a1c41358",
+ "chunk": "s2data-9295f3ab567bb10e.js",
+ "chunk_sha256": "9295f3ab567bb10e4e025044b5b5262f964c9387de8f7a66cdb39c1fa506a0f7",
+ "chunk_bytes": 8133730,
+ "rows": 2996,
+ "payloads": [
+  {
+   "payload": "S2CK-SPELLING-BLOCK2-2026-12-19-58baee85.json",
+   "repair_payload_sha256": "57efa9b167cd7e531de1e76c1f0e3adc86350461d508d527297be4e7bde4c5eb",
+   "bytes": 43396,
+   "op": "spelling_block2",
+   "declared": 31,
+   "base_chunk": "s2data-1dd61ca4ebfab210.js",
+   "base_rows": 2977
+  },
+  {
+   "payload": "S2CK-TRUNCATION-BLOCK1-2026-12-19-373ca7c9.json",
+   "repair_payload_sha256": "aab09ae0b504c01bf9cbcbf786067aca0cc5beb47a7ba15347f4e0cb69f8b7db",
+   "bytes": 9788,
+   "op": "truncation_block1",
+   "declared": 7,
+   "base_chunk": "s2data-1dd61ca4ebfab210.js",
+   "base_rows": 2977
+  }
+ ],
+ "patches_applied": 38,
+ "rows_changed": 30,
+ "drops": [],
+ "patches": [
+  {
+   "id": "s2ck-cv-54",
+   "field": "stem",
+   "op": "spelling_block2",
+   "before_len": 427,
+   "after_len": 426,
+   "before_head": "A 74-year-old woman with atrial fibrillation develops sudden severe pa",
+   "after_head": "A 74-year-old woman with atrial fibrillation develops sudden severe pa"
+  },
+  {
+   "id": "s2ck-cv-54",
+   "field": "explanation",
+   "op": "spelling_block2",
+   "before_len": 545,
+   "after_len": 544,
+   "before_head": "Acute limb ischemia presents with the six Ps: pain, pallor, pulselessn",
+   "after_head": "Acute limb ischemia presents with the six Ps: pain, pallor, pulselessn"
+  },
+  {
+   "id": "s2ck-de-11",
+   "field": "distractors",
+   "op": "spelling_block2",
+   "before_len": 998,
+   "after_len": 997,
+   "before_head": "It diagnoses syphilis and excludes herpes simplex as the cause of thes",
+   "after_head": "It diagnoses syphilis and excludes herpes simplex as the cause of thes"
+  },
+  {
+   "id": "s2ck-et-54",
+   "field": "stem",
+   "op": "spelling_block2",
+   "before_len": 954,
+   "after_len": 952,
+   "before_head": "A 48-year-old woman consents to removal of a suspicious mole on her sh",
+   "after_head": "A 48-year-old woman consents to removal of a suspicious mole on her sh"
+  },
+  {
+   "id": "s2ck-gi-29",
+   "field": "distractors",
+   "op": "spelling_block2",
+   "before_len": 673,
+   "after_len": 672,
+   "before_head": "Secondary iron overload, and chelation is needed: He has had no transf",
+   "after_head": "Secondary iron overload, and chelation is needed: He has had no transf"
+  },
+  {
+   "id": "s2ck-gi-59",
+   "field": "distractors",
+   "op": "spelling_block2",
+   "before_len": 655,
+   "after_len": 652,
+   "before_head": "Huntington disease, treated with tetrabenazine: Huntington disease giv",
+   "after_head": "Huntington disease, treated with tetrabenazine: Huntington disease giv"
+  },
+  {
+   "id": "s2ck-id-32",
+   "field": "distractors",
+   "op": "spelling_block2",
+   "before_len": 677,
+   "after_len": 676,
+   "before_head": "Gram stain of the penile scar: A Gram stain of a healed scar would not",
+   "after_head": "Gram stain of the penile scar: A Gram stain of a healed scar would not"
+  },
+  {
+   "id": "s2ck-msk-45",
+   "field": "explanation",
+   "op": "spelling_block2",
+   "before_len": 765,
+   "after_len": 764,
+   "before_head": "A supracondylar humeral fracture in a child of 5 to 8 years follows a ",
+   "after_head": "A supracondylar humeral fracture in a child of 5 to 8 years follows a "
+  },
+  {
+   "id": "s2ck-obs-26",
+   "field": "stem",
+   "op": "spelling_block2",
+   "before_len": 959,
+   "after_len": 958,
+   "before_head": "A 27-year-old woman with HIV attends the antenatal clinic at 30 weeks ",
+   "after_head": "A 27-year-old woman with HIV attends the antenatal clinic at 30 weeks "
+  },
+  {
+   "id": "s2ck-ped-29",
+   "field": "distractors",
+   "op": "spelling_block2",
+   "before_len": 382,
+   "after_len": 381,
+   "before_head": "Krabbe disease: Krabbe disease gives irritability, spasticity and demy",
+   "after_head": "Krabbe disease: Krabbe disease gives irritability, spasticity and demy"
+  },
+  {
+   "id": "s2ck-psy-03",
+   "field": "explanation",
+   "op": "spelling_block2",
+   "before_len": 770,
+   "after_len": 769,
+   "before_head": "A panic attack is a discrete period of intense fear with at least four",
+   "after_head": "A panic attack is a discrete period of intense fear with at least four"
+  },
+  {
+   "id": "s2ck-psy-155",
+   "field": "distractors",
+   "op": "spelling_block2",
+   "before_len": 272,
+   "after_len": 270,
+   "before_head": "A routine lumbar puncture: Lumbar puncture is not indicated here. An a",
+   "after_head": "A routine lumbar puncture: Lumbar puncture is not indicated here. An a"
+  },
+  {
+   "id": "s2ck-psy-155",
+   "field": "options[4]",
+   "op": "spelling_block2",
+   "before_len": 20,
+   "after_len": 19,
+   "before_head": "Serum caeruloplasmin",
+   "after_head": "Serum ceruloplasmin"
+  },
+  {
+   "id": "s2ck-ren-08",
+   "field": "explanation",
+   "op": "spelling_block2",
+   "before_len": 666,
+   "after_len": 665,
+   "before_head": "Hypocalcemia produces increased neuromuscular excitability with perior",
+   "after_head": "Hypocalcemia produces increased neuromuscular excitability with perior"
+  },
+  {
+   "id": "s2ck-em-23",
+   "field": "stem",
+   "op": "spelling_block2",
+   "before_len": 963,
+   "after_len": 962,
+   "before_head": "A 24-year-old man has a penetrating wound to the medial thigh with an ",
+   "after_head": "A 24-year-old man has a penetrating wound to the medial thigh with an "
+  },
+  {
+   "id": "s2ck-em-23",
+   "field": "explanation",
+   "op": "spelling_block2",
+   "before_len": 483,
+   "after_len": 482,
+   "before_head": "Hard signs of vascular injury include expanding or pulsatile hematoma,",
+   "after_head": "Hard signs of vascular injury include expanding or pulsatile hematoma,"
+  },
+  {
+   "id": "s2ck-gi-163",
+   "field": "stem",
+   "op": "spelling_block2",
+   "before_len": 967,
+   "after_len": 966,
+   "before_head": "A 56-year-old man is referred because his platelet count is 88 thousan",
+   "after_head": "A 56-year-old man is referred because his platelet count is 88 thousan"
+  },
+  {
+   "id": "s2ck-gi-164",
+   "field": "stem",
+   "op": "spelling_block2",
+   "before_len": 859,
+   "after_len": 858,
+   "before_head": "A 63-year-old man with cirrhosis is brought in by his daughter, who sa",
+   "after_head": "A 63-year-old man with cirrhosis is brought in by his daughter, who sa"
+  },
+  {
+   "id": "s2ck-gi-164",
+   "field": "distractors",
+   "op": "spelling_block2",
+   "before_len": 368,
+   "after_len": 366,
+   "before_head": "Caput medusa and splenomegaly: Those signs reflect portal hypertension",
+   "after_head": "Caput medusa and splenomegaly: Those signs reflect portal hypertension"
+  },
+  {
+   "id": "s2ck-gi-164",
+   "field": "options[1]",
+   "op": "spelling_block2",
+   "before_len": 32,
+   "after_len": 31,
+   "before_head": "Palmar erythema and spider naevi",
+   "after_head": "Palmar erythema and spider nevi"
+  },
+  {
+   "id": "s2ck-neuro-255",
+   "field": "distractors",
+   "op": "spelling_block2",
+   "before_len": 383,
+   "after_len": 382,
+   "before_head": "Serum ammonia with lactate levels: Ammonia and lactate do not screen f",
+   "after_head": "Serum ammonia with lactate levels: Ammonia and lactate do not screen f"
+  },
+  {
+   "id": "s2ck-neuro-255",
+   "field": "options[3]",
+   "op": "spelling_block2",
+   "before_len": 31,
+   "after_len": 30,
+   "before_head": "Serum copper and caeruloplasmin",
+   "after_head": "Serum copper and ceruloplasmin"
+  },
+  {
+   "id": "s2ck-em-178",
+   "field": "explanation",
+   "op": "spelling_block2",
+   "before_len": 301,
+   "after_len": 300,
+   "before_head": "A threatened extremity, with pain, pallor, pulselessness, paraesthesia",
+   "after_head": "A threatened extremity, with pain, pallor, pulselessness, paresthesia "
+  },
+  {
+   "id": "s2ck-psy-277",
+   "field": "explanation",
+   "op": "spelling_block2",
+   "before_len": 755,
+   "after_len": 754,
+   "before_head": "A panic attack is a discrete surge of intense fear that reaches its pe",
+   "after_head": "A panic attack is a discrete surge of intense fear that reaches its pe"
+  },
+  {
+   "id": "s2ck-gi-281",
+   "field": "stem",
+   "op": "spelling_block2",
+   "before_len": 908,
+   "after_len": 907,
+   "before_head": "A 38-year-old man is brought to the emergency department after a party",
+   "after_head": "A 38-year-old man is brought to the emergency department after a party"
+  },
+  {
+   "id": "s2ck-gi-281",
+   "field": "distractors",
+   "op": "spelling_block2",
+   "before_len": 798,
+   "after_len": 797,
+   "before_head": "A bleeding varix, and the normal platelet count excludes it: A varix c",
+   "after_head": "A bleeding varix, and the normal platelet count excludes it: A varix c"
+  },
+  {
+   "id": "s2ck-neuro-291",
+   "field": "stem",
+   "op": "spelling_block2",
+   "before_len": 882,
+   "after_len": 881,
+   "before_head": "A 29-year-old woman at 34 weeks of pregnancy is brought after a genera",
+   "after_head": "A 29-year-old woman at 34 weeks of pregnancy is brought after a genera"
+  },
+  {
+   "id": "s2ck-gi-1002",
+   "field": "stem",
+   "op": "spelling_block2",
+   "before_len": 967,
+   "after_len": 966,
+   "before_head": "A 34 year old woman has had three months of fatigue, itching and episo",
+   "after_head": "A 34 year old woman has had three months of fatigue, itching and episo"
+  },
+  {
+   "id": "s2ck-id-66",
+   "field": "distractors",
+   "op": "spelling_block2",
+   "before_len": 731,
+   "after_len": 731,
+   "before_head": "Repeat the radiograph in two weeks: The plain film lags about two week",
+   "after_head": "Repeat the radiograph in two weeks: The plain film lags about two week"
+  },
+  {
+   "id": "s2ck-id-63",
+   "field": "explanation",
+   "op": "spelling_block2",
+   "before_len": 969,
+   "after_len": 969,
+   "before_head": "C difficile is a spore-forming anaerobe that causes antibiotic-associa",
+   "after_head": "C difficile is a spore-forming anaerobe that causes antibiotic-associa"
+  },
+  {
+   "id": "s2ck-msk-72",
+   "field": "distractors",
+   "op": "spelling_block2",
+   "before_len": 621,
+   "after_len": 621,
+   "before_head": "Duplex ultrasound of the lower limb arteries: Duplex characterises dis",
+   "after_head": "Duplex ultrasound of the lower limb arteries: Duplex characterizes dis"
+  },
+  {
+   "id": "s2ck-id-34",
+   "field": "explanation",
+   "op": "truncation_block1",
+   "before_len": 817,
+   "after_len": 818,
+   "before_head": "The painful, irregular, deep ulcer with undermined edges and a friable",
+   "after_head": "The painful, irregular, deep ulcer with undermined edges and a friable"
+  },
+  {
+   "id": "s2ck-neuro-32",
+   "field": "distractors",
+   "op": "truncation_block1",
+   "before_len": 564,
+   "after_len": 564,
+   "before_head": "Immediate thrombolysis for a posterior circulation stroke: Thrombolysi",
+   "after_head": "Immediate thrombolysis for a posterior circulation stroke: Thrombolysi"
+  },
+  {
+   "id": "s2ck-de-168",
+   "field": "explanation",
+   "op": "truncation_block1",
+   "before_len": 371,
+   "after_len": 371,
+   "before_head": "Most molluscum clears without treatment, but lesions that persist, cau",
+   "after_head": "Most molluscum clears without treatment, but lesions that persist, cau"
+  },
+  {
+   "id": "s2ck-em-167",
+   "field": "explanation",
+   "op": "truncation_block1",
+   "before_len": 306,
+   "after_len": 307,
+   "before_head": "Neonatal torsion is usually antenatal and the testis is often already ",
+   "after_head": "Neonatal torsion is usually antenatal and the testis is often already "
+  },
+  {
+   "id": "s2ck-gyn-47",
+   "field": "stem",
+   "op": "truncation_block1",
+   "before_len": 946,
+   "after_len": 941,
+   "before_head": "A 29-year-old woman has intense vulvar itching and soreness with a thi",
+   "after_head": "A 29-year-old woman has intense vulvar itching and soreness with a thi"
+  },
+  {
+   "id": "s2ck-gyn-47",
+   "field": "explanation",
+   "op": "truncation_block1",
+   "before_len": 922,
+   "after_len": 780,
+   "before_head": "Vulvovaginal candidiasis presents with itch and soreness rather than o",
+   "after_head": "Vulvovaginal candidiasis presents with itch and soreness rather than o"
+  },
+  {
+   "id": "s2ck-en-18",
+   "field": "ask",
+   "op": "truncation_block1",
+   "before_len": 58,
+   "after_len": 58,
+   "before_head": "Which syndrome is this, and which tumors does it comprize?",
+   "after_head": "Which syndrome is this, and which tumors does it comprise?"
+  }
+ ],
+ "wrapper_identical": true,
+ "footer_identical": true,
+ "residue_whole_chunk_before": {
+  "caeruloplasmin": 11,
+  "paraesthesia": 10,
+  "acroparaesthesia": 1,
+  "naevi": 6,
+  "naevus": 2,
+  "praevia": 2,
+  "spirochaete": 2,
+  "characterises": 1,
+  "colonises": 1,
+  "sterilises": 1,
+  "comprize": 1,
+  "pseudophae": 1,
+  "venaeum": 1,
+  "hemiscrota": 1,
+  "paroxysmia": 1,
+  "electrodessication": 1
+ },
+ "residue_whole_chunk_after": {
+  "caeruloplasmin": 0,
+  "paraesthesia": 0,
+  "acroparaesthesia": 0,
+  "naevi": 0,
+  "naevus": 0,
+  "praevia": 0,
+  "spirochaete": 0,
+  "characterises": 0,
+  "colonises": 0,
+  "sterilises": 0,
+  "comprize": 0,
+  "pseudophae": 0,
+  "venaeum": 0,
+  "hemiscrota": 0,
+  "paroxysmia": 0,
+  "electrodessication": 0
+ }
+}

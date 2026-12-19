@@ -374,3 +374,13 @@ WHAT THE TAB READ SETTLED FIRST, because the fold waited on it: the card has a b
 POSITION IS NOT IDENTITY ON THIS BANK. The displayed option order is shuffled per page load: three loads of 62345 gave three orders and the option carrying pack index 0 sat at A, then B, then D. Any check written as "pick option A" tests nothing, and a screenshot is not evidence of position. A write targets the pack index, never the displayed one.
 
 BOTH PLATES RENDER. 62345 at 800 by 602, 63225's gel at 444 by 800. The gel appears a few seconds after the card, with an empty grey panel in between, so the honest statement is that both render and one is slow enough to look missing for a moment.
+
+## Step 2 CK spelling block 2 and truncation block 1 - folded 11:38, one build, 30 rows
+
+BOTH BLOCKS IN ONE BUILD as ordered. Base is the lane's tip, not the writer's base: s2data-ebbd286cc500e238.js 2,996 rows, sha ebbd286cc500e238b51468708269ef19789978c399f50d9b331361d6a1c41358. New chunk s2data-9295f3ab567bb10e.js 8,133,730 B, sha 9295f3ab567bb10e4e025044b5b5262f964c9387de8f7a66cdb39c1fa506a0f7, 2,996 rows. 38 patches on 30 rows, 0 dropped. Wrapper line and footer byte-identical. index.html untouched.
+
+BOTH PAYLOADS DECLARE base_chunk s2data-1dd61ca4ebfab210.js at 2,977 rows, which is the served chunk. The lane's tip is 19 rows ahead of it, so the fold was applied to the tip and every before-value was asserted there: 38 of 38 matched exactly. A payload's base_chunk names the chunk it was derived from, not the chunk it must be applied to, and the difference is 19 rows on this lane.
+
+FIELD PATHS INCLUDE ARRAY ELEMENTS. Three of the 38 address options[4], options[1] and options[3] rather than a whole field; a fold that treats every field name as a row key drops all three as "before mismatch" and reports three phantom guard failures. Read the path, not the name.
+
+RESIDUE MEASURED ON THE BUILT CHUNK, not on the payload: caeruloplasmin 11, paraesthesia 10, acroparaesthesia 1, naevi 6, naevus 2, praevia 2, spirochaete 2, characterises 1, colonises 1, sterilises 1, comprize 1, pseudophae 1, venaeum 1, hemiscrota 1, paroxysmia 1, electrodessication 1 - every one 0 after the fold. The truncations ride in this build as truncation block 1, not as spellings, and pseudophae is the case that named the class: a served word with letters missing from the middle passes a spellchecker, a gate and a hash, and only a reader sees it.
