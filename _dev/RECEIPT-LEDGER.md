@@ -480,3 +480,15 @@ Two rows, ops {add_rows 0, patch 2}, repair_payload_sha256 2043b521b17d13037fd82
 THE THIRD WAY A SHUFFLE CAN FAIL TO FIX ANYTHING: THE IDENTITY PERMUTATION. A uniform draw over the 120 permutations of five slots is the identity once in 120, so 78 rows expect 0.65 identities and the CS cut drew two - about a 14 per cent chance, not an accident. Their after-state equalled their before-state, expect read them as already applied, and was right to. The method now rejects the identity per row, so every row a cut emits actually moves.
 
 WHERE THE TWO NOTE SEPARATORS COME FROM: PHARM reads "A. " because the z940 fold re-emitted its own form, while CS, RESP and GASTRO read "A: " because those payloads are built from the served text. The bank has two forms because two appliers wrote it, not because two writers did. A fold that re-emits a separator it did not read imposes a house style nobody chose.
+
+## Step 1 citation batches 1 to 9 - folded 12:09
+
+Nine payloads from the citation lane applied to the Step 1 tip in one build: chunk step1-6616f3dad5cb5c35.js, 20,919,697 B, 5,882 rows, 212 rows changed, 0 missing ids, wrapper and footer identical. Fields written: source_page (109 cleared), source_book (67 + 34 + 1 + 1), source (1 + 1). No row changed outside those three fields.
+
+THE PAYLOADS ARE FULL-ROW IMAGES BUILT ON AN OLDER HEAD, AND THAT IS THE HAZARD. Every item carries a complete row as it looked on served head z924, and every one of them lacks page_pin, a field added to the chunk after that head. Applied whole, they would have deleted page_pin from 212 rows: a provenance record silently removed by a repair that never mentioned it. So each payload was applied as a FIELD write, not a row replacement, and page_pin was never dropped.
+
+THREE OF THE NINE WOULD NOW WRITE ONLY page_pin. LEGA-13 (13 rows), RECOVERED-2 (2) and ETHB-1 (1) differ from the tip in page_pin alone, so their source fields are already what the payload asks for; the only thing left in them is a pin the tip does not carry. STORE-ADDITIONS carries no chunk rows at all (0 items) - it is a store addition, not a fold.
+
+PAGE_PIN NOW DISAGREES WITH source_page ON 214 ROWS: 5,657 of 5,871 pins carry the same key as the row, 214 do not, and the 109 cleared rows are among them because their pin still says key 105 while the field says null. The payloads cannot fix this - they predate the field - so it is a decision, not a fold: does page_pin follow source_page, and if so who re-pins.
+
+PARTITION AFTER THIS FOLD, all three numbers together: 5,660 rows hold a key, 1 holds another non-key value (s1-eth-01, a WEB-hhs.gov URL), 221 hold none. 5,660 + 1 + 221 = 5,882. A check that alarms on "rows with no source_page" growing will fire on the 109 and be right about the alarm and wrong about the cause.
