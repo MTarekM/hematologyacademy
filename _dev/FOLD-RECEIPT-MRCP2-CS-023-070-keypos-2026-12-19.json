@@ -1,0 +1,55 @@
+{
+ "fold": "MRCP2-CS-023-070 key-position reshuffle",
+ "at": "2026-12-19T09:57:44Z",
+ "repair_payload": "mrcp2-cs-023-070-KEYPOS-reshuffle-v2-2026-12-19-255ac581.json",
+ "repair_payload_sha256": "2043b521b17d13037fd821e4def9e9e39ecf63da20420d4784afaf4b4e7c831d",
+ "op": "patch",
+ "family": "mrcp_part2",
+ "expect": "absent",
+ "derived_from": {
+  "chunk": "c:mrcp-items",
+  "rows": 1935,
+  "sha256": "e47df31d9fafc38ac2d4ddba4efb018a7d52ba41a3a150fd81f7828c6b858c23"
+ },
+ "applied_to": {
+  "chunk": "c:mrcp-items",
+  "rows": 8277,
+  "sha256": "73a5dc3193a829135b2d1d8d0b76e4f9afecaa78781f7ee1b934c36dbebaaebe"
+ },
+ "ops": {
+  "add_rows": 0,
+  "patch": 2
+ },
+ "count": 2,
+ "rows": 2,
+ "part_before": {
+  "n": "377e5634749e54b2.bin",
+  "sz": 2465119,
+  "h": "377e5634749e54b2ff1d2fe6c32407f0867b3b51b6e8f7022cdfdc51f1936ab0"
+ },
+ "part_after": {
+  "n": "73a5dc3193a82913.bin",
+  "sz": 2465118,
+  "h": "73a5dc3193a829135b2d1d8d0b76e4f9afecaa78781f7ee1b934c36dbebaaebe"
+ },
+ "rows_changed": 2,
+ "held_rows": [],
+ "held_reason": null,
+ "closure": {
+  "A_before": 1,
+  "off_A": 1,
+  "onto_A": 1,
+  "A_after": 1
+ },
+ "answer_distribution_after": {
+  "0": 1,
+  "3": 1
+ },
+ "longest_same_key_run": 1,
+ "length_giveaway": {
+  "unique_longest_before": 0,
+  "unique_longest_after": 0,
+  "note": "recorded as an observation, not a refusal: a permutation cannot change an option length, so the count is invariant under this cut and only a MOVEMENT would be a fault"
+ },
+ "invariants": "option multiset, keyed text, note multiset and per-row margin asserted per row on 2/2"
+}

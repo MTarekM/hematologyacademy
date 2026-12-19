@@ -472,3 +472,11 @@ THE UNIQUE-LONGEST CHECK IS AN INVARIANT, NOT A THRESHOLD. A permutation moves p
 A CHECK THAT READS A BANK-WIDE CONVENTION MUST FIRST ESTABLISH THAT THE CONVENTION IS BANK-WIDE. The note-letter splitter assumed "A. note"; CS, RESP and GASTRO write "A: note", so the check found one segment, compared it to a re-lettered string and failed all three as a content fault. Same defect as reading a field by its leaf name.
 
 RESP IS ATTEMPT 5, SEED D, AND IT IS CONTENT-EQUIVALENT TO THE FOUR THAT FAILED: all four invariants hold on the file itself, 113 of 113. The only difference is the drug-claim guard's order sensitivity, which is a defect in the instrument: it pairs a drug with a property phrase inside a clause, so reordering options changes which clauses are adjacent and can manufacture a contradiction that is not in the content.
+
+## MRCP2-CS-023 and CS-070 re-cut and folded 11:57
+
+Two rows, ops {add_rows 0, patch 2}, repair_payload_sha256 2043b521b17d13037fd821e4def9e9e39ecf63da20420d4784afaf4b4e7c831d. CS-023 key 0 -> 3, CS-070 key 1 -> 0, four invariants held on 2 of 2, margin unchanged, unique-longest unchanged at 0. Part 73a5dc3193a82913.bin, 8,277 rows, 2 changed. CS closes at A 19 with the run broken.
+
+THE THIRD WAY A SHUFFLE CAN FAIL TO FIX ANYTHING: THE IDENTITY PERMUTATION. A uniform draw over the 120 permutations of five slots is the identity once in 120, so 78 rows expect 0.65 identities and the CS cut drew two - about a 14 per cent chance, not an accident. Their after-state equalled their before-state, expect read them as already applied, and was right to. The method now rejects the identity per row, so every row a cut emits actually moves.
+
+WHERE THE TWO NOTE SEPARATORS COME FROM: PHARM reads "A. " because the z940 fold re-emitted its own form, while CS, RESP and GASTRO read "A: " because those payloads are built from the served text. The bank has two forms because two appliers wrote it, not because two writers did. A fold that re-emits a separator it did not read imposes a house style nobody chose.
