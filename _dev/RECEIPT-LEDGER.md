@@ -126,3 +126,29 @@ Still not published: index.html names s2data-1dd61ca4ebfab210.js. The pre-ID bui
 TWO COLUMNS, NEVER ONE: the SERVED chunk 1dd61ca4 reads Musculoskeletal 72 and Infectious Disease 92;
 the FOLDED build 9c9e52d3 reads 75 and 95. A sentence that mixes them is right about its sum and wrong
 about what it summed - which is what happened at 11:03 when 75 was quoted as a served count.
+
+## THE ENDOCRINOLOGY BLOCK, 19 Dec 11:07, deploy lane
+
+Payload fcfb8d84, 8,796 B, s2ck-en-4018 and -4019 (thyroid lymphoma, diagnostic step and treatment
+choice, both from NBK544282). Folded on top of the Infectious Disease block; both rows arrived carrying
+fact_source and the build came out with zero, again without a hand touching them.
+
+  chunk  s2data-5ba1328fe2005062.js   8,099,566 B   2,985 rows
+  pack   280eb5a793468b45.bin         2,966,027 B   4,910 rows
+  block  rows 2985, sibling 280eb5a793468b45.bin, 1,925 S3- of 4,910, regenerated without refusal
+  chapters by id prefix, FOLDED build: en 65, msk 75, id 95, eth 9 - SERVED chunk 1dd61ca4 reads
+           en 63, msk 72, id 92, eth 6. Two columns.
+
+## THE RULE THIS MORNING PRODUCED TWICE, stated once
+
+A note that would change an artefact's identity waits for the next build that touches the artefact, and
+the note goes in the ledger meanwhile. Two instances today: the id-series hazard (s2ck-msk-40 beside
+s2ck-msk-4008, s2ck-id-40 beside s2ck-id-4015), which belongs in the block but would have moved the
+chunk's sha for a documentation sentence; and the writer's block_notes on the re-cut Infectious Disease
+payload 601c2b91, recording what the chapter deliberately does not cover. Neither went into an artefact.
+
+SIDE NOTE FROM THE WRITER, recorded here rather than in a payload: the Infectious Disease rows were
+re-cut at 601c2b91 with a top-level block_notes field; THE ROWS ARE IDENTICAL to 7a630d3a, which is
+already folded and verified, so the re-cut is not to be folded. Its block_notes say what the chapter
+deliberately does not cover - s2ck-id-59 is almost certainly the spinal epidural abscess item, so that
+one was left alone rather than duplicated.
