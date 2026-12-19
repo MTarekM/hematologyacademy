@@ -1,0 +1,58 @@
+{
+ "fold": "MRCP2-GASTRO key-position reshuffle",
+ "at": "2026-12-19T09:56:52Z",
+ "repair_payload": "mrcp2-gastro-KEYPOS-reshuffle-v1-2026-12-19-587475c8.json",
+ "repair_payload_sha256": "f9a2ffeb7b2d5c64c212b8426afa625ef3784707bc4a06573670c248313accdc",
+ "op": "patch",
+ "family": "mrcp_part2",
+ "expect": "absent",
+ "derived_from": {
+  "chunk": "c:mrcp-items",
+  "rows": 1935,
+  "sha256": "e47df31d9fafc38ac2d4ddba4efb018a7d52ba41a3a150fd81f7828c6b858c23"
+ },
+ "applied_to": {
+  "chunk": "c:mrcp-items",
+  "rows": 8277,
+  "sha256": "377e5634749e54b2ff1d2fe6c32407f0867b3b51b6e8f7022cdfdc51f1936ab0"
+ },
+ "ops": {
+  "add_rows": 0,
+  "patch": 243
+ },
+ "count": 243,
+ "rows": 243,
+ "part_before": {
+  "n": "8dbb199c605e7cb0.bin",
+  "sz": 2465111,
+  "h": "8dbb199c605e7cb004b7fbdf5ab1473fc7cf1111f9447cf30e6602aa9c744888"
+ },
+ "part_after": {
+  "n": "377e5634749e54b2.bin",
+  "sz": 2465119,
+  "h": "377e5634749e54b2ff1d2fe6c32407f0867b3b51b6e8f7022cdfdc51f1936ab0"
+ },
+ "rows_changed": 243,
+ "held_rows": [],
+ "held_reason": null,
+ "closure": {
+  "A_before": 69,
+  "off_A": 57,
+  "onto_A": 40,
+  "A_after": 52
+ },
+ "answer_distribution_after": {
+  "0": 52,
+  "1": 42,
+  "2": 48,
+  "3": 58,
+  "4": 43
+ },
+ "longest_same_key_run": 3,
+ "length_giveaway": {
+  "unique_longest_before": 87,
+  "unique_longest_after": 87,
+  "note": "recorded as an observation, not a refusal: a permutation cannot change an option length, so the count is invariant under this cut and only a MOVEMENT would be a fault"
+ },
+ "invariants": "option multiset, keyed text, note multiset and per-row margin asserted per row on 243/243"
+}

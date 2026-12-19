@@ -460,3 +460,15 @@ no longer exists is a repair to nothing.
 **Position is not identity on the image bank.** The displayed option order is shuffled per page load: three loads of
 62340 gave three orders and the option carrying pack index 0 sat at A, then B, then D. A verification that names a
 letter is not a verification. Writes key the pack index; the grader follows the text.
+
+## MRCP2 key-position: CS, RESP, GASTRO folded 11:56
+
+All three cut from the head image at z946 and applied to the c:mrcp-items pack in one pass. Parts: CS 190a88b2f99be53f.bin, RESP 8dbb199c605e7cb0.bin, GASTRO 377e5634749e54b2.bin, 8,277 rows throughout.
+
+CS 76 of 78 applied, MRCP2-CS-023 and MRCP2-CS-070 HELD: both arrived already in their after-state, so the cut was not a first application on them. expect=absent refused them and that refusal is the first real one the field has produced. A before 56 -> after 18 over the 76 applied (57 -> 19 over the tranche, the held pair carrying one A each); longest same-key run 2. RESP 113/113, A 55 -> 21, run 3. GASTRO 243/243, A 69 -> 52, run 3. Closure asserted per tranche: before, minus what the cut moved off A, plus what it put back, equals after.
+
+THE UNIQUE-LONGEST CHECK IS AN INVARIANT, NOT A THRESHOLD. A permutation moves position and cannot change an option's length, so the count is unchanged by construction: CS 0 -> 0, RESP 26 -> 26, GASTRO 87 -> 87. It is recorded on every receipt as an observation and refuses only if it MOVES, which would mean the cut altered an option text. Asserting zero treated an invariant as a fault.
+
+A CHECK THAT READS A BANK-WIDE CONVENTION MUST FIRST ESTABLISH THAT THE CONVENTION IS BANK-WIDE. The note-letter splitter assumed "A. note"; CS, RESP and GASTRO write "A: note", so the check found one segment, compared it to a re-lettered string and failed all three as a content fault. Same defect as reading a field by its leaf name.
+
+RESP IS ATTEMPT 5, SEED D, AND IT IS CONTENT-EQUIVALENT TO THE FOUR THAT FAILED: all four invariants hold on the file itself, 113 of 113. The only difference is the drug-claim guard's order sensitivity, which is a defect in the instrument: it pairs a drug with a property phrase inside a clause, so reordering options changes which clauses are adjacent and can manufacture a contradiction that is not in the content.
