@@ -72,3 +72,31 @@ then the block's "build":"z946" is the label in force, not the label it will shi
 s2data-e13dc97e348d2b9a.js was the first fold of the same three rows, made before the pack moved. It
 was never the pointer in any commit, so it is a dead intermediate and is deleted, on the same rule
 that removed 3151af81.
+
+## THE PACKER STRIP, 19 Dec 11:04, deploy lane
+
+fact_source is provenance for the author and must not reach the served form. Step 1 strips it in the
+packer on every build - proved by the toolchain lane: the same z946 build rewrote all 5,871 Step 1
+rows in one field and Step 1 carried zero fact_source rows before and after. The Step 2 CK writer had
+no strip step, so every row a writer added carried the field into the served bank.
+
+NINE ROWS CARRIED IT, BY ID (not by count - a count is what misled main at 11:03, when the six from
+the toolchain lane became nine because three MSK rows were authored and folded an hour later):
+  s2ck-eth-4001, s2ck-eth-4002, s2ck-eth-4004
+  s2ck-en-4005, s2ck-en-4006, s2ck-en-4007
+  s2ck-msk-4008, s2ck-msk-4009, s2ck-msk-4010
+
+THE STRIP IS IN THE PACKER, NOT IN THE ROWS. A hand-strip of nine rows in the served bank is the strip
+the next build undoes; the Step 1 evidence is precisely that a strip in the packer survives a rebuild
+that rewrote every row. It is applied to both halves - the pack writer and the chunk writer - because
+both carried the field.
+
+  chunk  s2data-2408800a4309dd3f.js   8,084,212 B   2,980 rows   Musculoskeletal 75   fact_source 0
+  pack   9ef60d5242d726e9.bin         2,961,609 B   4,905 rows   fact_source 0
+  block  rows 2980, sibling 9ef60d5242d726e9.bin 1,925 S3- of 4,905 - regenerated without refusal
+  rows   2,980 before and after: the strip removes a field, never a row, so the block's row count is
+         unchanged and the two builds differ only in the field
+
+Still not published: index.html names s2data-1dd61ca4ebfab210.js. s2data-87e22ed3eecbb0b7.js and
+ad780091e88b26c3.bin were the pre-strip versions of this same build, never a pointer in any commit,
+and are deleted as dead intermediates on the same rule as 3151af81 and e13dc97e.
