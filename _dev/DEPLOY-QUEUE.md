@@ -72,6 +72,34 @@ FIX: drop "build"; keep "measured_from_build" as the only build; add
 measured; regenerate at publish from the origin AFTER the build lands, never before; and put both
 files on the publish checklist beside version.json so they cannot drift again.
 
+
+### 1c additions, 19 Dec 11:01
+
+  a. DELETE s2data-3151af8126c91c65.js. It is a dead intermediate of mine: written at 10:45 with the
+     block stamped build z944, regenerated at 10:47 as 1dd61ca4 once the label moved, committed in
+     29d1766 and superseded by 6f7e01c before the push. It was never the pointer in any pushed
+     commit, so it was never the served chunk - but it is fetchable, and it differs from the live
+     chunk by one byte at offset 214, the build string, which is a trap for any lane that reads a
+     chunk name. aed005fb STAYS: that one was served at z944 and is the one-step rollback.
+  b. served-bank.json and banks.json are the two files that need 1c. meta.json needs nothing: at the
+     origin it carries 0 occurrences of aed005fb and 1 of 1dd61ca4, so the old name is not in it.
+     The disagreement is across three files, not inside one.
+
+### 1d. Fold preconditions: a verdict belongs to the bytes it was made on  (RIDES WITH THE NEXT PUBLISH)
+
+Two preconditions the fold does not currently check, both of which shipped a defect class this week:
+
+  1. ROW SHA. Each row in a payload carries, or is accompanied by, the sha of the row as gated. The
+     fold compares it against the row it is about to write and stops on a difference. The writer lane
+     withdrew a payload for exactly this - a note field added inside a row after the gate ran, so the
+     verdict described bytes that no longer existed. The general form costs the same as the narrow
+     key-ratio form and covers it as one instance.
+  2. RECEIPT LEDGER. A payload is RECEIVED only when a file with its sha is in the handover directory,
+     and FOLDED only when a read-back from the built chunk finds every one of its ids. A publish
+     refuses when a payload another lane recorded as gated is in neither state. This is the check the
+     MSK block needed: it was gated at sha 7463170f and never reached this lane at all, and nothing
+     between the gate and the publish was in a position to notice.
+
 ## 2. MRCP2-PHARM 170-265 key-position reshuffle, v2  (QUEUED behind z946)
 
   file     mrcp2-pharm-170-265-KEYPOS-reshuffle-v2-2026-12-19.json, 591,142 B
