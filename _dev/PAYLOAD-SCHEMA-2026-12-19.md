@@ -69,3 +69,21 @@ body (FAULT, exit 1).
 
 The lesson is the one this schema exists for, found inside the schema: a field whose name does not say which
 quantity it holds will be filled two ways by two lanes, and both will look right.
+
+## v1.2: ops, then the totals
+
+`ops {add_rows, patch}` per-operation counts, `count` the total field-level changes (must equal add_rows + patch),
+`rows` the total distinct rows touched. Block 1 is {add_rows: 4, patch: 1}, count 5, rows 5: a block that mixes an
+add with a patch cannot say what it does in one total.
+
+The applier checks the payload's own arithmetic FIRST, before it opens a chunk: ops must sum to count, and count must
+be at least rows. Then it applies, and then checks the body against the declaration: applied adds against ops.add_rows,
+applied patches against ops.patch, their sum against count, distinct ids against rows. A payload that disagrees with
+itself fails on arithmetic, which is the cheapest failure there is and the only one that costs nothing to catch.
+
+Ten selftest cases now, all from the committed file: the CK payload as delivered (delta +19, 31 patches over 24 rows),
+applied_to at the served chunk (exit 3), Step 1 with an empty strip list (exit 3), the same with the strip declared,
+path addressing on options[N], applied_to null at authoring (filled from the tip), count < rows (exit 3), count one
+short of the body (FAULT), ops.patch one short of the body (FAULT), and an add_rows block.
+
+The wrapper is done at v1.2. The lane stays empty until a push.
