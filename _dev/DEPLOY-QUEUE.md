@@ -50,6 +50,28 @@ bumped - the publish step owns that.
 WHEN THIS PUBLISHES: re-run the pre-push check on the new tip, because the candidate is no longer
 the tree bbab53c was checked on.
 
+## 1c. Records that name a build: one build per file  (RIDES WITH THE NEXT PUBLISH, not built)
+
+served-bank.json and banks.json each carry TWO build fields that use the same word for different
+things. The writer's own stamp is {'build': ship_build, 'measured_from_build': build}: "build" is
+the label being shipped, "measured_from_build" is the build that was measured at the origin. Two
+fields carrying the same word is exactly how a file comes to say z944 over z946 bytes, and it is
+the reason for the rename rather than just the rename itself.
+
+THE LIVE FILE IS KNOWN WRONG from z946 until this ships. Served 19 Dec: "build":"z944",
+"measured_from_build":"z944", "bank":"step1-5ba8a365a3371a02.js" at 20,856,599 B - which is the
+z946 chunk; at z944 the origin served step1-3d7838090e74991e.js (checked in e13f2c5's index.html).
+Its banks.s2ck still names s2data sha aed005fb, the z944 chunk, and its derived_from says "one pass
+over the origin at build z944 ... measured from the fetched bytes", which cannot be true of a chunk
+the origin was not serving then. It was last written in bbab53c, the candidate commit, before the
+label moved. A lane reading it before this fix ships should distrust the top-level build and read
+the chunk name and sha instead.
+
+FIX: drop "build"; keep "measured_from_build" as the only build; add
+"describes":{"chunk":...,"sha256":...,"bytes":...,"rows":...} so the record names the bytes it
+measured; regenerate at publish from the origin AFTER the build lands, never before; and put both
+files on the publish checklist beside version.json so they cannot drift again.
+
 ## 2. MRCP2-PHARM 170-265 key-position reshuffle, v2  (QUEUED behind z946)
 
   file     mrcp2-pharm-170-265-KEYPOS-reshuffle-v2-2026-12-19.json, 591,142 B
