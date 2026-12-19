@@ -330,3 +330,13 @@ HEADROOM STATED AND HELD TO: 9 of 28 fresh decision-bearing pages used, about si
 FOLDED onto the s family rebuilt at 11:19. New parts 586fcb671fed21bd.bin, 1a662846c5926ad3.bin, d8387a04d3a26699.bin (3 x 4,194,320 B) + 6672c8692b3d92c3.bin 16,561 B. 6 writes on 2 rows (3616 options[1..3], 63952 options[2..4]), 0 dropped, 21,829 rows before and after with 21,827 identical and only those 2 changed.
 
 AND THE KEY QUESTION ANSWERED FROM THE ROWS, because it decides which lane owns the card: 60855 AND 60856 CARRY NO ANSWER FIELD AT ALL. Both have five options, option 0 carries the card's own title ("Strongyloides Stercoralis (Image A)" and "(image B)"), and neither row has an answer index - so they are KEYLESS, not wrong-keyed. A wrong key would put the key on another option; there is no key. That is the keyless class the caption lane already counts, and it belongs to the key/render lanes rather than to the distractor repair. The ruling in the payload - leave them, the label sits on the title - stands on the bytes.
+
+## Step 1 Haematology/Oncology batch 1 (rev3) - folded 11:22, 5,875 rows
+
+FOLDED on top of the source-repair block: base step1-a50eb8bd485d4b82.js 5,871 rows -> step1-2071828e075da37a.js 20,882,486 B, sha 2071828e075da37a3288b36ea3fb27d5b033eb633a092d0ac58bb62988bfedca, 5,875 rows. 5,870 rows byte-identical, 1 patched (s1-hem-2211 explanation, before matched exactly), 4 added (s1-hem-9408..9411). fact_source 4 on arrival, 0 in the built chunk. Wrapper and pinned-store footer byte-identical. index.html still names step1-5ba8a365.
+
+THE ANSWER FIELD IS ZERO-BASED, and this fold is where that would have gone wrong invisibly: the writer's first cut pointed every key one option too high, so s1-hem-9408 would have keyed a distractor as correct. Verified on the folded bytes rather than taken: every new row's answer index resolves to the option its own explanation argues for, overlap 0.46 to 0.93 on keyed-option words, and the three served rows the writer checked as convention all resolve the same way (s1-legacy-0031 answer 3 keys the fourth option, s1-legacy-0106 answer 4 keys the fifth, s1-hem-2211 answer 1 keys the second). A key that is off by one is invisible to a student and wrong, which is why it is checked against the explanation and not against the payload.
+
+ID ALLOCATION followed the ruling: s1-hem-9408..9411 append above s1-hem-'s maximum of 9407 rather than opening a fifth slug for a chapter that already has four.
+
+EXIT 2 IS THE CORRECT PERMANENT STATE HERE, not a defect: the check that did not run is evidence-on-the-page, which cannot run on a served-form row because fact_source is stripped by the packer. exit 2 with 0 failed is what a served-form payload should print.
