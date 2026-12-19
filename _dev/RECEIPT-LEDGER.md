@@ -205,3 +205,22 @@ found exactly one page carrying an ethics decision, which is the row just folded
 the same answer earlier: every usable endocrine page is already cited. So Ethics 72 and Endocrinology
 75 are thin because the store has nothing to write them from, not because nobody wrote them, and the
 next block is Hematology/Oncology (103) instead.
+
+## s2ck-en-4011 - folded 11:10, n162
+
+GATE VERSION PER BLOCK - the record moved at 11:07 on 19 December: n161 (gate_band-v7.98n161-fact-source-refusal-2026-12-18.py, sha 34360f70, record v205) gated every block folded before 11:07; n162 (gate_band-v7.98n162-separate-labels-2026-12-19.py, sha d42e3ad8, record v220, guard v5.10 c5236579) gated every block folded after. Both are correct; each was gated under the record in force at the time.
+
+| block | gate | record | folded |
+|---|---|---|---|
+| MSK 4008-4010 | n161 34360f70 | v205 | before 11:07 |
+| Infectious Disease 4015-4017 | n161 34360f70 | v205 | before 11:07 |
+| Ethics 4005 | payload header says n161 34360f70 / v205; announced as n162 | v205 (header) | before 11:07 |
+| Endocrinology 4011 | **n162 d42e3ad8** | **v220 2f4e8685** | 11:10, after 11:07 |
+
+s2ck-en-4011, the row that was gated clean at 10:57 under n161 as payload 9f395706 and never folded. Re-gated under n162, payload c5f648cb, 5,647 B, header now reads n162 / d42e3ad8 / v220 / guard v5.10 c5236579, cut against z946 / s2data-1dd61ca4 8,073,387 B / 2,977 rows, store 112295a9. exit 0, 0 fail rows, 33 of 34 declared checks with input, the absent one guideline overlap.
+
+THE TWO SEPARATED CHECKS ON THIS ROW, read from the row itself rather than from a check log (the payload carries no per-check output, only the header, coverage, new_ids and items): five options, five option_notes, one note per option in option order, and the answer at index 4 carries the "Holds:" label while all four wrong options carry a wrong-option note. So on the container-alignment check and the note-at-every-wrong-option check this row reads clean under n162. What n161 said about it is in the writer's log only: payload 9f395706 never reached this lane, so the lane cannot produce that reading and does not invent it.
+
+n161-ON-ETHICS REMAINS OPEN. The Ethics payload 586edf63 carries no per-check output either, so if n162 finds on s2ck-eth-4005 a fail the fold would not have caught, it will come from the writer re-running the row, not from these bytes. A fold does not depend on it: a gate refuses or passes and never rewrites, so the rows are identical under either instrument.
+
+FOLDED at 11:10, commit 1402287: chunk s2data-87f2ccd83235c8c5.js 8,106,730 B 2,987 rows; pack 11039a127d535fdd.bin 2,968,097 B 4,912 rows. s2ck-en-4011 present, fact_source 1 on arrival stripped to 0 in chunk and pack. Endocrinology 78 FOLDED against 75 SERVED. SERVED remains 1dd61ca4, 2,977 rows, index.html unchanged.
