@@ -384,3 +384,13 @@ BOTH PAYLOADS DECLARE base_chunk s2data-1dd61ca4ebfab210.js at 2,977 rows, which
 FIELD PATHS INCLUDE ARRAY ELEMENTS. Three of the 38 address options[4], options[1] and options[3] rather than a whole field; a fold that treats every field name as a row key drops all three as "before mismatch" and reports three phantom guard failures. Read the path, not the name.
 
 RESIDUE MEASURED ON THE BUILT CHUNK, not on the payload: caeruloplasmin 11, paraesthesia 10, acroparaesthesia 1, naevi 6, naevus 2, praevia 2, spirochaete 2, characterises 1, colonises 1, sterilises 1, comprize 1, pseudophae 1, venaeum 1, hemiscrota 1, paroxysmia 1, electrodessication 1 - every one 0 after the fold. The truncations ride in this build as truncation block 1, not as spellings, and pseudophae is the case that named the class: a served word with letters missing from the middle passes a spellchecker, a gate and a hash, and only a reader sees it.
+
+## Step 1 Haematology/Oncology batch 5 - folded 11:39, 5,882 rows
+
+FOLDED on top of batches 3 and 4: base step1-2486ed3f95b71514.js 5,881 rows, sha 2486ed3f95b715146e8eb89dce3874fe9b68a2f16293fec5c16a4244bd5f2723 -> step1-049dce646f50cf71.js 20,909,813 B, sha 049dce646f50cf7119e46dcae55bbbde4add3b5f4059f54f3981e6eca1e79029, 5,882 rows. One row added, s1-hem-9418 migratory thrombophlebitis and Trousseau. 5,881 rows byte-identical, wrapper and footer byte-identical, index.html still names step1-5ba8a365.
+
+ZERO-BASED KEY, on the built bytes: answer 0 keys "Pancreatic adenocarcinoma, for which this migrating pattern can be the short of it", 0.62 overlap with its own explanation. Five options, index in range.
+
+FACT_SOURCE IS STRIPPED AT BUILD, and this fold is where that would have gone unnoticed: the payload arrives with fact_source set, because the gate reads it, and no served Step 1 row carries one. Appending the item as delivered put a field into the chunk that no other row has and that the packer does not expect. Dropped at build, so the built chunk carries 0, which is what batches 1 to 4 also report.
+
+THE PAYLOAD NAMES base_chunk step1-5ba8a365a3371a02.js at 5,871 items, which is the served chunk; the lane's tip was 2486ed3f at 5,881. Ten rows of drift, and the fold asserts against the tip. Same defect main recorded on the Step 2 CK fold an hour ago, now seen on a second lane in the same day.

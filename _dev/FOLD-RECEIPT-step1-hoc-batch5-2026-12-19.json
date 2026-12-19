@@ -1,0 +1,35 @@
+{
+ "fold": "step1 HOC batch 5",
+ "at": "2026-12-19T09:38:55Z",
+ "repair_payload": "STEP1-HOC-BATCH5-2026-12-19-26ba5094.json",
+ "repair_payload_sha256": "9afebc284866d29717f86f900eb2275508d7172f775a72590217742720de108f",
+ "base_chunk": "step1-2486ed3f95b71514.js",
+ "base_sha256": "2486ed3f95b715146e8eb89dce3874fe9b68a2f16293fec5c16a4244bd5f2723",
+ "base_rows": 5881,
+ "chunk": "step1-049dce646f50cf71.js",
+ "chunk_sha256": "049dce646f50cf7119e46dcae55bbbde4add3b5f4059f54f3981e6eca1e79029",
+ "chunk_bytes": 20909813,
+ "rows": 5882,
+ "added": [
+  "s1-hem-9418"
+ ],
+ "key_index": 0,
+ "key_option": "Pancreatic adenocarcinoma, for which this migrating pattern can be the presenting complaint.",
+ "overlap": 0.62,
+ "options": 5,
+ "gate": {
+  "instrument": "gate_band-v7.98n163-keynote-counter-2026-12-19.py",
+  "sha256": "96c04d3dbe57ea52b1e885e5c7a44c2bf6597bb98b6d7e919d3b248c92604e28",
+  "record": "v223",
+  "store": "112295a9",
+  "family": "usmle_step1",
+  "exit": 0,
+  "declared": 34,
+  "failed": 0,
+  "did_not_run": 0,
+  "not_applicable": 1,
+  "instrument_absent": 1
+ },
+ "wrapper_identical": true,
+ "footer_identical": true
+}
