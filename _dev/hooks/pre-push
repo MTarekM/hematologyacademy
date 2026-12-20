@@ -1,0 +1,18 @@
+#!/bin/sh
+# Refuse a push whose labels disagree or whose entry is missing.
+# Installed from _dev/hooks/pre-push; the rule lives in _dev/BUILD-LABELS.md.
+root=$(git rev-parse --show-toplevel) || exit 0
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-push: node not found; cannot run tests/labels-agree.test.mjs" >&2
+  exit 1
+fi
+out=$(cd "$root" && node tests/labels-agree.test.mjs 2>&1)
+status=$?
+echo "$out" | tail -n 6
+if [ $status -ne 0 ] || ! echo "$out" | grep -q '^RESULT OK$'; then
+  echo "" >&2
+  echo "pre-push: REFUSED - the labels disagree or the entry is missing. See _dev/BUILD-LABELS.md" >&2
+  echo "pre-push: fix with _dev/version_write.py; do not hand-edit version.json." >&2
+  exit 1
+fi
+exit 0
