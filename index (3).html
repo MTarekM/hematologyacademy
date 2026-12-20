@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en"><head><script>window.__errs=[];window.__haStartupError=function(msg,where){if(!msg)return;var r=document.getElementById("root");var mounted=!!(r&&r.childElementCount>0);if(mounted)return;var d=document.createElement("pre");d.className="__e";d.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:#fee;color:#900;font:12px monospace;padding:8px;z-index:99999;white-space:pre-wrap";d.textContent="Startup error: "+msg+(where?" @ "+where:"");document.body.appendChild(d)};window.addEventListener("error",function(e){var m=(e&&e.message)||"";var w=((e&&e.filename)||"")+":"+((e&&e.lineno)||"");window.__errs.push((m||"error")+" @ "+w);window.__haStartupError(m,w)});window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;var m=((r&&(r.stack||r.message))||String(r||""))||"";window.__errs.push(m);window.__haStartupError(m,"")})</script><meta charset="utf-8"/>
+<meta name="ha-build" content="z959"/>
+<meta name="ha-entry" content="./assets/index-d5d06cf478621457.js"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hematology Academy | Haematology question bank and lecture library</title>
+<meta name="description" content="an educational study site in haematology and coagulation: a question bank of explained single best answer questions with sources, and a lecture library with figures, for trainees, consultants and laboratory scientists preparing for exams."/>
+<meta name="keywords" content="haematology, hematology, medical education, question bank, FRCPath, haematology revision, coagulation, transfusion medicine, haematology lectures"/>
+<meta name="robots" content="index,follow"/>
+<link rel="canonical" href="https://mtarekm.github.io/hematologyacademy/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Hematology Academy"/>
+<meta property="og:title" content="Hematology Academy"/>
+<meta property="og:description" content="An educational study site in haematology and coagulation: a question bank with explained answers and sources, plus a lecture library with figures."/>
+<meta property="og:url" content="https://mtarekm.github.io/hematologyacademy/"/>
+<meta property="og:image" content="https://mtarekm.github.io/hematologyacademy/icon-512-v2.png"/>
+<meta property="og:locale" content="en_GB"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Hematology Academy"/>
+<meta name="twitter:description" content="An educational study site in haematology and coagulation: a question bank with explained answers and sources, plus a lecture library with figures."/>
+<meta name="twitter:image" content="https://mtarekm.github.io/hematologyacademy/icon-512-v2.png"/>
+<meta name="application-name" content="Hematology Academy"/>
+<link rel="icon" href="./favicon-v2.ico" sizes="16x16 32x32 48x48"/><link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v2.png"/><link rel="icon" type="image/png" sizes="512x512" href="./icon-512-v2.png"/>
+<link rel="manifest" href="manifest.webmanifest"/><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v2.png"/><meta name="theme-color" content="#b3141f"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="Hem Academy"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Hematology Academy","url":"https://mtarekm.github.io/hematologyacademy/","description":"An educational study site in haematology and coagulation, offering a question bank with explained answers and a lecture library with figures for exam preparation.","logo":"https://mtarekm.github.io/hematologyacademy/icon-512-v2.png","knowsAbout":["Haematology","Coagulation","Transfusion medicine","Haemostasis and thrombosis","Laboratory haematology","Haematopoietic stem cell transplantation"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","telephone":"+201100724183","availableLanguage":["English","Arabic"]}}
+</script>
+  <script defer src="./registry-c6cad04505a21a97.js"></script>
+  <script>
+  /* ha-defer-loader v1 - variant: start on the app-ready signal, dispatch per script */
+  /* The two USMLE bank scripts are no longer fetched at boot, and only a USMLE tab needs them.
+     Bank sizes are not printed here. A number in a comment is a second copy of a fact that has a home
+     in served-bank.json, which carries every chunk byte count and sha256 and is asserted; this copy went
+     stale by 26 bytes within one build. Last checked against the served files at build z885 (2026-12-17 10:50 EET). */
+  (function () {
+    var files = ["./step1-9f3d7d37fdf35cb1.js", "./s2data-9295f3ab567bb10e.js"];
+    var started = false;
+    var failed = [];
+
+    /* Timings live at the top of the loader and are stamped the moment this script is
+       evaluated, so "did the loader even run" is answerable even if go() never does.
+       Mirrored into sessionStorage and a data attribute as well as the global, because
+       a global read from the wrong context comes back undefined and reads like a bug. */
+    var TIM = {};
+    function stamp(k) {
+      try {
+        if (TIM[k] !== undefined) return;
+        TIM[k] = Math.round((window.performance && performance.now ? performance.now() : Date.now()));
+        window.__haTimings = TIM;
+        var j = JSON.stringify(TIM);
+        try { sessionStorage.setItem("ha.timings", j); } catch (e) {}
+        try { document.documentElement.setAttribute("data-ha-timings", j); } catch (e) {}
+      } catch (e) {}
+    }
+    stamp("loader");
+
+    /* What a student sees states the action, not the fault: no build label, no file
+       name, no "error", one line in the site's voice. The precise cause goes to the
+       console, which is where the diagnosis belongs. */
+    function banner(text, detail, actionLabel, actionHref) {
+      try { console.warn("[ha-bank] " + (detail || text)); } catch (e) {}
+      try {
+        if (window.__haBankNotice) return;
+        window.__haBankNotice = text;
+        var d = document.createElement("div");
+        d.setAttribute("role", "alert");
+        d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#7a1f1f;color:#fff;font:13px/1.45 system-ui,-apple-system,sans-serif;padding:8px 14px;text-align:center";
+        var s = document.createElement("span");
+        s.textContent = text;
+        d.appendChild(s);
+        if (actionHref) {
+          var a = document.createElement("a");
+          a.href = actionHref;
+          a.textContent = actionLabel || "Reload";
+          a.style.cssText = "margin-left:12px;display:inline-block;padding:3px 12px;border-radius:6px;background:#fff;color:#7a1f1f;font-weight:700;text-decoration:none";
+          /* The HTML carries a short max-age, so a plain reload can return the same
+             document and the banner appears again. Replace with a version stamp. */
+          a.addEventListener("click", function (ev) {
+            try { ev.preventDefault(); location.replace(actionHref); } catch (e) { location.reload(); }
+          });
+          d.appendChild(a);
+        }
+        (document.body || document.documentElement).appendChild(d);
+      } catch (e) {}
+    }
+
+    /* A bank that 404s or a page that is a build behind both end the same way:
+       a short bank with nothing on screen saying so. Say so. */
+    function checkBuild() {
+      if (failed.length) {
+        banner("Part of the question bank did not load. Reload to try again.",
+               "failed to load " + failed.join(", ") + " - the pool is short by that bank's items");
+        return;
+      }
+      var pageBuild = "";
+      try {
+        var m = document.querySelector('meta[name="ha-build"]');
+        pageBuild = (m && m.content) || "";
+      } catch (e) {}
+      if (!pageBuild || !window.fetch) return;
+      function read() {
+        return fetch("version.json", { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (v) { return (v && v.build) || ""; });
+      }
+      read().then(function (served) {
+        if (!served || served === pageBuild) return;
+        /* version.json and index.html propagate independently, so a mismatch can be
+           a deploy in flight. Confirm it after the race window before shouting. */
+        setTimeout(function () {
+          read().then(function (again) {
+            if (!again || again === pageBuild) return;
+            var stamped = location.pathname + "?v=" + encodeURIComponent(again);
+            /* One prompt per build per tab. */
+            try { if (sessionStorage.getItem("ha-prompted:" + again)) return; } catch (e) {}
+            fetch("build.json", { cache: "no-store" })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (b) {
+                /* A build that landed moments ago is still propagating: never prompt for it. */
+                var at = (b && b.at) ? Date.parse(b.at) : 0;
+                if (at && (Date.now() - at) < 180000) return null;
+                /* Only prompt when the server itself still serves the old document. */
+                return fetch(stamped, { cache: "no-store" })
+                  .then(function (r) { return r.ok ? r.text() : ""; })
+                  .then(function (html) {
+                    var mm = /<meta name="ha-build" content="([^"]+)"/.exec(html || "");
+                    var servedBuild = (mm && mm[1]) || "";
+                    if (servedBuild && servedBuild !== pageBuild) return; /* HTML already current */
+                    try { sessionStorage.setItem("ha-prompted:" + again, "1"); } catch (e) {}
+                    banner("A newer version is available. Reload to get it.",
+                           "page build " + pageBuild + ", version.json says " + again,
+                           "Reload", stamped);
+                  });
+              })
+              .catch(function () {});
+          }).catch(function () {});
+        }, 4000);
+      }).catch(function () {});
+    }
+
+    function go() {
+      if (started) return;
+      started = true;
+      stamp("start");
+      var left = files.length;
+      /* The dispatch is what makes the app re-render with the late bank in place.
+         ONCE_IDLE sends one dispatch after both banks, when the browser is idle,
+         instead of one per script in the middle of whatever is on screen. */
+      function fire() {
+        var send = function () {
+          stamp("dispatch");
+          try { window.dispatchEvent(new CustomEvent("qb-packs", { detail: {} })); } catch (e) {}
+        };
+        if (false && window.requestIdleCallback) {
+          try { window.requestIdleCallback(send, { timeout: 2000 }); return; } catch (e) {}
+        }
+        send();
+      }
+      function settle() {
+        stamp("settled" + (files.length - left));
+        /* __poolExtra caches on first call and never clears, so a pool built
+           before these arrive would stay short for the session. Clear it and
+           let the app's own event re-render the views that read it. */
+        try { window.__poolCache = null; } catch (e) {}
+        var last = (--left === 0);
+        if (!false || last) fire();
+        if (last && false) {
+          /* A single dispatch to an unknown subscriber is a race: if the app has not
+             subscribed yet, nobody hears it and the pool is never rebuilt. Keep asking
+             until __poolCache is non-zero, which is the app having read the pool. */
+          var tries = 0;
+          try {
+            var iv = setInterval(function () {
+              try {
+                if (window.__poolCache) { clearInterval(iv); return; }
+                if (++tries > 30) { clearInterval(iv); return; }
+                stamp("redispatch" + tries);
+                window.dispatchEvent(new CustomEvent("qb-packs", { detail: {} }));
+              } catch (e) { clearInterval(iv); }
+            }, 2000);
+          } catch (e) {}
+        }
+        if (last) {
+          /* __haBanksReady means ONE thing: both injected scripts settled. It says
+             nothing about the page being usable, and it must never be quoted as
+             evidence that it is. */
+          try { window.__haBanksReady = 1; } catch (e) {}
+          checkBuild();
+        }
+      }
+      files.forEach(function (f) {
+        var s = document.createElement("script");
+        s.src = f;
+        s.async = false;
+        s.onload = settle;
+        s.onerror = function () { failed.push(f); settle(); };
+        document.head.appendChild(s);
+      });
+    }
+
+    window.__haLoadBanks = go;
+    if (false) {
+      /* Route 2: the chunk owns the decision. Its pool read checks the banks, sets
+         __poolState.ready, and calls window.__haLoadBanks when they are missing, so the
+         loader installs the function and nothing else - no trap on __poolExtra, no
+         timer, no listener. If this file starts the banks by itself, the whole point
+         of the readiness path is untested and the page is back to fetching on every
+         visit. */
+      return;
+    }
+    if (false) {
+      /* Route 1: start when something actually asks for the pool. The chunk assigns
+         window.__poolExtra itself, so this intercepts that assignment and hands back a
+         wrapper. First call: start the banks, and answer with the pool that exists now,
+         so the caller is never blocked. Every later call gets the rebuilt pool once the
+         banks have landed. */
+      var raw = null;
+      var before = window.__poolExtra;
+      try {
+        Object.defineProperty(window, "__poolExtra", {
+          configurable: true,
+          get: function () {
+            return function () {
+              if (!started) { stamp("poolRead"); go(); }
+              try { if (typeof raw === "function") return raw(); } catch (e) {}
+              try { if (typeof before === "function") return before(); } catch (e) {}
+              return [];
+            };
+          },
+          set: function (fn) { raw = fn; }
+        });
+      } catch (e) {}
+      return;
+    }
+    if (false) {
+      /* Nothing is fetched or parsed until a student opens something that needs the
+         bank. Two triggers, because the app has two ways in: the route hash it writes
+         (#/ug1, #/ug2, #/ug3) and a click on a USMLE or Step label. */
+      var armed = false;
+      function open() {
+        if (armed) return;
+        armed = true;
+        try { stamp("tabOpen"); } catch (e) {}
+        go();
+      }
+      try {
+        if (String(location.hash || "").indexOf("/ug") >= 0) { open(); return; }
+      } catch (e) {}
+      try {
+        window.addEventListener("hashchange", function () {
+          try { if (String(location.hash || "").indexOf("/ug") >= 0) open(); } catch (e) {}
+        });
+      } catch (e) {}
+      try {
+        document.addEventListener("click", function (ev) {
+          try {
+            var el = ev && ev.target;
+            while (el && el !== document.body && el.parentNode) {
+              var flat = String(el.textContent || "").toLowerCase().split(" ").join("");
+              if (flat.length < 40 && (flat.indexOf("usmle") >= 0 || flat.indexOf("step1") >= 0 ||
+                  flat.indexOf("step2") >= 0 || flat.indexOf("step3") >= 0)) { open(); return; }
+              el = el.parentNode;
+            }
+          } catch (e) {}
+        }, true);
+      } catch (e) {}
+      return;
+    }
+    if (true) {
+      /* The banks start on the same signal the entry's d and x gates use: window.__haAppReady,
+         which the entry sets the moment the app component is mounted. Nothing is fetched or
+         parsed before that, so the banks cannot compete with the open, and a USMLE student
+         still finds the bank warm because it starts before he could have navigated anywhere.
+         The 250 ms poll and the 240 tick (60 s) cap are copied from those gates on purpose:
+         a silent app must not starve the bank either.
+         This replaces the on-tab-open variant. That one saved the same bytes by charging them
+         to the USMLE student, who then waited for the bank after he tapped; USMLE is what the
+         estate is for, so the trade was backwards. */
+      function startOnReady() {
+        var tries = 0;
+        var iv = setInterval(function () {
+          try {
+            if (window.__haAppReady) { clearInterval(iv); stamp("appReady"); go(); return; }
+            if (++tries > 240) { clearInterval(iv); stamp("cap"); go(); }
+          } catch (e) { clearInterval(iv); }
+        }, 250);
+      }
+      startOnReady();
+      return;
+    }
+    if (false) {
+      /* Superseded by --on-app-ready: this variant still starts the banks on a load idle
+         callback whether or not the app is usable, which is the competition the app-ready
+         gate exists to remove. Kept only so an older cut can still be read. */
+      /* The original order was "on the USMLE tab opening or on idle after first paint".
+         Starting at the load event is earlier than that and still competes with the
+         payload for the same pipe, so this waits for the app to be usable first. */
+      function armed() {
+        if (started) return;
+        if (window.__haAppReady) { go(); return; }
+        var tries = 0;
+        var iv = setInterval(function () {
+          if (started) { clearInterval(iv); return; }
+          if (window.__haAppReady || ++tries > 120) { clearInterval(iv); go(); }
+        }, 250);
+        var later = function () {
+          if (window.requestIdleCallback) window.requestIdleCallback(function () { if (!started) go(); }, { timeout: 4000 });
+        };
+        window.addEventListener("load", later);
+      }
+      if (document.readyState === "complete") armed();
+      else window.addEventListener("load", armed);
+      return;
+    }
+    if (false) { go(); return; }
+    if (document.readyState === "complete") setTimeout(go, 0);
+    else window.addEventListener("load", function () { setTimeout(go, 0); });
+  })();
+  </script>
+  <script defer src="./step1-subtopics-4dab3bd0.js"></script>
+<script type="importmap">{"imports": {"ha-entry": "./assets/index-d5d06cf478621457.js", "./assets/entry-4ce9ba657d8b.js": "./assets/index-d5d06cf478621457.js", "./assets/index-wi9VAw-A.js": "./assets/index-d5d06cf478621457.js"}}</script>
+<script>(function(){try{
+var KEY='ha-su',BOOTED=false;
+var em=document.querySelector('meta[name=ha-entry]'),local=em?String(em.getAttribute('content')||''):'';
+if(!local)return;
+var self=local.split('/').pop(),bm=document.querySelector('meta[name=ha-build]'),pageBuild=bm?String(bm.getAttribute('content')||''):'';
+function note(){try{sessionStorage.removeItem(KEY)}catch(e){}}
+function boot(){if(BOOTED)return;BOOTED=true;
+var s=document.createElement('script');s.type='module';s.crossOrigin='anonymous';
+s.textContent='const p='+JSON.stringify(local)+';try{var im=document.querySelector(\'script[type=importmap]\');var m=im?JSON.parse(im.textContent||\'{}\'):{};var ts=Object.values((m&&m.imports)||{});if(typeof import.meta.resolve==="function"&&import.meta.resolve(p)!==new URL(p,import.meta.url).href){console.warn("[academy] entry resolves differently through the import map; starting anyway")}if(ts.length&&!ts.every(function(t){return new URL(t,import.meta.url).href===new URL(p,import.meta.url).href})){console.warn("[academy] import map targets do not all equal the entry; starting anyway")}}catch(e){console.warn("[academy] startup check unavailable: "+(e&&e.message||e))}import(p).catch(function(e){window.__haStartupError?.(e&&e.message||String(e),"")});';
+document.head.appendChild(s);}
+function whenReady(fn){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fn,{once:true})}else{fn()}}
+function go(){whenReady(boot)}
+function check(){
+var done=false;
+function settle(fn){if(done)return;done=true;fn()}
+fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){
+if(!v){settle(go);return}
+var raw=String(v.entry||''),target=raw.split('/').pop();
+var vb=String(v.build||''),z=/^z(\d+)$/,p=z.exec(pageBuild),q=z.exec(vb);
+if(!target||(target===self&&(!vb||!pageBuild||vb===pageBuild))||(p&&q&&Number(q[1])<Number(p[1]))){note();settle(go);return}
+var marker=vb+'|'+target;
+try{if(sessionStorage.getItem(KEY)===marker){settle(go);return}}catch(e){}
+fetch('./'+raw.replace(/^\.?\//,'')+'?_='+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(r){
+if(!r||!r.ok){settle(go);return}
+try{sessionStorage.setItem(KEY,marker)}catch(e){}
+settle(function(){var u=new URL(location.href);u.searchParams.set('v',vb);location.replace(u.href)});
+}).catch(function(){settle(go)});
+}).catch(function(){settle(go)});
+setTimeout(function(){settle(go)},3000);
+}
+check();
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+setInterval(function(){if(document.visibilityState==='visible')check()},600000);
+function haDiag(){try{var cap=[],box=null,ready=false;function clip(s,n){s=String(s==null?"":s);return s.length>n?s.slice(0,n)+"...("+s.length+")":s}function summarize(v){try{if(v==null)return"null";if(typeof v==="string")return v.length>120?"string("+v.length+")":v;if(typeof v==="number"||typeof v==="boolean")return String(v);if(typeof ArrayBuffer!=="undefined"&&(v instanceof ArrayBuffer))return"buffer("+v.byteLength+")";if(typeof ArrayBuffer!=="undefined"&&ArrayBuffer.isView&&ArrayBuffer.isView(v))return"buffer("+v.byteLength+")";if(v instanceof Error)return clip((v.name||"Error")+": "+(v.message||""),140);if(typeof v==="object"){var p=[];if("code"in v)p.push("code="+clip(v.code,60));if("message"in v)p.push("message="+clip(v.message,120));if(!p.length)p.push("keys="+Object.keys(v).slice(0,6).join(","));return p.join(" ")}return clip(v,120)}catch(e){return"unreadable"}}function flush(){try{if(!cap.length||window.__haAppReady)return;if(!(window.__D||window.__haOpened))return;if(!box){box=document.createElement("pre");box.id="ha-diag";box.style.cssText="position:fixed;left:0;right:0;top:0;z-index:2147483647;max-height:70vh;overflow:auto;margin:0;padding:10px;background:#111;color:#0f0;font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word";(document.body||document.documentElement).appendChild(box)}box.textContent="Startup report (what failed)\n\n"+cap.join("\n\n")}catch(e){}}function push(kind,args){try{if(cap.length>=8)cap.shift();var L=[new Date().toISOString().slice(11,19)+" "+kind];for(var i=0;i<args.length;i++)L.push("  "+summarize(args[i]));cap.push(L.join("\n"));if(ready)flush()}catch(e){}}var orig=console.error;console.error=function(){try{push("console.error",Array.prototype.slice.call(arguments))}catch(e){}try{return orig.apply(console,arguments)}catch(e){}};try{window.addEventListener("error",function(ev){try{push("error",[ev&&ev.message?new Error(ev.message):"resource error",ev&&ev.filename?String(ev.filename).split("/").pop():"",ev&&ev.lineno?ev.lineno:""])}catch(e){}})}catch(e){}try{window.addEventListener("unhandledrejection",function(ev){try{var r=ev&&ev.reason;push("unhandledrejection",[r instanceof Error?r:String(r)])}catch(e){}})}catch(e){}try{setInterval(function(){try{if(!window.__haOpened&&document.body&&String(document.body.textContent||"").indexOf("Opening the question bank")>=0)window.__haOpened=1}catch(e){}},500)}catch(e){}try{setTimeout(function(){ready=true;flush()},30000)}catch(e){}}catch(e){}}
+function repairCache(){try{if(!window.indexedDB||typeof indexedDB.databases!=="function")return;indexedDB.databases().then(function(list){try{var d=null;for(var i=0;i<(list||[]).length;i++){var x=list[i];if(x&&x.name==="qb-cache")d=x}if(!d)return;var o=indexedDB.open("qb-cache");o.onupgradeneeded=function(){try{o.transaction.abort()}catch(e){}};o.onerror=function(){};o.onblocked=function(){};o.onsuccess=function(){var db=null,bad=false;try{db=o.result;bad=db.version>1||!db.objectStoreNames.contains("files")}catch(e){bad=false}try{db&&db.close()}catch(e){}if(bad){try{indexedDB.deleteDatabase("qb-cache")}catch(e){}}}}catch(e){}}).catch(function(){})}catch(e){}}
+function repairRecord(){try{if(!window.indexedDB||typeof indexedDB.databases!=="function")return;indexedDB.databases().then(function(list){try{var has=false;for(var i=0;i<(list||[]).length;i++){var x=list[i];if(x&&x.name==="qb-cache")has=true}if(!has)return;var o=indexedDB.open("qb-cache");o.onupgradeneeded=function(){try{o.transaction.abort()}catch(e){}};o.onerror=function(){};o.onblocked=function(){};o.onsuccess=function(){var db=null;try{db=o.result;if(!db.objectStoreNames.contains("files")){try{db.close()}catch(e){}return}var tx=db.transaction("files","readwrite"),st=tx.objectStore("files"),q=st.get("d");q.onsuccess=function(){try{var r=q.result;if(r&&!r.d)st.delete("d")}catch(e){}};tx.oncomplete=function(){try{db.close()}catch(e){}};tx.onerror=function(){try{db.close()}catch(e){}};tx.onabort=function(){try{db.close()}catch(e){}}}catch(e){try{db&&db.close()}catch(_){}}}}catch(e){}}).catch(function(){})}catch(e){}}
+try{haDiag()}catch(e){}
+try{repairCache()}catch(e){}
+try{repairRecord()}catch(e){}
+}catch(e){}})();</script>
+  <link rel="stylesheet" href="./theme.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-90b32409.css">
+</head>
+<body><div id="root"><div id="boot-spinner" aria-hidden="true" style="width:28px;height:28px;margin:18px 0 10px;border:3px solid #c9d6df;border-top-color:#1f6f8b;border-radius:50%;animation:bootspin 1s linear infinite"></div><style>@keyframes bootspin{to{transform:rotate(360deg)}}</style><p id="boot-status" role="status" aria-live="polite" style="margin:0 0 8px;font:14px/1.5 system-ui,sans-serif"></p><h1>Hematology Academy</h1><p>An educational study site in haematology and coagulation: a question bank with explained answers and sources, and a lecture library with figures. Membership is by approval. <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy notice</a> &middot; <a href="membership.html">Membership and prices</a></p></div><div id="app"></div><noscript><p>Hematology Academy needs JavaScript to run. Read <a href="about.html">about the project</a>.</p></noscript><script src="admin-config.js"></script>
+<script src="presence.js" defer></script><script>(function(){
+  var t0=Date.now(), done=false, spin=document.getElementById('boot-spinner'), status=document.getElementById('boot-status'), t10=null, t60=null;
+  function stop(){
+    if(done) return; done=true;
+    clearTimeout(t10); clearTimeout(t60);
+    try{if(spin&&spin.parentNode&&spin.parentNode.contains(spin))spin.parentNode.removeChild(spin)}catch(e){}
+    try{if(status&&status.parentNode&&status.parentNode.contains(status))status.parentNode.removeChild(status)}catch(e){}
+  }
+  // Stand down when the app mounts. React renders into #root and replaces its
+  // children, so the spinner leaving the document is the mount signal. No bundle
+  // change is needed for that, which is why this is shell-only.
+  function mounted(){
+    if(window.__BOOTED) return true;
+    var r=document.getElementById("root");return !!(r&&r.childElementCount>0&&!r.contains(spin));
+  }
+  var poll=setInterval(function(){ if(mounted()) { clearInterval(poll); stop(); } },250);
+  t10=setTimeout(function(){
+    if(mounted()) return stop();
+    if(status) status.textContent='Still loading. The first visit downloads about 21 MB.';
+  },10000);
+  t60=setTimeout(function(){
+    if(mounted()) return stop();
+    if(status) status.textContent='This is taking longer than usual.';
+    if(!document.getElementById('boot-reload')){
+      var b=document.createElement('button');
+      b.id='boot-reload'; b.type='button'; b.textContent='Reload';
+      b.style.cssText='margin:6px 0 0;padding:8px 14px;border:1px solid #1f6f8b;border-radius:6px;background:#fff;color:#1f6f8b;font:14px system-ui,sans-serif;cursor:pointer';
+      b.onclick=function(){ location.reload(); };
+      if(status && status.parentNode) status.parentNode.insertBefore(b, status.nextSibling);
+    }
+  },60000);
+})();</script><script defer src="./essays-ui-cfadc81965c6c4a5.js"></script></body></html>
