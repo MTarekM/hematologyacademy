@@ -52,3 +52,33 @@ Both failures of 2026-12-20 were invisible to the checks that existed. The page 
 while the entry 404'd for a fresh visitor, and a deleted stylesheet left the site rendering unstyled
 while every file the entry imports answered 200. A check that can only say yes is not a check, so
 both guards assert the disagreeing case as loudly as the agreeing one.
+
+## Who writes what: the content lane and the deploy lane
+
+A content lane (essays, folds, records) changes served files. The deploy lane publishes them. The
+split that works, and the one the owner settled on 2026-12-20:
+
+- **A served file changes, and the label moves with it, in the same commit.** There is no exception
+  for "just a content change": bytes that ship under an unchanged label cannot be explained later,
+  and the page tells every visitor a stale build is current.
+- **The content lane runs the writer itself** where it can: `_dev/version_write.py`, one call, then
+  `node tests/labels-agree.test.mjs` to `RESULT OK`. The deploy lane does not stamp on the content
+  lane's behalf, because a label written by someone who did not make the change is how two writers
+  start.
+- **The deploy lane stamps only when the content lane cannot run anything in the repository.** That
+  is the case for a lane with no clone and no credentials, which can only hand-edit through the web
+  interface. Then the deploy lane takes the file, adds it under its real name, deletes any misnamed
+  copy the upload widget left behind, makes the one-line page change, stamps the label and pushes,
+  and says in the commit message that it stamped on the lane's behalf.
+- **The upload widget renames files.** It appends " (2)" when a name collides. Three defects have
+  come from that, and a misnamed asset is inert: it is served, referenced by nothing, and the page
+  silently keeps the old script. Check the name against the `src` the page carries, not against the
+  file's own header.
+
+### What a lane without a clone cannot do
+
+No clone and no credential means: no `git`, no `node`, no `python`, no writer, no guard, no hook.
+Everything it publishes goes through the web editor or the upload widget, one file per commit, and
+the widget's rename is the failure mode that follows. Do not ask such a lane to run a script, stamp
+a label, or verify a deploy. Ask it for the file and the placement, and let the lane that has the
+repository do the commit.
