@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-20T18:16:23+02:00",
+ "updated": "2026-12-20T18:22:07+02:00",
  "batch_size": 10,
  "stop_file": "_essays/STOP",
  "how_to_stop": "Create the file _essays/STOP in this repository (GitHub web interface, Add file). The generation loop checks for it before every batch and stops after the batch in flight, leaving the manifest consistent. Delete it to resume.",
@@ -17,8 +17,8 @@
   "lectures_in_scope": 283,
   "sap_chapters": 74,
   "conference_entries": 221,
-  "done": 3,
-  "untouched": 575,
+  "done": 4,
+  "untouched": 574,
   "in_progress": 0,
   "batches_completed": 0
  },
@@ -1360,10 +1360,10 @@
    "title": "Acute graft-versus-host disease: the three organs, the grade and the first decision",
    "grp": "Adult haematology",
    "subg": "Transplant",
-   "status": "untouched",
-   "short": 0,
-   "long": 0,
-   "batch": null
+   "status": "done",
+   "short": 6,
+   "long": 4,
+   "batch": 1
   },
   {
    "key": "autotransplant",
