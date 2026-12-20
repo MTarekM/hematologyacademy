@@ -1,0 +1,61 @@
+{
+ "receipt": "RECEIPT-z919-app-chunk-answer-coercion-and-two-identifier-plates",
+ "written": "2026-12-18T06:28:12Z",
+ "lane": "deploy-lane (academy deploy 3)",
+ "build": "z919",
+ "base_build": "z918",
+ "app_chunk": {
+  "before": {
+   "n": "assets/app-0446b21d.js",
+   "bytes": 15206672,
+   "sha256": "0446b21db081a6931a7d0b1b6d0b9a3a"
+  },
+  "after": {
+   "n": "assets/app-13b508a3.js",
+   "bytes": 15204658,
+   "sha256": "13b508a3146776fc63c233f41fadf7d57964862025a57035c2370ba17cee13d2"
+  },
+  "entry": {
+   "before": "assets/index-a0d9bfda.js",
+   "after": "assets/index-177acb67.js",
+   "sha256": "177acb6724c18273b49dc9acb01dcd87a9867beacc8ffd4b122049731a20913c"
+  },
+  "pruned": "assets/app-0446b21d.js deleted from the tree in this commit: replacing a file does not remove the old bytes from a public repo, and that chunk is the one carrying the identifiers"
+ },
+ "change_1_answer_coercion": {
+  "sites": [
+   "oa() the pack-row view model",
+   "__UGDATA the Step 1 bank loop",
+   "__S2DATA the Step 2 CK bank loop"
+  ],
+  "rule": "the raw value must be a number or a non-blank numeric string, then Number(); anything not finite or out of range for its options is DROPPED instead of defaulting to index 0",
+  "why_the_raw_test": "Number(null) is 0 and Number('') is 0, so a plain coercion would turn an absent answer into option A - the same plausible wrong answer this change exists to remove",
+  "guards_added": "the question renderer returns nothing for a null row, Ia() returns '' for null, and the two filter predicates test the row before reading it, because oa() now returns null",
+  "default_sites": "answer:typeof defaults 14 -> 11; the other nine keep the default as scoped",
+  "verification": "23 executed checks in node against code lifted verbatim from the patched bundle: numeric string coerced and kept; out-of-range int, out-of-range string, non-numeric string, null, empty string, boolean and negative all DROPPED at both bank loops and at oa(); a real row still renders. ALL PASS",
+  "not_claimed": "this is not a signed-in browser test. It proves the three code paths, not the rendered page."
+ },
+ "change_2_two_identifier_frames": {
+  "keys": [
+   "ash:63773:799914",
+   "ash:63792:799923"
+  ],
+  "what_they_are": "the same image stored twice, byte-identical sha256 12b10af5e10164f58770ea92017cbd1467c4d7216177b9b7fa2168b56315db31, a radiology workstation capture of two sagittal spine panels",
+  "verified_by_opening": "extracted both slices from the served L13 pack and viewed them: two sagittal spine panels, MRI left and colour overlay right, with a machine-text header block top-left. The control file's description is accurate in kind. The characters are NOT legible at the served 800x494 size, and the original at imagebank.hematology.org is behind an Okta sign-in, so the patient name itself could not be read from here - this is a removal on the class (a workstation capture with a patient banner), not on a confirmed reading of the name.",
+  "removed_from_module": "both pool rows and both caption entries; pool 6,817 -> 6,815 rows; image keys 6,179 -> 6,177",
+  "image_key_gate": "PASS - 0 refused, 3 recorded (two published_face, one institution_label)",
+  "counted_honestly": "two keys, ONE distinct image: byte-identical sha256 12b10af5..., so the bank lost one picture and one duplicate, and two entries. Not \"two plates removed\".",
+  "what_remained_after_z919": "the slices were still in the L13 pack until z920; see RECEIPT-z920."
+ },
+ "held_pack_scrub": {
+  "what": "the two image slices in the L13 pack are still served. Removing the row does not remove the bytes: they can be sliced out by offset by anyone with the content key the app fetches.",
+  "state": "prepared and NOT published. _dev/remove_ash_identifier_frames_2026-12-18.py zeroes both 6,359-byte slices in place (same length, so every other image offset still resolves - 400 of 400 sampled k:13 rows still start with an ftyp box) and writes a new part.",
+  "why_held": "the meta row for L13 carries an iv and sz that the app's decrypt path reads; my first attempt wrote s/sz in the wrong shape and served_records refused it. The correct shape is n, iv, k, sz = the part's byte size, h. That is now known, but publishing a re-encrypted 8.4 MB pack that carries 4,000 morphology images without an end-to-end decrypt check at the end of a run is not a risk worth taking. Next run: rebuild the part, fix the row shape, confirm the app decrypts L13 and a sample of plates render, then publish.",
+  "exposure_until_then": "unchanged from before tonight: the two slices remain fetchable by offset from the served L13 part."
+ },
+ "not_claimed": "no content gate ran on the app chunk beyond the image-key gate, the acorn parse and the 23 executed behaviour checks. No signed-in render check was made.",
+ "deploy_note": {
+  "what": "the Pages build for 08afd2f (z919) ERRORED with \"Page build failed\" while the API reported the run and the origin kept serving z918. The identical tree plus the pack scrub (19a0ae0, z920) built and deployed clean at 08:35.",
+  "why_it_matters": "a 15 MB asset swap failed once and passed the next time with no tree defect to find. The origin serving the bytes is the only statement that counts; a build status is not evidence either way."
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "note": "Rows already served with a source_page and no source string, waiting on a repair. A publish refuses any offender NOT listed here, and also refuses an entry here that has stopped being an offender.",
+ "ids": {
+  "s1-pat-4159": "source_page NBK459119 with no source string, served before the guard existed. The correct source is StatPearls, Opsoclonus (NBK564353), which names neuroblastoma in its own summary; that page is NOT in the store, so the row cannot be sourced today without a store revision. One row does not justify a new store head and a re-pin. When NBK564353 lands, this entry goes and the file goes with it."
+ }
+}

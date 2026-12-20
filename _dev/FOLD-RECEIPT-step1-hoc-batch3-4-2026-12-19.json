@@ -1,0 +1,28 @@
+{
+ "_note": "per-row fold receipt",
+ "fold": "Step 1 HOC batches 3 and 4 (3 rows added)",
+ "folded_at": "2026-12-19T11:24+02:00",
+ "batch3": {
+  "payload": "STEP1-HOC-BATCH3-2026-12-19-f32be9a0.json",
+  "base": "step1-a77e0b393176c102.js",
+  "built": "step1-724be275b9c148a7.js",
+  "sha256": "724be275b9c148a76d05f139f5b057805621abc30a7124d78214b67f1d3aea4d",
+  "bytes": 20901889,
+  "rows": 5880,
+  "identical": 5878,
+  "added": 2
+ },
+ "batch4": {
+  "payload": "STEP1-HOC-BATCH4-2026-12-19-ba39acf7.json",
+  "base": "step1-724be275b9c148a7.js",
+  "built": "step1-2486ed3f95b71514.js",
+  "sha256": "2486ed3f95b715146e8eb89dce3874fe9b68a2f16293fec5c16a4244bd5f2723",
+  "bytes": 20905801,
+  "rows": 5881,
+  "identical": 5880,
+  "added": 1
+ },
+ "zero_based_key": "9415 0/0.79, 9416 0/0.73, 9417 0/0.92 measured against their own explanations on the built bytes; 9417's key is the fourth longest of five",
+ "column": "FOLDED",
+ "pushed": false
+}

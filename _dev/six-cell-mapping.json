@@ -1,0 +1,1474 @@
+{
+ "note": "kind and discipline split out of grp; grp left as the discipline it really is; the seven basic-science lectures sit in their own named group inside Lectures",
+ "counts": {
+  "guideline / Transplant": 5,
+  "guideline / Classical": 6,
+  "guideline / Malignant": 74,
+  "lecture / Transplant": 2,
+  "lecture / Classical": 45,
+  "lecture / Malignant": 7,
+  "lecture / Basic science lectures": 7
+ },
+ "rows": [
+  {
+   "key": "agvhd",
+   "name": "Acute GVHD",
+   "subgroup": "Graft-versus-host disease",
+   "kind": "guideline",
+   "discipline": "transplant",
+   "group": "Transplant",
+   "grp_kept": "Transplant",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "cgvhd",
+   "name": "Chronic GVHD",
+   "subgroup": "Graft-versus-host disease",
+   "kind": "guideline",
+   "discipline": "transplant",
+   "group": "Transplant",
+   "grp_kept": "Transplant",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "conditioning",
+   "name": "Conditioning for transplant",
+   "subgroup": "Conditioning and cell sources",
+   "kind": "guideline",
+   "discipline": "transplant",
+   "group": "Transplant",
+   "grp_kept": "Transplant",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "cord",
+   "name": "Cord blood transplant",
+   "subgroup": "Conditioning and cell sources",
+   "kind": "guideline",
+   "discipline": "transplant",
+   "group": "Transplant",
+   "grp_kept": "Transplant",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gsource",
+   "name": "Graft source and donor selection",
+   "subgroup": "Donor and graft selection",
+   "kind": "guideline",
+   "discipline": "transplant",
+   "group": "Transplant",
+   "grp_kept": "Transplant",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-evans",
+   "name": "Evans syndrome in adults",
+   "subgroup": "How I Treat",
+   "kind": "guideline",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "ironoverload",
+   "name": "Iron overload",
+   "subgroup": "Red cell disorders",
+   "kind": "guideline",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "sickle",
+   "name": "Sickle cell disease",
+   "subgroup": "Red cell disorders",
+   "kind": "guideline",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "thalassemia",
+   "name": "Thalassemia syndromes",
+   "subgroup": "Red cell disorders",
+   "kind": "guideline",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "transfusion",
+   "name": "Transfusion",
+   "subgroup": "Transfusion medicine",
+   "kind": "guideline",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "vte",
+   "name": "VTE and anticoagulation",
+   "subgroup": "Hemostasis and thrombosis",
+   "kind": "guideline",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-apbp",
+   "name": "Accelerated and blast phase myeloproliferative neoplasm",
+   "subgroup": "Myeloproliferative neoplasms",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-all",
+   "name": "Acute lymphoblastic leukaemia",
+   "subgroup": "Acute leukemias",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "all",
+   "name": "Acute lymphoblastic leukemia",
+   "subgroup": "Acute leukemias",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-aml",
+   "name": "Acute myeloid leukaemia",
+   "subgroup": "Acute leukemias",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "aml",
+   "name": "Acute myeloid leukemia",
+   "subgroup": "Acute leukemias",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-apl",
+   "name": "Acute promyelocytic leukaemia",
+   "subgroup": "Acute leukemias",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-atll",
+   "name": "Adult T-cell leukaemia/lymphoma",
+   "subgroup": "T-cell lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-bpdcn",
+   "name": "Blastic plasmacytoid dendritic cell neoplasm",
+   "subgroup": "Overlap and rare entities",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-bia-alcl",
+   "name": "Breast implant-associated anaplastic large cell lymphoma",
+   "subgroup": "T-cell lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-bl",
+   "name": "Burkitt lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "burkitt",
+   "name": "Burkitt lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-cll",
+   "name": "Chronic lymphocytic leukaemia",
+   "subgroup": "Lymphoproliferative disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "cll",
+   "name": "Chronic lymphocytic leukemia",
+   "subgroup": "Lymphoproliferative disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-cml",
+   "name": "Chronic myeloid leukaemia",
+   "subgroup": "Myeloproliferative neoplasms",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "cml",
+   "name": "Chronic myeloid leukemia",
+   "subgroup": "Myeloproliferative neoplasms",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-chl-preg",
+   "name": "Classic Hodgkin lymphoma during pregnancy",
+   "subgroup": "Hodgkin lymphoma",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-chl",
+   "name": "Classic Hodgkin lymphoma in adults aged 18 to 60",
+   "subgroup": "Hodgkin lymphoma",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-chl60",
+   "name": "Classic Hodgkin lymphoma in adults over 60 or unfit for intensive therapy",
+   "subgroup": "Hodgkin lymphoma",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "ctcl",
+   "name": "Cutaneous T-cell lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-dlbcl",
+   "name": "Diffuse large B-cell lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "dlbcl",
+   "name": "Diffuse large B-cell lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-mlne",
+   "name": "Eosinophilia with a tyrosine kinase fusion",
+   "subgroup": "Overlap and rare entities",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-et",
+   "name": "Essential thrombocythaemia",
+   "subgroup": "Myeloproliferative neoplasms",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-emzlng",
+   "name": "Extranodal marginal zone lymphoma of non-gastric sites",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-emzlg",
+   "name": "Extranodal marginal zone lymphoma of the stomach",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-enklt",
+   "name": "Extranodal NK/T-cell lymphoma",
+   "subgroup": "T-cell lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-fl",
+   "name": "Follicular lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "fl",
+   "name": "Follicular lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-hcl",
+   "name": "Hairy cell leukaemia",
+   "subgroup": "Lymphoproliferative disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "hcl",
+   "name": "Hairy cell leukaemia",
+   "subgroup": "Lymphoproliferative disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-hstcl",
+   "name": "Hepatosplenic T-cell lymphoma",
+   "subgroup": "T-cell lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-hgbl",
+   "name": "High-grade B-cell lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-htbcel",
+   "name": "Histologic transformation of indolent lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "hodgkin",
+   "name": "Hodgkin lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-intcl",
+   "name": "Indolent T-cell lymphomas and NK-cell LPD of the gastrointestinal tract",
+   "subgroup": "T-cell lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-blast",
+   "name": "Lymphoblastic lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "lbl",
+   "name": "Lymphoblastic lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-hivlym",
+   "name": "Lymphoma in people with HIV",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-mmrenal",
+   "name": "Management of renal disease in multiple myeloma",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-mcl",
+   "name": "Mantle cell lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "mcl",
+   "name": "Mantle cell lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "mzl",
+   "name": "Marginal zone lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-mds-mpn",
+   "name": "MDS/MPN overlap neoplasms",
+   "subgroup": "Overlap and rare entities",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-mgcs",
+   "name": "Monoclonal gammopathy of clinical significance (MGCS)",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-mgns",
+   "name": "Monoclonal gammopathy of neurological significance (MGNS)",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-mgrs",
+   "name": "Monoclonal gammopathy of renal significance (MGRS)",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-midd",
+   "name": "Monoclonal immunoglobulin deposition disease (MIDD)",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "myeloma",
+   "name": "Multiple myeloma",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-mm",
+   "name": "Multiple myeloma (symptomatic)",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-mmcns",
+   "name": "Multiple myeloma with central nervous system involvement",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "mds",
+   "name": "Myelodysplastic neoplasms",
+   "subgroup": "Myeloid neoplasms",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-mds",
+   "name": "Myelodysplastic syndromes",
+   "subgroup": "Marrow failure",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-mf",
+   "name": "Myelofibrosis",
+   "subgroup": "Myeloproliferative neoplasms",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "myelofibrosis",
+   "name": "Myelofibrosis",
+   "subgroup": "Myeloproliferative neoplasms",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-mpn-front",
+   "name": "Myeloproliferative neoplasms: the shared workup",
+   "subgroup": "Myeloproliferative neoplasms",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-nmzl",
+   "name": "Nodal marginal zone lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "nlphl",
+   "name": "Nodular lymphocyte-predominant Hodgkin lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-nlphl",
+   "name": "Nodular lymphocyte-predominant Hodgkin lymphoma in adults",
+   "subgroup": "Hodgkin lymphoma",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "ptcl",
+   "name": "Peripheral T-cell lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-ptcl",
+   "name": "Peripheral T-cell lymphomas",
+   "subgroup": "T-cell lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-pv",
+   "name": "Polycythaemia vera",
+   "subgroup": "Myeloproliferative neoplasms",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "mpn",
+   "name": "Polycythaemia vera and essential thrombocythaemia",
+   "subgroup": "Myeloproliferative neoplasms",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-poems",
+   "name": "Polyneuropathy, organomegaly, endocrinopathy, monoclonal protein and skin changes (POEMS)",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-ptld",
+   "name": "Post-transplant lymphoproliferative disorder",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "ptld",
+   "name": "Post-transplant lymphoproliferative disorder",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "gl-pmbl",
+   "name": "Primary mediastinal large B-cell lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-richter",
+   "name": "Richter transformation",
+   "subgroup": "Lymphoproliferative disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-smoldering",
+   "name": "Smouldering (asymptomatic) myeloma",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-plasmacytoma",
+   "name": "Solitary plasmacytoma and solitary plasmacytoma with minimal marrow involvement",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-smzl",
+   "name": "Splenic marginal zone lymphoma",
+   "subgroup": "Lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-sm",
+   "name": "Systemic mastocytosis",
+   "subgroup": "Myeloproliferative neoplasms",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-t-lgl",
+   "name": "T-cell large granular lymphocytic leukaemia",
+   "subgroup": "T-cell lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "gl-tpll",
+   "name": "T-cell prolymphocytic leukaemia",
+   "subgroup": "T-cell lymphomas",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Guidelines",
+   "what_it_is": "guideline page"
+  },
+  {
+   "key": "wm",
+   "name": "Waldenstrom macroglobulinaemia",
+   "subgroup": "Plasma cell disorders",
+   "kind": "guideline",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "Malignant hematology",
+   "what_it_is": "conference topic"
+  },
+  {
+   "key": "md1-12",
+   "name": "Autologous transplantation",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "transplant",
+   "group": "Transplant",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-13",
+   "name": "Haploidentical transplantation",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "transplant",
+   "group": "Transplant",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md2-05",
+   "name": "Anemia of chronic illness",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-09",
+   "name": "Anticoagulation",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-06",
+   "name": "Anticoagulation in children",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "aps",
+   "name": "Antiphospholipid syndrome",
+   "subgroup": "Hemostasis and thrombosis",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md1-17",
+   "name": "Antiphospholipid syndrome",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-04",
+   "name": "Antithrombin",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-15",
+   "name": "Aplastic anaemia",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "aa",
+   "name": "Aplastic anaemia in adults",
+   "subgroup": "Marrow failure",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md1-07",
+   "name": "Blood transfusion",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "chronic-neutropenia",
+   "name": "Chronic neutropenia",
+   "subgroup": "Marrow failure",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md2-13",
+   "name": "Coagulation and platelets",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "b12-folate",
+   "name": "Cobalamin and folate deficiency",
+   "subgroup": "Red cell disorders",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "cold-agglutinin",
+   "name": "Cold agglutinin disease",
+   "subgroup": "Red cell disorders",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "dic",
+   "name": "Disseminated intravascular coagulation",
+   "subgroup": "Hemostasis and thrombosis",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md1-03",
+   "name": "Emicizumab and novel hemostatics",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "haemophilia-wfh",
+   "name": "Haemophilia: factor replacement, prophylaxis and antithrombotic care",
+   "subgroup": "Hemostasis and thrombosis",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "scd-heart-kidney",
+   "name": "Heart, lung and kidney in sickle cell disease",
+   "subgroup": "Red cell disorders",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md2-01",
+   "name": "Hemophilia A",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "hemophilia",
+   "name": "Hemophilia A and B",
+   "subgroup": "Hemostasis and thrombosis",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md2-09",
+   "name": "Hemophilia A treatment",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md2-06",
+   "name": "Hemophilia B",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "hit",
+   "name": "Heparin-induced thrombocytopenia",
+   "subgroup": "Hemostasis and thrombosis",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "spherocytosis",
+   "name": "Hereditary spherocytosis",
+   "subgroup": "Red cell disorders",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md1-14",
+   "name": "Immune thrombocytopenia",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "itp",
+   "name": "Immune thrombocytopenia in adults",
+   "subgroup": "Hemostasis and thrombosis",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "itp-children",
+   "name": "Immune thrombocytopenia in children",
+   "subgroup": "Hemostasis and thrombosis",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "iron",
+   "name": "Iron deficiency and iron deficiency anaemia",
+   "subgroup": "Red cell disorders",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md2-14",
+   "name": "Iron metabolism and anaemia",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "iron-overload-transfusional",
+   "name": "Iron overload in the haemoglobinopathies",
+   "subgroup": "Transfusion medicine",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "methemoglobinemia",
+   "name": "Methemoglobinemia",
+   "subgroup": "Transfusion medicine",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "neutropenic-fever",
+   "name": "Neutropenic fever",
+   "subgroup": "Marrow failure",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md1-19",
+   "name": "Paediatric venous thromboembolism",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "scd-pain",
+   "name": "Pain in sickle cell disease",
+   "subgroup": "Red cell disorders",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "platelet-transfusion",
+   "name": "Platelet transfusion",
+   "subgroup": "Transfusion medicine",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md2-02",
+   "name": "PNH",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md2-08",
+   "name": "PNH treatment",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "red-cell-thresholds",
+   "name": "Red cell transfusion thresholds",
+   "subgroup": "Red cell disorders",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "scd-stroke",
+   "name": "Stroke and cognition in sickle cell disease",
+   "subgroup": "Red cell disorders",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md2-07",
+   "name": "Thrombasthenia",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "thrombophilia-testing",
+   "name": "Thrombophilia testing",
+   "subgroup": "Hemostasis and thrombosis",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "ttp",
+   "name": "Thrombotic thrombocytopenic purpura",
+   "subgroup": "Hemostasis and thrombosis",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "scd-transfusion",
+   "name": "Transfusion in sickle cell disease",
+   "subgroup": "Red cell disorders",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "tdt",
+   "name": "Transfusion-dependent thalassaemia",
+   "subgroup": "Red cell disorders",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "vwd",
+   "name": "Von Willebrand disease",
+   "subgroup": "Hemostasis and thrombosis",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "warm-aiha",
+   "name": "Warm autoimmune haemolytic anaemia",
+   "subgroup": "Red cell disorders",
+   "kind": "lecture",
+   "discipline": "classical",
+   "group": "Classical",
+   "grp_kept": "Classical Hematology",
+   "what_it_is": "entity page"
+  },
+  {
+   "key": "md1-16",
+   "name": "Amyloidosis",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-02",
+   "name": "Eosinophilia",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md2-03",
+   "name": "HCL",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md2-04",
+   "name": "MALT lymphoma",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-01",
+   "name": "Mastocytosis",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-08",
+   "name": "Myeloma",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-10",
+   "name": "Myeloproliferative neoplasms",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "malignant",
+   "group": "Malignant",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-11",
+   "name": "Antibiotics, antivirals and antifungals",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "basic-science",
+   "group": "Basic science lectures",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-20",
+   "name": "Antimicrobials II",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "basic-science",
+   "group": "Basic science lectures",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md2-11",
+   "name": "Apoptosis",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "basic-science",
+   "group": "Basic science lectures",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-18",
+   "name": "Cell cycle and oncogenesis",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "basic-science",
+   "group": "Basic science lectures",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md2-10",
+   "name": "DNA and RNA",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "basic-science",
+   "group": "Basic science lectures",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md1-05",
+   "name": "Epigenetics and gene editing",
+   "subgroup": "MD1 lecture series",
+   "kind": "lecture",
+   "discipline": "basic-science",
+   "group": "Basic science lectures",
+   "grp_kept": "MD1",
+   "what_it_is": "lecture module"
+  },
+  {
+   "key": "md2-12",
+   "name": "Gene editing and gene therapy",
+   "subgroup": "MD2 lecture series",
+   "kind": "lecture",
+   "discipline": "basic-science",
+   "group": "Basic science lectures",
+   "grp_kept": "MD2",
+   "what_it_is": "lecture module"
+  }
+ ]
+}

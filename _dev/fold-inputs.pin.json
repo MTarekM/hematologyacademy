@@ -1,0 +1,15 @@
+{
+ "drive_id": "1cG89vC-KHnKHWQCyXvV1cMSuS61-bDU6",
+ "drive_name": "fold-inputs.json",
+ "revision": 38,
+ "written_at": "2026-12-11T21:56:00+02:00",
+ "sha256": "3a5545711b09aa946607defc06505d5a6f0b7815713c381b8f0ebfdd54a239b0",
+ "byte_size": 276266,
+ "rows": 63,
+ "items": 461,
+ "withdrawals": 1,
+ "schema_sha256": "b7a3241d4a3ee9ff29314142cde35b0c1d53bd32078c277f102a6d5644f2d528",
+ "pinned_file": "fold-inputs-pinned-3a554571.json",
+ "pinned_at": "2026-12-11T21:56:30+02:00",
+ "rule": "The fold reads this file and nothing else. A lane writing fold-inputs.json in Drive cannot change what the fold consumes; a new revision needs a new pin, written by the deploy lane only."
+}

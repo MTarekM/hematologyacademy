@@ -1,0 +1,109 @@
+{
+ "written_at": "2026-12-11T16:51:00Z",
+ "target_chunk": "step1-2ca54b3f.js",
+ "target_sha256": "4800b41f97d615e20a2c1b3b113942ea17983d99091a6c9c49a138f9abd67773",
+ "new_chunk": "step1-a6482c98.js",
+ "rows": [
+  {
+   "name": "legacy-batch04-2026-12-11-refold.json",
+   "byte_size": 19099,
+   "sha256": "32aad572a58bbdf6b90926f4f59c4ffa9dabe084ef2875c9440099cd006b6fa1",
+   "item_count": 5,
+   "items": [
+    "s1-legacy-0206",
+    "s1-legacy-0224",
+    "s1-legacy-0239",
+    "s1-legacy-0335",
+    "s1-legacy-0169"
+   ],
+   "disposition": "repair-ask-only",
+   "built_against_chunk": "step1-2ca54b3f.js",
+   "applied_fields": [
+    "ask"
+   ],
+   "note": "served distractors and every other field kept as served; only the ask is taken from this file"
+  },
+  {
+   "name": "legacy-batch05-2026-12-11-refold.json",
+   "byte_size": 19288,
+   "sha256": "5dc9c823ff141c2059181762ecf553711553833cea582026144b8462f7e0658d",
+   "item_count": 5,
+   "items": [
+    "s1-legacy-0208",
+    "s1-legacy-0223",
+    "s1-legacy-0212",
+    "s1-legacy-0243",
+    "s1-legacy-0330"
+   ],
+   "disposition": "repair-ask-only",
+   "built_against_chunk": "step1-2ca54b3f.js",
+   "applied_fields": [
+    "ask"
+   ],
+   "note": "served distractors and every other field kept as served; only the ask is taken from this file"
+  },
+  {
+   "name": "legacy-batch06-2026-12-11-refold.json",
+   "byte_size": 19686,
+   "sha256": "5ab1c87999737e97e95399258fd6c29e9dfc44e9440816b42d5c55cec44b37f2",
+   "item_count": 5,
+   "items": [
+    "s1-legacy-0213",
+    "s1-legacy-0225",
+    "s1-legacy-0227",
+    "s1-legacy-0146",
+    "s1-legacy-0246"
+   ],
+   "disposition": "repair-ask-only",
+   "built_against_chunk": "step1-2ca54b3f.js",
+   "applied_fields": [
+    "ask"
+   ],
+   "note": "served distractors and every other field kept as served; only the ask is taken from this file"
+  },
+  {
+   "name": "w9-1008-askfix-2026-12-11.json",
+   "byte_size": 4946,
+   "sha256": "e0e4d8733c80e4ac6542096448e1187374eb77c8c7494efa37ddb9a8791aae24",
+   "item_count": 1,
+   "items": [
+    "s1-w9-1008"
+   ],
+   "disposition": "repair-ask-only",
+   "built_against_chunk": "step1-2ca54b3f.js",
+   "applied_fields": [
+    "ask"
+   ],
+   "note": "served distractors and every other field kept as served; only the ask is taken from this file"
+  }
+ ],
+ "ask_only_ids": [
+  "s1-legacy-0208",
+  "s1-legacy-0213",
+  "s1-legacy-0223",
+  "s1-legacy-0224",
+  "s1-legacy-0225",
+  "s1-legacy-0227",
+  "s1-legacy-0239",
+  "s1-w9-1008"
+ ],
+ "document_asks_before": 13,
+ "document_asks_after": 6,
+ "cleared": [
+  "s1-legacy-0208",
+  "s1-legacy-0213",
+  "s1-legacy-0223",
+  "s1-legacy-0224",
+  "s1-legacy-0225",
+  "s1-legacy-0227",
+  "s1-legacy-0239"
+ ],
+ "remaining": [
+  "s1-car-1035",
+  "s1-end-1060",
+  "s1-msk-023",
+  "s1-ren-1080",
+  "s1-res-1017",
+  "s1-mul-3127"
+ ]
+}

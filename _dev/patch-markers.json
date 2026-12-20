@@ -1,0 +1,10 @@
+{
+ "why": "Hand patches live as byte edits inside a content-hashed chunk. A rebuild regenerates the chunk, so a patch can vanish silently. Each marker below is checked on every deploy against the final app chunk, and the deploy prints the count it saw.",
+ "markers": [
+  {"label": "membership baseURI fix", "pattern": "new URL(\".\",document.baseURI).href", "expect": 1},
+  {"label": "membership old baseURI form", "pattern": "n=document.baseURI", "expect": 0},
+  {"label": "guidelines split mount", "pattern": "(Rl,{onBack:e})", "expect": 1},
+  {"label": "guidelines old groups prop", "pattern": "groups:r", "expect": 0},
+  {"label": "guidelines old mislabelled chips", "pattern": "o(`Classical Hematology`", "expect": 0}
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "_note": "per-row fold receipt, written from the built tree last",
+ "fold": "image-bank distractor lift repair, 28 rows / 31 writes / 11 packs",
+ "folded_at": "2026-12-19T11:19+02:00",
+ "identity": {
+  "family": "s (image banks)",
+  "build": "z946",
+  "note": "NOT the c:ug-items pair and NOT the step1 chunk"
+ },
+ "payload": {
+  "file": "ash-distractor-lift-fold-2026-12-19-7228dce4.json",
+  "bytes": 15296,
+  "sha256_prefix": "93fda9cd",
+  "rows": 28,
+  "writes": 31,
+  "packs": 11,
+  "image_verified": false,
+  "before_values": "the option text as served today at that index, read by this lane's own scan at 11:16 against the four s-pack hashes - not copied from a 14 December base file"
+ },
+ "old_parts": [
+  {
+   "file": "d8dd29e12919e118.bin",
+   "bytes": 4194320
+  },
+  {
+   "file": "3d996a8f8689a3b9.bin",
+   "bytes": 4194320
+  },
+  {
+   "file": "168cfdd9f0438f06.bin",
+   "bytes": 4194320
+  },
+  {
+   "file": "6f5a4b7c00861e36.bin",
+   "bytes": 16154
+  }
+ ],
+ "new_parts": [
+  {
+   "file": "fc2e9ebd2adaa3dd.bin",
+   "bytes": 4194320,
+   "sha256": "fc2e9ebd2adaa3dd4f708eb98a317f83413a67df4f69e75708e57ec1ce32dabe"
+  },
+  {
+   "file": "32d0f08238965855.bin",
+   "bytes": 4194320,
+   "sha256": "32d0f082389658550876060cd88a38791377d55b9a82ecb202e46dda0c4d2cbb"
+  },
+  {
+   "file": "a15e692c9e44c174.bin",
+   "bytes": 4194320,
+   "sha256": "a15e692c9e44c174ff80d769d2022b2cc74144a3584af3106729be10ed92e500"
+  },
+  {
+   "file": "363a1c9da3f74c81.bin",
+   "bytes": 16467,
+   "sha256": "363a1c9da3f74c81ff0d10013f9d9dcc2ed3cdcbaddd4f4f8811944ffbd3692a"
+  }
+ ],
+ "verification": {
+  "writes_applied": 31,
+  "rows_touched": 28,
+  "dropped": 0,
+  "total_rows_old": 21829,
+  "total_rows_new": 21829,
+  "packs_old": 262,
+  "packs_new": 262,
+  "rows_identical": 21801,
+  "rows_changed": 28,
+  "field_check": "on all 28, only the named option indices differ; every other field identical; option counts unchanged; no option 0 written; nothing reordered"
+ },
+ "excluded": {
+  "nine_held_rows": 9,
+  "nine_keyless_rows": 9,
+  "two_lettered_Image_rows": [
+   "3616",
+   "63952"
+  ],
+  "note": "3616 and 63952 carry the lettered form Image A/C/D which neither the 15 Dec pass nor the 19 Dec scan tested; pending a read, not folded"
+ },
+ "column": "FOLDED",
+ "pushed": false
+}

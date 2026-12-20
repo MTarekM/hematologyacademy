@@ -1,0 +1,48 @@
+{
+ "receipt": "FOLD-RECEIPT-z930-step1-citations-37rows-three-families",
+ "written": "2026-12-18T09:16:49Z",
+ "lane": "deploy-lane (academy deploy 3)",
+ "build": "z930",
+ "base_build": "z929",
+ "payloads": [
+  {
+   "file": "step1-SRC-ETHA-10rows-v1-2026-12-18-fd78d2ce.json",
+   "rows": 10,
+   "applied": 10,
+   "refused": 0
+  },
+  {
+   "file": "step1-SRC-PSYA-14rows-v1-2026-12-18-8667ef54.json",
+   "rows": 14,
+   "applied": 14,
+   "refused": 0
+  },
+  {
+   "file": "step1-SRC-LEGA-13rows-v1-2026-12-18-c345d885.json",
+   "rows": 13,
+   "applied": 13,
+   "refused": 0
+  }
+ ],
+ "how": "folded in sequence rather than merged, so every row keeps the digest its own payload declared. Three folds, one build: the rows are disjoint and each fold re-read the chunk the previous one wrote.",
+ "fields": [
+  "source",
+  "source_page",
+  "source_book"
+ ],
+ "identity": "every field outside the three editable ones had to match the served row and at least one of the three had to change, per row. 37 of 37 passed.",
+ "unchanged": "the eighteen rows folded at z926-z928 untouched; options, answers and explanations untouched; row count 5,871; answer-index check passed.",
+ "chunk": {
+  "before": "step1-c2531903facb1121.js 19,215,609 B",
+  "after": "step1-6af83943a65fa495.js 19,219,812 B"
+ },
+ "registry": "re-derived to registry-27d15eca61a8e22f.js with built_against measured in the same run",
+ "page_comment": "recomputed again by the check: 27,288,778 -> 27,292,981",
+ "outcome_number": {
+  "rows_with_a_source_page": 5562,
+  "rows_without": 309,
+  "of": 5871,
+  "note": "measured on the chunk this build publishes. The run folded 55 rows across six payloads; the remaining 309 are the population the sourcing lane is still working through, and the held-awaiting-store-addition rows are still inside that 309 until their pages exist."
+ },
+ "not_claimed": "no content gate ran on these thirty-seven citations in this lane; the wording caveats travel in the payloads."
+}

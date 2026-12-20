@@ -1,0 +1,47 @@
+{
+ "receipt": "FOLD-RECEIPT-z926-step1-mol-citations-10rows",
+ "written": "2026-12-18T09:10:18Z",
+ "lane": "deploy-lane (academy deploy 3)",
+ "build": "z926",
+ "base_build": "z925",
+ "payload": {
+  "file": "step1-SRC-MOL-10rows-v2-2026-12-18-5b52e640.json",
+  "bytes": 49002,
+  "sha256": "5b52e6402a3587810307a93666e8cb8a0c30c110b8e4058f4ff7935655e0b0d4",
+  "supersedes": "step1-SRC-MOL-10rows-v1-2026-12-18-6f3354f7.json, NOT folded - v1 named CC BY 4.0 for an OpenStax section whose footer states CC BY-NC-SA 4.0"
+ },
+ "applied": {
+  "count": 10,
+  "ids": [
+   "s1-mol-01",
+   "s1-mol-04",
+   "s1-mol-05",
+   "s1-mol-12",
+   "s1-mol-13",
+   "s1-mol-14",
+   "s1-mol-15",
+   "s1-mol-16",
+   "s1-mol-38",
+   "s1-mol-43"
+  ],
+  "fields": [
+   "source",
+   "source_page",
+   "source_book"
+  ],
+  "refused": []
+ },
+ "identity": "the payload was cut against the served chunk, and the check is stricter than the sha: every field outside source, source_page and source_book had to be identical to the served row, at least one of the three had to differ, and each payload row had to reproduce its own declared digest. 10 of 10 passed.",
+ "unchanged": "5,861 rows byte-identical. Options, answers and explanations untouched - asserted by comparing every row before and after, and the answer-index check passed on the new chunk.",
+ "held_out": "s1-mol-08 is not in the payload and was not touched: its document is found but not yet in the store.",
+ "chunk": {
+  "before": "step1-8f0d88a718945b5e.js 19,213,473 B",
+  "after": "step1-c67b4c052e8d5c96.js 19,214,748 B"
+ },
+ "registry": "re-derived to registry-bf7aaed205ca8317.js with built_against measured in the same run",
+ "bookkeeping_fixed_in_this_build": {
+  "page_comment": "the loader figure was 27,290,025 against a measured 27,286,642 at z924. It is now derived: _dev/check_page_comment.py recomputes it from the two chunks the page loads, --fix rewrites it, and the pre-push hook fails the push when the printed figure and the loaded chunks disagree. It caught its own first drift in this very build - the new step1 chunk made it 1,275 B out - which is the proof it works.",
+  "meta_build": "_dev/check_meta_build.py fails the push when meta.json names a different build from version.json, which is the lag seen at z924."
+ },
+ "not_claimed": "no content gate ran on these ten citations in this lane. Seven of the ten carry a wording caveat recorded in the payload's readback; that caveat is the finding and travels with the payload, not with this receipt."
+}

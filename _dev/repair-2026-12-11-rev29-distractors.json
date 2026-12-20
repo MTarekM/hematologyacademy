@@ -1,0 +1,24 @@
+{
+ "written_at": "2026-12-11T17:33:00Z",
+ "base_chunk": "step1-059c88c2.js",
+ "new_chunk": "step1-361edff5.js",
+ "manifest_sha256": "a3e8fcb0fe7064293f4c6fb9381925a3e7470240f729d3adf3acecf8708a9596",
+ "row": "s1-git-3087-3098-distractors-2026-12-11T1930+0200-00589ba0",
+ "payload_sha256": "00589ba06b4d55b487bd8b53f6e6b3ede26d70af42821dd5878642ebe811d25f",
+ "repaired": [
+  "s1-git-3087",
+  "s1-git-3088",
+  "s1-git-3089",
+  "s1-git-3090",
+  "s1-git-3091",
+  "s1-git-3092",
+  "s1-git-3093",
+  "s1-git-3094",
+  "s1-git-3095",
+  "s1-git-3096",
+  "s1-git-3097",
+  "s1-git-3098"
+ ],
+ "count_before": 5249,
+ "count_after": 5249
+}

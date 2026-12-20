@@ -1,0 +1,15 @@
+[
+ {
+  "key": "gl-platelet-50",
+  "subg": "How I Treat",
+  "dl_key": "dl:gl-platelet-50.pdf",
+  "record_bytes": 27923,
+  "record_sha256": "a21921f320bb3fb921b567e14a2efa76c85a9364be6d377c971bd0e14c9f11da",
+  "print_file": "print-gl-platelet-50-d451a717.pdf",
+  "print_pages": 8,
+  "print_bytes": 651434,
+  "print_sha256": "87f746a7489df94e1bed19e54c77dea125f1c55698d3135c7ce22f47028a7287",
+  "builder": "mkprint-2026-12-12-v8.py",
+  "builder_sha256": "b74f625eb4325b250e6f4b8c2fe457a2aedb702493ac6af264ff027461f50b58"
+ }
+]

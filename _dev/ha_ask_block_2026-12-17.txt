@@ -1,0 +1,22 @@
+class HaGuard extends d.Component{constructor(p){super(p),this.state={bad:!1}}static getDerivedStateFromError(){return{bad:!0}}componentDidCatch(){}render(){return this.state.bad?null:this.props.children}}
+function HaToken(){try{for(var ks=Object.keys(localStorage),i=0;i<ks.length;i++){if(/^sb-.*-auth-token/.test(ks[i])){var v=JSON.parse(localStorage.getItem(ks[i])||"null");if(v&&v.access_token)return v.access_token;if(v&&v.currentSession&&v.currentSession.access_token)return v.currentSession.access_token}}}catch(err){}return ""}
+function HaAskBox(){var st=(0,d.useState)(""),q=st[0],setQ=st[1],bs=(0,d.useState)(!1),busy=bs[0],setBusy=bs[1],os=(0,d.useState)(null),out=os[0],setOut=os[1],es=(0,d.useState)(""),err=es[0],setErr=es[1];
+var run=function(){var question=String(q||"").trim();if(question.length<8){setErr("Ask a question of at least a few words.");return}setBusy(!0);setErr("");setOut(null);var tok=HaToken();if(!tok){setBusy(!1);setErr("You are not signed in, so the corpus search is not available.");return}
+fetch("https://oupmgywuothwjnfjgvut.supabase.co/functions/v1/ai_ask",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+tok},body:JSON.stringify({question:question,mode:"search"})}).then(function(res){var ct=String(res.headers.get("content-type")||"");if(ct.indexOf("json")>=0)return res.json().then(function(j){return{ok:res.ok,j:j}});return res.text().then(function(txt){var data=null,lines=txt.split("\n");for(var k=0;k<lines.length;k++){var ln=lines[k].trim();if(ln.indexOf("data:")===0){try{data=JSON.parse(ln.slice(5).trim())}catch(err){}}}return{ok:res.ok,j:data}})}).then(function(r){setBusy(!1);if(!r.ok||!r.j){setErr((r.j&&r.j.error)||"The search did not come back. Try again in a moment.");return}setOut(r.j)}).catch(function(){setBusy(!1);setErr("The request did not reach the search service.")})};
+var counts=out&&out.count?out.count:null,results=(out&&out.results)||[],total=counts&&counts.total!=null?counts.total:results.length;
+return (0,e.jsxs)("div",{className:"cf-ask",style:{margin:"4px 0 16px",padding:"12px 12px 6px",border:"1px solid #e3e6ea",borderRadius:16,background:"#fbfcfd"},children:[
+(0,e.jsxs)("div",{style:{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"},children:[
+(0,e.jsx)("input",{type:"search",value:q,onChange:function(ev){setQ(ev.target.value)},onKeyDown:function(ev){if(ev.key==="Enter")run()},placeholder:"Ask the corpus: e.g. HLA mismatch and PTCy outcomes",style:{flex:"1 1 240px",minHeight:44,borderRadius:14,border:"1.5px solid #dfe3e8",padding:"0 12px",font:"inherit",fontSize:15}}),
+(0,e.jsx)("button",{type:"button",className:"qb-toggle",onClick:run,disabled:busy,children:busy?"Searching...":"Search the corpus"})]}),
+(0,e.jsx)("p",{className:"cf-note",style:{margin:"8px 0 4px"},children:"Searches the full-text corpus: 7,832 abstracts with text (ASH 4,000, EHA 2,729, EBMT 1,103), no model in the loop. The chips below count the site's screened lists: 9,082 cards (ASH 4,034, EHA 2,729, EBMT 922, SOHO 805, Tandem 592). They are two datasets, so a meeting's two numbers differ by design."}),
+err?(0,e.jsx)("p",{className:"cf-err",children:err}):null,
+out?(0,e.jsxs)("div",{children:[
+(0,e.jsxs)("p",{className:"cf-note",children:[(0,e.jsx)("b",{children:total.toLocaleString()})," matching abstracts in the corpus."]}),
+counts&&counts.by_conf?(0,e.jsx)("p",{className:"cf-note",children:Object.keys(counts.by_conf).map(function(k){return k+" "+counts.by_conf[k]}).join(" · ")}):null,
+counts&&counts.by_year?(0,e.jsx)("p",{className:"cf-note",children:Object.keys(counts.by_year).map(function(k){return k+" "+counts.by_year[k]}).join(" · ")}):null,
+results.slice(0,50).map(function(x){var key=String(x.conf)+":"+String(x.abstract_id);return (0,e.jsxs)("article",{className:"cf-card",children:[
+(0,e.jsx)("div",{className:"cf-meta",children:key}),
+(0,e.jsx)("h3",{className:"cf-title",children:x.title||String(x.abstract_id)}),
+x.head?(0,e.jsx)("p",{className:"cf-take",children:x.head}):null,
+x.url?(0,e.jsx)("a",{href:x.url,target:"_blank",rel:"noopener",children:"Open the abstract"}):null]},key)}),
+results.length>50?(0,e.jsx)("p",{className:"cf-note",children:"Showing the first 50 of "+total+"."}):null]}):null]})}

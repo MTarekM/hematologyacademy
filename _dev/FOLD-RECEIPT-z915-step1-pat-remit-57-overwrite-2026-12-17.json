@@ -1,0 +1,62 @@
+{
+ "receipt": "FOLD-RECEIPT-z915-step1-pat-remit-57-overwrite",
+ "written": "2026-12-17T19:23:50Z",
+ "lane": "deploy-lane (academy deploy 3)",
+ "build": "z915",
+ "base_build": "z914",
+ "base_chunk": {
+  "n": "step1-4434a98ac2016eca.js",
+  "sha256": "4434a98ac2016eca650af043c218d2166b0e5bba745b371511103688eb76fd0f",
+  "bytes": 19255089,
+  "rows": 5871
+ },
+ "new_chunk": {
+  "n": "step1-7e7e322b991ba070.js",
+  "sha256": "7e7e322b991ba07036e1cf2f37001b4e0f44eb0461ef52b364199871986804a1",
+  "bytes": 19217054,
+  "rows": 5871
+ },
+ "payload": {
+  "file": "step1-PAT-REMIT-57rows-v3-2026-12-17-9d6a5fe6-3b2fe489.json",
+  "sha256": "9d6a5fe6dbe9f19dc6543292e94fa5caf23a5d10fd25ff51976c34bcf4ace969",
+  "bytes": 210724,
+  "items": 57,
+  "supersedes": "step1-PAT-REMIT-57rows-v2-2026-12-17-962bd367.json sha 962bd367"
+ },
+ "gate": {
+  "name": "n149",
+  "sha256": "5623b59187cae05e66f7faadf5af7effc0b4d394b3f933d143221bc3d5a5b78b",
+  "guard": "v5.9 0fb17dca",
+  "record": "v190 a5423068",
+  "store": "13cdcdc7",
+  "exit_code": 0,
+  "verdict": "PASSED ON FORM",
+  "fail_rows": 0,
+  "not_claimed": "evidence-on-page did NOT run on any of the 57: the licence strip removed fact_source and the payload declares fact_source present on 0 of 57. A declared absence, not a pass. These 57 are not evidence-verified.",
+  "ran_on": "payload"
+ },
+ "operations": {
+  "add": 0,
+  "replace": 57,
+  "delete": 0,
+  "computed_replacement_set": 57
+ },
+ "guards": {
+  "before_values_held": "PASS - every payload id was served, and every one of the 57 rows differs from the row it replaces (a no-op row would have been refused)",
+  "payload_row_digests_reproduce": "57 of 57 under the payload's own convention (sha256 over json.dumps(item, sort_keys=True, separators=(',',':'), ensure_ascii=False))",
+  "reversal_reproduces_served_chunk": "PASS - restoring the 57 served rows reproduces step1-4434a98ac2016eca.js byte for byte",
+  "row_count_and_id_order_unchanged": "PASS - 5,871 rows before and after, order unchanged",
+  "pre_existing_rows_byte_identical": "PASS - 57 rows differ, all named by the payload; the other 5,814 are byte-identical",
+  "read_back_from_built_chunk": true,
+  "field_by_field_readback": "answer index before {0:30,1:9,2:8,3:6,4:4} -> after {0:15,1:10,2:10,3:11,4:11}, equal to the payload's declared target; option_notes present on 57 -> 0; the correct option's text is byte-identical on 57 of 57; the distractors string is a permutation of the same five notes on every row (0 note texts changed)"
+ },
+ "notes": [
+  "overwrites only: the replacement set is exactly the 57 ids the payload names, and a payload id that was not served would have refused the fold",
+  "the correct option moves with its own note and the distractor labels are re-emitted A to E in the new order; the answer index moved on 38 of 57 rows",
+  "option_notes is removed from all 57: the same text already ships inside the distractors string, which the app renders per-option notes from. Measured on the served rows: 5 of 5 segments match option_notes position by position after lowercasing",
+  "five rows carry one lengthened distractor OPTION (s1-pat-4324, 4328, 4334, 4394, 4395) so the correct option is no longer the unique longest; their notes are unchanged, which is why the distractors string length is unchanged on those rows",
+  "index.html's loader comment is corrected from 27,102,009 B to 27,290,223 B, measured as the new chunk 19,217,054 plus s2data 8,073,169. The payload supplied 27,328,258, the pre-fold figure; the publisher applies the measured post-fold number, and the payload says the number is the publisher's to apply",
+  "the registry is unchanged by this fold because the row count and chapter counts are unchanged; check_registry passes at 5,871 against the new chunk"
+ ],
+ "records": "served-bank.json, banks.json, served-counts.json and meta.json written from the BUILT TREE with --source local --build z915 and asserted equal to the built page before commit"
+}

@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "generated": "2026-12-14T05:55:00+02:00",
+ "scope": "every image key in the morphology bank, all sources; checked against the 1,744-entry consolidated report set",
+ "how_to_use": "A serving step reads this file, looks up each image key it is about to serve, and refuses any key whose class is identifiers_present. A module build fails if an identifiers_present key appears in the module payload. The other two classes are served and recorded.",
+ "classes": {
+  "identifiers_present": {
+   "serving": "refuse",
+   "absolute": true,
+   "note": "never served, no exception, whatever the licensing outcome"
+  },
+  "institution_label": {
+   "serving": "allow",
+   "absolute": false,
+   "note": "served; a hospital or service name on a slide is not a patient"
+  },
+  "published_face": {
+   "serving": "allow",
+   "absolute": false,
+   "note": "served; both are published clinical figures and a face in a clinical plate is ordinary teaching material"
+  }
+ },
+ "keys": {
+  "ash:63773:799914": {
+   "class": "identifiers_present",
+   "batch": "ash-11",
+   "plate_id": "63773",
+   "frame": "radiology workstation capture, two sagittal spine panels on black",
+   "reason": "machine text runs across the top and down the sides of the frame carrying a patient name, two separate identification numbers, acquisition dates and sequence labels, plus a distance scale. Rendered text, not pixels; the structure is legible at the delivered size even where individual characters are not.",
+   "evidence_note": "recorded from the frame as delivered by getimagebyid, 1000x617 px"
+  },
+  "ash:61050:799857": {
+   "class": "institution_label",
+   "batch": "ash-11",
+   "plate_id": "61050",
+   "frame": "marrow aspirate with a histiocyte in the left and centre of the field",
+   "reason": "a small printed laboratory label at the lower right reads for the haematology service of a named Moroccan hospital. Institution and service only; no patient name, number or date is legible on it.",
+   "evidence_note": "recorded from the frame as delivered, 1000x800 px"
+  },
+  "ash:17944:799382": {
+   "class": "published_face",
+   "batch": "ash-03",
+   "plate_id": "17944",
+   "frame": "published review figure, two clinical photographs",
+   "reason": "the first panel is a close view of a patient's face with erythema and pitting scarring across the nose and cheeks and a small crusted lesion. Already published in the source figure.",
+   "evidence_note": "recorded from the frame as delivered"
+  },
+  "ash:63250:799356": {
+   "class": "published_face",
+   "batch": "ash-03",
+   "plate_id": "63250",
+   "frame": "four-panel clinical plate",
+   "reason": "one panel shows violaceous plaques across a masked face. Already published in the source figure.",
+   "evidence_note": "recorded from the frame as delivered"
+  },
+  "ash:63792:799923": {
+   "class": "identifiers_present",
+   "batch": "ash-12",
+   "plate_id": "63792",
+   "frame": "radiology workstation capture, two sagittal spine panels on black, magnetic resonance image beside a colour overlay",
+   "reason": "machine text across the top and down the sides carries a patient name, two identification numbers, acquisition dates, sequence labels and a distance scale. Same capture type as ash:63773:799914.",
+   "evidence_note": "recorded from the frame as delivered, 1000x617 px"
+  }
+ }
+}

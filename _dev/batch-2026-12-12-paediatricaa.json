@@ -1,0 +1,19 @@
+[
+ {
+  "key": "paediatric-aa",
+  "mode": "add",
+  "shape": "lecture",
+  "grp": "Paediatric haematology",
+  "subg": "Classical",
+  "dl_key": "dl:md-paediatric-aa.pdf",
+  "title_shipped": "Aplastic anaemia in a child: the first decision is the donor, not the age",
+  "record_file": "lecture-paediatricaa-2026-12-12-v1-398e9279.json",
+  "record_bytes": 45058,
+  "record_sha256": "eccd6e3c8c62903009a5c210ae123e95e6eec895ead5462112358222c2a4ac81",
+  "print_file": "print-paediatric-aa-41a0ba84.pdf",
+  "print_pages": 11,
+  "print_bytes": 1174023,
+  "print_sha256": "e8497e22144983b774cdbae104c77a69724fe9f0804dca21022fd1a1ac52179d",
+  "canon": "428a87ca85161038259731fee2fbda8ed9d31f1c980d709d0a0dfde772775613"
+ }
+]

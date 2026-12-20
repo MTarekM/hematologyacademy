@@ -1,0 +1,109 @@
+{
+ "receipt": "FOLD-RECEIPT-z918-step1-doubled-label-21rows-plus-meta-lines-plus-registry",
+ "written": "2026-12-18T06:22:14Z",
+ "lane": "deploy-lane (academy deploy 3)",
+ "build": "z918",
+ "base_build": "z917",
+ "payload": {
+  "file": "step1-DIST-LABEL-21rows-v1-2026-12-17-a80d2bc6.json",
+  "bytes": 82006,
+  "sha256": "a80d2bc6a6f825b36ffa887ec4e269b16efa856b5d21fa6b80c69e5f5cbd1fb3",
+  "drive_id": "1NTR_FRTh6Ba2B5rWZ9S0xQjel0JpAljq",
+  "rows": 21,
+  "verified": "sha checked against the go before a single row was read"
+ },
+ "chunk": {
+  "k": "step1 (window.__UGDATA)",
+  "before": {
+   "n": "step1-7e7e322b991ba070.js",
+   "bytes": 19217054,
+   "sha256": "7e7e322b991ba07036e1cf2f37001b4e0f44eb0461ef52b364199871986804a1"
+  },
+  "after": {
+   "n": "step1-87c2e5c28f545140.js",
+   "bytes": 19216856,
+   "sha256": "87c2e5c28f5451407a968fd0c65d64750c3956f802d16cecb0b7702d3f2c239e"
+  },
+  "rows_before": 5871,
+  "rows_after": 5871
+ },
+ "operations": {
+  "add": 0,
+  "replace": 21,
+  "delete": 0,
+  "fields_moved": [
+   "distractors"
+  ],
+  "per_row": "every one of the 21 changed only its distractors string; answers identical before and after on all 21; no row carried or gained option_notes",
+  "ids": [
+   "s1-car-1167",
+   "s1-end-1047",
+   "s1-end-1049",
+   "s1-git-1165",
+   "s1-git-1197",
+   "s1-git-2072",
+   "s1-heme-073",
+   "s1-legacy-0053",
+   "s1-mic-1177",
+   "s1-mic-1182",
+   "s1-molb-3021",
+   "s1-molb-3025",
+   "s1-mul-1018",
+   "s1-pat-1116",
+   "s1-pat-2019",
+   "s1-pat-4190",
+   "s1-pat-4245",
+   "s1-pat-4288",
+   "s1-pat-4291",
+   "s1-psy-01",
+   "s1-ren-1113"
+  ]
+ },
+ "doubled_label": {
+  "before": "21 rows in the served chunk carried an adjacent doubled label (A: A: ... E: E:)",
+  "ids_matched_the_payload": "yes - the 21 ids with a doubled label in the chunk are exactly the payload's 21 ids",
+  "after": "0 rows carry an adjacent doubled label; each of the 21 rows reads A to E exactly once",
+  "detector": "regex \\b([A-E])\\s*:\\s*\\1\\s*: over each row's distractors"
+ },
+ "gate": {
+  "name": "n149",
+  "sha256": null,
+  "record": null,
+  "exit_code": 0,
+  "verdict": "PASSED PARTIAL",
+  "fail_rows": 0,
+  "not_claimed": "the verdict is quoted from the payload's own gate metadata as carried in the handover; n149's sha256 and record revision were not supplied in the go and this lane did not re-run the gate. Quality not established by a gate on the folded rows by this lane.",
+  "ran_on": "payload"
+ },
+ "guards": {
+  "payload_sha_and_row_count_as_declared": "PASS",
+  "every_id_already_served": "PASS - 21 of 21, so this is an overwrite and not an append",
+  "every_row_reproduces_its_own_digest": "PASS - 21 of 21",
+  "every_row_differs_from_the_served_row": "PASS - none is a no-op",
+  "row_count_and_id_order_unchanged": "PASS - 5,871 to 5,871",
+  "rows_not_named_byte_identical": "PASS - 5,850",
+  "reversal_reproduces_the_served_chunk_byte_for_byte": "PASS"
+ },
+ "meta_lines": {
+  "change": "the ha-build and ha-entry meta tags now sit on their own lines, nothing else about the page touched",
+  "index_html_bytes": "27,842 -> 27,845 (+3 newline bytes)",
+  "boot_script": "byte-identical, 887 characters, checked before and after the edit",
+  "tool_fix": "_dev/stamp_build_meta.py required the tag to be preceded by '>', so it stopped matching once the tags followed a newline; the lookbehind now accepts '>' or a line start. Found because the stamp step failed loudly rather than writing nothing, which is what that tool exists for."
+ },
+ "registry": {
+  "why": "the chunk moved, so the registry's bank field named a chunk the page no longer serves",
+  "before": {
+   "file": "registry-fb75ac41aff97d65.js",
+   "banks.ug.bank": "step1-4434a98ac2016eca.js (the z913 chunk)",
+   "items": 5871
+  },
+  "after": {
+   "file": "registry-1a9db13e7b8fd3c7.js",
+   "banks.ug.bank": "step1-87c2e5c28f545140.js",
+   "items": 5871
+  },
+  "check": "check_registry.py: registry and chunk describe the same 5,871 rows; the pre-push hook runs it, so a chunk that moves without its registry stops the push"
+ },
+ "records": "served-bank.json, banks.json, served-counts.json and meta.json written from the built tree with --source local --build z918 and asserted equal to the built page; total 19,050 rows, unchanged",
+ "not_claimed": "no content gate ran in this lane on the folded rows. The 21 rows are folded as delivered and their verdict is the gate's own, quoted. The coercion and the two morphology frames are NOT in this build - they wait for a chunk that can pass the image-key gate."
+}

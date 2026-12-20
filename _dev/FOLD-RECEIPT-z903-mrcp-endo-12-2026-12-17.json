@@ -1,0 +1,145 @@
+{
+ "receipt": "z903 mrcp endocrinology new items 392-397 and 398-403",
+ "build": "z903",
+ "folded_at": "2026-12-17T14:33+02:00",
+ "base_pack": "e13e9d0e32f05fee.bin 2,491,960 B ciphertext, plaintext sha256 f27c2191ad08774c09dc6da2ead4f71da8b104f71c6140f3e2544c8e945d908d",
+ "new_part": "22501b16a744c51f.bin 2499527 B ciphertext",
+ "rows_added": 12,
+ "attributed": 12,
+ "unattributed": 0,
+ "rows": [
+  {
+   "id": "MRCP1-ENDO-392",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-392-397-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-392-397-rows-v180-z900-2026-12-17-62733d20.json",
+   "payload_sha256": "ba92fdd74f8bb718c83e37a66c4d49e148e21296504af4ae2d63c9ce47d69d5b",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  },
+  {
+   "id": "MRCP1-ENDO-393",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-392-397-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-392-397-rows-v180-z900-2026-12-17-62733d20.json",
+   "payload_sha256": "ba92fdd74f8bb718c83e37a66c4d49e148e21296504af4ae2d63c9ce47d69d5b",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  },
+  {
+   "id": "MRCP1-ENDO-394",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-392-397-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-392-397-rows-v180-z900-2026-12-17-62733d20.json",
+   "payload_sha256": "ba92fdd74f8bb718c83e37a66c4d49e148e21296504af4ae2d63c9ce47d69d5b",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  },
+  {
+   "id": "MRCP1-ENDO-395",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-392-397-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-392-397-rows-v180-z900-2026-12-17-62733d20.json",
+   "payload_sha256": "ba92fdd74f8bb718c83e37a66c4d49e148e21296504af4ae2d63c9ce47d69d5b",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  },
+  {
+   "id": "MRCP1-ENDO-396",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-392-397-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-392-397-rows-v180-z900-2026-12-17-62733d20.json",
+   "payload_sha256": "ba92fdd74f8bb718c83e37a66c4d49e148e21296504af4ae2d63c9ce47d69d5b",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  },
+  {
+   "id": "MRCP1-ENDO-397",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-392-397-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-392-397-rows-v180-z900-2026-12-17-62733d20.json",
+   "payload_sha256": "ba92fdd74f8bb718c83e37a66c4d49e148e21296504af4ae2d63c9ce47d69d5b",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  },
+  {
+   "id": "MRCP1-ENDO-398",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-398-403-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-398-403-rows-v180-z900-2026-12-17-71a30b7b.json",
+   "payload_sha256": "524d43d257a5e12218eec6c9d96eb690d0a417dd8b5cd1e4b9d244537b814fd9",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  },
+  {
+   "id": "MRCP1-ENDO-399",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-398-403-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-398-403-rows-v180-z900-2026-12-17-71a30b7b.json",
+   "payload_sha256": "524d43d257a5e12218eec6c9d96eb690d0a417dd8b5cd1e4b9d244537b814fd9",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  },
+  {
+   "id": "MRCP1-ENDO-400",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-398-403-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-398-403-rows-v180-z900-2026-12-17-71a30b7b.json",
+   "payload_sha256": "524d43d257a5e12218eec6c9d96eb690d0a417dd8b5cd1e4b9d244537b814fd9",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  },
+  {
+   "id": "MRCP1-ENDO-401",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-398-403-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-398-403-rows-v180-z900-2026-12-17-71a30b7b.json",
+   "payload_sha256": "524d43d257a5e12218eec6c9d96eb690d0a417dd8b5cd1e4b9d244537b814fd9",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  },
+  {
+   "id": "MRCP1-ENDO-402",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-398-403-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-398-403-rows-v180-z900-2026-12-17-71a30b7b.json",
+   "payload_sha256": "524d43d257a5e12218eec6c9d96eb690d0a417dd8b5cd1e4b9d244537b814fd9",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  },
+  {
+   "id": "MRCP1-ENDO-403",
+   "kind": "new item",
+   "part": 1,
+   "system": "Endocrinology",
+   "payload_id": "mrcp1-endo-398-403-rows-v180-z900-2026-12-17",
+   "payload_file": "/downloads/mrcp1-endo-398-403-rows-v180-z900-2026-12-17-71a30b7b.json",
+   "payload_sha256": "524d43d257a5e12218eec6c9d96eb690d0a417dd8b5cd1e4b9d244537b814fd9",
+   "lane": "MRCP lane via main, 14:30 and 14:31 on 17 Dec 2026",
+   "attribution": "ATTRIBUTED"
+  }
+ ],
+ "note": "Two payloads, one cut, one base. Part 1 rows 5,732 -> 5,744; total 8,224 -> 8,236. Every added row carries the payload that supplied it."
+}

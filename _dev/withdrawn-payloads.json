@@ -1,0 +1,50 @@
+{
+ "what": "Payloads withdrawn by a writing lane. THE FOLD READS THIS FILE BEFORE IT OPENS ANY PAYLOAD, BEFORE IT PARSES THE PAYLOAD FOR A VERDICT AND BEFORE ANY GATE STATUS IS READ, so a replay, a retry and a backlog run all hit it. A match on the payload's sha256 or on any row id it carries is a refusal, not a skip.",
+ "authority": "This file is the authority on the fold side. A writer's own markdown register is that lane's record and is never consulted here; it is cited in 'source' only so a reader can trace where an entry came from.",
+ "why": "On 17 December two delivered, gated payloads sat unfolded for two hours and nobody noticed, and a batch-5 payload with eight wrong answer indices had been delivered and gated on 16 December with nothing in the fold able to refuse it. A withdrawn payload that gates clean is exactly the case this register exists for.",
+ "status_tripwire": "A payload whose own 'status' field is present and not FOLDABLE is refused as a backstop. That is a word in a file, not a control; the register above is the control.",
+ "written_at": "2026-12-17T10:57:25+02:00",
+ "withdrawn_payloads": [
+  {
+   "payload": "step1-haeonc-depth-batch5-12items-2026-12-16-dfeae34d.json",
+   "sha256": "dfeae34d8655c9abb227d09b36df3866e647ed31094eac0ef2541d5fb6336805",
+   "ids": [
+    "s1-hem-2300",
+    "s1-hem-2301",
+    "s1-hem-2302",
+    "s1-hem-2303",
+    "s1-hem-2305",
+    "s1-hem-2306",
+    "s1-hem-2307",
+    "s1-hem-2308",
+    "s1-hem-2309",
+    "s1-hem-2310",
+    "s1-hem-2311"
+   ],
+   "ids_note": "Read from the payload's own items array in file order, relayed by main at 10:58 on 17 December.",
+   "reason": "Eight of its twelve rows carry an answer index that the row's own explanation contradicts (2300, 2307, 2308, 2310, 2311, 2301, 2303, 2305). The other four rows are correct and 2304 is separately retired.",
+   "superseded_by": "regate51_bank.json, written 16 December 2026 12:09, re-gated as regate51_bank_n117.json; the served rows match it byte for byte in options and distractors on all eight.",
+   "recorded": "2026-12-17T10:43:00+02:00",
+   "source": "the writer lane's withdrawn-payloads.md, relayed by main at 10:44 on 17 December",
+   "ids_in_payload": 12,
+   "ids_named": 11,
+   "ids_state": "COMPLETE - all 12 row ids of the payload are named: 11 here and s1-hem-2304 under retired_ids, because a payload that removes it is legitimate and a payload that re-adds it is not. The three rows that were correct in that payload (2302, 2306, 2309) are listed on purpose: a register naming only the bad rows lets a re-cut of the good ones through.",
+   "ids_retired_elsewhere": [
+    "s1-hem-2304"
+   ],
+   "trap": "The payload's own redirect_rows field declares FIVE ids, 2300 to 2304, while eight rows carried a wrong key. An entry built from redirect_rows would have inherited a five-id gap and looked authoritative doing it. Build an entry from the items array, never from redirect_rows."
+  }
+ ],
+ "retired_ids": [
+  {
+   "id": "s1-hem-2304",
+   "retired": "2026-12-16T21:51:00+02:00",
+   "payload": "step1-retirement-s1-hem-2304-2026-12-16-f7c0660d.json",
+   "payload_sha256": "f7c0660ddd7a2dea8e18b8c6feaa7a2437e99c5975bf823028818e13272147fb",
+   "reason": "The label asked the modality question twice; s1-hem-2271 already asks it and keys the same argument. A removal record, executed and confirmed absent in z879, z880 and z883.",
+   "note": "A payload that would RE-ADD this id is refused. The retirement payload itself is not withdrawn: it was folded correctly and a replay of it is a no-op, so it is listed by id, not by sha."
+  }
+ ],
+ "rule": "Every entry states how many row ids its payload has and how many the entry names. If the two differ the entry says PARTIAL on its face, so a partial entry is visible as partial rather than needing someone to notice the arithmetic (main, 2026-12-17 10:58).",
+ "how_to_build_an_entry": "Take the row ids from the payload's own items array, in file order. NEVER from redirect_rows: the batch-5 payload declares five redirect rows while eight rows carried a wrong key, so a register built from that field would have named five of eight and looked complete. State ids_in_payload, ids_named and ids_state on every entry."
+}

@@ -1,0 +1,60 @@
+{
+ "receipt": "FOLD-RECEIPT-z923-atlas-1348-retopic-and-62122-image",
+ "written": "2026-12-18T08:42:41Z",
+ "lane": "deploy-lane (academy deploy 3)",
+ "build": "z923",
+ "base_build": "z922",
+ "decisions": "atlas-figure-decisions-1348-62122-2026-12-17-bd36eed2.json (image lane), options and credit wording supplied by main on 18 December",
+ "card_1348": {
+  "where": "s pack, data/imgsbaAsh12 -> imgSbaAsh12[70], qn 802094",
+  "change": "RETOPIC, no new image",
+  "stem": "What does this marrow trephine show?",
+  "options": 5,
+  "answer": 0,
+  "answer_note": "this row carried NO answer field - 241 of the 5,992 atlas cards do not. The instruction was to key index 0 when the row has none, and the script refuses if an answer field ever appears there, so the assumption cannot silently outlive the state it was made in.",
+  "explanation": "rewritten to describe the field: 70-80 per cent cellularity, at least eight megakaryocytes, hyperlobated and mononuclear forms, no granuloma/caseation/epithelial nest/fibrosis",
+  "ttp_label": "the image-bank row title \"Thrombotic Thrombocytopenic Purpura - 5.\" is now \"Reactive megakaryocytic hyperplasia in a marrow trephine\"; the TTP report text is gone from the app chunk",
+  "duplicate": "the same ASH image still serves at qn 700113 keyed to the mechanism, so this card asks morphology and that one keeps the mechanism"
+ },
+ "card_62122": {
+  "where": "s pack, data/imgsbaAsh3 -> imgSbaAsh3[41], qn 799442",
+  "change": "REPLACE the drawing with a photographed field",
+  "image": {
+   "file": "atlas-62122-reed-sternberg-uthman-crop.jpg",
+   "bytes": 94556,
+   "sha256": "fbafad277e6d5b66f33675eec259b228309c5e29e3e93d92206179f92e8a4793",
+   "size": "560x460",
+   "note": "a re-derived crop of the same Commons original, so its sha differs from the fb059fa3 in yesterday's record - the reviewed crop was never saved to disk. Main supplied this file and its sha; this lane verified both and opened it."
+  },
+  "licence": {
+   "id": "CC BY-SA 2.0",
+   "artist": "Ed Uthman, MD",
+   "source": "https://commons.wikimedia.org/wiki/File:Hodgkin_Disease,_Reed-Sternberg_Cell.jpg",
+   "published_on_card": "the explanation now ends with \"Image: Ed Uthman, MD, CC BY-SA 2.0, via Wikimedia Commons.\" - the card has no credit field, so the only field a reader sees carries it"
+  },
+  "stem": "the \"ASH Image Bank image 62122.\" prefix is dropped: the figure is no longer that image, and leaving it would attribute a Commons photograph to the ASH bank",
+  "drawing_wording": "removed from the app chunk - the per-image report no longer opens \"A drawn illustration rather than a photograph\", the image-bank row no longer says \"Illustration depicting binucleate cell\", and no bilobed-nucleus wording remains"
+ },
+ "packs": {
+  "s": "re-chunked at 4,194,304: [4194304, 4194304, 4194304, 16138]",
+  "L3": "raw image pack, not gzipped: the new JPEG is APPENDED at 8,636,225 and the pool row repointed from o=3,430,529,l=12,739 to o=8,636,225,l=94,556. Nothing else in the pack moved, so every other image offset still resolves."
+ },
+ "app_chunk": {
+  "before": "assets/app-13b508a3.js",
+  "after": "assets/app-4e1a28dc.js",
+  "entry": "assets/index-2f9178d6.js",
+  "edits": 4,
+  "note": "two pool-row strings and the two per-image reports"
+ },
+ "guards": {
+  "image_sha_and_size_as_supplied": "PASS",
+  "image_is_a_jpeg": "PASS",
+  "card_qn_resolves_exactly_once": "PASS",
+  "every_app_edit_matched_exactly_once": "PASS",
+  "no_drawing_wording_left_in_the_chunk": "PASS",
+  "pool_row_repointed": "PASS",
+  "new_image_bytes_at_their_offset": "PASS - ffd8ff at 8,636,225 and ffd9 at the end of 94,556",
+  "registry_and_answer_index_checks": "PASS"
+ },
+ "not_claimed": "no clinical gate ran on the new option set or the rewritten explanations in this lane; the option texts and the credit wording are main's, lifted from the decision record. The image was opened and matches the description - a binucleate Reed-Sternberg cell with two eosinophilic nucleoli among small lymphocytes."
+}

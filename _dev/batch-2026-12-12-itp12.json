@@ -1,0 +1,19 @@
+[
+ {
+  "key": "paediatric-itp",
+  "mode": "replace",
+  "shape": "lecture",
+  "grp": "Paediatric haematology",
+  "subg": "Classical",
+  "dl_key": "dl:md-paediatric-itp.pdf",
+  "title_shipped": "Immune thrombocytopenia in children",
+  "record_file": "lecture-paediatric-itp-2026-12-12-v12-b619c816.json",
+  "record_bytes": 99187,
+  "record_sha256": "2ce80586120a56bda2576a20ae29337f21a1bd09641b9d9937b587c227048ab2",
+  "print_file": "print-paediatric-itp-48c5ee99.pdf",
+  "print_pages": 20,
+  "print_bytes": 2438980,
+  "print_sha256": "5dbce906ac33b677ef44842f0364d8cfbd5109d237eae7c7221f56861b5a23e6",
+  "canon": "4696bb2d15215921d89bbd5a83d657618a516114b659528d096836f44dbebaef"
+ }
+]

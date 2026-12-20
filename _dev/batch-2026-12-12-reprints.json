@@ -1,0 +1,36 @@
+[
+ {
+  "key": "paediatricanaemia",
+  "mode": "add",
+  "shape": "lecture",
+  "grp": "Paediatric haematology",
+  "subg": "Classical",
+  "dl_key": "dl:md-paediatricanaemia.pdf",
+  "title_shipped": "The pale child: iron, the vitamins, and immune haemolysis, and the order in which to think about them",
+  "record_file": "lecture-paediatricanaemia-2026-12-12-v1-d95f0e48.json",
+  "record_bytes": 48344,
+  "record_sha256": "59a0f4d0989718378f4171d5b231504639133d68412c7e86d7a621bde0e9094b",
+  "print_file": "print-paediatricanaemia-876b318a.pdf",
+  "print_pages": 12,
+  "print_bytes": 1210328,
+  "print_sha256": "d4b54f041fa13ba3fa0b33c12860bcb7728651fbe781ea436f5bbeb661f16ce8",
+  "canon": "966e6adc2350a113c170e13a1ced9ef4e5f964d51be0bfd08149843eb2640fc9"
+ },
+ {
+  "key": "paediatricredcellmarrow",
+  "mode": "add",
+  "shape": "lecture",
+  "grp": "Paediatric haematology",
+  "subg": "Classical",
+  "dl_key": "dl:md-paediatricredcellmarrow.pdf",
+  "title_shipped": "Empty marrow, busy marrow: transient erythroblastopenia, the dyserythropoietic anaemias, red cell aplasia and Pearson syndrome in the child",
+  "record_file": "lecture-paediatricredcellmarrow-2026-12-12-v1-c21c5530.json",
+  "record_bytes": 58666,
+  "record_sha256": "457e9844c091b7bbbb97293aba0a1911f7c3f82d828a0ea77d065092397b42a3",
+  "print_file": "print-paediatricredcellmarrow-8f69c21e.pdf",
+  "print_pages": 15,
+  "print_bytes": 1497627,
+  "print_sha256": "0cb0cf7302e77ed4b853c19218daca3f4cf40aec8735bcc35eff16e2ecae6b5e",
+  "canon": "47aea9e00ec4a9eb24657b54008935825f0ec8fe66e3300329b58749797a6cc9"
+ }
+]

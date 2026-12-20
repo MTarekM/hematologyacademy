@@ -1,0 +1,84 @@
+{
+ "receipt": "FOLD-RECEIPT-z922-nccn-track-labels-plus-registry-provenance",
+ "written": "2026-12-18T08:24:58Z",
+ "lane": "deploy-lane (academy deploy 3)",
+ "build": "z922",
+ "base_build": "z921",
+ "payload": {
+  "file": "nccn-track-labels-2026-12-16 (1).json",
+  "drive_id": "1uVcCfDBsTLw6puePIyQSqssBTWtiVlr7",
+  "bytes": 7594,
+  "sha256": "8a7cf3023e27d618c19866616d94393647b821cc222b211a2d71190e9dd85635",
+  "rows": 7,
+  "built": "2026-12-16 against app-f4a1658d85.js at z732"
+ },
+ "what_changed": "the version note of each guideline record now names the NCCN product track it was read from",
+ "identity_assertion": "every row's before-text had to be present in the served l pack and its after-text absent. It was, for all three distinct before-strings, so the payload still matched a pack sixteen builds after it was built.",
+ "rows": [
+  {
+   "key": "gl-pv",
+   "track": "Guidelines",
+   "field": "Source, version and what this page cannot say"
+  },
+  {
+   "key": "gl-et",
+   "track": "Guidelines",
+   "field": "Source, version and what this page cannot say"
+  },
+  {
+   "key": "gl-mf",
+   "track": "Guidelines",
+   "field": "Source, version and what this page cannot say"
+  },
+  {
+   "key": "gl-apbp",
+   "track": "Guidelines",
+   "field": "Source, version and what this page cannot say"
+  },
+  {
+   "key": "gl-mpn-front",
+   "track": "Guidelines",
+   "field": "Source, version and what this page cannot say"
+  },
+  {
+   "key": "gl-mds",
+   "track": "not recorded",
+   "field": "Source, version and what this page cannot say"
+  },
+  {
+   "key": "gl-cml",
+   "track": "not recorded",
+   "field": "Source, version and what this page cannot say"
+  }
+ ],
+ "eighth_record": {
+  "key": "gl-mds-mpn",
+  "why": "it carried the identical version note as gl-mds and was not in the payload. Labelled with the same text, because leaving one page unlabelled while its sibling names the track recreates the exact defect being fixed - two pages that cannot be compared.",
+  "reported": true
+ },
+ "pack": {
+  "before": [
+   "487ef7dd80a2cf15.bin",
+   "72e5c9c5d29b5140.bin"
+  ],
+  "after": [
+   "a8e0e7f08b3eb423.bin",
+   "a9f2aa40543e0dec.bin"
+  ],
+  "note": "the l pack is segmented like d and s: one AES-GCM segment per file over one gzip stream, re-chunked at the same 4,194,304 boundary"
+ },
+ "method_note": "the first attempt rebuilt the record objects in Python and replaced the wrong copy - the MPN five share one identical note and gl-mds appears twice. It was reverted and redone as a TEXT-LEVEL replacement of the exact before-string, which is what the payload identifies, with the occurrence count printed per string (5 + 2 + 1 = 8).",
+ "guards": {
+  "payload_sha_as_declared": "PASS",
+  "every_before_present_and_every_after_absent_before_the_edit": "PASS",
+  "only_the_version_note_moved": "PASS - text-level replace of the exact string, nothing re-serialised",
+  "records_carrying_the_new_note_after": "8 of 8 (the 7 named plus gl-mds-mpn)",
+  "records_still_carrying_the_old_note": "0",
+  "pack_round_trips": "PASS"
+ },
+ "also_in_this_build": {
+  "registry_provenance": "derive_registry now writes built_against (chunk, sha256, bytes, rows, measured_by, measured_at) measured in the same run, and refuses a chunk not named by its own hash; check_registry hard-fails a registry without it or with any field disagreeing. It also no longer exits \"AGREED\" when the counts match but the provenance is missing - that short-circuit is why a registry naming the wrong chunk survived three builds.",
+  "answer_index_invariant": "check_answer_indices.py added to the pre-push hook: every served item answer must be a valid index into its own options. Population today is 0 over 50,988 rows; the control exists because 238 MRCP rows carried string answers until z916."
+ },
+ "not_claimed": "no content gate ran on the label text in this lane; the track and the ambiguity wording are the payload's. No version was changed - all seven pages were already current within their track."
+}

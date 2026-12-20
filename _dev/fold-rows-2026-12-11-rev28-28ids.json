@@ -1,0 +1,127 @@
+{
+ "written_at": "2026-12-11T17:26:00Z",
+ "base_chunk": "step1-76b0b789.js",
+ "new_chunk": "step1-059c88c2.js",
+ "manifest": {
+  "file": "fold-inputs rev28",
+  "sha256": "a4e55f5de9f53c934e7183f4cec6f389ab623c3b7070cb7ae3e8766ef5694696"
+ },
+ "rows": [
+  {
+   "name": "s1-new-items-hem-2026-12-11-23r2-spelling.json",
+   "sha256": "05ebe4f6cbfe5467b0fc983a3a30f637b70563dd5036d970f6f33f228f00f753",
+   "items": [
+    "s1-hem-2202",
+    "s1-hem-2203",
+    "s1-hem-2204",
+    "s1-hem-2205",
+    "s1-hem-2206",
+    "s1-hem-2207",
+    "s1-hem-2208",
+    "s1-hem-2209",
+    "s1-hem-2210",
+    "s1-hem-2211",
+    "s1-hem-2212"
+   ],
+   "disposition": "fold"
+  },
+  {
+   "name": "s1-new-items-hem-2026-12-11-24r2-spelling.json",
+   "sha256": "9c589f3023bef50928141b87d93bea5df5893a927bc241d6269973dc77aa23b5",
+   "items": [
+    "s1-hem-2213"
+   ],
+   "disposition": "fold"
+  },
+  {
+   "name": "s1-new-items-hem-2026-12-11-25r2-spelling.json",
+   "sha256": "f629e2348c911f96ddd727c9f4a9de44cd6c04487631d623baa1388785e5815d",
+   "items": [
+    "s1-hem-2214"
+   ],
+   "disposition": "fold"
+  },
+  {
+   "name": "step1-psyendo-git_2026-12-11_3items_s1-git-3087-3089.json",
+   "sha256": "5b94654667aaf696a6871e4eb6fc9856f575727d7d19ae51f16eef75668ba4fd",
+   "items": [
+    "s1-git-3087",
+    "s1-git-3088",
+    "s1-git-3089"
+   ],
+   "disposition": "fold"
+  },
+  {
+   "name": "step1-psyendo-git_2026-12-11_3items_s1-git-3090-3092.json",
+   "sha256": "5206e79fe901493403df6e7b23365825c16c63181950669608f1ae0b83eb6a2c",
+   "items": [
+    "s1-git-3090",
+    "s1-git-3091",
+    "s1-git-3092"
+   ],
+   "disposition": "fold"
+  },
+  {
+   "name": "step1-psyendo-git_2026-12-11_3items_s1-git-3093-3095.json",
+   "sha256": "5c5a99703b01627594ea4a7ac1256a0760c35dbdf1f0d8e14a29b2b600eb261d",
+   "items": [
+    "s1-git-3093",
+    "s1-git-3094",
+    "s1-git-3095"
+   ],
+   "disposition": "fold"
+  },
+  {
+   "name": "step1-psyendo-git_2026-12-11_3items_s1-git-3096-3098.json",
+   "sha256": "61395f1e25f8e264b04af90a62cadbf5425b65cb20a158208f73b48ec0dd48b9",
+   "items": [
+    "s1-git-3096",
+    "s1-git-3097",
+    "s1-git-3098"
+   ],
+   "disposition": "fold"
+  },
+  {
+   "name": "step1-psyendo-git_2026-12-11_3items_s1-git-3099-3101.json",
+   "sha256": "c74cf2e38e9ba3be69cc4ca6eca0c5531fd8ab7ca72822a3f7ae51cf9abeb286",
+   "items": [
+    "s1-git-3099",
+    "s1-git-3100",
+    "s1-git-3101"
+   ],
+   "disposition": "fold"
+  }
+ ],
+ "added": [
+  "s1-hem-2202",
+  "s1-hem-2203",
+  "s1-hem-2204",
+  "s1-hem-2205",
+  "s1-hem-2206",
+  "s1-hem-2207",
+  "s1-hem-2208",
+  "s1-hem-2209",
+  "s1-hem-2210",
+  "s1-hem-2211",
+  "s1-hem-2212",
+  "s1-hem-2213",
+  "s1-hem-2214",
+  "s1-git-3087",
+  "s1-git-3088",
+  "s1-git-3089",
+  "s1-git-3090",
+  "s1-git-3091",
+  "s1-git-3092",
+  "s1-git-3093",
+  "s1-git-3094",
+  "s1-git-3095",
+  "s1-git-3096",
+  "s1-git-3097",
+  "s1-git-3098",
+  "s1-git-3099",
+  "s1-git-3100",
+  "s1-git-3101"
+ ],
+ "count_before": 5221,
+ "count_after": 5249
+}

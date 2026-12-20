@@ -1,0 +1,29 @@
+{
+ "what": "four print artefacts replaced",
+ "rows": [
+  {
+   "key": "dl:gl-richter.pdf",
+   "n": "198ab9693bcdd591.bin",
+   "sz": 1169024,
+   "sha256": "198ab9693bcdd591a0649277b72df05e66f57e1855a99b9f27073bf734220d02"
+  },
+  {
+   "key": "dl:gl-richter.pdf",
+   "n": "f58f2ca453d5f35d.bin",
+   "sz": 1448685,
+   "sha256": "f58f2ca453d5f35d286cf12659813fa62da562b0ea79ba6bd0c6287425082fd7"
+  },
+  {
+   "key": "dl:gl-richter.pdf",
+   "n": "979439d088eab2e0.bin",
+   "sz": 1077193,
+   "sha256": "979439d088eab2e0138118472eb56169aceb39ee9f1a098989a36085462f5206"
+  },
+  {
+   "key": "dl:gl-richter.pdf",
+   "n": "15c48f370e576815.bin",
+   "sz": 1007462,
+   "sha256": "15c48f370e5768155505c38265d8ba24efaa458a823cd1ebcaff387cbb81f2e1"
+  }
+ ]
+}
