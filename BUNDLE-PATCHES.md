@@ -315,3 +315,13 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Does not touch: meta.json, any .bin part, config.json, admin-config.js, the bank and registry chunks, the CSS, the payload pipeline.
 - Does not fix: the 59 guideline pages carry no download files at all. No `dl:` entry in meta.json begins `gl-`, and none of the 59 page keys matches a file under either name. That is missing content rather than a broken join, and it needs the guideline PDFs and PPTs built into the payload, which this patch neither does nor can do.
 - Revert: point index.html and version.json back at assets/index-a983a2bb.js.
+
+### 0014 - the coverage count rebuilds when the late banks land (z963)
+
+- Base: assets/app-7d2fdf6baa9705c9.js, the z962 chunk, 7,675,557 bytes, sha256 7d2fdf6baa9705c9...
+- New chunk: assets/app-a3e73a085a44bbe9.js, 7,675,606 bytes (+49), sha256 a3e73a085a44bbe9... Named by its own sha256, as the live rule requires.
+- New entry: assets/index-5c1f56b6908b9e54.js, 82,682 bytes, the z962 entry with its three references to the app chunk switched to the new one.
+- One edit, one site, count asserted before writing: `f=(0,p.useMemo)(()=>[...a(),...window.__poolExtra?.()||[]],[a]);` gains the live extra-pool length in its dependency list.
+- Why: the home screen's pool is `[...Ma(), ...__poolExtra()]` memoised on a stable function reference, and the coverage counter, the home hero number and the Coverage panel all read that pool. The defer loader in index.html already clears `window.__poolCache` and dispatches `qb-packs` when the two USMLE banks settle, so the app does re-render; the memo's dependency never changed, so the pool was not rebuilt and the count kept the pre-bank snapshot for the life of the page. Measured on z962 before the patch: pool 25,508 + 7,422 = 32,930 shown; after the banks settle the extra pool is 16,300, so the whole bank is 41,808 and the screen still read 32,930.
+- Does not touch: any item, any bank, any other count, any label, the sections, the scoring, the CSS, the payload.
+- Not covered: the pool is still whatever the app has loaded when the count is first drawn, so a cold load shows the short number for the seconds before the banks settle and then corrects itself.
