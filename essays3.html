@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Essay questions · Hematology Academy</title>
+<meta name="robots" content="noindex"/>
+<meta name="theme-color" content="#b3141f"/>
+<link rel="icon" href="./favicon-v2.ico" sizes="16x16 32x32 48x48"/>
+<style>
+  :root{--accent:#b3141f;--ink:#1c1c1e;--muted:#6b6b70;--line:#e6e6ea;--wash:#faf7f7}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f6f4f4;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{background:#fff;border-bottom:2px solid var(--accent);padding:14px 18px}
+  .bar{max-width:860px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+  .brand span.dot{width:26px;height:26px;border-radius:50%;background:var(--accent);display:inline-block;position:relative}
+  .brand span.dot::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+  a.back{font-size:14px;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:999px;padding:5px 12px}
+  a.back:hover{background:#fdf1f2}
+  main{max-width:860px;margin:0 auto;padding:22px 18px 70px}
+  h1{font-size:26px;line-height:1.25;margin:6px 0 4px}
+  .meta{color:var(--muted);font-size:13.5px}
+  .lede{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0 22px;font-size:14px;color:#3a3a3e}
+  h2.section{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:26px 0 10px}
+  .q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 17px;margin:0 0 16px}
+  .q h3{margin:0 0 8px;font-size:14px;color:var(--accent);letter-spacing:.02em}
+  .q h3 .m{color:var(--muted);font-weight:400;font-size:12.5px;margin-left:8px}
+  .stem{background:var(--wash);border-left:3px solid var(--accent);padding:10px 12px;border-radius:0 8px 8px 0;margin:0 0 10px}
+  .ask{font-weight:600;margin:0 0 12px}
+  .block{margin:12px 0 0}
+  .lab{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:#8a8a90;margin:14px 0 4px}
+  .model p{margin:0 0 9px}
+  ul{margin:6px 0 0;padding-left:20px}
+  li{margin:0 0 4px}
+  ol.refs{margin:6px 0 0;padding-left:20px;font-size:14px;color:#3a3a3e}
+  ol.refs li{margin:0 0 6px}
+  .refs .tag{font-variant:small-caps;letter-spacing:.02em;color:var(--accent)}
+  .empty{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .index a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid #f0f0f2;color:var(--ink);text-decoration:none}
+  .index a:hover{color:var(--accent)}
+  .index .n{color:var(--muted);font-size:12.5px;white-space:nowrap}
+  .notice{background:#fff3f3;border:1px solid #f0c9cd;color:#8a1219;border-radius:10px;padding:14px 16px}
+  footer{max-width:860px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="./"><span class="dot"></span>Hematology Academy</a>
+    <a class="back" id="back" href="./">&larr; Back</a>
+  </div>
+</header>
+<main id="main">
+  <p class="meta">Loading…</p>
+</main>
+<footer>Essay questions are written for the Academy. Model answers are the answer a strong candidate would give; references name the guideline or trial each answer rests on.</footer>
+<script src="./admin-config.js"></script>
+<script>
+(function () {
+  var main = document.getElementById('main');
+  var back = document.getElementById('back');
+  if (document.referrer && document.referrer.indexOf(location.host) >= 0) {
+    back.href = document.referrer;
+    back.onclick = function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } };
+  }
+  var DATA = null;
+
+  function b64(s) {
+    var b = atob(s), u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function key() {
+    var admin = window.ACADEMY_ADMIN || {};
+    var raw = null;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('sb-') === 0 && k.indexOf('-auth-token') > 0) { raw = localStorage.getItem(k); break; }
+      }
+    } catch (e) {}
+    if (!admin.url || !raw) return Promise.reject(new Error('nosession'));
+    var tok = null;
+    try { tok = JSON.parse(raw).access_token; } catch (e) {}
+    if (!tok) return Promise.reject(new Error('nosession'));
+    return fetch(admin.url + '/functions/v1/content-key', { headers: { Authorization: 'Bearer ' + tok, apikey: admin.anonKey } })
+      .then(function (r) { if (!r.ok) throw new Error('key'); return r.json(); })
+      .then(function (j) {
+        var v = j && (j.key || j.contentKey || j.content_key);
+        if (!v) throw new Error('key');
+        return crypto.subtle.importKey('raw', b64(String(v)), 'AES-GCM', false, ['decrypt']);
+      });
+  }
+  function loadPack(ck, p) {
+    return fetch(p.n, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('pack ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, ck, buf);
+    }).then(function (plain) {
+      return new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    }).then(function (t) { return JSON.parse(t); });
+  }
+  function load() {
+    if (DATA) return Promise.resolve(DATA);
+    return Promise.all([
+      key(),
+      fetch('essays-index.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('index'); return r.json(); }).catch(function () { return fetch('essays-index.json', { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('index'); return r.json(); }); })
+    ]).then(function (out) {
+      var ck = out[0], idx = out[1], packs = (idx && idx.packs) || [];
+      if (!packs.length) throw new Error('nopacks');
+      return Promise.all(packs.map(function (p) { return loadPack(ck, p); })).then(function (objs) {
+        var sets = {}, list = null;
+        objs.forEach(function (o) {
+          var s = o['data/essays'] || {};
+          Object.keys(s).forEach(function (k) { sets[k] = s[k]; });
+          if (o['data/essaysIndex']) list = o['data/essaysIndex'];
+        });
+        DATA = { sets: sets, index: list || {} };
+        return DATA;
+      });
+    });
+  }
+
+  function refsHTML(refs) {
+    if (!refs || !refs.length) return '';
+    return '<div class="lab">References</div><ol class="refs">' + refs.map(function (r) {
+      return '<li><span class="tag">' + esc(r.kind || 'Source') + '.</span> ' + esc(r.cite) + (r.claim ? ' &mdash; ' + esc(r.claim) : '') + '</li>';
+    }).join('') + '</ol>';
+  }
+  function qHTML(q, kind) {
+    var out = '<div class="q"><h3>' + (kind === 'long' ? 'Long essay' : 'Short essay') + ' ' + q.n
+      + '<span class="m">' + (q.marks ? q.marks + ' marks' : '') + (q.minutes ? ' · ' + q.minutes + ' min' : '') + '</span></h3>';
+    if (q.stem) out += '<p class="stem">' + esc(q.stem) + '</p>';
+    out += '<p class="ask">' + esc(q.ask) + '</p>';
+    if (q.model) {
+      out += '<div class="block model"><div class="lab">Model answer</div>'
+        + String(q.model).split(/\n\n+/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>';
+    }
+    if (q.must && q.must.length) {
+      out += '<div class="block"><div class="lab">Mark scheme &mdash; a good answer must contain</div><ul>'
+        + q.must.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if (q.credit && q.credit.length) {
+      out += '<div class="block"><div class="lab">Credit for</div><ul>'
+        + q.credit.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if (q.avoid && q.avoid.length) {
+      out += '<div class="block"><div class="lab">Lose marks for</div><ul>'
+        + q.avoid.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    }
+    out += refsHTML(q.refs);
+    return out + '</div>';
+  }
+
+  function renderSet(k) {
+    var set = DATA.sets[k];
+    if (!set) {
+      main.innerHTML = '<h1>Essay questions</h1><div class="empty">No essay set is written for this page yet. The bank is built one item at a time.</div>';
+      return;
+    }
+    document.title = 'Essay questions · ' + set.title + ' · Hematology Academy';
+    var sN = (set.short || []).length, lN = (set.long || []).length;
+    var surface = set.surface === 'sap' ? 'ASH-SAP chapter' : set.surface === 'conference' ? 'Conference update' : 'Lecture';
+    var html = '<p class="meta">' + esc(surface) + '</p><h1>' + esc(set.title) + '</h1>'
+      + '<div class="lede">' + sN + ' short essay' + (sN === 1 ? '' : 's') + ' and ' + lN + ' long essay' + (lN === 1 ? '' : 's')
+      + '. Each carries a model answer, a mark scheme and the references the answer rests on.</div>';
+    if (sN) { html += '<h2 class="section">Short essays</h2>' + set.short.map(function (q) { return qHTML(q, 'short'); }).join(''); }
+    if (lN) { html += '<h2 class="section">Long essays</h2>' + set.long.map(function (q) { return qHTML(q, 'long'); }).join(''); }
+    main.innerHTML = html;
+  }
+
+  function renderIndex(kind) {
+    var rows = ((DATA.index || {})[kind] || []);
+    document.title = (kind === 'sap' ? 'ASH-SAP essay questions' : 'Conference update essays') + ' · Hematology Academy';
+    var html = '<p class="meta">' + (kind === 'sap' ? 'ASH-SAP chapters' : 'Conference updates') + '</p><h1>'
+      + (kind === 'sap' ? 'ASH-SAP essay questions' : 'Conference update essays') + '</h1>'
+      + '<div class="lede">Every entry we carry. A row opens its own page; entries without a set yet say so.</div><div class="index">';
+    html += rows.map(function (r) {
+      var k2 = kind === 'sap' ? ('sap' + r.ed + '-' + r.n) : r.key;
+      var n = DATA.sets[k2] ? ((DATA.sets[k2].short || []).length + (DATA.sets[k2].long || []).length) : 0;
+      var title = kind === 'sap' ? ('SAP ' + r.ed + ' · chapter ' + r.n + ' · ' + r.title) : r.title;
+      return '<a href="#' + encodeURIComponent(k2) + '"><span>' + esc(title) + '</span><span class="n">' + (n ? n + ' written' : (r.items || '') + ' items') + '</span></a>';
+    }).join('');
+    main.innerHTML = html + '</div>';
+  }
+
+  function go() {
+    var k = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    main.innerHTML = '<p class="meta">Loading…</p>';
+    load().then(function () {
+      if (!k) { renderIndex('sap'); return; }
+      if (k === 'index-sap') { renderIndex('sap'); return; }
+      if (k === 'index-conference') { renderIndex('conference'); return; }
+      renderSet(k);
+    }).catch(function (e) {
+      var msg = String(e && e.message || '');
+      main.innerHTML = '<h1>Essay questions</h1><div class="notice">'
+        + (msg === 'nosession' || msg === 'key'
+          ? 'Sign in on the site first, then open this page again. The essays are served to signed-in members only.'
+          : 'The essay bank could not be opened just now. Reload, and if it keeps failing open the site first and sign in again.')
+        + '</div>';
+    });
+  }
+  window.addEventListener('hashchange', function () { DATA = null; go(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') { DATA = null; go(); }
+  });
+  go();
+})();
+</script>
+</body>
+</html>
