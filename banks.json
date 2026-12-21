@@ -1,6 +1,6 @@
 {
- "build": "z965",
- "derived_from": "one pass over https://mtarekm.github.io/hematologyacademy/ at build z964: bytes and sha256 measured from the fetched bytes, file names taken from the served index.html and meta.json.",
+ "build": "z1010",
+ "derived_from": "measured from the built tree at z1010: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array. File names as index.html names them.",
  "banks": {
   "registry": {
    "file": "registry-c6cad04505a21a97.js",
@@ -9,15 +9,15 @@
    "what": "chapter registry (window.__REGISTRY)"
   },
   "s2ck": {
-   "file": "s2data-9295f3ab567bb10e.js",
-   "bytes": 8133730,
-   "sha256": "9295f3ab567bb10e4e025044b5b5262f964c9387de8f7a66cdb39c1fa506a0f7",
+   "file": "s2data-e5aafd11708b15aa.js",
+   "bytes": 8134283,
+   "sha256": "e5aafd11708b15aa46e0d80ec761cffb062b9c46c74859697d0259c6ba2a0213",
    "what": "USMLE Step 2 CK items (window.__S2DATA)"
   },
   "ug": {
-   "file": "step1-9f3d7d37fdf35cb1.js",
-   "bytes": 20902462,
-   "sha256": "9f3d7d37fdf35cb1ea5c22d2b95883a2c5b977d68e8baa2f6b9324666d27a1e2",
+   "file": "step1-a5bf1a5dfd8dd416.js",
+   "bytes": 20950426,
+   "sha256": "a5bf1a5dfd8dd416fa51d3dff08706eb2f14d04e1ba5ee9841797ad25b859ad8",
    "what": "USMLE Step 1 items (window.__UGDATA)"
   },
   "ug_subtopics": {
@@ -27,6 +27,6 @@
    "what": "Step 1 subtopic map"
   }
  },
- "measured_from_build": "z964",
+ "measured_from_build": "z1010",
  "written_at": "2026-12-20T17:04:09Z"
 }

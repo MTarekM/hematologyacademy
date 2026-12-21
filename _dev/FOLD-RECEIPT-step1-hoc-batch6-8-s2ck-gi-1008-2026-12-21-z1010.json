@@ -1,0 +1,55 @@
+{
+ "_note": "fold receipt, written by the deploy lane from the built tree at z1010",
+ "fold": "Step 1 blocks 6-8 (12 items) and the Step 2 CK s2ck-gi-1008 explanation correction",
+ "folded_at": "2026-12-21T10:36:33+02:00",
+ "build": "z1010",
+ "applier": "_dev/applier-2026-12-19-v1.3.py (schema v1.3)",
+ "payloads": [
+  {
+   "file": "STEP1-HOC-BATCH6-2026-12-19-e389ffbe.json",
+   "delivered_sha256_prefix": "394f2347",
+   "items": "s1-hem-9419..9422",
+   "expect": "absent, injected by the lane; the payloads arrive without the schema field"
+  },
+  {
+   "file": "STEP1-HOC-BATCH7-2026-12-19-58937763.json",
+   "delivered_sha256_prefix": "23024df4",
+   "items": "s1-hem-9423..9426"
+  },
+  {
+   "file": "STEP1-HOC-BATCH8-2026-12-19-330b5c56.json",
+   "delivered_sha256_prefix": "df5930e0",
+   "items": "s1-hem-9427..9430"
+  },
+  {
+   "file": "S2CK-GI-1008-EXPLANATION-2026-12-21-7f95dce4.json",
+   "delivered_sha256_prefix": "6604b196",
+   "items": "s2ck-gi-1008 patch explanation"
+  }
+ ],
+ "step1": {
+  "base": "step1-9f3d7d37fdf35cb1.js",
+  "base_rows": 5882,
+  "built": "step1-a5bf1a5dfd8dd416.js",
+  "built_rows": 5894,
+  "built_bytes": 20950426,
+  "built_sha256": "a5bf1a5dfd8dd416fa51d3dff08706eb2f14d04e1ba5ee9841797ad25b859ad8",
+  "intermediates": [
+   "step1-3bfac1a50ed5aff2.js (5886 rows)",
+   "step1-bd2593d6bb45dddf.js (5890 rows)"
+  ],
+  "verification": "5,882 pre-existing rows byte-identical; 12 added ids s1-hem-9419..9430; fact_source stripped on arrival; every added row has >=4 options, an in-range answer and an ak"
+ },
+ "s2ck": {
+  "base": "s2data-9295f3ab567bb10e.js",
+  "base_rows": 2996,
+  "built": "s2data-e5aafd11708b15aa.js",
+  "built_rows": 2996,
+  "built_bytes": 8134283,
+  "built_sha256": "e5aafd11708b15aa46e0d80ec761cffb062b9c46c74859697d0259c6ba2a0213",
+  "verification": "one row changed (s2ck-gi-1008); explanation 674 -> 1,227 chars; every other field equal; patch before-value matched the served row exactly",
+  "patch_note": "the payload carries the corrected row in items and the operative change in patches; the lane folded the patch only because the row already exists and the applier appends items. The item was checked field by field against the served row first: explanation was the only difference."
+ },
+ "gate_note": "the Step 2 CK payload exits 1 on the gate row 'note at every wrong option'; the lane did not relabel distractors or reshape the row. Recorded as the writer's instrument defect.",
+ "source_flag": "NBK470217 stays as the source copy and is not corrected; the explanation now states the STOPAH result including that it did not reach significance."
+}
