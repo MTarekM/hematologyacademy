@@ -1,0 +1,58 @@
+{
+ "job": "delete the dead plaintext Step 1 chunks",
+ "at": "2026-12-21T12:22:54Z",
+ "commit": "ed20cbb",
+ "served_at": "2026-12-21T10:25:39Z",
+ "what": "Sixty step1-*.js files returned 200 at the origin, each a complete bank with answers and explanations behind no gate, totalling 1,127.6 MB. Fifty-nine were deleted. The page-named chunk stayed; one registry-named chunk stayed on purpose.",
+ "deleted": {
+  "count": 59,
+  "bytes": 1107400000,
+  "list_from": "git log --diff-filter=A -- 'step1-*.js' gave 127 distinct names; each was fetched from the origin and 60 returned 200"
+ },
+ "kept": [
+  {
+   "file": "step1-8c03b641ab690b22.js",
+   "why": "named by index.html var files; the bank the page loads",
+   "bytes": 21094482
+  },
+  {
+   "file": "step1-3d7838090e74991e.js",
+   "why": "named twice by the served registry, in banks.ug.bank and built_against.chunk with its sha256. Removing it needs the registry regenerated, not a hand edit to a generated provenance block.",
+   "bytes": 19220457
+  }
+ ],
+ "rehearsal": [
+  {
+   "step": 1,
+   "check": "service worker precache",
+   "result": "sw.js has no precache list at all: install stores nothing, the only behaviour is a 302 to ?v=BUILD on a bare root navigation. A deleted name cannot break an install."
+  },
+  {
+   "step": 2,
+   "check": "stale tab on a deleted chunk",
+   "result": "index.html's loader keeps a failed list and shows 'Part of the question bank did not load. Reload to try again.' A student on an older build reads a sentence, not a blank bank."
+  },
+  {
+   "step": 3,
+   "check": "after-delete fetch of every deleted name",
+   "result": "59 of 59 return 404; step1-8c03b641ab690b22.js still 200 at 21,094,482 B; step1-3d7838090e74991e.js still 200 at 19,220,457 B"
+  },
+  {
+   "step": 4,
+   "check": "cold walk on cleared storage",
+   "result": "PASS: storage verified empty, fresh URL, ha-build z1017, __errs empty, no #ha-diag, window.__haBankNotice null, only step1-subtopics-4dab3bd0.js fetched"
+  }
+ ],
+ "size": {
+  "before_gb": 2.3,
+  "after_gb": 1.2,
+  "note": "3.3x over the GitHub Pages published-size limit to about 1.2x over - a cut and not a fix. What keeps it over is the 19.2 MB registry-named bank plus 850 MB of encrypted pack parts, not dead chunks."
+ },
+ "honest_limit": "Deleting from the tree makes the URL 404 because Pages serves the current tree. It does not remove a byte from git history in a public repo. This closes the door going forward; it does not recall what was published.",
+ "sequence_agreed": [
+  "regenerate the registry so it stops naming step1-3d7838090e74991e.js",
+  "delete that file",
+  "move the last bank behind the content-key gate as a weekday job: needs a signed-in browser path, the keyed parts and the stub"
+ ],
+ "receipt_note": "no loader change, no manifest change, no content change: every row served is the same row as before. The bank is not closed by this job; sixty copies became two."
+}
