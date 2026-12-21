@@ -107,13 +107,14 @@
    "absent": 2
   },
   "after": {
-   "pinned": 5609,
+   "pinned": 5603,
    "no_page_key": 216,
    "null": 109,
    "absent": 2,
    "no_source_page": 221,
    "key_not_in_store": 1,
-   "rows": 5930
+   "rows": 5930,
+   "note_correction": "pinned corrected from 5,609 to the measured 5,603: 5,603 + 216 no_page_key + 109 null + 2 absent = 5,930. The earlier figure was arithmetic on the pre-fold count, not a reading of the census."
   },
   "note": "the two attested rows came off the hold by verification, not by expiry; fourteen of the sixteen new rows took their pins from served twins; the two with no twin are the new holds"
  },

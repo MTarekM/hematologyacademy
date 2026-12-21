@@ -1,0 +1,33 @@
+{
+ "fixture": "lettered-run",
+ "what_it_tests": "the marker reader behind NOTE AT EVERY WRONG OPTION: a single stray 'vitamin A:' inside prose is not a lettered container, while a container that lost its FIRST note still is",
+ "built_from": {
+  "chunk": "step1-9f3d7d37fdf35cb1.js",
+  "rows": 5882,
+  "slice": "rows 0-49"
+ },
+ "clean": {
+  "file": "clean-50-step1.json",
+  "sha256": "acd88e81d8bb58669eef00ce17e864696595273e0c3a9bbac8840a03285779db",
+  "expected": {
+   "read": 50,
+   "fail": 0
+  }
+ },
+ "planted": {
+  "file": "planted-50-step1.json",
+  "sha256": "3f7df4a223f6158c8e193206775dc675ca4d8584a1e9418bbe3e68bf9c6e9099",
+  "what_changed": "on s1-legacy-0031 the note at option A was deleted from the lettered distractors string; every other byte identical",
+  "expected": {
+   "read": 50,
+   "fail": 1,
+   "ids": [
+    "s1-legacy-0031"
+   ],
+   "letters": [
+    "A"
+   ]
+  }
+ },
+ "why_both": "a marker reader that passes the planted row is blind, and one that fails the clean piece is noisy; both directions are required, and the pair caught two wrong builds on 2026-12-21 (split_notes alone failed 749 of 749 served s2ck rows; a start-at-A rule let the planted row retire by form)."
+}
