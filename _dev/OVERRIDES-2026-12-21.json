@@ -1,0 +1,20 @@
+{
+ "what": "550 distinct overrides live in the app bundle, they apply to the MRCP family, they carry stem, ask, tag, rationale and in ten cases options and in thirteen a dated flag, and they are outside the pack, outside the gate and outside the record until the ak backfill lands.",
+ "count": 550,
+ "counted_how": "brace-matched the R2 object literal in assets/app-b8abb84d05187343.js and took every key whose value starts {m:\"...\"}: 553 matches, 550 distinct. An earlier count of 276 was a subset sharing a q1 prefix; the keys are not all of that shape.",
+ "where": "assets/app-b8abb84d05187343.js, 7,675,656 B, the served app chunk",
+ "render_path": "Zi(a) applies vi.map[Se(a)] and R2[Se(a)], then sets a.stemUpdated, a.stemDated and a.stemTag on the row at merge time, which is why the pack never carries the chips and no fold can see them",
+ "fields": {"s": "stem", "a": "ask", "t": "tag", "r": "rationale", "o": "options (10 entries)", "d": "dated flag (13 entries)"},
+ "target_family": {
+  "family": "c:mrcp-items, 8,277 rows, encrypted",
+  "evidence": "none of the 550 keys matches any ak in the 5,930-row Step 1 bank and none matches any id in the 2,996-row Step 2 CK bank; the keys are 9-character codes and Zi looks them up by Se(a), a computed key"
+ },
+ "why_not_moved": [
+  "a patch addresses rows, and these rows are addressed by a content-derived key; recomputing that key is exactly what would orphan a student's bookmark, flag and tab membership for the item",
+  "the target bank is encrypted, so a fold would run on decrypted rows and re-encrypt, which is a different operation from the pack applier's patch path",
+  "the keys would have to stay stable across the fold for the map to be removable at all, and that needs a stable id on every row in that family"
+ ],
+ "decision": "do not move them, and do not declare the bundle a second authority either. Folding the overrides is a child of the ak backfill, not a job that can go first.",
+ "second_source": "an RPC called get_overrides on the Supabase project answers 401 without a key. It has not been called with a user JWT and will not be: a call on the student's account to settle a question of curiosity is not authorised. If it returns rows a student sees it folds into the same family and the same answer.",
+ "order": ["regenerate the registry so it stops naming step1-3d7838090e74991e.js", "delete that file", "move the last plaintext bank behind the content-key gate (needs a signed-in browser path)", "fold the overrides, with the ak backfill"]
+}
