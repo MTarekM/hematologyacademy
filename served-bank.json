@@ -1,5 +1,5 @@
 {
- "build": "z1017",
+ "build": "z1018",
  "bank": "step1-8c03b641ab690b22.js",
  "sha256": "8c03b641ab690b22b151fc9ccb0df5cd698aef8a95768c4c28219e0c1f681980",
  "rows": 5930,
@@ -20,9 +20,9 @@
   }
  },
  "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
- "derived_from": "one pass over the built tree at z1017: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array, distinct ids counted the same way. File names as index.html names them. Written by _dev/publish_records_2026-12-21.py, which also refuses to write unless every label in the tree already agrees.",
- "measured_from_build": "z1017",
- "written_at": "2026-12-21T10:07:29Z",
+ "derived_from": "one pass over the built tree at z1018: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array, distinct ids counted the same way. File names as index.html names them. Written by _dev/publish_records_2026-12-21.py, which also refuses to write unless every label in the tree already agrees.",
+ "measured_from_build": "z1018",
+ "written_at": "2026-12-21T10:44:55Z",
  "step1_pins": {
   "rows": 5930,
   "pinned": 5605,

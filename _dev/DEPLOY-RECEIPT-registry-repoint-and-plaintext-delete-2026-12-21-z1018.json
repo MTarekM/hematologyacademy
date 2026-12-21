@@ -1,0 +1,71 @@
+{
+ "job": "the registry repointed at the chunk the page serves, and the last plaintext Step 1 chunk deleted",
+ "build": "z1018",
+ "at": "2026-12-21T10:46:00Z",
+ "commit": null,
+ "commit_note": "this receipt ships inside the commit it describes, so it cannot carry that commit's hash; the hash is the commit that added this file, and the served bytes below were read back from the origin after it landed",
+ "authorised_by": "main, 12:43 EET, on the user's 'go on' at 12:40, against the same approval as 13 December; the gate move was explicitly excluded",
+ "registry": {
+  "why": "the served registry named step1-3d7838090e74991e.js twice - banks.ug.bank and built_against.chunk, with its sha256, bytes and row count - in a second fetchable file, after the page had stopped serving that chunk at z1017. The pointer had to go before the target could.",
+  "old": {
+   "file": "registry-c6cad04505a21a97.js",
+   "bytes": 1233,
+   "sha256": "c6cad04505a21a976e585311043f0f698cf4cdc645cdd5000c82450634ab5714",
+   "banks_ug_bank": "step1-3d7838090e74991e.js",
+   "built_against_chunk": "step1-3d7838090e74991e.js",
+   "items": 5871
+  },
+  "new": {
+   "file": "registry-7fae718f679549f0.js",
+   "bytes": 1223,
+   "sha256": "7fae718f679549f09727ff13cfcca95bdfc1ed9147fa9531a1c49638dd8cc010",
+   "banks_ug_bank": "step1-8c03b641ab690b22.js",
+   "built_against_chunk": "step1-8c03b641ab690b22.js",
+   "items": 5930
+  },
+  "how": "rebuilt, not edited: _dev/registry_rebuild.py recomputes the per-chapter counts from the rows of the chunk index.html names, and writes the whole block. The generator was changed in this commit to write built_against as a record (chunk, sha256, bytes, rows, measured_by, measured_at) instead of a bare hash string, so the provenance stays readable without naming a retired file.",
+  "new_hashed_filename": "registry-7fae718f679549f0.js - the name is the sha256 of its own content, which publish_records_2026-12-21.py refuses to publish otherwise",
+  "fields_changed": 6,
+  "fields_changed_list": [
+   "banks.ug.bank",
+   "banks.ug.items (5871 -> 5930)",
+   "banks.ug.sections[0].total (5871 -> 5930)",
+   "items (5871 -> 5930)",
+   "built_against",
+   "banks.ug.sections[0].modules[5].count (Hematology and Oncology 402 -> 461)"
+  ],
+  "chapter_names": "19 before, 19 after, the identical list in the identical order; none added, none removed",
+  "visible_check": "no number a student reads moves. The app's only reader of __REGISTRY is sy() in the app chunk: it walks banks[*].sections, filters sec==='ug', and reads modules[].ch only, to add a zero row for a chapter the pool does not carry. Every count it prints is computed from the pool. It never reads bank, items, total or count. The chapter list is unchanged, so the counts table is unchanged; the 59 rows are already in the pool and were already being counted there.",
+  "the_one_count_that_moved": "Hematology and Oncology 402 -> 461 in the registry. That number is not rendered anywhere; it is the true count of that chapter in the served chunk, and leaving it at 402 would have rebuilt the registry naming a chunk while disagreeing with it - the defect derive_registry_2026-12-12.py was written to stop.",
+  "not_in_place": "new hashed filename, index.html repointed, old file left in place (see kept)"
+ },
+ "deleted": {
+  "file": "step1-3d7838090e74991e.js",
+  "bytes": 19220457,
+  "sha256": "3d7838090e74991e01ff92572fd57a0e00874f0ed2c3004419fbd0d3b71db151",
+  "named_by_before": [
+   "index.html at z1016 and earlier",
+   "registry-c6cad04505a21a97.js (banks.ug.bank, built_against.chunk)"
+  ],
+  "named_by_after": [
+   "registry-c6cad04505a21a97.js only - unreferenced, kept"
+  ]
+ },
+ "kept": [
+  {
+   "file": "step1-8c03b641ab690b22.js",
+   "why": "the chunk the page serves; it stays until the gate exists"
+  },
+  {
+   "file": "registry-c6cad04505a21a97.js",
+   "why": "now referenced by nothing. Kept on purpose: a page cached for up to ten minutes still names it, and it is the only remaining record of what the registry said at z1017. It does still name the deleted chunk, which is flagged for main rather than pruned on my own judgement."
+  }
+ ],
+ "atomic": "the repoint and the delete ship in one commit on purpose. Sequentially, the only state either order produces between the two commits is a registry naming a chunk that is still there, or a chunk deleted under a registry that still names it. One commit has no such window at all: after it, no served file names step1-3d783809.",
+ "stale_page": "index.html is cached for up to ten minutes. A stale page carries the old registry name and the old var files pair; the old registry is still served, so the stale path resolves, and its only use is chapter zero rows. The bank the page fetches comes from var files, which has named step1-8c03b641ab690b22.js since z1017.",
+ "sw_precache": "sw.js names no registry file and no Step 1 chunk; the deleted name was not in any precache list",
+ "exposure": "sixty copies to one, and the last one is the one the page names",
+ "class_note": "main's fourth instance today of a value written once and read later: the registry's banks.ug.bank and built_against were written at the z935-era derive and read for nine builds while the page moved on, the same shape as the z946 stamp and the quiet wake still comparing against z1014.",
+ "honest_limit": "the registry's per-chapter counts are now derived from the served chunk, but nothing in the app reads them, so nothing enforces them from the student's side. If a future fold changes chapters, only this generator keeps the registry honest; the page will not complain.",
+ "revert": "one commit: git revert restores both the old registry pointer and the chunk."
+}

@@ -1,11 +1,11 @@
 {
- "build": "z1017",
+ "build": "z1018",
  "derived_from": "measured from the built tree at z1010: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array. File names as index.html names them.",
  "banks": {
   "registry": {
-   "file": "registry-c6cad04505a21a97.js",
-   "bytes": 1233,
-   "sha256": "c6cad04505a21a976e585311043f0f698cf4cdc645cdd5000c82450634ab5714",
+   "file": "registry-7fae718f679549f0.js",
+   "bytes": 1223,
+   "sha256": "7fae718f679549f09727ff13cfcca95bdfc1ed9147fa9531a1c49638dd8cc010",
    "what": "chapter registry (window.__REGISTRY)"
   },
   "s2ck": {
@@ -27,6 +27,6 @@
    "what": "Step 1 subtopic map"
   }
  },
- "measured_from_build": "z1017",
+ "measured_from_build": "z1018",
  "written_at": "2026-12-20T17:04:09Z"
 }

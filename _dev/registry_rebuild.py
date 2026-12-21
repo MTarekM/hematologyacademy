@@ -12,14 +12,14 @@ Proving it: run against the served chunk and the served chunk name, and it must 
 registry byte for byte. If it does not, the counts or the ordering differ and the script says so
 rather than writing a registry nobody has checked.
 """
-import hashlib, json, sys
+import hashlib, json, os, sys
 
 SITE_REG = 'window.__REGISTRY='
 enc = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 CHAP_FIELD = 'chapter'
 
 
-def rebuild(rows, chunk_name, served_reg_text, chunk_sha=None):
+def rebuild(rows, chunk_name, served_reg_text, chunk_sha=None, chunk_bytes=None):
     obj, end = json.JSONDecoder().raw_decode(served_reg_text[len(SITE_REG):])
     tail = served_reg_text[len(SITE_REG) + end:]
     counts = {}
@@ -34,7 +34,18 @@ def rebuild(rows, chunk_name, served_reg_text, chunk_sha=None):
     if 'bank' in ug:
         ug['bank'] = chunk_name
     if chunk_sha:
-        obj['built_against'] = chunk_sha
+        # provenance stays a record, not a bare hash: the file it was measured on,
+        # its size, its row count, who measured it and when. Written by this script
+        # on every rebuild, never edited by hand.
+        import datetime
+        obj['built_against'] = {
+            'chunk': chunk_name,
+            'sha256': chunk_sha,
+            'bytes': chunk_bytes,
+            'rows': len(rows),
+            'measured_by': 'registry_rebuild.py',
+            'measured_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        }
     ug['items'] = len(rows)
     modules = ug['sections'][0]['modules']
     known = {m['ch'] for m in modules}
@@ -62,7 +73,7 @@ def main():
         print('need the served registry at /tmp/reg_served.js')
         return 2
     chunk_sha = hashlib.sha256(open(chunk_path, 'rb').read()).hexdigest()
-    out, counts = rebuild(rows, chunk_name, served, chunk_sha)
+    out, counts = rebuild(rows, chunk_name, served, chunk_sha, os.path.getsize(chunk_path))
     same = out == served
     print('rows %d | chapters %d | reproduces the served registry byte for byte: %s'
           % (len(rows), len(counts), same))
