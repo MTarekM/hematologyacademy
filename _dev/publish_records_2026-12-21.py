@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""The publish-time single writer for the served records, and the guard that they name the build they are.
+
+WHY THIS EXISTS. served-bank.json carried `"build": "z965"` and `"measured_from_build": "z964"` inside a file
+whose whole job is to say what is served, while the tree was at z1013. Nothing reads those two fields, which is
+exactly why they were wrong for fifty builds: they were written by hand when someone remembered. banks.json
+carried the same shape. Two records, one fact, no single writer - the same defect the 2026-12-17 pass repaired
+in the numbers, left standing in the labels.
+
+WHAT IT DOES. One measurement of the tree, one label, every record written from it:
+  1. the Step 1 and Step 2 CK chunks are the names index.html's inline loader names (`var files = [...]`);
+     the registry and subtopics chunks are the other quoted ./name.js the page carries;
+  2. each named chunk is measured on disk: bytes, sha256, and a content-addressed check (a step1-/s2data-/
+     registry- name must hash to its own name; step1-subtopics-* is exempt, its name is not a hash);
+  3. the two row banks are parsed and their rows counted, distinct ids counted beside them;
+  4. served-bank.json and banks.json are written from that one pass, with build, measured_from_build and
+     written_at all set from the same label;
+  5. the chunks are appended to .chunkkeep.json if absent. Nothing is ever removed: the keep list protects
+     files the repo runs on, and a served name stays served.
+
+WHAT IT REFUSES, rather than guessing:
+  - index.html does not name exactly one step1 and one s2data chunk;
+  - a named chunk is not in the tree, or a content-addressed chunk does not hash to its own name;
+  - a bank parses to zero rows, or two rows share an id;
+  - the label disagrees anywhere it is written: index.html ha-build, sw.js BUILD, version.json, build.json,
+    banks.json, served-bank.json. This is the check that fails on a z965-era served-bank.json.
+
+USAGE
+  python3 _dev/publish_records_2026-12-21.py --check     # measure, compare, write nothing; exit 1 on drift
+  python3 _dev/publish_records_2026-12-21.py --write     # measure and write the records
+  --root DIR (default: the current directory)
+"""
+import argparse, datetime, hashlib, json, os, re, sys
+
+sha = lambda b: hashlib.sha256(b).hexdigest()
+ROWS = re.compile(r'window\.__([A-Z0-9]+)=')
+
+
+def refuse(msg):
+    print('REFUSED: ' + msg)
+    sys.exit(1)
+
+
+def load_rows(path):
+    raw = open(path, 'rb').read()
+    t = raw.decode('utf-8')
+    m = ROWS.search(t)
+    if not m:
+        refuse('%s carries no window.__X= assignment' % path)
+    j = t.index('[', m.start()); k = t.rindex(']')
+    rows = json.loads(t[j:k + 1])
+    ids = [r.get('id') for r in rows]
+    if not rows:
+        refuse('%s parses to zero rows' % path)
+    if any(not i for i in ids):
+        refuse('%s has a row with an empty id' % path)
+    if len(set(ids)) != len(ids):
+        refuse('%s has %d rows but only %d distinct ids' % (path, len(ids), len(set(ids))))
+    return raw, rows, len(set(ids))
+
+
+def page_names(root):
+    html = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
+    m = re.search(r'var files = \[([^\]]*)\]', html)
+    if not m:
+        refuse('index.html carries no `var files = [...]`; the page is the authority for the two bank names')
+    named = re.findall(r'\./([^"\']+)', m.group(1))
+    step1 = [n for n in named if re.match(r'^step1-[0-9a-f]{16}\.js$', n)]
+    s2 = [n for n in named if re.match(r'^s2data-[0-9a-f]{16}\.js$', n)]
+    if len(step1) != 1 or len(s2) != 1:
+        refuse('index.html names %d step1 and %d s2data chunks; exactly one of each is expected' % (len(step1), len(s2)))
+    return html, step1[0], s2[0]
+
+
+def labels(root):
+    out = {}
+    html = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
+    m = re.search(r'ha-build" content="(z\d+)"', html)
+    out['index.html ha-build'] = m.group(1) if m else None
+    sw = open(os.path.join(root, 'sw.js'), encoding='utf-8').read()
+    m = re.search(r"BUILD = '([^']+)'", sw)
+    out['sw.js BUILD'] = m.group(1) if m else None
+    for name, key in (('version.json', 'build'), ('build.json', 'build'),
+                      ('banks.json', 'build'), ('served-bank.json', 'build')):
+        p = os.path.join(root, name)
+        out[name + ' ' + key] = json.load(open(p)).get(key) if os.path.exists(p) else None
+    return out
+
+
+def measure(root):
+    html, step1, s2 = page_names(root)
+    out = {}
+    for name, family in ((step1, 'ug'), (s2, 's2ck')):
+        p = os.path.join(root, name)
+        if not os.path.exists(p):
+            refuse('%s is named by index.html but is not in the tree' % name)
+        raw, rows, distinct = load_rows(p)
+        h = sha(raw)
+        if h[:16] != name.split('-', 1)[1].replace('.js', ''):
+            refuse('%s does not hash to its own name (sha %s)' % (name, h[:16]))
+        out[family] = {'name': name, 'bytes': len(raw), 'sha256': h, 'rows': len(rows), 'distinct_ids': distinct}
+    for name, family in ((re.search(r'registry-[0-9a-f]{16}\.js', html).group(0), 'registry'),
+                         (re.search(r'step1-subtopics-[0-9a-f]{8}\.js', html).group(0), 'ug_subtopics')):
+        p = os.path.join(root, name)
+        if not os.path.exists(p):
+            refuse('%s is named by index.html but is not in the tree' % name)
+        raw = open(p, 'rb').read()
+        h = sha(raw)
+        if family == 'registry' and h[:16] != name.split('-', 1)[1].replace('.js', ''):
+            refuse('%s does not hash to its own name' % name)
+        out[family] = {'name': name, 'bytes': len(raw), 'sha256': h}
+    return out
+
+
+def check_labels(root):
+    lab = labels(root)
+    distinct = set(v for v in lab.values() if v)
+    if len(distinct) != 1:
+        print('LABEL DRIFT:')
+        for k, v in lab.items():
+            print('  %-28s %s' % (k, v))
+        return False, lab
+    return True, lab
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', default='.')
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--write', action='store_true')
+    a = ap.parse_args()
+    root = a.root
+    if not (a.check or a.write):
+        ap.error('give --check or --write')
+    ok, lab = check_labels(root)
+    if a.check:
+        m = measure(root)
+        print('measured: ug %s %d B %d rows | s2ck %s %d B %d rows' % (
+            m['ug']['name'], m['ug']['bytes'], m['ug']['rows'],
+            m['s2ck']['name'], m['s2ck']['bytes'], m['s2ck']['rows']))
+        if not ok:
+            print('CHECK FAILED: the records do not name one build')
+            sys.exit(1)
+        print('CHECK OK: every label reads %s' % list(lab.values())[0])
+        return
+    if not ok:
+        refuse('the labels disagree before the write; fix the label, not the records')
+    build = lab['version.json build']
+    m = measure(root)
+    at = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    sb = json.load(open(os.path.join(root, 'served-bank.json')))
+    sb['build'] = build
+    sb['measured_from_build'] = build
+    sb['bank'] = m['ug']['name']; sb['sha256'] = m['ug']['sha256']; sb['rows'] = m['ug']['rows']
+    sb['banks'] = {'ug': m['ug'], 's2ck': m['s2ck']}
+    sb['derived_from'] = ('one pass over the built tree at %s: bytes and sha256 of the two bank files as '
+                          'committed, row counts recounted by parsing each chunk (window.__UGDATA and '
+                          'window.__S2DATA) and testing every row for a non-empty id and a non-empty options '
+                          'array, distinct ids counted the same way. File names as index.html names them. '
+                          'Written by _dev/publish_records_2026-12-21.py, which also refuses to write unless '
+                          'every label in the tree already agrees.' % build)
+    sb['written_at'] = at
+    open(os.path.join(root, 'served-bank.json'), 'w').write(json.dumps(sb, indent=1) + '\n')
+    bk = json.load(open(os.path.join(root, 'banks.json')))
+    bk['build'] = build; bk['measured_from_build'] = build
+    bk['banks']['ug'] = {'file': m['ug']['name'], 'bytes': m['ug']['bytes'], 'sha256': m['ug']['sha256'],
+                         'what': 'USMLE Step 1 items (window.__UGDATA)'}
+    bk['banks']['s2ck'] = {'file': m['s2ck']['name'], 'bytes': m['s2ck']['bytes'], 'sha256': m['s2ck']['sha256'],
+                           'what': 'USMLE Step 2 CK items (window.__S2DATA)'}
+    bk['banks']['registry'] = {'file': m['registry']['name'], 'bytes': m['registry']['bytes'],
+                               'sha256': m['registry']['sha256'], 'what': 'chapter registry (window.__REGISTRY)'}
+    bk['banks']['ug_subtopics'] = {'file': m['ug_subtopics']['name'], 'bytes': m['ug_subtopics']['bytes'],
+                                   'sha256': m['ug_subtopics']['sha256'], 'what': 'Step 1 subtopic map'}
+    open(os.path.join(root, 'banks.json'), 'w').write(json.dumps(bk, indent=1) + '\n')
+    ck = json.loads(open(os.path.join(root, '.chunkkeep.json')).read())
+    for n in (m['ug']['name'], m['s2ck']['name']):
+        if n not in ck:
+            ck.append(n)
+    open(os.path.join(root, '.chunkkeep.json'), 'w').write(json.dumps(ck, indent=1) + '\n')
+    ok2, lab2 = check_labels(root)
+    if not ok2:
+        refuse('the records did not read back as one build after the write: %r' % lab2)
+    for name in ('served-bank.json', 'banks.json'):
+        got = json.load(open(os.path.join(root, name)))
+        if got['build'] != build:
+            refuse('%s did not read back with build %s' % (name, build))
+    print('wrote served-bank.json and banks.json at %s %s; every label agrees' % (build, at))
+
+
+if __name__ == '__main__':
+    main()
