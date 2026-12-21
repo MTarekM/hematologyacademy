@@ -107,6 +107,21 @@ def measure(root):
         out[family] = {'name': name, 'bytes': len(raw), 'sha256': h, 'rows': len(rows), 'distinct_ids': distinct}
         if family == 'ug':
             out['pin_absent'] = [r.get('id') for r in rows if 'page_pin' not in r]
+            def pin(r):
+                return isinstance(r.get('page_pin'), dict) and bool(r['page_pin'].get('key'))
+            out['pin_census'] = {
+                'rows': len(rows),
+                'pinned': sum(1 for r in rows if pin(r)),
+                'no_page_key': sum(1 for r in rows if isinstance(r.get('page_pin'), dict) and not r['page_pin'].get('key')),
+                'null': sum(1 for r in rows if 'page_pin' in r and r.get('page_pin') is None),
+                'absent': len(out['pin_absent']),
+                'absent_ids': out['pin_absent'],
+                'no_source_page': sum(1 for r in rows if not r.get('source_page')),
+                'key_not_in_store': sum(1 for r in rows if isinstance(r.get('page_pin'), dict)
+                                        and r['page_pin'].get('status') == 'key_not_in_store'),
+                'held': [],
+                'measured_from': {'chunk': name, 'sha256': h},
+            }
             pol = json.load(open(os.path.join(root, '_dev', 'step1-fields.json')))
             fields = set()
             for r in rows:
@@ -250,6 +265,16 @@ def main():
                           'Written by _dev/publish_records_2026-12-21.py, which also refuses to write unless '
                           'every label in the tree already agrees.' % build)
     sb['written_at'] = at
+    pins = dict(m.get('pin_census') or {})
+    if pins:
+        held, deadline = holds(root)
+        pins['held'] = [{'id': h['id'], 'source_page': h.get('source_page'), 'since': h.get('since'),
+                         'deadline': deadline} for h in held if h['id'] in (pins.get('absent_ids') or [])]
+        pins['why'] = ('provenance denominators for the Step 1 bank, measured in this pass: pinned rows carry a '
+                       'page_pin naming their source_page, no_page_key rows carry a pin that records no page key, '
+                       'null rows carry a null pin, absent rows carry no page_pin key at all. Written every '
+                       'publish so the trend is visible without re-measuring.')
+        sb['step1_pins'] = pins
     open(os.path.join(root, 'served-bank.json'), 'w').write(json.dumps(sb, indent=1) + '\n')
     bk = json.load(open(os.path.join(root, 'banks.json')))
     bk['build'] = build; bk['measured_from_build'] = build
