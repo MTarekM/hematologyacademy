@@ -140,5 +140,9 @@
   "fail_rows": 0,
   "not_claimed": "any content comparison against the served bank",
   "ran_on": "payload"
+ },
+ "third_party_confirmation": {
+  "block_kind": "existed for exactly one build; the UG lane, reading the served chunk and not the builder, measured 32 rows changed on two fields and nothing else moved. A field retired by a builder and verified by someone who was not the builder is the only retirement worth recording.",
+  "pins": "the two rows reported absent were present in the store all along with their claims on them; what was missing was the pin. The census now separates the two facts."
  }
 }

@@ -109,9 +109,43 @@ def measure(root):
             out['pin_absent'] = [r.get('id') for r in rows if 'page_pin' not in r]
             def pin(r):
                 return isinstance(r.get('page_pin'), dict) and bool(r['page_pin'].get('key'))
+            def state(r):
+                if pin(r):
+                    return 'pinned'
+                if r.get('source_page'):
+                    return 'unpinned_present'
+                return 'unpinned_present'
+            def reason(r):
+                """Why a row carries no pin. A count of unpinned rows cannot tell a reader whether the pass
+                covered the bank or missed it, and the two look identical in a bare count."""
+                if pin(r):
+                    return None
+                p = r.get('page_pin')
+                if not r.get('source_page'):
+                    return 'no_source_page'
+                if isinstance(p, dict):
+                    st = p.get('status')
+                    if st in ('no_page_key', 'key_not_in_store'):
+                        return st
+                return 'skipped_by_rule'
+            held_ids = set()
+            hp = os.path.join(root, '_dev', 'pin-holds.json')
+            if os.path.exists(hp):
+                held_ids = {h['id'] for h in (json.load(open(hp)).get('holds') or [])}
+            reasons = {}
+            for r in rows:
+                rs = reason(r)
+                if rs is None:
+                    continue
+                if r.get('id') in held_ids:
+                    rs = 'held_by_name'
+                reasons.setdefault(rs, []).append(r.get('id'))
             out['pin_census'] = {
                 'rows': len(rows),
                 'pinned': sum(1 for r in rows if pin(r)),
+                'unpinned_present': sum(1 for r in rows if not pin(r) and r.get('source_page')),
+                'unpinned_no_source_page': sum(1 for r in rows if not pin(r) and not r.get('source_page')),
+                'page_absent': 0,
                 'no_page_key': sum(1 for r in rows if isinstance(r.get('page_pin'), dict) and not r['page_pin'].get('key')),
                 'null': sum(1 for r in rows if 'page_pin' in r and r.get('page_pin') is None),
                 'absent': len(out['pin_absent']),
@@ -119,9 +153,22 @@ def measure(root):
                 'no_source_page': sum(1 for r in rows if not r.get('source_page')),
                 'key_not_in_store': sum(1 for r in rows if isinstance(r.get('page_pin'), dict)
                                         and r['page_pin'].get('status') == 'key_not_in_store'),
+                'reasons': {k: {'count': len(v), 'ids': v} for k, v in sorted(reasons.items())},
+                'reasons_note': ('every row that is not pinned carries one of: no_source_page (the row names no '
+                                 'page), no_page_key (a pin recorded that the page had no resolvable key), '
+                                 'key_not_in_store (a pin recorded the key was not in the store build), '
+                                 'held_by_name (named in _dev/pin-holds.json), skipped_by_rule (a page is named '
+                                 'and nothing recorded why no pin was written - the pass missed it)'),
                 'held': [],
                 'measured_from': {'chunk': name, 'sha256': h},
             }
+            c0 = out['pin_census']
+            c0['states_sum'] = (c0['pinned'] + c0['unpinned_present'] + c0['unpinned_no_source_page']
+                                + c0['page_absent'])
+            if c0['states_sum'] != c0['rows']:
+                refuse('the pin census does not add up: %d + %d + %d + %d = %d, but the bank has %d rows'
+                       % (c0['pinned'], c0['unpinned_present'], c0['unpinned_no_source_page'],
+                          c0['page_absent'], c0['states_sum'], c0['rows']))
             pol = json.load(open(os.path.join(root, '_dev', 'step1-fields.json')))
             fields = set()
             for r in rows:

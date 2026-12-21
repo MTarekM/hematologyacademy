@@ -68,10 +68,14 @@ def census(rows):
             'absent': absent_rows, 'no_source_page': len(no_source), 'key_not_in_store': key_not_in_store}
 
 
-def report(c):
-    print('rows %d | pinned %d | no_page_key %d | null %d | absent %d | no source_page %d | key_not_in_store %d'
-          % (c['rows'], c['pinned'], c['no_page_key'], c['null'], len(c['absent']), c['no_source_page'],
-             len(c['key_not_in_store'])))
+def report(c, rows):
+    unpinned = [r for r in rows if 'page_pin' not in r]
+    print('rows %d | pinned %d | no page_pin field at all %d | no_page_key %d | null %d | '
+          'no source_page %d | key_not_in_store %d'
+          % (c['rows'], c['pinned'], len(unpinned), c['no_page_key'], c['null'],
+             c['no_source_page'], len(c['key_not_in_store'])))
+    print('  every unpinned row carries a reason: skipped_by_rule = %d (a page is named and nothing recorded why '
+          'no pin was written - the pass missed it)' % len(unpinned))
     for r in c['key_not_in_store']:
         print('  WARN key_not_in_store: %s %s' % (r['id'], r['source_page']))
     for r in c['absent'][:40]:
@@ -89,7 +93,7 @@ def main():
         ap.error('give --check or --write')
     raw, prefix, rows, suffix = load(a.root, a.chunk)
     c = census(rows)
-    report(c)
+    report(c, rows)
     if a.check:
         if c['absent']:
             print('CHECK FAILED: %d served row(s) carry no page_pin key at all - the pin pass never ran on them'
