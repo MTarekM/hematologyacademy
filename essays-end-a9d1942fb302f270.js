@@ -1,0 +1,764 @@
+/* ha-essays-end v1 - one standalone script that puts a lecture's essay set at the END of the page:
+   after the last content block and immediately before the bottom navigation row.
+   It is independent of essays-panel-<hash>.js: it binds no tab, touches no panel flag, and carries
+   none of the panel's placement code. The loader below is the panel's own decrypt routine, copied
+   verbatim; everything after it is this file's own identity, mount, fill and re-render logic. */
+(function () {
+  if (window.__haEssaysEnd) return;
+  window.__haEssaysEnd = 1;
+
+  var INDEX = 'essays-index.json';
+  var DATA = null, LOADING = null;
+  var DIAGLOG = { ckStatus: null, ckErr: null, keyLen: null, decrypt: null, index: null, loadError: null,
+    dcsupport: null, gunzip: null, json: null, topkeys: null, sets: null, mapcount: null, plain: null, load2: null };
+
+  function b64(s) {
+    var b = atob(s), u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function sessionSlot() {
+    var slot = null, raw = null;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('sb-') === 0 && k.indexOf('-auth-token') > 0) { slot = k; raw = localStorage.getItem(k); break; }
+      }
+    } catch (e) {}
+    var sess = null;
+    try { sess = raw ? JSON.parse(raw) : null; } catch (e) {}
+    return { slot: slot, sess: sess };
+  }
+  /* The access token has a sixty-minute life. The panel used to fetch the key once and never
+     again: no getSession, no refresh, no retry. A lecture opened after expiry showed no tab at
+     all until something else re-ran the panel, and a first load that raced the session showed
+     the same nothing. One refresh, one retry, and a re-load when the stored session changes. */
+  function refreshSession(admin, slot, sess) {
+    if (!admin || !admin.url || !sess || !sess.refresh_token) return Promise.resolve(null);
+    return fetch(admin.url + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: admin.anonKey },
+      body: JSON.stringify({ refresh_token: sess.refresh_token })
+    }).then(function (r) {
+      DIAGLOG.refresh = 'HTTP ' + r.status;
+      return r.ok ? r.json() : null;
+    }, function (e) {
+      DIAGLOG.refresh = 'error ' + String((e && e.message) || e).slice(0, 60);
+      return null;
+    }).then(function (j) {
+      if (!j || !j.access_token) return null;
+      try {
+        var merged = {};
+        for (var k in sess) merged[k] = sess[k];
+        merged.access_token = j.access_token;
+        if (j.refresh_token) merged.refresh_token = j.refresh_token;
+        if (j.expires_in) merged.expires_at = Math.floor(Date.now() / 1000) + Number(j.expires_in);
+        if (slot) localStorage.setItem(slot, JSON.stringify(merged));
+        DIAGLOG.refresh = 'ok';
+      } catch (e) {}
+      return j.access_token;
+    });
+  }
+  function fetchKey(admin, tok) {
+    return fetch(admin.url + '/functions/v1/content-key', { headers: { Authorization: 'Bearer ' + tok, apikey: admin.anonKey } })
+      .then(function (r) {
+        DIAGLOG.ckStatus = r.status;
+        if (!r.ok) { var err = new Error('key'); err.status = r.status; throw err; }
+        return r.json();
+      }, function (e) {
+        DIAGLOG.ckErr = String((e && e.message) || e).slice(0, 90);
+        throw new Error('key');
+      });
+  }
+  function key() {
+    var admin = window.ACADEMY_ADMIN || {};
+    var got = sessionSlot();
+    if (!admin.url || !got.sess || !got.sess.access_token) return Promise.reject(new Error('nosession'));
+    var tok = got.sess.access_token;
+    var exp = Number(got.sess.expires_at || 0);
+    var stale = exp && (exp - Math.floor(Date.now() / 1000) < 120);
+    var first = stale ? refreshSession(admin, got.slot, got.sess).then(function (t) { return t || tok; }) : Promise.resolve(tok);
+    return first.then(function (t0) {
+      return fetchKey(admin, t0).catch(function (e) {
+        if (!e || (e.status !== 401 && e.status !== 403)) throw e;
+        return refreshSession(admin, got.slot, got.sess).then(function (t1) {
+          if (!t1) throw new Error('key');
+          return fetchKey(admin, t1);
+        });
+      });
+    }).then(function (j) {
+      var v = j && (j.key || j.contentKey || j.content_key);
+      if (!v) throw new Error('key');
+      try { DIAGLOG.keyLen = b64(String(v)).length; } catch (e) {}
+      return crypto.subtle.importKey('raw', b64(String(v)), 'AES-GCM', false, ['decrypt']);
+    });
+  }
+  /* Pure-JS gzip/DEFLATE decoder, used only when the browser has no DecompressionStream.
+     Header and trailer are parsed per RFC 1952; the stream is decoded per RFC 1951.
+     The output buffer is sized from the gzip trailer, so the whole member is decoded. */
+  var LEN_BASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+  var LEN_EXTRA = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  var DIST_BASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+  var DIST_EXTRA = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+  var CLEN_ORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+
+  function inflateGzip(src) {
+    if (!src || src.length < 18) throw new Error('gzip: too short');
+    if (src[0] !== 0x1f || src[1] !== 0x8b) throw new Error('gzip: bad magic');
+    if (src[2] !== 8) throw new Error('gzip: not deflate');
+    var flg = src[3], p = 10;
+    if (flg & 4) { if (p + 2 > src.length) throw new Error('gzip: truncated header'); var xlen = src[p] | (src[p + 1] << 8); p += 2 + xlen; }
+    if (flg & 8) { while (p < src.length && src[p++] !== 0) {} }
+    if (flg & 16) { while (p < src.length && src[p++] !== 0) {} }
+    if (flg & 2) p += 2;
+    if (p >= src.length) throw new Error('gzip: truncated header');
+    var isize = (src[src.length - 4] | (src[src.length - 3] << 8) | (src[src.length - 2] << 16) | (src[src.length - 1] << 24)) >>> 0;
+    var out = new Uint8Array(isize), op = 0;
+
+    var pos = p, bitbuf = 0, bitcnt = 0;
+    function getbits(n) {
+      while (bitcnt < n) {
+        if (pos >= src.length) throw new Error('gzip: unexpected end of data');
+        bitbuf |= src[pos++] << bitcnt;
+        bitcnt += 8;
+      }
+      var v = bitbuf & ((1 << n) - 1);
+      bitbuf >>>= n;
+      bitcnt -= n;
+      return v;
+    }
+    function buildTree(lens, n) {
+      var counts = new Uint16Array(16), offs = new Uint16Array(16), symbols = new Uint16Array(n), i;
+      for (i = 0; i < n; i++) counts[lens[i]]++;
+      counts[0] = 0;
+      for (i = 1; i < 16; i++) offs[i] = offs[i - 1] + counts[i - 1];
+      for (i = 0; i < n; i++) if (lens[i]) symbols[offs[lens[i]]++] = i;
+      return { counts: counts, symbols: symbols };
+    }
+    function decodeSym(t) {
+      var code = 0, first = 0, index = 0;
+      for (var len = 1; len < 16; len++) {
+        code |= getbits(1);
+        var count = t.counts[len];
+        if (code - first < count) return t.symbols[index + (code - first)];
+        index += count;
+        first = (first + count) << 1;
+        code <<= 1;
+      }
+      throw new Error('gzip: bad huffman code');
+    }
+    function codes(lit, dist) {
+      for (;;) {
+        var sym = decodeSym(lit);
+        if (sym < 256) {
+          if (op >= isize) throw new Error('gzip: output overflow');
+          out[op++] = sym;
+        } else if (sym === 256) {
+          return;
+        } else {
+          sym -= 257;
+          if (sym >= 29) throw new Error('gzip: bad length symbol');
+          var len = LEN_BASE[sym] + getbits(LEN_EXTRA[sym]);
+          var dsym = decodeSym(dist);
+          if (dsym >= 30) throw new Error('gzip: bad distance symbol');
+          var d = DIST_BASE[dsym] + getbits(DIST_EXTRA[dsym]);
+          var from = op - d;
+          if (from < 0) throw new Error('gzip: distance before start');
+          if (op + len > isize) throw new Error('gzip: output overflow');
+          for (var i = 0; i < len; i++) out[op + i] = out[from + i];
+          op += len;
+        }
+      }
+    }
+
+    var last = 0, guard = 0;
+    while (!last) {
+      if (++guard > 200000) throw new Error('gzip: block loop');
+      last = getbits(1);
+      var type = getbits(2);
+      if (type === 0) {
+        bitbuf = 0; bitcnt = 0;
+        if (pos + 4 > src.length) throw new Error('gzip: truncated stored block');
+        var slen = src[pos] | (src[pos + 1] << 8);
+        pos += 4;
+        if (pos + slen > src.length || op + slen > isize) throw new Error('gzip: stored block overrun');
+        out.set(src.subarray(pos, pos + slen), op);
+        op += slen;
+        pos += slen;
+      } else if (type === 1) {
+        var fl = new Uint8Array(288), i2;
+        for (i2 = 0; i2 < 144; i2++) fl[i2] = 8;
+        for (i2 = 144; i2 < 256; i2++) fl[i2] = 9;
+        for (i2 = 256; i2 < 280; i2++) fl[i2] = 7;
+        for (i2 = 280; i2 < 288; i2++) fl[i2] = 8;
+        var dl = new Uint8Array(30), j2;
+        for (j2 = 0; j2 < 30; j2++) dl[j2] = 5;
+        codes(buildTree(fl, 288), buildTree(dl, 30));
+      } else if (type === 2) {
+        var hlit = getbits(5) + 257, hdist = getbits(5) + 1, hclen = getbits(4) + 4, i3;
+        var clens = new Uint8Array(19);
+        for (i3 = 0; i3 < hclen; i3++) clens[CLEN_ORDER[i3]] = getbits(3);
+        var clTree = buildTree(clens, 19);
+        var all = new Uint8Array(hlit + hdist), idx = 0;
+        while (idx < hlit + hdist) {
+          var s2 = decodeSym(clTree);
+          if (s2 < 16) all[idx++] = s2;
+          else if (s2 === 16) {
+            if (idx === 0) throw new Error('gzip: repeat with no previous length');
+            var prev = all[idx - 1], r = 3 + getbits(2);
+            while (r-- && idx < hlit + hdist) all[idx++] = prev;
+          } else if (s2 === 17) {
+            var r2 = 3 + getbits(3);
+            while (r2-- && idx < hlit + hdist) all[idx++] = 0;
+          } else {
+            var r3 = 11 + getbits(7);
+            while (r3-- && idx < hlit + hdist) all[idx++] = 0;
+          }
+        }
+        codes(buildTree(all.subarray(0, hlit), hlit), buildTree(all.subarray(hlit), hdist));
+      } else {
+        throw new Error('gzip: bad block type');
+      }
+    }
+    if (op !== isize) throw new Error('gzip: length mismatch, got ' + op + ' expected ' + isize);
+    return out;
+  }
+
+  function utf8ToString(bytes) {
+    if (typeof TextDecoder === 'function') { try { return new TextDecoder('utf-8').decode(bytes); } catch (e) {} }
+    var out = '', i = 0, n = bytes.length;
+    while (i < n) {
+      var c = bytes[i++];
+      if (c < 0x80) out += String.fromCharCode(c);
+      else if (c < 0xE0) out += String.fromCharCode(((c & 0x1F) << 6) | (bytes[i++] & 0x3F));
+      else if (c < 0xF0) out += String.fromCharCode(((c & 0x0F) << 12) | ((bytes[i++] & 0x3F) << 6) | (bytes[i++] & 0x3F));
+      else {
+        var cp = ((c & 0x07) << 18) | ((bytes[i++] & 0x3F) << 12) | ((bytes[i++] & 0x3F) << 6) | (bytes[i++] & 0x3F);
+        cp -= 0x10000;
+        out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 0x3FF));
+      }
+    }
+    return out;
+  }
+
+  /* DecompressionStream where the browser has it; the built-in decoder where it does not.
+     If both fail the error propagates, load() records it, and the panel stays silent. */
+  function gunzipText(plain) {
+    var bytes = new Uint8Array(plain);
+    function fallback() {
+      try {
+        var t = utf8ToString(inflateGzip(bytes));
+        DIAGLOG.gunzip = 'fallback ok, ' + bytes.length + ' in, ' + t.length + ' chars out';
+        return t;
+      } catch (e) {
+        DIAGLOG.gunzip = 'fallback failed: ' + ((e && e.name) || 'Error') + ': ' + String((e && e.message) || e);
+        throw e;
+      }
+    }
+    if (typeof DecompressionStream === 'function') {
+      try {
+        return new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+          .then(function (t) { DIAGLOG.gunzip = 'DecompressionStream ok'; return t; },
+            function (e) {
+              DIAGLOG.gunzip = 'DecompressionStream failed (' + ((e && e.name) || 'Error') + '), fallback used';
+              return fallback();
+            });
+      } catch (e) {
+        DIAGLOG.gunzip = 'DecompressionStream threw (' + ((e && e.name) || 'Error') + '), fallback used';
+        return Promise.resolve().then(fallback);
+      }
+    }
+    return Promise.resolve().then(fallback);
+  }
+
+  /* Packs are content-addressed, so a cached copy can never be the wrong bytes. */
+  function loadPack(ck, p) {
+    return fetch(p.n, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('pack ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, ck, buf).then(function (plain) {
+        DIAGLOG.decrypt = 'ok';
+        return plain;
+      }, function (e) {
+        DIAGLOG.decrypt = (e && e.name ? e.name + ': ' : '') + String((e && e.message) || e).slice(0, 90);
+        throw e;
+      });
+    }).then(function (plain) {
+      return gunzipText(plain);
+    }).then(function (t) { return JSON.parse(t); });
+  }
+  /* The index is not content-addressed, so it revalidates: Pages answers 304 in about 100ms
+     when nothing changed, and the cached copy is used if the network is unavailable. */
+  function loadIndex() {
+    return fetch(INDEX, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('index'); return r.json(); })
+      .catch(function () {
+        return fetch(INDEX, { cache: 'force-cache' }).then(function (r) {
+          if (!r.ok) throw new Error('index');
+          return r.json();
+        });
+      });
+  }
+  function load() {
+    if (DATA) return Promise.resolve(DATA);
+    if (LOADING) return LOADING;
+    LOADING = Promise.all([key(), loadIndex()]).then(function (out) {
+      var ck = out[0], idx = out[1], packs = (idx && idx.packs) || [];
+      DIAGLOG.index = packs.length + ' packs, first=' + (packs[0] && packs[0].n ? packs[0].n : 'none');
+      if (!packs.length) throw new Error('nopacks');
+      return Promise.all(packs.map(function (p) { return loadPack(ck, p); })).then(function (objs) {
+        var sets = {}, list = null, map = null;
+        objs.forEach(function (o) {
+          var s = o['data/essays'] || {};
+          Object.keys(s).forEach(function (k) { sets[k] = s[k]; });
+          /* Index and map merge by key, exactly as the sets do. A later pack wins per key;
+             a key it does not carry keeps the earlier pack's entry instead of vanishing.
+             Replacing the map wholesale let a pack with a stale map take another writer's
+             lectures off the site, which is the fault this fixes. */
+          if (o['data/essaysIndex']) {
+            var ix = o['data/essaysIndex'];
+            list = list || {};
+            Object.keys(ix).forEach(function (k) { list[k] = ix[k]; });
+          }
+          if (o['data/essaysMap']) {
+            var mm = o['data/essaysMap'];
+            map = map || {};
+            Object.keys(mm).forEach(function (k) { map[k] = mm[k]; });
+          }
+        });
+        DATA = { sets: sets, index: list || {}, map: map || {} };
+        LOADING = null;
+        return DATA;
+      });
+    }).catch(function (e) {
+      DIAGLOG.loadError = (e && e.name ? e.name + ': ' : '') + String((e && e.message) || e).slice(0, 140);
+      LOADING = null;
+      throw e;
+    });
+    return LOADING;
+  }
+
+  /* ---- identity ------------------------------------------------------------
+     Two rules only, first hit wins: the app's own published lecture id, then the
+     page title matched against the map's label keys. No props scan, no DOM walk
+     for identity: the page either says who it is or its title does. */
+  var STOP = { a: 1, an: 1, the: 1, and: 1, or: 1, of: 1, in: 1, on: 1, at: 1, for: 1, to: 1, with: 1,
+    by: 1, from: 1, into: 1, its: 1, it: 1, is: 1, are: 1, as: 1, that: 1, this: 1, these: 1, those: 1, part: 1 };
+
+  function norm(s) {
+    var t = String(s == null ? '' : s).toLowerCase().replace(/[^0-9a-z\u00c0-\u024f]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    var w = t.split(' '), out = [], i;
+    for (i = 0; i < w.length; i++) { if (!STOP[w[i]]) out.push(w[i]); }
+    return out.join(' ');
+  }
+  function beforeColon(s) {
+    var t = String(s == null ? '' : s), c = t.indexOf(':');
+    return c > 0 ? t.slice(0, c) : t;
+  }
+  function dropMdPrefix(n) { return n.replace(/^md\d+ \d+ /, ''); }
+
+  function pageTitle() {
+    var hs = document.querySelectorAll('#root h1,#root h2,main h1,main h2,h1,h2'), i;
+    for (i = 0; i < hs.length; i++) {
+      var el = hs[i];
+      try { if (el.closest && el.closest('header,[role="banner"]')) continue; } catch (e) {}
+      var t = String(el.textContent == null ? '' : el.textContent).trim();
+      if (t) return t;
+    }
+    return '';
+  }
+  function pageNorm() {
+    var n = norm(beforeColon(pageTitle()));
+    return dropMdPrefix(n);
+  }
+  function labelNorm(k) { return dropMdPrefix(norm(k)); }
+  function setNorm(t) { return norm(beforeColon(t)); }
+
+  function toks(s) { var n = norm(s); return n ? n.split(' ') : []; }
+  function commonPrefix(a, b) {
+    var i = 0;
+    while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    return i;
+  }
+  /* The set's title, or the identity's own label, has to share the start of the page title. This is
+     the check that keeps a stale global from putting one lecture's essays under another: the app
+     sets window.__haLecPH on the lecture that sets it and leaves it there, so on the next lecture
+     it still names the last one. Two shared leading words, or one long distinctive one, is enough
+     for a title that continues past the set's title ("Thrombotic thrombocytopenic purpura and
+     complement-mediated..." for the TTP set). */
+  function agreesWithTitle(set, ident, pn) {
+    var p = toks(pn);
+    if (!p.length) return false;
+    var best = Math.max(commonPrefix(p, set ? toks(beforeColon(set.title)) : []), commonPrefix(p, toks(ident)));
+    if (best >= 2) return true;
+    return best === 1 && p[0].length >= 6;
+  }
+
+  function identFromGlobal(pn) {
+    var P = window.__haLecPH, id;
+    if (!P || typeof P !== 'object') return null;
+    id = P.id;
+    if (typeof id !== 'string' || !id) return null;
+    if (!DATA || !DATA.map || !Object.prototype.hasOwnProperty.call(DATA.map, id)) return null;
+    if (!agreesWithTitle(DATA.sets[DATA.map[id]], id, pn)) {
+      logOnce('stale:' + id, 'ha-essays: ignoring __haLecPH.id "' + id + '", which does not match this page title; the title rule decides instead');
+      return null;
+    }
+    return { ident: id, setKey: DATA.map[id], via: '__haLecPH.id' };
+  }
+
+  /* Two ways a title can name a set, both equality: the set's own title equals the page title up
+     to its first colon, or a label key does (with the set's title still agreeing). Equality, not a
+     prefix, on purpose: a page titled "Anticoagulation in pregnancy" must not claim the set or the
+     label key "Anticoagulation". Matches are grouped by set; the longest wins, and a tie between
+     two sets mounts nothing. */
+  function identFromTitle(pn) {
+    if (!pn || !DATA || !DATA.map) return null;
+    var hits = {}, k, set, setKey, ln, sn, score, label, cur, keys, i, bestKey = null, bestScore = -1, tie = false;
+    for (k in DATA.map) {
+      if (!Object.prototype.hasOwnProperty.call(DATA.map, k)) continue;
+      setKey = DATA.map[k];
+      set = DATA.sets[setKey];
+      if (!set) continue;
+      sn = setNorm(set.title);
+      score = 0;
+      label = false;
+      if (sn && sn === pn) score = sn.length;
+      if (/\s/.test(k)) {
+        ln = labelNorm(k);
+        if (ln && ln === pn && sn && (pn.indexOf(sn) === 0 || sn.indexOf(pn) === 0)) {
+          if (ln.length > score) score = ln.length;
+          label = true;
+        }
+      }
+      if (!score) continue;
+      cur = hits[setKey];
+      if (!cur) hits[setKey] = { ident: k, setKey: setKey, score: score, label: label };
+      else {
+        if (score > cur.score) cur.score = score;
+        if (label && !cur.label) { cur.ident = k; cur.label = true; }
+      }
+    }
+    keys = Object.keys(hits);
+    for (i = 0; i < keys.length; i++) {
+      cur = hits[keys[i]];
+      if (cur.score > bestScore) { bestScore = cur.score; bestKey = keys[i]; tie = false; }
+      else if (cur.score === bestScore) tie = true;
+    }
+    if (!bestKey || tie) return null;
+    cur = hits[bestKey];
+    return { ident: cur.ident, setKey: cur.setKey, via: cur.label ? 'title label' : 'set title' };
+  }
+
+  function resolveIdentity() {
+    if (!DATA || !DATA.map) return null;
+    var pn = pageNorm();
+    return identFromGlobal(pn) || identFromTitle(pn);
+  }
+
+  /* ---- mount ---------------------------------------------------------------
+     One rule. The last element on the page whose own text starts with "Back to";
+     its parent is the navigation row that holds both buttons; that row's
+     previousElementSibling is the last content block. The section goes after the
+     content block. Nowhere else, and never inside the row. */
+  var MOUNTED = null;   /* {ident, setKey, el, setTitle, labelNorm} */
+  var DBG = null;       /* last placement decision, mirrored on window.__haEssaysEndDebug */
+  var LOGGED = {};
+
+  function logOnce(id, msg) {
+    if (LOGGED[id]) return;
+    LOGGED[id] = 1;
+    try { console.info(msg); } catch (e) {}
+  }
+
+  function backToEl() {
+    var all = document.querySelectorAll('button,a,span,div,li,p'), i, j, last = null, el, t, kids, deeper;
+    for (i = 0; i < all.length; i++) {
+      el = all[i];
+      if (el.hasAttribute && el.hasAttribute('data-ha-essays-end')) continue;
+      t = String(el.textContent == null ? '' : el.textContent).replace(/^\s+/, '');
+      if (!/^Back to/i.test(t)) continue;
+      deeper = false;
+      kids = el.children;
+      for (j = 0; j < kids.length; j++) {
+        if (/^Back to/i.test(String(kids[j].textContent == null ? '' : kids[j].textContent).replace(/^\s+/, ''))) { deeper = true; break; }
+      }
+      if (!deeper) last = el;
+    }
+    return last;
+  }
+
+  function unmount() {
+    var olds = document.querySelectorAll('[data-ha-essays-end]'), i;
+    for (i = 0; i < olds.length; i++) { if (olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]); }
+    MOUNTED = null;
+    window.__haEssaysEndPage = null;
+    try { window.dispatchEvent(new CustomEvent('ha-essays-end', { detail: null })); } catch (e) {}
+  }
+
+  /* The mounted identity is still the page's identity when the page title still agrees with it.
+     Used only while the identity is momentarily unreadable (a re-render between ticks), so a
+     section that is already correct is never torn down and rebuilt. */
+  function stillSamePage() {
+    if (!MOUNTED || !MOUNTED.el || !MOUNTED.el.isConnected) return false;
+    var pn = pageNorm();
+    if (!pn) return false;
+    var sn = setNorm(MOUNTED.setTitle), ln = MOUNTED.labelNorm;
+    return (!!sn && (pn.indexOf(sn) === 0 || sn.indexOf(pn) === 0)) || (!!ln && (pn.indexOf(ln) === 0 || ln.indexOf(pn) === 0));
+  }
+
+  function tagOf(el) {
+    if (!el) return 'none';
+    var c = el.className && typeof el.className === 'string' ? '.' + el.className.split(/\s+/)[0] : '';
+    return (el.tagName || '?') + c;
+  }
+  /* The lecture's own title, the same element identity reads. */
+  function lectureTitleEl() {
+    var hs = document.querySelectorAll('#root h1,#root h2,main h1,main h2,h1,h2'), i, el, t;
+    for (i = 0; i < hs.length; i++) {
+      el = hs[i];
+      try { if (el.closest && el.closest('header,[role="banner"]')) continue; } catch (e) {}
+      t = String(el.textContent == null ? '' : el.textContent).trim();
+      if (t) return el;
+    }
+    return null;
+  }
+  /* The container that holds the lecture: walk up from the title to the first ancestor that also
+     holds the Back row and enough text to be the body, and stop before the app shell. Positional
+     placement broke on pages whose Back row sits at the top, so this is structural: whatever the
+     row's position, the section is appended to this container as its last child. */
+  function containerFor(titleEl, row) {
+    if (!titleEl || !row) return null;
+    var node = titleEl, p;
+    while (node && node.parentElement && node.parentElement !== document.body) {
+      p = node.parentElement;
+      if (p.id === 'root' || p.tagName === 'MAIN' || p.tagName === 'BODY') return null;
+      node = p;
+      if (!p.contains(row) || !p.contains(titleEl)) continue;
+      if (p === row || p.contains(sec0())) continue;
+      if (p.querySelector('footer') || p.querySelector('header.ha-header')) continue;
+      if ((p.innerText || '').length < 1000) continue;
+      return p;
+    }
+    return null;
+  }
+  function sec0() { return document.querySelector('[data-ha-essays-end]'); }
+
+  function mount(id) {
+    var rowEl = backToEl();
+    var row = rowEl && rowEl.parentElement ? rowEl.parentElement : null;
+    var titleEl = lectureTitleEl();
+    var container = containerFor(titleEl, row);
+    var set = DATA.sets[id.setKey];
+    var sec = document.createElement('section');
+    sec.className = 'ha-essays-end';
+    sec.setAttribute('data-ha-essays-end', '1');
+    sec.setAttribute('data-ha-essays-ident', id.ident);
+    sec.innerHTML = renderFor(set);          /* filled at creation: no spinner, no later fill */
+    sec.addEventListener('click', onClick);
+    if (container) {
+      container.appendChild(sec);
+      DBG = { path: 'container', ident: id.ident, container: tagOf(container), title: tagOf(titleEl), row: tagOf(row), pack: window.__haEssaysEndPack || DIAGLOG.index, at: new Date().toISOString() };
+    } else if (row && row.previousElementSibling && row.parentNode) {
+      /* The old positional rule, kept only for a page whose container cannot be identified. */
+      var anchor = row.previousElementSibling;
+      anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+      DBG = { path: 'row', ident: id.ident, anchor: tagOf(anchor), pack: window.__haEssaysEndPack || DIAGLOG.index, at: new Date().toISOString() };
+    } else {
+      logOnce('nomount:' + id.ident, 'ha-essays: no lecture container and no "Back to" row on this page, so no essay section was placed');
+      DBG = { path: 'none', ident: id.ident, at: new Date().toISOString() };
+      window.__haEssaysEndDebug = DBG;
+      return;
+    }
+    window.__haEssaysEndDebug = DBG;
+    /* Read by the panel so it can drop its own "Essay questions" button on pages the section
+       has taken over. Null whenever no section is on the page, so a topic row never loses its
+       only way in. */
+    window.__haEssaysEndPage = { ident: id.ident, setKey: id.setKey, path: DBG.path };
+    try { window.dispatchEvent(new CustomEvent('ha-essays-end', { detail: window.__haEssaysEndPage })); } catch (e) {}
+    MOUNTED = { ident: id.ident, setKey: id.setKey, el: sec, setTitle: set ? set.title : '', labelNorm: labelNorm(id.ident) };
+  }
+
+  function tick() {
+    try {
+      ensure();
+      var id = resolveIdentity();
+      if (!id) {
+        if (MOUNTED && !stillSamePage()) unmount();
+        return;
+      }
+      if (MOUNTED && MOUNTED.ident === id.ident && MOUNTED.el && MOUNTED.el.isConnected) return;
+      unmount();
+      mount(id);
+    } catch (e) {
+      logOnce('tick:' + String((e && e.message) || e), 'ha-essays: ' + String((e && e.message) || e));
+    }
+  }
+
+  var LOADTRIED = 0;
+  function ensure() {
+    if (DATA || LOADING) return;
+    if (Date.now() - LOADTRIED < 15000) return;
+    LOADTRIED = Date.now();
+    load().then(function () { window.__haEssaysEndPack = DIAGLOG.index; tick(); }, function (e) {
+      logOnce('load:' + String((e && e.message) || e), 'ha-essays: the essay pack could not be opened just now (' + String((e && e.message) || e) + ')');
+    });
+  }
+
+  /* ---- render -------------------------------------------------------------
+     Question and its marks/minutes always visible; the model answer, the marking
+     guidance and the references sit behind a button, closed on arrival. Each essay
+     owns its own button; one control at the top opens or closes all of them. */
+  var CSS = '.ha-essays-end{max-width:100%;box-sizing:border-box;margin:26px 0 10px;padding:16px 14px;'
+    + 'border:1px solid rgba(0,0,0,.14);border-radius:12px;background:#fff;color:#17222b;'
+    + 'font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:normal;overflow-wrap:anywhere}'
+    + '.ha-essays-end *{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal}'
+    + '.ha-essays-end [hidden]{display:none}'
+    + '.ha-essays-end .ha-eyebrow{font-size:11px;line-height:1.4;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0f6f6c}'
+    + '.ha-essays-end h3{margin:4px 0 6px;font-size:19px;line-height:1.3;font-weight:600}'
+    + '.ha-essays-end .ha-lead{margin:0 0 14px;opacity:.78}'
+    + '.ha-essays-end .ha-tools{margin:0 0 16px}'
+    + '.ha-essays-end .ha-btn{display:inline-block;min-height:42px;padding:9px 16px;border:1px solid #efc9cc;'
+    + 'border-radius:12px;background:#fffafa;color:#b3141f;cursor:pointer;text-align:center;'
+    + 'font:700 14.5px/18px "Atkinson Hyperlegible",Lexend,Verdana,"Trebuchet MS",sans-serif;'
+    + 'box-shadow:0 2px 6px rgba(0,0,0,.07);-webkit-appearance:none;appearance:none}'
+    + '.ha-essays-end .ha-btn:hover{background:#fff}'
+    + '.ha-essays-end .ha-btn:active{transform:translateY(1px)}'
+    + '.ha-essays-end .ha-btn:focus-visible{outline:3px solid rgba(179,20,31,.35);outline-offset:2px}'
+    + '.ha-essays-end .ha-group{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:space-between;'
+    + 'margin:22px 0 10px;font-size:17px;line-height:1.3;font-weight:700}'
+    + '.ha-essays-end .ha-group span{font-size:12px;line-height:1.6;font-weight:500;color:#0f6f6c}'
+    + '.ha-essays-end article{margin:0 0 18px;padding:12px;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff}'
+    + '.ha-essays-end h5{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:space-between;'
+    + 'margin:0 0 8px;font-size:15px;line-height:1.4;font-weight:600}'
+    + '.ha-essays-end .ha-meta{font-size:12px;line-height:1.6;font-weight:500;color:#0f6f6c}'
+    + '.ha-essays-end p{margin:8px 0}'
+    + '.ha-essays-end .ha-ask{font-weight:600}'
+    + '.ha-essays-end .ha-answer{margin-top:12px}'
+    + '.ha-essays-end .ha-block{margin:10px 0 0}'
+    + '.ha-essays-end .ha-label{font-size:11px;line-height:1.4;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0f6f6c}'
+    + '.ha-essays-end ul,.ha-essays-end ol{margin:6px 0 0;padding-left:18px}'
+    + '.ha-essays-end li{margin:4px 0}'
+    + '.ha-essays-end .ha-kind{font-weight:600}'
+    + '.ha-essays-end .ha-empty{margin:0 0 14px;opacity:.7}';
+
+  /* Replace, do not skip: an older build's stylesheet can already be on the page (a deploy that
+     swaps the script mid-session), and its rules would otherwise style this markup wrongly. */
+  function styleOnce() {
+    var st = document.getElementById('ha-essays-end-style');
+    if (!st) {
+      st = document.createElement('style');
+      st.id = 'ha-essays-end-style';
+      (document.head || document.documentElement).appendChild(st);
+    }
+    if (st.textContent !== CSS) st.textContent = CSS;
+  }
+
+  var SEQ = 0;
+  function ul(label, items) {
+    if (!items || !items.length) return '';
+    return '<div class="ha-block"><div class="ha-label">' + esc(label) + '</div><ul>'
+      + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+  }
+  function refList(items) {
+    if (!items || !items.length) return '';
+    return '<div class="ha-block"><div class="ha-label">References</div><ol>'
+      + items.map(function (r) {
+        return '<li><span class="ha-kind">' + esc(r.kind || 'Source') + '.</span> ' + esc(r.cite) + (r.claim ? ': ' + esc(r.claim) : '') + '</li>';
+      }).join('') + '</ol></div>';
+  }
+  function question(q, kind) {
+    var meta = [], n = ++SEQ, ans = 'ha-ans-' + n, btn = 'ha-btn-' + n, out = '<article>';
+    if (q.marks) meta.push(q.marks + ' marks');
+    if (q.minutes) meta.push(q.minutes + ' min');
+    out += '<h5><span class="ha-kind">' + (kind === 'long' ? 'Long essay' : 'Short essay') + ' ' + esc(q.n || '') + '</span>'
+      + (meta.length ? '<span class="ha-meta">' + esc(meta.join(' \u00b7 ')) + '</span>' : '') + '</h5>';
+    if (q.stem) out += '<p>' + esc(q.stem) + '</p>';
+    out += '<p class="ha-ask">' + esc(q.ask) + '</p>';
+    out += '<div class="ha-tools"><button type="button" class="ha-btn" id="' + btn + '" data-ha-toggle aria-expanded="false" aria-controls="' + ans + '">Show answer</button></div>';
+    out += '<div class="ha-answer" id="' + ans + '" role="region" aria-labelledby="' + btn + '" hidden>';
+    if (q.model) {
+      out += '<div class="ha-block"><div class="ha-label">Model answer</div>'
+        + String(q.model).split(/\n\n+/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>';
+    }
+    out += ul('Mark scheme: a good answer must contain', q.must);
+    out += ul('Credit for', q.credit);
+    out += ul('Lose marks for', q.avoid);
+    out += refList(q.refs);
+    return out + '</div></article>';
+  }
+  function counts(sN, lN) {
+    var s = sN + ' short essay' + (sN === 1 ? '' : 's');
+    var l = lN + ' long essay' + (lN === 1 ? '' : 's');
+    if (sN && lN) return s + ' and ' + l + '.';
+    if (sN) return s + '. This set has no long essays.';
+    return l + '. This set has no short essays.';
+  }
+  function group(label, kind, list, n) {
+    var h = '<h4 class="ha-group">' + esc(label) + '<span>' + n + ' question' + (n === 1 ? '' : 's') + '</span></h4>';
+    if (!n) return h + '<p class="ha-empty">No ' + kind + ' essays in this set.</p>';
+    return h + list.map(function (q) { return question(q, kind); }).join('');
+  }
+  function renderFor(set) {
+    var sN = set && set.short ? set.short.length : 0;
+    var lN = set && set.long ? set.long.length : 0;
+    var h = '<div class="ha-eyebrow">Essay questions</div>';
+    if (!set || (!sN && !lN)) {
+      return h + '<p class="ha-lead">The essay set for this lecture is being written. The questions arrive with the next packs.</p>';
+    }
+    h += '<h3>' + esc(set.title) + '</h3>';
+    h += '<p class="ha-lead">' + counts(sN, lN) + ' Marks and timing are shown with each question; the model answer, the marking guidance and the references stay behind a button.</p>';
+    h += '<div class="ha-tools"><button type="button" class="ha-btn" data-ha-all aria-expanded="false">Show all answers</button></div>';
+    h += group('Short essays', 'short', set.short || [], sN);
+    h += group('Long essays', 'long', set.long || [], lN);
+    return h;
+  }
+
+  /* One listener on the section, so a rebuilt innerHTML cannot leave dead buttons. */
+  function setOne(btn, open) {
+    var id = btn.getAttribute('aria-controls');
+    var ans = id ? document.getElementById(id) : null;
+    if (ans) ans.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Hide answer' : 'Show answer';
+  }
+  function syncAll(sec) {
+    var a = sec.querySelector('[data-ha-all]');
+    if (!a) return;
+    var btns = sec.querySelectorAll('[data-ha-toggle]'), i, open = 0;
+    for (i = 0; i < btns.length; i++) { if (btns[i].getAttribute('aria-expanded') === 'true') open++; }
+    var all = btns.length > 0 && open === btns.length;
+    a.setAttribute('aria-expanded', all ? 'true' : 'false');
+    a.textContent = all ? 'Hide all answers' : 'Show all answers';
+  }
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var sec = t.closest('[data-ha-essays-end]');
+    if (!sec) return;
+    var all = t.closest('[data-ha-all]'), one, btns, i, open;
+    if (all) {
+      open = all.getAttribute('aria-expanded') !== 'true';
+      btns = sec.querySelectorAll('[data-ha-toggle]');
+      for (i = 0; i < btns.length; i++) setOne(btns[i], open);
+      all.setAttribute('aria-expanded', open ? 'true' : 'false');
+      all.textContent = open ? 'Hide all answers' : 'Show all answers';
+      return;
+    }
+    one = t.closest('[data-ha-toggle]');
+    if (!one) return;
+    setOne(one, one.getAttribute('aria-expanded') !== 'true');
+    syncAll(sec);
+  }
+
+  styleOnce();
+  tick();
+  setInterval(tick, 400);
+})();
