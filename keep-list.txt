@@ -3428,7 +3428,6 @@ s2data-9295f3ab567bb10e.js                 # named by the served page (var files
 s2data-aed005fb78b36204.js                 # ROLLBACK - Step 2 CK rollback: the bank the page named immediately before s2data-9295f3ab567bb10e (index.html at commit b766f6ad), also carried by preview-rederived/
 smoke.html                                 # a root page a visitor can navigate to
 step1-3d7838090e74991e.js                  # ROLLBACK - Step 1 rollback: the bank registry-c6cad04505a21a97.js names as banks.ug (5,871 items); served at commit b766f6ad
-step1-9f3d7d37fdf35cb1.js                  # named by the served page (var files / script src / essays loader)
 step1-subtopics-4dab3bd0.js                # named by the served page (var files / script src / essays loader)
 step1-subtopics-8ad99f21.js                # ROLLBACK - subtopics rollback (311,431 B); family is 0.94 MB total, so both superseded copies are kept
 step1-subtopics-bfb0092ead04.js            # ROLLBACK - subtopics rollback (311,085 B)
