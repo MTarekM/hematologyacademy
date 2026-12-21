@@ -1,28 +1,28 @@
 {
- "build": "z1019",
- "bank": "step1-8c03b641ab690b22.js",
- "sha256": "8c03b641ab690b22b151fc9ccb0df5cd698aef8a95768c4c28219e0c1f681980",
+ "build": "z1027",
+ "bank": "step1-62a6d7ff386e1d58.js",
+ "sha256": "62a6d7ff386e1d58f62ac9317bd3bf4c8db3d1912c4ca51e1a9481a02da1932b",
  "rows": 5930,
  "banks": {
   "ug": {
-   "name": "step1-8c03b641ab690b22.js",
-   "bytes": 21094482,
-   "sha256": "8c03b641ab690b22b151fc9ccb0df5cd698aef8a95768c4c28219e0c1f681980",
+   "name": "step1-62a6d7ff386e1d58.js",
+   "bytes": 21095026,
+   "sha256": "62a6d7ff386e1d58f62ac9317bd3bf4c8db3d1912c4ca51e1a9481a02da1932b",
    "rows": 5930,
    "distinct_ids": 5930
   },
   "s2ck": {
-   "name": "s2data-b74b9f9c1309e3ad.js",
-   "bytes": 8135449,
-   "sha256": "b74b9f9c1309e3ad93f81f652f7f37fb2696fbe04d81ba7c2df27c3070f678ef",
+   "name": "s2data-8e3031b5aa934a05.js",
+   "bytes": 8136618,
+   "sha256": "8e3031b5aa934a05c6dde5da7f96ecbaab5e4d5af3c0cfafb7e52236e9b6161b",
    "rows": 2996,
    "distinct_ids": 2996
   }
  },
  "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
- "derived_from": "one pass over the built tree at z1019: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array, distinct ids counted the same way. File names as index.html names them. Written by _dev/publish_records_2026-12-21.py, which also refuses to write unless every label in the tree already agrees.",
- "measured_from_build": "z1019",
- "written_at": "2026-12-21T11:07:42Z",
+ "derived_from": "one pass over the built tree at z1027: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array, distinct ids counted the same way. File names as index.html names them. Written by _dev/publish_records_2026-12-21.py, which also refuses to write unless every label in the tree already agrees.",
+ "measured_from_build": "z1027",
+ "written_at": "2026-12-21T14:55:04Z",
  "step1_pins": {
   "rows": 5930,
   "vocabulary": "three states that partition the bank: pinned (a page_pin naming a key the store build carries), unpinned (no pin that resolves to a page), page_absent (no page_pin key at all). Under unpinned, the reasons are nested in two groups - source_unresolved (the row names a source page, the pin does not resolve it) and no_source_page (the row names no page) - and each group carries its own codes. Nothing is listed twice and no reason sits beside a state as a parallel count.",

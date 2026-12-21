@@ -1,0 +1,136 @@
+{
+ "publish": "z1027",
+ "at": "2026-12-21T14:55:03Z",
+ "what": "ITP item replacement: the two defective ITP rows replaced in place, same ids, rebuilt rows",
+ "chunks": {
+  "step1": "step1-62a6d7ff386e1d58.js",
+  "s2data": "s2data-8e3031b5aa934a05.js"
+ },
+ "supersedes": {
+  "step1": "step1-8c03b641ab690b22.js",
+  "s2data": "s2data-b74b9f9c1309e3ad.js"
+ },
+ "rows": {
+  "step1": 5930,
+  "s2data": 2996,
+  "unchanged": "replacement, not removal"
+ },
+ "items": {
+  "s1-mt-4013": {
+   "before": {
+    "answer": 4,
+    "key_option": "IVIG with anti-D immunoglobulin, because they act faster than steroids in every adult with this condition",
+    "options": [
+     "Immediate splenectomy, because a count below 30,000 will not respond to medical treatment at all",
+     "Observation alone, because any count above 20,000 can be watched whatever the bleeding signs are",
+     "Platelet transfusion to raise the count above 50,000 before the dental extraction is attempted",
+     "IVIG with anti-D immunoglobulin, because they act faster than steroids in every adult with this condition",
+     "Corticosteroids, because an adult under 30,000 with mucocutaneous signs is treated rather than observed"
+    ],
+    "distractors": "A: splenectomy is not first-line and medical treatment is tried first. B: the threshold is 30,000 in adults with minor bleeding, not 20,000 for everyone. C: platelet transfusion is for critical bleeding, and the transfused cells are destroyed quickly here. D: IVIG and anti-D have a place in bleeding or before procedures, not as the routine first choice in every adult. E: the count is under the threshold and she has bruising, so treatment is preferred to watching.",
+    "explanation_head": "Immune thrombocytopenia is a diagnosis of exclusion, and the decision to treat turns on the platelet count, the bleeding and the social circumstances rather than on the number alone. In adults with a count below 30,000 w",
+    "source": "StatPearls, Immune Thrombocytopenia, sections on inpatient and outpatient management and ASH recommendations; facts used, no text reproduced, five-word run kept; StatPearls is distributed under CC BY-NC-ND 4.0, https://www.ncbi.nlm.nih.gov/books/NBK562282/",
+    "page_pin": {
+     "build": "112295a9",
+     "store_sha256": "112295a995fe3c97eb37101692b2b3a4801f8ae70da483268f578f990afd233e",
+     "pages": 3052,
+     "verified_at": "2026-12-19T09:35:00Z",
+     "key": "NBK562282",
+     "sha256": "d7e2f3ea076de88575b8037d5e40840c78ee596cf1dd16063bc3503c775e924b",
+     "status": "pinned"
+    }
+   },
+   "after": {
+    "answer": "1",
+    "key_option": "Corticosteroids combined with rituximab or with a thrombopoietic agent",
+    "options": [
+     "Corticosteroids combined with rituximab or with a thrombopoietic agent",
+     "Corticosteroids alone",
+     "Observation with weekly platelet counts",
+     "Intravenous immunoglobulin followed by anti-D immunoglobulin",
+     "Platelet transfusion to raise the count above 30 x 10^9/L"
+    ],
+    "distractors": "A: Correct: the 2026 guideline suggests rituximab plus corticosteroids or a thrombopoietic agent plus corticosteroids rather than corticosteroids alone. B: The fallback rather than the answer: corticosteroids alone are what the combination replaced, and a brief course is reasonable only when the diagnosis is uncertain. C: Wrong side of the threshold: observation is the recommendation at or above 30 x 10^9/L, and she is at 22 with mucocutaneous bleeding. D: Not first-line: intravenous immunoglobulin acts faster and is used for severe or life-threatening bleeding or before a procedure, and anti-D, though usable in an Rh-positive patient like her, is an adjunct rather than initial therapy. E: Wrong: platelet transfusion is for life-threatening bleeding, not for a count of 22 x 10^9/L with petechiae and gum bleeding.",
+    "explanation_head": "The count and the bleeding decide this, and the count is below the threshold. The 2019 ASH recommendation, which the 2026 guideline states has not been updated on this point, is that adults with newly diagnosed immune th",
+    "source": "StatPearls, Immune Thrombocytopenia, sections on inpatient and outpatient management and ASH recommendations; facts used, no text reproduced, five-word run kept; StatPearls is distributed under CC BY-NC-ND 4.0, https://www.ncbi.nlm.nih.gov/books/NBK562282/. Updated against the ASH 2026 immune thrombocytopenia guideline (Cuker, Blood Adv 2026; PMID 42617047).",
+    "page_pin": {
+     "build": "112295a9",
+     "store_sha256": "112295a995fe3c97eb37101692b2b3a4801f8ae70da483268f578f990afd233e",
+     "pages": 3052,
+     "verified_at": "2026-12-19T09:35:00Z",
+     "key": "NBK562282",
+     "sha256": "d7e2f3ea076de88575b8037d5e40840c78ee596cf1dd16063bc3503c775e924b",
+     "status": "pinned"
+    }
+   }
+  },
+  "s2ck-he-45": {
+   "before": {
+    "answer": 1,
+    "key_option": "Plasmapheresis",
+    "options": [
+     "Plasmapheresis",
+     "Splenectomy",
+     "Platelet transfusion",
+     "Chemotherapy with cyclophosphamide",
+     "Observation alone"
+    ],
+    "distractors": "Plasmapheresis: Plasmapheresis is used in thrombotic thrombocytopenic purpura rather than in immune thrombocytopenia. Platelet transfusion: Platelet transfusion is reserved for life-threatening bleeding and is otherwise avoided in this condition. Chemotherapy with cyclophosphamide: Cyclophosphamide is not the next step after steroids here, and splenectomy is the established second line. Observation alone: Observation is not adequate when she is bleeding and needs steroids to keep the count above 30.",
+    "explanation_head": "When corticosteroids cannot be withdrawn without the count falling, the next step is splenectomy, which removes the main site of antibody-coated platelet destruction, and the decision rests on the steroid dependence rath",
+    "source": "First Aid for the USMLE Step 2 CK, Seventh Edition (2010), Hematology/Oncology, immune thrombocytopenia, pp. 193 to 194",
+    "page_pin": null
+   },
+   "after": {
+    "answer": "1",
+    "key_option": "A thrombopoietic agent, such as eltrombopag or romiplostim",
+    "options": [
+     "A thrombopoietic agent, such as eltrombopag or romiplostim",
+     "Rituximab",
+     "Splenectomy",
+     "Mycophenolate mofetil",
+     "Platelet transfusion to keep the count above 30 x 10^9/L"
+    ],
+    "distractors": "A: Correct: a thrombopoietic agent is the strong recommendation after failure of first-line corticosteroids, and it is the option the panel ranked first. B: Reasonable but second: rituximab is a conditional recommendation, so it is an alternative rather than the ranked first choice. C: Too early: splenectomy should be delayed at least a year after diagnosis where feasible, and she is four months in. D: Behind both: mycophenolate was considered among the agents ranked below the thrombopoietic agents and rituximab. E: Wrong supportive move: platelet transfusion does not treat immune thrombocytopenia and belongs to life-threatening bleeding.",
+    "explanation_head": "A thrombopoietic agent is the recommended next step. In the 2026 ASH guideline, for adults with primary immune thrombocytopenia who have failed first-line corticosteroids, a thrombopoietic agent is recommended and rituxi",
+    "source": "First Aid for the USMLE Step 2 CK, Seventh Edition (2010), Hematology/Oncology, immune thrombocytopenia, pp. 193 to 194. Updated against the ASH 2026 immune thrombocytopenia guideline (Cuker, Blood Adv 2026; PMID 42617047).",
+    "page_pin": null
+   }
+  }
+ },
+ "gates": {
+  "field_filter_step1_2026-12-21_py": {
+   "result": "PASS",
+   "output": "35 in the chunk, 35 in the frozen set, 0 unexpected"
+  },
+  "field_filter_s2ck_2026-12-21_py": {
+   "result": "FAIL pre-existing",
+   "output": "24 in the chunk, 35 in the frozen set, 2 unexpected: option_notes on 19 rows, pdf_page on 2996 rows; both present in the served chunk before this change; the frozen set is Step 1 shaped"
+  },
+  "pin_pass_step1_2026-12-21_py": {
+   "result": "PASS",
+   "output": "5930 rows, 5605 pinned, 0 rows without a page_pin, every unpinned row carries a reason; one WARN s1-eth-01 key_not_in_store"
+  },
+  "pin_pass_s2ck_2026-12-21_py": {
+   "result": "FAIL pre-existing",
+   "output": "2996 served rows carry no page_pin key at all - the pin pass never ran on that bank"
+  },
+  "key_vs_option": {
+   "result": "PASS",
+   "output": "s1-mt-4013 answer 1 of 5 = Corticosteroids combined with rituximab or with a thrombopoietic agent; s2ck-he-45 answer 1 of 5 = A thrombopoietic agent, such as eltrombopag or romiplostim"
+  },
+  "publish_records_check": {
+   "result": "PASS",
+   "output": "every label reads z1027; FIELD CHECK OK; 5930 and 2996 rows measured"
+  }
+ },
+ "ck_gate_gap": {
+  "state": "pre-existing, not caused by this change, recorded as gaps not passes",
+  "fields": [
+   "option_notes (19 rows)",
+   "pdf_page (2996 rows)"
+  ],
+  "pins": "no CK row has ever carried a page_pin",
+  "owner_decision": "main, 2026-12-21 16:54 EET: publish on the direction of the harm; the CK gate gap becomes its own scoped job, not tonight"
+ },
+ "authority": "main said go, option 2, 2026-12-21 16:54 EET"
+}
