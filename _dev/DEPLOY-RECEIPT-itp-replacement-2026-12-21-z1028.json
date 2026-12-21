@@ -1,0 +1,54 @@
+{
+ "publish": "z1028",
+ "at": "2026-12-21T15:03:32Z",
+ "what": "key correction on the two ITP rows rebuilt at z1027: answer 0, integer, on both",
+ "corrects": "z1027 keyed both rows at \"answer\": \"1\" - one-based and a string, in a bank where every other row is a zero-based integer",
+ "rows": {
+  "step1": 5930,
+  "s2data": 2996
+ },
+ "chunks": {
+  "step1": "step1-d515c7a8eb236bd9.js",
+  "s2data": "s2data-57846a37f1043f07.js"
+ },
+ "supersedes": {
+  "step1": "step1-62a6d7ff386e1d58.js",
+  "s2data": "s2data-8e3031b5aa934a05.js"
+ },
+ "items": {
+  "s1-mt-4013": {
+   "answer": 0,
+   "key": "Corticosteroids combined with rituximab or with a thrombopoietic agent"
+  },
+  "s2ck-he-45": {
+   "answer": 0,
+   "key": "A thrombopoietic agent, such as eltrombopag or romiplostim"
+  }
+ },
+ "convention": {
+  "field": "answer",
+  "indexing": "zero-based index into options",
+  "note": "_dev/NOTE-answer-is-a-zero-based-index.md",
+  "proof_1_value_set": {
+   "step1": "0=1602,1=1080,2=1064,3=1113,4=1071",
+   "s2ck": "0=730,1=589,2=537,3=556,4=584",
+   "no_5s": true
+  },
+  "proof_2_self_marked_rows": {
+   "step1": "137 rows print their own key; 137/137 agree zero-based, 0/137 one-based",
+   "s2ck": "1 row prints its own key; 1/1 agree zero-based"
+  },
+  "proof_3_itp_pair": "both rows were correctly keyed before the rebuild: s1-mt-4013 answer 4 -> option 5 (corticosteroids), s2ck-he-45 answer 1 -> option 2 (splenectomy), each matching its own explanation"
+ },
+ "census_correction": "The ITP census entry that said these two rows keyed an answer their explanations contradicted was wrong, and it was wrong because of the one-based misreading. The rows keyed what their explanations argued for. The defect the rebuild was needed for is the 2019 position only: steroids alone as first line and splenectomy as the next step, where the 2026 guideline puts a combination and a thrombopoietic agent. A later reader must not carry a \"key contradicts explanation\" finding against rows that never had that fault.",
+ "gates": {
+  "field_filter_step1": "PASS - 35 fields, 35 in the frozen set, 0 unexpected",
+  "pin_pass_step1": "PASS - 5930 rows, 5605 pinned, no row without a page_pin; one WARN s1-eth-01 key_not_in_store",
+  "answer_shape": "PASS - answer is an integer in every row of both chunks, range 0-4",
+  "self_marked_keys": "PASS - 137/137 step1 and 1/1 s2ck agree with the zero-based reading",
+  "publish_records_check": "PASS - every label reads z1028",
+  "field_filter_s2ck": "FAIL, PRE-EXISTING - 24 fields against a Step 1 shaped frozen set; option_notes on 19 rows, pdf_page on 2996 rows, both present before this change",
+  "pin_pass_s2ck": "FAIL, PRE-EXISTING - no CK row has ever carried a page_pin; the pass never ran on that bank"
+ },
+ "authority": "main, 2026-12-21 17:03 EET: \"publish z1028 with both rows at answer 0, and do it now\""
+}

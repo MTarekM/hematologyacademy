@@ -1,5 +1,5 @@
 {
- "build": "z1027",
+ "build": "z1028",
  "derived_from": "measured from the built tree at z1010: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array. File names as index.html names them.",
  "banks": {
   "registry": {
@@ -9,15 +9,15 @@
    "what": "chapter registry (window.__REGISTRY)"
   },
   "s2ck": {
-   "file": "s2data-8e3031b5aa934a05.js",
-   "bytes": 8136618,
-   "sha256": "8e3031b5aa934a05c6dde5da7f96ecbaab5e4d5af3c0cfafb7e52236e9b6161b",
+   "file": "s2data-57846a37f1043f07.js",
+   "bytes": 8136616,
+   "sha256": "57846a37f1043f072be5bf7b014c08d2f8daf8d9c2e89becfdf769c244ca3c6c",
    "what": "USMLE Step 2 CK items (window.__S2DATA)"
   },
   "ug": {
-   "file": "step1-62a6d7ff386e1d58.js",
-   "bytes": 21095026,
-   "sha256": "62a6d7ff386e1d58f62ac9317bd3bf4c8db3d1912c4ca51e1a9481a02da1932b",
+   "file": "step1-d515c7a8eb236bd9.js",
+   "bytes": 21095024,
+   "sha256": "d515c7a8eb236bd92370532cf062fa655aa6f84ebe020e77a49277aad6441653",
    "what": "USMLE Step 1 items (window.__UGDATA)"
   },
   "ug_subtopics": {
@@ -27,6 +27,6 @@
    "what": "Step 1 subtopic map"
   }
  },
- "measured_from_build": "z1027",
+ "measured_from_build": "z1028",
  "written_at": "2026-12-20T17:04:09Z"
 }
