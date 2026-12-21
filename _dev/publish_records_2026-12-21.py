@@ -108,26 +108,36 @@ def measure(root):
         if family == 'ug':
             out['pin_absent'] = [r.get('id') for r in rows if 'page_pin' not in r]
             def pin(r):
-                return isinstance(r.get('page_pin'), dict) and bool(r['page_pin'].get('key'))
+                # A pin whose own status says the key was not in the store build is not a pin that resolves.
+                # Counting it as pinned is how the census said 5,605 while the bank held 5,604 that a reader
+                # could follow to a page: s1-eth-01 carries a key and status key_not_in_store.
+                pp = r.get('page_pin')
+                return (isinstance(pp, dict) and bool(pp.get('key'))
+                        and pp.get('status') != 'key_not_in_store')
             def state(r):
                 if pin(r):
                     return 'pinned'
                 if r.get('source_page'):
                     return 'unpinned_present'
-                return 'unpinned_present'
+                return 'unpinned_no_source_page'
             def reason(r):
                 """Why a row carries no pin. A count of unpinned rows cannot tell a reader whether the pass
                 covered the bank or missed it, and the two look identical in a bare count."""
                 if pin(r):
                     return None
                 p = r.get('page_pin')
-                if not r.get('source_page'):
-                    return 'no_source_page'
+                # Classify by what the pin says first, then by whether a page is named at all: the reason
+                # has to be the finest true statement, because the group it sits under already says whether
+                # the row names a page.
+                if p is None:
+                    return 'null'
                 if isinstance(p, dict):
                     st = p.get('status')
                     if st in ('no_page_key', 'key_not_in_store'):
                         return st
-                return 'skipped_by_rule'
+                    if not p.get('key'):
+                        return 'no_page_key'
+                return 'skipped_by_rule' if r.get('source_page') else 'no_source_page'
             held_ids = set()
             hp = os.path.join(root, '_dev', 'pin-holds.json')
             if os.path.exists(hp):
@@ -140,35 +150,69 @@ def measure(root):
                 if r.get('id') in held_ids:
                     rs = 'held_by_name'
                 reasons.setdefault(rs, []).append(r.get('id'))
+            # One vocabulary, two levels, a partition at each level. The states are main's three; the
+            # reasons are the finer codes nested under the state each one explains. No reason sits beside a
+            # state as a count, because a flat list that is not a partition is what let two censuses both sum
+            # to 5,930 and disagree by one.
+            GROUP = {'unpinned_present': 'source_unresolved', 'unpinned_no_source_page': 'no_source_page'}
+            states = {'pinned': 0, 'unpinned': 0, 'page_absent': 0}
+            groups = {'source_unresolved': {}, 'no_source_page': {}}
+            for r in rows:
+                st = state(r)
+                if st == 'pinned':
+                    states['pinned'] += 1
+                    continue
+                states['unpinned'] += 1
+                rs = reason(r)
+                if r.get('id') in held_ids:
+                    rs = 'held_by_name'
+                groups[GROUP[st]].setdefault(rs, []).append(r.get('id'))
+            states['page_absent'] = len(out['pin_absent'])
             out['pin_census'] = {
                 'rows': len(rows),
-                'pinned': sum(1 for r in rows if pin(r)),
-                'unpinned_present': sum(1 for r in rows if not pin(r) and r.get('source_page')),
-                'unpinned_no_source_page': sum(1 for r in rows if not pin(r) and not r.get('source_page')),
-                'page_absent': 0,
-                'no_page_key': sum(1 for r in rows if isinstance(r.get('page_pin'), dict) and not r['page_pin'].get('key')),
-                'null': sum(1 for r in rows if 'page_pin' in r and r.get('page_pin') is None),
-                'absent': len(out['pin_absent']),
+                'vocabulary': ('three states that partition the bank: pinned (a page_pin naming a key the store '
+                               'build carries), unpinned (no pin that resolves to a page), page_absent (no page_pin '
+                               'key at all). Under unpinned, the reasons are nested in two groups - source_unresolved '
+                               '(the row names a source page, the pin does not resolve it) and no_source_page (the '
+                               'row names no page) - and each group carries its own codes. Nothing is listed twice '
+                               'and no reason sits beside a state as a parallel count.'),
+                'states': states,
+                'states_sum': sum(states.values()),
+                'unpinned_reasons': {g: {'count': sum(len(v) for v in d.values()),
+                                         'reasons': {k: {'count': len(v), 'ids': v} for k, v in sorted(d.items())}}
+                                     for g, d in groups.items()},
                 'absent_ids': out['pin_absent'],
-                'no_source_page': sum(1 for r in rows if not r.get('source_page')),
-                'key_not_in_store': sum(1 for r in rows if isinstance(r.get('page_pin'), dict)
-                                        and r['page_pin'].get('status') == 'key_not_in_store'),
-                'reasons': {k: {'count': len(v), 'ids': v} for k, v in sorted(reasons.items())},
-                'reasons_note': ('every row that is not pinned carries one of: no_source_page (the row names no '
-                                 'page), no_page_key (a pin recorded that the page had no resolvable key), '
-                                 'key_not_in_store (a pin recorded the key was not in the store build), '
-                                 'held_by_name (named in _dev/pin-holds.json), skipped_by_rule (a page is named '
-                                 'and nothing recorded why no pin was written - the pass missed it)'),
-                'held': [],
-                'measured_from': {'chunk': name, 'sha256': h},
+                'double_counting_note': ('nested, not dropped. The old flat no_page_key 216 was 104 under '
+                                         'source_unresolved plus 112 under no_source_page, and the flat null 109 sat '
+                                         'inside the 221 no_source_page rows; listed side by side they summed to 326 '
+                                         'against a 325-row population. Here no_page_key appears once in each group, '
+                                         'counting different rows each time, and every level sums to its parent.'),
+                'reconciled': {
+                    'at': '2026-12-21',
+                    'what': 'the z1017 census said pinned 5,605; this one says 5,604 and names the row',
+                    'row': 's1-eth-01',
+                    'chapter': 'Public Health Sciences',
+                    'source_page': 'WEB-hhs.gov/civil-rights/for-individuals/faqs/may-an-lep-person-use-a-family-member-as-an-interpreter',
+                    'pin_status': 'key_not_in_store',
+                    'was': 'pinned, because its page_pin carries a key',
+                    'is': 'unpinned, source_unresolved, key_not_in_store: the pin records that its key was not in '
+                          'the store build, so nothing follows it to a page',
+                    'why_it_mattered': 'it is the one row the old two-name vocabulary had no bucket for: it has a '
+                                       'source page and a pin, so it was not unpinned_present, and its pin resolves '
+                                       'to nothing, so it should not have been pinned',
+                },
             }
             c0 = out['pin_census']
-            c0['states_sum'] = (c0['pinned'] + c0['unpinned_present'] + c0['unpinned_no_source_page']
-                                + c0['page_absent'])
+            st = c0['states']
+            c0['states_sum'] = sum(st.values())
             if c0['states_sum'] != c0['rows']:
-                refuse('the pin census does not add up: %d + %d + %d + %d = %d, but the bank has %d rows'
-                       % (c0['pinned'], c0['unpinned_present'], c0['unpinned_no_source_page'],
-                          c0['page_absent'], c0['states_sum'], c0['rows']))
+                refuse('the pin census does not add up: %d + %d + %d = %d, but the bank has %d rows'
+                       % (st['pinned'], st['unpinned'], st['page_absent'], c0['states_sum'], c0['rows']))
+            # Each group must partition the unpinned state, and each group's codes must partition the group.
+            # A reason list that sums to more than its parent is the same trap one level down.
+            if sum(g['count'] for g in c0['unpinned_reasons'].values()) != st['unpinned']:
+                refuse('the unpinned reasons do not add up to the unpinned state: %r vs %d'
+                       % ({g: v['count'] for g, v in c0['unpinned_reasons'].items()}, st['unpinned']))
             pol = json.load(open(os.path.join(root, '_dev', 'step1-fields.json')))
             fields = set()
             for r in rows:
@@ -317,10 +361,11 @@ def main():
         held, deadline = holds(root)
         pins['held'] = [{'id': h['id'], 'source_page': h.get('source_page'), 'since': h.get('since'),
                          'deadline': deadline} for h in held if h['id'] in (pins.get('absent_ids') or [])]
-        pins['why'] = ('provenance denominators for the Step 1 bank, measured in this pass: pinned rows carry a '
-                       'page_pin naming their source_page, no_page_key rows carry a pin that records no page key, '
-                       'null rows carry a null pin, absent rows carry no page_pin key at all. Written every '
-                       'publish so the trend is visible without re-measuring.')
+        pins['why'] = ('provenance denominators for the Step 1 bank, measured in this pass, in one vocabulary: '
+                       'the three states in states{} partition the bank, and every other name is a reason nested '
+                       'under the state it explains, in groups that partition it in turn. Written every publish '
+                       'so the trend is visible without re-measuring, and so no reader has to guess whether two '
+                       'lists are a partition or two views of the same rows.')
         sb['step1_pins'] = pins
     open(os.path.join(root, 'served-bank.json'), 'w').write(json.dumps(sb, indent=1) + '\n')
     bk = json.load(open(os.path.join(root, 'banks.json')))
