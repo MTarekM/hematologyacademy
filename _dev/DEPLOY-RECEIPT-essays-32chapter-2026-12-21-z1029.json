@@ -1,0 +1,47 @@
+{
+ "publish": "z1029",
+ "what": "the essays pack moves to the 32-chapter SAP build; index names only this pack",
+ "pack": {
+  "name": "essays-e70ac6c82fbca40c.bin",
+  "bytes": 2404597,
+  "sha256": "e70ac6c82fbca40cda85da676880d283d815a5efe68912a39b11cbce511cda93",
+  "iv": "ZpbuOMHs8mzFiFlp"
+ },
+ "supersedes": {
+  "name": "essays-7a33c502fe83fed7.bin",
+  "bytes": 2302989,
+  "sha256": "7a33c502fe83fed72c5b76ec9f2eb711ace79368fe8780339e4b5d8ffbc1ca30",
+  "iv": "hx+2XBtb2U8zGM1L"
+ },
+ "counts": {
+  "sets": 270,
+  "map": 305,
+  "sap_chapters": 32,
+  "items": 2712
+ },
+ "diff_vs_served": {
+  "added_chapters": [
+   "sap9-13",
+   "sap9-14",
+   "sap9-16",
+   "sap9-28",
+   "sap9-29",
+   "sap9-30",
+   "sap9-31",
+   "sap9-33"
+  ],
+  "removed_chapters": [],
+  "measured_with": "node decrypt of both packs with the v2 vault key; panel sapChapters() order checked"
+ },
+ "banks_at_this_publish": {
+  "step1": "step1-d515c7a8eb236bd9.js (21095024 B, 5930 rows)",
+  "s2data": "s2data-57846a37f1043f07.js (8136616 B, 2996 rows)"
+ },
+ "notes_for_the_next_reader": [
+  "The answer field is a zero-based integer index into options. No row carries answer 5; answer 0 is the commonest value in both banks; 137 Step 1 rows print their own key in the distractor text and all 137 agree with a zero-based reading, none with a one-based one. See _dev/NOTE-answer-is-a-zero-based-index.md.",
+  "A digit string is not a tolerated shape for answer in the Step 1 bank, even though the gate let a one-row payload carry one between z1027 and z1028. Both rows were written as \"answer\": \"1\" at z1027 and corrected to answer 0 (integer) at z1028.",
+  "The gate shape check is intra-file: it compares rows within the file it is given, so a one-row payload has only one shape and cannot disagree with itself. It is not a type check against the bank. That is a named gap, not a pass.",
+  "The chunk names above are part of this record on purpose: a claim about the served bank without the chunk it was measured from is unverifiable a minute later, and one census tonight read a stale chunk name and concluded the string answer had never been there."
+ ],
+ "authority": "main, 2026-12-21 17:11 EET: z1028 verified from served bytes, publish the essay pack"
+}
