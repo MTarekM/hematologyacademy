@@ -15,6 +15,12 @@ WHAT IT DOES. One measurement of the tree, one label, every record written from 
   3. the two row banks are parsed and their rows counted, distinct ids counted beside them;
   4. served-bank.json and banks.json are written from that one pass, with build, measured_from_build and
      written_at all set from the same label;
+  4b. the Step 1 rows are checked for the page-pin pass having run: a row with no `page_pin` key at all
+     fails the publish unless it is named in _dev/pin-holds.json, which lists each held row by id with its
+     page key, the computed sha, the reason and a deadline, and prints on every run. A hold is not a pin:
+     nothing in the hold list claims a page was verified. A pin that exists and records no_page_key, or a
+     null, is a recorded outcome and is counted, not failed.
+     _dev/pin_pass_2026-12-21.py fills the missing ones from served twins;
   5. the chunks are appended to .chunkkeep.json if absent. Nothing is ever removed: the keep list protects
      files the repo runs on, and a served name stays served.
 
@@ -99,6 +105,8 @@ def measure(root):
         if h[:16] != name.split('-', 1)[1].replace('.js', ''):
             refuse('%s does not hash to its own name (sha %s)' % (name, h[:16]))
         out[family] = {'name': name, 'bytes': len(raw), 'sha256': h, 'rows': len(rows), 'distinct_ids': distinct}
+        if family == 'ug':
+            out['pin_absent'] = [r.get('id') for r in rows if 'page_pin' not in r]
     for name, family in ((re.search(r'registry-[0-9a-f]{16}\.js', html).group(0), 'registry'),
                          (re.search(r'step1-subtopics-[0-9a-f]{8}\.js', html).group(0), 'ug_subtopics')):
         p = os.path.join(root, name)
@@ -112,8 +120,41 @@ def measure(root):
     return out
 
 
-def check_labels(root):
+def holds(root):
+    """The named exemptions: rows that carry no pin and are allowed to, each with its reason and deadline."""
+    p = os.path.join(root, '_dev', 'pin-holds.json')
+    if not os.path.exists(p):
+        return [], None
+    d = json.load(open(p))
+    return d.get('holds', []), d.get('deadline')
+
+
+def pin_gate(root, absent):
+    """Fail on an unpinned row unless it is named in the hold list. Always print the exemption line."""
+    held, deadline = holds(root)
+    held_ids = [h['id'] for h in held]
+    exempt = [i for i in absent if i in held_ids]
+    failing = [i for i in absent if i not in held_ids]
+    since = ', '.join(sorted({h.get('since', '?') for h in held if h['id'] in exempt})) or '-'
+    print('PIN EXEMPTIONS: %d row(s) exempt, %s, since %s, deadline %s'
+          % (len(exempt), ', '.join(exempt) if exempt else 'none', since, deadline or 'none'))
+    for h in held:
+        if h['id'] in exempt:
+            print('  HOLD %s %s sha %s: %s' % (h['id'], h.get('source_page'), h.get('computed_sha256'), h.get('reason')))
+    if failing:
+        print('PIN CHECK FAILED: %d served row(s) carry no page_pin and are not held: %s'
+              % (len(failing), ', '.join(failing[:20])))
+        return False
+    return True
+
+
+AUTHORITATIVE = ('index.html ha-build', 'sw.js BUILD', 'version.json build', 'build.json build')
+
+
+def check_labels(root, only=None):
     lab = labels(root)
+    if only:
+        lab = {k: v for k, v in lab.items() if k in only}
     distinct = set(v for v in lab.values() if v)
     if len(distinct) != 1:
         print('LABEL DRIFT:')
@@ -135,6 +176,9 @@ def main():
     ok, lab = check_labels(root)
     if a.check:
         m = measure(root)
+        if not pin_gate(root, m.get('pin_absent') or []):
+            print('run _dev/pin_pass_2026-12-21.py --write --chunk <chunk> before publishing')
+            sys.exit(1)
         print('measured: ug %s %d B %d rows | s2ck %s %d B %d rows' % (
             m['ug']['name'], m['ug']['bytes'], m['ug']['rows'],
             m['s2ck']['name'], m['s2ck']['bytes'], m['s2ck']['rows']))
@@ -143,10 +187,14 @@ def main():
             sys.exit(1)
         print('CHECK OK: every label reads %s' % list(lab.values())[0])
         return
-    if not ok:
-        refuse('the labels disagree before the write; fix the label, not the records')
-    build = lab['version.json build']
+    ok_auth, lab_auth = check_labels(root, AUTHORITATIVE)
+    if not ok_auth:
+        refuse('the authoritative labels disagree before the write; fix the label, not the records')
+    build = lab_auth['version.json build']
     m = measure(root)
+    if not pin_gate(root, m.get('pin_absent') or []):
+        refuse('%d served row(s) carry no page_pin and are not held; run _dev/pin_pass_2026-12-21.py --write first'
+               % len(m['pin_absent']))
     at = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     sb = json.load(open(os.path.join(root, 'served-bank.json')))
     sb['build'] = build

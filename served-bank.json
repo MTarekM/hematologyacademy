@@ -1,13 +1,13 @@
 {
- "build": "z965",
- "bank": "step1-70129abbeaa735ad.js",
- "sha256": "70129abbeaa735ad26a6a8f32aa2ce8fe570ac60c4dae44b2517d1099d720bc3",
+ "build": "z1014",
+ "bank": "step1-0bd3e4aa465fa387.js",
+ "sha256": "0bd3e4aa465fa387cbffc8cf184764ae95a933e4d0347c06df4c33fbc91b35cf",
  "rows": 5914,
  "banks": {
   "ug": {
-   "name": "step1-70129abbeaa735ad.js",
-   "bytes": 21025824,
-   "sha256": "70129abbeaa735ad26a6a8f32aa2ce8fe570ac60c4dae44b2517d1099d720bc3",
+   "name": "step1-0bd3e4aa465fa387.js",
+   "bytes": 21034101,
+   "sha256": "0bd3e4aa465fa387cbffc8cf184764ae95a933e4d0347c06df4c33fbc91b35cf",
    "rows": 5914,
    "distinct_ids": 5914
   },
@@ -20,7 +20,7 @@
   }
  },
  "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
- "derived_from": "one pass over https://mtarekm.github.io/hematologyacademy/ at build z964: bytes and sha256 measured from the fetched bytes, row counts recounted by evaluating each served bank file (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array; distinct ids counted the same way. File names taken from the served index.html.",
- "measured_from_build": "z964",
- "written_at": "2026-12-20T17:04:09Z"
+ "derived_from": "one pass over the built tree at z1014: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array, distinct ids counted the same way. File names as index.html names them. Written by _dev/publish_records_2026-12-21.py, which also refuses to write unless every label in the tree already agrees.",
+ "measured_from_build": "z1014",
+ "written_at": "2026-12-21T09:11:21Z"
 }
