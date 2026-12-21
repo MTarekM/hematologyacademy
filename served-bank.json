@@ -1,5 +1,5 @@
 {
- "build": "z1031",
+ "build": "z1032",
  "bank": "step1-d515c7a8eb236bd9.js",
  "sha256": "d515c7a8eb236bd92370532cf062fa655aa6f84ebe020e77a49277aad6441653",
  "rows": 5930,
@@ -20,9 +20,9 @@
   }
  },
  "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
- "derived_from": "one pass over the built tree at z1031: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array, distinct ids counted the same way. File names as index.html names them. Written by _dev/publish_records_2026-12-21.py, which also refuses to write unless every label in the tree already agrees.",
- "measured_from_build": "z1031",
- "written_at": "2026-12-21T18:22:24Z",
+ "derived_from": "one pass over the built tree at z1032: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array, distinct ids counted the same way. File names as index.html names them. Written by _dev/publish_records_2026-12-21.py, which also refuses to write unless every label in the tree already agrees.",
+ "measured_from_build": "z1032",
+ "written_at": "2026-12-21T20:51:06Z",
  "step1_pins": {
   "rows": 5930,
   "vocabulary": "three states that partition the bank: pinned (a page_pin naming a key the store build carries), unpinned (no pin that resolves to a page), page_absent (no page_pin key at all). Under unpinned, the reasons are nested in two groups - source_unresolved (the row names a source page, the pin does not resolve it) and no_source_page (the row names no page) - and each group carries its own codes. Nothing is listed twice and no reason sits beside a state as a parallel count.",
