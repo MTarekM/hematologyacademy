@@ -1,0 +1,55 @@
+{
+ "job": "the plaintext closure, in the two places it lived: sixty Step 1 chunks out of the served tree, twelve Step 3 mirrors out of _dev/",
+ "build": "z1018",
+ "at": "2026-12-21T10:57:00Z",
+ "commit": null,
+ "commit_note": "one receipt for one job done in two places, as main asked. It ships inside the second of the two commits, so it cannot carry either hash; the hashes are 66582ad (registry repoint and the sixtieth chunk) and 0807625 (the twelve mirrors).",
+ "authorised_by": "the owner's 13 December approval ('closed of course it is our content'), his 'go on' at 12:40 on 21 December, and main's instruction of 12:51 for the mirrors. The git history rewrite was reserved for him then and is still not done.",
+ "step1": {
+  "what": "sixty plaintext Step 1 chunks, each a full copy of the served question bank",
+  "first_fifty_nine": {
+   "commit": "ed20cbb",
+   "deleted": 59,
+   "verified": "59 of 59 fetch 404 at the origin; 60 of 60 were 200 before",
+   "size": "tree 2.3 GB to 1.2 GB",
+   "receipt": "_dev/DEPLOY-RECEIPT-step1-plaintext-delete-2026-12-21-z1017.json"
+  },
+  "the_sixtieth": {
+   "commit": "66582ad",
+   "file": "step1-3d7838090e74991e.js",
+   "bytes": 19220457,
+   "sha256": "3d7838090e74991e01ff92572fd57a0e00874f0ed2c3004419fbd0d3b71db151",
+   "why_last": "the served registry named it twice, with its sha256, bytes and row count, in a second fetchable file; the pointer had to go first",
+   "pointer_fix": "registry-7fae718f679549f0.js replaces registry-c6cad04505a21a97.js, rebuilt from the served chunk by _dev/registry_rebuild.py, naming step1-8c03b641ab690b22.js in banks.ug.bank and built_against.chunk",
+   "verified": "registry-7fae718f679549f0.js 200 at 1,223 B naming step1-8c03b641ab690b22.js twice and step1-3d7838090e74991e.js zero times; step1-3d7838090e74991e.js 404",
+   "receipt": "_dev/DEPLOY-RECEIPT-registry-repoint-and-plaintext-delete-2026-12-21-z1018.json"
+  },
+  "left_served_on_purpose": {
+   "file": "step1-8c03b641ab690b22.js",
+   "bytes": 21094482,
+   "why": "the chunk the page serves; it stays until the gate exists"
+  },
+  "exposure": "sixty copies to one, and the last one is the one the page names"
+ },
+ "step3": {
+  "what": "twelve files under _dev/: eleven step3-mirror-<hash>.json at 3,745,142-3,749,773 B each, and step3-mirror-findings.json at 104,269 B",
+  "bytes": 41307555,
+  "commit": "0807625",
+  "held_commit": "76216d8 was cut from an older base (parent be71047), so it could not be pushed onto main without discarding the z1018 commit. It was cherry-picked onto the tip: same twelve deletions, nothing else. Its message also claimed the mirror script left; the diff never carried it and the new message does not claim it.",
+  "verified": {
+   "tree": "api.github.com git/trees/main?recursive=1, 200, 4,319 entries, not truncated; 0 paths contain step3-mirror (4,331 before, less twelve)",
+   "raw": "raw.githubusercontent.com main/_dev/step3-mirror-02ec7c87ec7bc222.json 404, main/_dev/step3-mirror-findings.json 404",
+   "served": "no served file referenced any of the twelve before the delete: index.html, sw.js, version.json, build.json, banks.json, served-bank.json, meta.json and assets/ carry no step3-mirror string, and the cold walk fetched none"
+  },
+  "the_limit_that_remains": "the bytes are still in git history in a public repository. Deleting the working-tree copy closes the served exposure, not the history. The history rewrite is the owner's decision and is not done, because a filter rewrite invalidates every pin, receipt and mirror filename written today."
+ },
+ "site_after_both": {
+  "build": "z1018",
+  "served": "index.html 200 at 28,335 B",
+  "cold_walk_after_step1": "PASS - storage cleared and read back empty (qb-cache deleted:ok), gate rendered, __errs [], no #ha-diag, new registry fetched",
+  "cold_walk_after_step3": "PASS - same clear-and-verify, gate rendered, __errs [], no #ha-diag, no step3-mirror fetched",
+  "four_stamps": "index.html ha-build, sw.js BUILD, version.json and build.json all z1018; banks.json and served-bank.json also z1018"
+ },
+ "class_note": "fourth instance today of a value written once and read later: the registry's banks.ug.bank and built_against kept naming a chunk the page had stopped serving, the same shape as the z946 stamp and the quiet wake still comparing against z1014.",
+ "revert": "one commit each: reverting 66582ad restores the old registry pointer and the sixtieth chunk; reverting 0807625 restores the twelve mirrors."
+}
