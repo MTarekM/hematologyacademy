@@ -1,5 +1,5 @@
 {
- "build": "z1029",
+ "build": "z1030",
  "derived_from": "measured from the built tree at z1010: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array. File names as index.html names them.",
  "banks": {
   "registry": {
@@ -27,6 +27,6 @@
    "what": "Step 1 subtopic map"
   }
  },
- "measured_from_build": "z1029",
+ "measured_from_build": "z1030",
  "written_at": "2026-12-20T17:04:09Z"
 }
