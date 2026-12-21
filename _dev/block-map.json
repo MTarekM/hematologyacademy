@@ -1,0 +1,186 @@
+{
+ "why": "Which Step 1 block added which row. The writer keeps block_kind in its payloads because the applier and the gate read it; the packer strips it from the served row, and this map lets the strip be recorded one line per block instead of the field vanishing between the writer and the student.",
+ "derived_from": [
+  "STEP1-HOC-BATCH1-2026-12-19-d8e2dce2.json",
+  "STEP1-HOC-BATCH10-2026-12-21-a3a3ed94.json",
+  "STEP1-HOC-BATCH11-2026-12-21-a20862f0.json",
+  "STEP1-HOC-BATCH12-2026-12-21-6d4ac4e6.json",
+  "STEP1-HOC-BATCH13-2026-12-21-64ee586f.json",
+  "STEP1-HOC-BATCH2-2026-12-19-765c26f8.json",
+  "STEP1-HOC-BATCH3-2026-12-19-f32be9a0.json",
+  "STEP1-HOC-BATCH4-2026-12-19-ba39acf7.json",
+  "STEP1-HOC-BATCH5-2026-12-19-26ba5094.json",
+  "STEP1-HOC-BATCH6-2026-12-19-e389ffbe.json",
+  "STEP1-HOC-BATCH7-2026-12-19-58937763.json",
+  "STEP1-HOC-BATCH8-2026-12-19-330b5c56.json",
+  "STEP1-HOC-BATCH9-2026-12-21-583ebaf8.json",
+  "STEP1-HOC-BATCH14-2026-12-21-91e3bb3c.json",
+  "STEP1-HOC-BATCH15-2026-12-21-0c1a1dd7.json",
+  "STEP1-HOC-BATCH15-2026-12-21-9a3419dd.json",
+  "STEP1-HOC-BATCH16-2026-12-21-091eaa7c.json",
+  "STEP1-HOC-BATCH17-2026-12-21-6daef054.json"
+ ],
+ "blocks": {
+  "block 1": {
+   "ids": [
+    "s1-hem-9408",
+    "s1-hem-9409",
+    "s1-hem-9410",
+    "s1-hem-9411"
+   ],
+   "payload": "STEP1-HOC-BATCH1-2026-12-19-d8e2dce2.json",
+   "issued": "2026-12-19T11:22:00+02:00"
+  },
+  "block 10": {
+   "ids": [
+    "s1-hem-9435",
+    "s1-hem-9436",
+    "s1-hem-9437",
+    "s1-hem-9438"
+   ],
+   "payload": "STEP1-HOC-BATCH10-2026-12-21-a3a3ed94.json",
+   "issued": "2026-12-21T10:41:00+02:00"
+  },
+  "block 11": {
+   "ids": [
+    "s1-hem-9439",
+    "s1-hem-9440",
+    "s1-hem-9441",
+    "s1-hem-9442"
+   ],
+   "payload": "STEP1-HOC-BATCH11-2026-12-21-a20862f0.json",
+   "issued": "2026-12-21T10:44:00+02:00"
+  },
+  "block 12": {
+   "ids": [
+    "s1-hem-9443",
+    "s1-hem-9444",
+    "s1-hem-9445",
+    "s1-hem-9446"
+   ],
+   "payload": "STEP1-HOC-BATCH12-2026-12-21-6d4ac4e6.json",
+   "issued": "2026-12-21T10:47:00+02:00"
+  },
+  "block 13": {
+   "ids": [
+    "s1-hem-9447",
+    "s1-hem-9448",
+    "s1-hem-9449",
+    "s1-hem-9450"
+   ],
+   "payload": "STEP1-HOC-BATCH13-2026-12-21-64ee586f.json",
+   "issued": "2026-12-21T10:49:00+02:00"
+  },
+  "block 2": {
+   "ids": [
+    "s1-hem-9412",
+    "s1-hem-9413",
+    "s1-hem-9414"
+   ],
+   "payload": "STEP1-HOC-BATCH2-2026-12-19-765c26f8.json",
+   "issued": "2026-12-19T11:23:00+02:00"
+  },
+  "block 3": {
+   "ids": [
+    "s1-hem-9415",
+    "s1-hem-9416"
+   ],
+   "payload": "STEP1-HOC-BATCH3-2026-12-19-f32be9a0.json",
+   "issued": "2026-12-19T11:24:00+02:00"
+  },
+  "block 4": {
+   "ids": [
+    "s1-hem-9417"
+   ],
+   "payload": "STEP1-HOC-BATCH4-2026-12-19-ba39acf7.json",
+   "issued": "2026-12-19T11:25:00+02:00"
+  },
+  "block 5": {
+   "ids": [
+    "s1-hem-9418"
+   ],
+   "payload": "STEP1-HOC-BATCH5-2026-12-19-26ba5094.json",
+   "issued": "2026-12-19T11:31:00+02:00"
+  },
+  "block 6": {
+   "ids": [
+    "s1-hem-9419",
+    "s1-hem-9420",
+    "s1-hem-9421",
+    "s1-hem-9422"
+   ],
+   "payload": "STEP1-HOC-BATCH6-2026-12-19-e389ffbe.json",
+   "issued": "2026-12-19T15:12:00+02:00"
+  },
+  "block 7": {
+   "ids": [
+    "s1-hem-9423",
+    "s1-hem-9424",
+    "s1-hem-9425",
+    "s1-hem-9426"
+   ],
+   "payload": "STEP1-HOC-BATCH7-2026-12-19-58937763.json",
+   "issued": "2026-12-19T18:11:00+02:00"
+  },
+  "block 8": {
+   "ids": [
+    "s1-hem-9427",
+    "s1-hem-9428",
+    "s1-hem-9429",
+    "s1-hem-9430"
+   ],
+   "payload": "STEP1-HOC-BATCH8-2026-12-19-330b5c56.json",
+   "issued": "2026-12-19T19:12:00+02:00"
+  },
+  "block 9": {
+   "ids": [
+    "s1-hem-9431",
+    "s1-hem-9432",
+    "s1-hem-9433",
+    "s1-hem-9434"
+   ],
+   "payload": "STEP1-HOC-BATCH9-2026-12-21-583ebaf8.json",
+   "issued": "2026-12-21T10:37:00+02:00"
+  },
+  "block 14": {
+   "ids": [
+    "s1-hem-9451",
+    "s1-hem-9452",
+    "s1-hem-9453",
+    "s1-hem-9454"
+   ],
+   "payload": "STEP1-HOC-BATCH14-2026-12-21-91e3bb3c.json",
+   "issued": "2026-12-21T11:40:00+02:00"
+  },
+  "block 15": {
+   "ids": [
+    "s1-hem-9455",
+    "s1-hem-9456",
+    "s1-hem-9457",
+    "s1-hem-9458"
+   ],
+   "payload": "STEP1-HOC-BATCH15-2026-12-21-9a3419dd.json",
+   "issued": "2026-12-21T11:40:00+02:00"
+  },
+  "block 16": {
+   "ids": [
+    "s1-hem-9459",
+    "s1-hem-9460",
+    "s1-hem-9461",
+    "s1-hem-9462"
+   ],
+   "payload": "STEP1-HOC-BATCH16-2026-12-21-091eaa7c.json",
+   "issued": "2026-12-21T11:45:00+02:00"
+  },
+  "block 17": {
+   "ids": [
+    "s1-hem-9463",
+    "s1-hem-9464",
+    "s1-hem-9465",
+    "s1-hem-9466"
+   ],
+   "payload": "STEP1-HOC-BATCH17-2026-12-21-6daef054.json",
+   "issued": "2026-12-21T11:45:00+02:00"
+  }
+ }
+}

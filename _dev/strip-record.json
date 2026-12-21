@@ -1,0 +1,246 @@
+{
+ "why": "What the packer stripped from the served rows, one line per block, so a field the applier and the gate read but the student must not see is recorded where the block itself is described instead of vanishing between the writer and the card.",
+ "entries": [
+  {
+   "build": "z1015",
+   "field": "block_kind",
+   "rows": 48,
+   "lines": [
+    {
+     "block": "block 10",
+     "payload": "STEP1-HOC-BATCH10-2026-12-21-a3a3ed94.json",
+     "ids": [
+      "s1-hem-9435",
+      "s1-hem-9436",
+      "s1-hem-9437",
+      "s1-hem-9438"
+     ]
+    },
+    {
+     "block": "block 11",
+     "payload": "STEP1-HOC-BATCH11-2026-12-21-a20862f0.json",
+     "ids": [
+      "s1-hem-9439",
+      "s1-hem-9440",
+      "s1-hem-9441",
+      "s1-hem-9442"
+     ]
+    },
+    {
+     "block": "block 12",
+     "payload": "STEP1-HOC-BATCH12-2026-12-21-6d4ac4e6.json",
+     "ids": [
+      "s1-hem-9443",
+      "s1-hem-9444",
+      "s1-hem-9445",
+      "s1-hem-9446"
+     ]
+    },
+    {
+     "block": "block 13",
+     "payload": "STEP1-HOC-BATCH13-2026-12-21-64ee586f.json",
+     "ids": [
+      "s1-hem-9447",
+      "s1-hem-9448",
+      "s1-hem-9449",
+      "s1-hem-9450"
+     ]
+    },
+    {
+     "block": "block 6",
+     "payload": "STEP1-HOC-BATCH6-2026-12-19-e389ffbe.json",
+     "ids": [
+      "s1-hem-9419",
+      "s1-hem-9420",
+      "s1-hem-9421",
+      "s1-hem-9422"
+     ]
+    },
+    {
+     "block": "block 7",
+     "payload": "STEP1-HOC-BATCH7-2026-12-19-58937763.json",
+     "ids": [
+      "s1-hem-9423",
+      "s1-hem-9424",
+      "s1-hem-9425",
+      "s1-hem-9426"
+     ]
+    },
+    {
+     "block": "block 8",
+     "payload": "STEP1-HOC-BATCH8-2026-12-19-330b5c56.json",
+     "ids": [
+      "s1-hem-9427",
+      "s1-hem-9428",
+      "s1-hem-9429",
+      "s1-hem-9430"
+     ]
+    },
+    {
+     "block": "block 9",
+     "payload": "STEP1-HOC-BATCH9-2026-12-21-583ebaf8.json",
+     "ids": [
+      "s1-hem-9431",
+      "s1-hem-9432",
+      "s1-hem-9433",
+      "s1-hem-9434"
+     ]
+    },
+    {
+     "block": "block 14",
+     "payload": "STEP1-HOC-BATCH14-2026-12-21-91e3bb3c.json",
+     "ids": [
+      "s1-hem-9451",
+      "s1-hem-9452",
+      "s1-hem-9453",
+      "s1-hem-9454"
+     ]
+    }
+   ],
+   "unmapped_ids": [
+    "s1-hem-9455",
+    "s1-hem-9456",
+    "s1-hem-9457",
+    "s1-hem-9458",
+    "s1-hem-9459",
+    "s1-hem-9460",
+    "s1-hem-9461",
+    "s1-hem-9462",
+    "s1-hem-9463",
+    "s1-hem-9464",
+    "s1-hem-9465",
+    "s1-hem-9466"
+   ],
+   "note": "stripped from the served row by _dev/field_filter_2026-12-21.py; the writer keeps the field in its payload and the applier and the gate read it there"
+  },
+  {
+   "build": "z1015",
+   "field": "block_kind",
+   "rows": 48,
+   "lines": [
+    {
+     "block": "block 10",
+     "payload": "STEP1-HOC-BATCH10-2026-12-21-a3a3ed94.json",
+     "ids": [
+      "s1-hem-9435",
+      "s1-hem-9436",
+      "s1-hem-9437",
+      "s1-hem-9438"
+     ]
+    },
+    {
+     "block": "block 11",
+     "payload": "STEP1-HOC-BATCH11-2026-12-21-a20862f0.json",
+     "ids": [
+      "s1-hem-9439",
+      "s1-hem-9440",
+      "s1-hem-9441",
+      "s1-hem-9442"
+     ]
+    },
+    {
+     "block": "block 12",
+     "payload": "STEP1-HOC-BATCH12-2026-12-21-6d4ac4e6.json",
+     "ids": [
+      "s1-hem-9443",
+      "s1-hem-9444",
+      "s1-hem-9445",
+      "s1-hem-9446"
+     ]
+    },
+    {
+     "block": "block 13",
+     "payload": "STEP1-HOC-BATCH13-2026-12-21-64ee586f.json",
+     "ids": [
+      "s1-hem-9447",
+      "s1-hem-9448",
+      "s1-hem-9449",
+      "s1-hem-9450"
+     ]
+    },
+    {
+     "block": "block 6",
+     "payload": "STEP1-HOC-BATCH6-2026-12-19-e389ffbe.json",
+     "ids": [
+      "s1-hem-9419",
+      "s1-hem-9420",
+      "s1-hem-9421",
+      "s1-hem-9422"
+     ]
+    },
+    {
+     "block": "block 7",
+     "payload": "STEP1-HOC-BATCH7-2026-12-19-58937763.json",
+     "ids": [
+      "s1-hem-9423",
+      "s1-hem-9424",
+      "s1-hem-9425",
+      "s1-hem-9426"
+     ]
+    },
+    {
+     "block": "block 8",
+     "payload": "STEP1-HOC-BATCH8-2026-12-19-330b5c56.json",
+     "ids": [
+      "s1-hem-9427",
+      "s1-hem-9428",
+      "s1-hem-9429",
+      "s1-hem-9430"
+     ]
+    },
+    {
+     "block": "block 9",
+     "payload": "STEP1-HOC-BATCH9-2026-12-21-583ebaf8.json",
+     "ids": [
+      "s1-hem-9431",
+      "s1-hem-9432",
+      "s1-hem-9433",
+      "s1-hem-9434"
+     ]
+    },
+    {
+     "block": "block 14",
+     "payload": "STEP1-HOC-BATCH14-2026-12-21-91e3bb3c.json",
+     "ids": [
+      "s1-hem-9451",
+      "s1-hem-9452",
+      "s1-hem-9453",
+      "s1-hem-9454"
+     ]
+    },
+    {
+     "block": "block 15",
+     "payload": "STEP1-HOC-BATCH15-2026-12-21-9a3419dd.json",
+     "ids": [
+      "s1-hem-9455",
+      "s1-hem-9456",
+      "s1-hem-9457",
+      "s1-hem-9458"
+     ]
+    },
+    {
+     "block": "block 16",
+     "payload": "STEP1-HOC-BATCH16-2026-12-21-091eaa7c.json",
+     "ids": [
+      "s1-hem-9459",
+      "s1-hem-9460",
+      "s1-hem-9461",
+      "s1-hem-9462"
+     ]
+    },
+    {
+     "block": "block 17",
+     "payload": "STEP1-HOC-BATCH17-2026-12-21-6daef054.json",
+     "ids": [
+      "s1-hem-9463",
+      "s1-hem-9464",
+      "s1-hem-9465",
+      "s1-hem-9466"
+     ]
+    }
+   ],
+   "unmapped_ids": [],
+   "note": "stripped from the served row by _dev/field_filter_2026-12-21.py; the writer keeps the field in its payload and the applier and the gate read it there"
+  }
+ ]
+}

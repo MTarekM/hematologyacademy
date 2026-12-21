@@ -1,15 +1,15 @@
 {
- "build": "z1014",
- "bank": "step1-0bd3e4aa465fa387.js",
- "sha256": "0bd3e4aa465fa387cbffc8cf184764ae95a933e4d0347c06df4c33fbc91b35cf",
- "rows": 5914,
+ "build": "z1015",
+ "bank": "step1-8bc21f37d21da113.js",
+ "sha256": "8bc21f37d21da11352f5e9d746eb3f11bbd5acef0750e12110dac5c76dd69c9a",
+ "rows": 5930,
  "banks": {
   "ug": {
-   "name": "step1-0bd3e4aa465fa387.js",
-   "bytes": 21034101,
-   "sha256": "0bd3e4aa465fa387cbffc8cf184764ae95a933e4d0347c06df4c33fbc91b35cf",
-   "rows": 5914,
-   "distinct_ids": 5914
+   "name": "step1-8bc21f37d21da113.js",
+   "bytes": 21093872,
+   "sha256": "8bc21f37d21da11352f5e9d746eb3f11bbd5acef0750e12110dac5c76dd69c9a",
+   "rows": 5930,
+   "distinct_ids": 5930
   },
   "s2ck": {
    "name": "s2data-e5aafd11708b15aa.js",
@@ -20,7 +20,39 @@
   }
  },
  "test_for_a_row": "a row object with a non-empty id and a non-empty options array; count is rows, and distinct ids is reported beside it",
- "derived_from": "one pass over the built tree at z1014: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array, distinct ids counted the same way. File names as index.html names them. Written by _dev/publish_records_2026-12-21.py, which also refuses to write unless every label in the tree already agrees.",
- "measured_from_build": "z1014",
- "written_at": "2026-12-21T09:11:21Z"
+ "derived_from": "one pass over the built tree at z1015: bytes and sha256 of the two bank files as committed, row counts recounted by parsing each chunk (window.__UGDATA and window.__S2DATA) and testing every row for a non-empty id and a non-empty options array, distinct ids counted the same way. File names as index.html names them. Written by _dev/publish_records_2026-12-21.py, which also refuses to write unless every label in the tree already agrees.",
+ "measured_from_build": "z1015",
+ "written_at": "2026-12-21T09:49:50Z",
+ "step1_pins": {
+  "rows": 5930,
+  "pinned": 5603,
+  "no_page_key": 216,
+  "null": 109,
+  "absent": 2,
+  "absent_ids": [
+   "s1-hem-9461",
+   "s1-hem-9463"
+  ],
+  "no_source_page": 221,
+  "key_not_in_store": 1,
+  "held": [
+   {
+    "id": "s1-hem-9461",
+    "source_page": "NBK143129",
+    "since": "2026-12-21",
+    "deadline": "2026-12-22"
+   },
+   {
+    "id": "s1-hem-9463",
+    "source_page": "NBK507702",
+    "since": "2026-12-21",
+    "deadline": "2026-12-22"
+   }
+  ],
+  "measured_from": {
+   "chunk": "step1-8bc21f37d21da113.js",
+   "sha256": "8bc21f37d21da11352f5e9d746eb3f11bbd5acef0750e12110dac5c76dd69c9a"
+  },
+  "why": "provenance denominators for the Step 1 bank, measured in this pass: pinned rows carry a page_pin naming their source_page, no_page_key rows carry a pin that records no page key, null rows carry a null pin, absent rows carry no page_pin key at all. Written every publish so the trend is visible without re-measuring."
+ }
 }

@@ -1,0 +1,143 @@
+{
+ "fold": "Step 1 haematology blocks 14, 15 (reissued), 16 and 17 - sixteen items, with the block_kind strip and the two held rows pinned",
+ "at": "2026-12-21T09:50:07Z",
+ "lane": "step2ck-writer",
+ "payloads": [
+  {
+   "file": "STEP1-HOC-BATCH14-2026-12-21-91e3bb3c.json",
+   "sha256": "e7cc51fda18a850cf653dd5e4db304199f9fafbe3693f4c0eefe120c19ac533a",
+   "block": "block 14",
+   "ids": [
+    "s1-hem-9451",
+    "s1-hem-9452",
+    "s1-hem-9453",
+    "s1-hem-9454"
+   ]
+  },
+  {
+   "file": "STEP1-HOC-BATCH15-2026-12-21-9a3419dd.json",
+   "sha256": "1d83b19ad62a8b3b3015082cd494733d9c04cda20cc43c64b7caee6f5ab018c5",
+   "block": "block 15 (reissued)",
+   "ids": [
+    "s1-hem-9455",
+    "s1-hem-9456",
+    "s1-hem-9457",
+    "s1-hem-9458"
+   ],
+   "revision": "held on a content report at 11:48 and reissued at 11:49, before any fold: option B of 9457 was a clonal mutation a student could dismiss from the lab line alone (JAK2-negative) and is now an inherited haemoglobin with a raised oxygen affinity, which the arterial oxygen tension excludes rather than a genotype. Answer index still 0, options A, C, D and E byte-identical, nothing reordered, gate re-run exit 0. Revised before serving, not corrected after."
+  },
+  {
+   "file": "STEP1-HOC-BATCH16-2026-12-21-091eaa7c.json",
+   "sha256": "108bacd8bd3316f8efa313f975d0ffd6f5ea4a722405aca4c7b58ea95d2b1ce6",
+   "block": "block 16",
+   "ids": [
+    "s1-hem-9459",
+    "s1-hem-9460",
+    "s1-hem-9461",
+    "s1-hem-9462"
+   ]
+  },
+  {
+   "file": "STEP1-HOC-BATCH17-2026-12-21-6daef054.json",
+   "sha256": "d4801223a019ef9db5560ba442a26f5e759115b8911391ac23f80f479e0b7997",
+   "block": "block 17",
+   "ids": [
+    "s1-hem-9463",
+    "s1-hem-9464",
+    "s1-hem-9465",
+    "s1-hem-9466"
+   ]
+  }
+ ],
+ "op": "add_rows",
+ "expect": "absent (injected; the payloads arrive without it, and with zero patches it guards nothing here)",
+ "derived_from": {
+  "chunk": "step1-9f3d7d37fdf35cb1.js",
+  "rows": 5882
+ },
+ "applied_to": {
+  "chunk": "step1-0bd3e4aa465fa387.js",
+  "rows": 5914,
+  "note": "the served z1014 tip"
+ },
+ "produced": {
+  "chunk": "step1-8bc21f37d21da113.js",
+  "bytes": 21093872,
+  "sha256": "8bc21f37d21da11352f5e9d746eb3f11bbd5acef0750e12110dac5c76dd69c9a",
+  "rows": 5930
+ },
+ "staged_and_discarded": "an earlier z1015 staging carried block 15 before it was reissued (chunk step1-7321509125637b72.js, 5,922 rows). It existed only in the worktree and was never pushed, so discarding it is a discard, not a correction: nothing served ever carried the pre-reissue 9457.",
+ "rows_added": [
+  "s1-hem-9451",
+  "s1-hem-9452",
+  "s1-hem-9453",
+  "s1-hem-9454",
+  "s1-hem-9455",
+  "s1-hem-9456",
+  "s1-hem-9457",
+  "s1-hem-9458",
+  "s1-hem-9459",
+  "s1-hem-9460",
+  "s1-hem-9461",
+  "s1-hem-9462",
+  "s1-hem-9463",
+  "s1-hem-9464",
+  "s1-hem-9465",
+  "s1-hem-9466"
+ ],
+ "rows_changed": 2,
+ "rows_changed_detail": [
+  {
+   "id": "s1-hem-9426",
+   "change": "page_pin written from the page store attestation: NBK606118, page sha e40d757fec49..., build 112295a9, revision 2024-07-27"
+  },
+  {
+   "id": "s1-hem-9443",
+   "change": "page_pin written from the page store attestation: NBK1193, page sha a248375029ca..., build 112295a9, revision 2024-02-08"
+  }
+ ],
+ "held_rows": [
+  "s1-hem-9461",
+  "s1-hem-9463"
+ ],
+ "held_reason": "both are new rows whose source_page (NBK143129, NBK507702) has no other served row to corroborate it, so a pin would rest on one copy. Held pending the page store attestation against build 112295a9, deadline 2026-12-22, refusal armed for 2026-12-23.",
+ "pins": {
+  "before": {
+   "pinned": 5587,
+   "absent": 2
+  },
+  "after": {
+   "pinned": 5609,
+   "no_page_key": 216,
+   "null": 109,
+   "absent": 2,
+   "no_source_page": 221,
+   "key_not_in_store": 1,
+   "rows": 5930
+  },
+  "note": "the two attested rows came off the hold by verification, not by expiry; fourteen of the sixteen new rows took their pins from served twins; the two with no twin are the new holds"
+ },
+ "strip": {
+  "field": "block_kind",
+  "rows": 48,
+  "blocks": 12,
+  "record": "_dev/strip-record.json",
+  "note": "the writer keeps block_kind in its payload because the applier and the gate read it; the packer strips it from the served row; the record carries one line per block"
+ },
+ "guards": {
+  "before_values_held": "PASS (0 patches, so no before-values existed to hold)",
+  "reversal_reproduces_served_chunk": "PASS with the recorded exceptions: removing the sixteen new ids leaves 5912 of 5914 rows byte-identical to the z1014 chunk with block_kind removed; the only differences are the two rows pinned by attestation (s1-hem-9426, s1-hem-9443)",
+  "row_count_and_id_order_unchanged": "PASS (5914 + 16 = 5930, order preserved)",
+  "read_back_from_built_chunk": true
+ },
+ "gate": {
+  "name": "record v232",
+  "sha256": "d0e4fb46 (truncated in the manifests; the full hash did not reach this lane)",
+  "record": "v232",
+  "exit_code": 0,
+  "verdict": "exit 0, PARTIAL: 32 of 34 declared checks ran with input and none failed, 2 not applicable by the form of this file",
+  "fail_rows": 0,
+  "not_claimed": "any content comparison against the served bank",
+  "ran_on": "payload"
+ }
+}

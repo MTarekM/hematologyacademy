@@ -65,6 +65,7 @@ def main():
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--strip', default='')
+    ap.add_argument('--record', default='_dev/strip-record.json')
     a = ap.parse_args()
     if not (a.check or a.write):
         ap.error('give --check or --write')
@@ -97,6 +98,11 @@ def main():
         print('REFUSED: %s has no decision on record in step1-fields.json; record why it is refused first'
               % ', '.join(undecided))
         sys.exit(1)
+    hit = {}
+    for r in rows:
+        for f in want:
+            if f in r:
+                hit.setdefault(f, []).append(r.get('id'))
     for r in rows:
         for f in want:
             r.pop(f, None)
@@ -104,6 +110,44 @@ def main():
     h = hashlib.sha256(out).hexdigest()
     name = a.chunk.split('-')[0] + '-' + h[:16] + '.js'
     open(os.path.join(a.root, name), 'wb').write(out)
+    rec_path = a.record if os.path.isabs(a.record) else os.path.join(a.root, a.record)
+    bm_path = os.path.join(a.root, '_dev', 'block-map.json')
+    bmap = json.load(open(bm_path))['blocks'] if os.path.exists(bm_path) else {}
+    label = 'unknown'
+    try:
+        label = json.load(open(os.path.join(a.root, 'version.json')))['build']
+    except Exception:
+        pass
+    rec = {'why': 'What the packer stripped from the served rows, one line per block, so a field the applier '
+                  'and the gate read but the student must not see is recorded where the block itself is '
+                  'described instead of vanishing between the writer and the card.',
+           'entries': []}
+    if os.path.exists(rec_path):
+        rec = json.load(open(rec_path))
+    for f in want:
+        got = set(hit.get(f) or [])
+        lines, seen = [], set()
+        for blk, b in bmap.items():
+            ids = sorted(got & set(b['ids']))
+            if ids:
+                lines.append({'block': blk, 'payload': b.get('payload'), 'ids': ids})
+                seen |= set(ids)
+        unmapped = sorted(got - seen)
+        rec['entries'].append({
+            'build': label,
+            'field': f,
+            'rows': len(got),
+            'lines': lines,
+            'unmapped_ids': unmapped,
+            'note': ('stripped from the served row by _dev/field_filter_2026-12-21.py; the writer keeps the '
+                     'field in its payload and the applier and the gate read it there'),
+        })
+        print('strip record: %s on %d row(s) in %d block line(s)%s'
+              % (f, len(got), len(lines), ', %d unmapped' % len(unmapped) if unmapped else ''))
+        for ln in lines:
+            print('  %-10s %d row(s) %s' % (ln['block'], len(ln['ids']), ln['ids'][0] + '..' + ln['ids'][-1]))
+    os.makedirs(os.path.dirname(rec_path) or '.', exist_ok=True)
+    open(rec_path, 'w').write(json.dumps(rec, indent=1) + '\n')
     c2, _ = survey(rows)
     left = sorted(set(c2) - allowed)
     print('stripped %s; wrote %s %d B %d rows; unexpected now %d'

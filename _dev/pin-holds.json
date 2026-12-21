@@ -3,20 +3,41 @@
  "deadline": "2026-12-22",
  "holds": [
   {
+   "id": "s1-hem-9461",
+   "source_page": "NBK143129",
+   "computed_sha256": null,
+   "since": "2026-12-21",
+   "reason": "new row from block 16: no other served row pins this page key, so a pin would rest on one copy. Needs the page store attestation against build 112295a9.",
+   "clears_with": "the page store attests NBK143129 in build 112295a9, which turns the hold into a pin; failing that the row leaves the bank on 2026-12-22"
+  },
+  {
+   "id": "s1-hem-9463",
+   "source_page": "NBK507702",
+   "computed_sha256": null,
+   "since": "2026-12-21",
+   "reason": "new row from block 17: no other served row pins this page key, so a pin would rest on one copy. Needs the page store attestation against build 112295a9.",
+   "clears_with": "the page store attests NBK507702 in build 112295a9, which turns the hold into a pin; failing that the row leaves the bank on 2026-12-22"
+  }
+ ],
+ "cleared": [
+  {
    "id": "s1-hem-9426",
    "source_page": "NBK606118",
-   "computed_sha256": "e40d757fec49",
-   "reason": "no corroborating served row: the store copy exists but no other served row pins this key, so the pin would rest on one copy. Awaiting the store owner's attestation against store build 112295a9.",
-   "since": "2026-12-21",
-   "clears_with": "the store owner attests this page key in store build 112295a9, which turns the hold into a pin; failing that, the row leaves the bank on 2026-12-22"
+   "held_since": "2026-12-21",
+   "cleared_at": "2026-12-21",
+   "method": "verification",
+   "evidence": "page attested and hashed in store build 112295a9, page sha e40d757fec49",
+   "note": "came off the hold by verification, not by expiry"
   },
   {
    "id": "s1-hem-9443",
    "source_page": "NBK1193",
-   "computed_sha256": "a248375029ca",
-   "reason": "no corroborating served row: the store copy exists but no other served row pins this key, so the pin would rest on one copy. Awaiting the store owner's attestation against store build 112295a9.",
-   "since": "2026-12-21",
-   "clears_with": "the store owner attests this page key in store build 112295a9, which turns the hold into a pin; failing that, the row leaves the bank on 2026-12-22"
+   "held_since": "2026-12-21",
+   "cleared_at": "2026-12-21",
+   "method": "verification",
+   "evidence": "page attested and hashed in store build 112295a9, page sha a248375029ca",
+   "note": "came off the hold by verification, not by expiry"
   }
- ]
+ ],
+ "deadline_note": "two rows are held, both new rows with no twin; the deadline refuses the publish on 2026-12-23 if they are still unpinned"
 }
