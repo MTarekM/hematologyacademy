@@ -1,5 +1,5 @@
 {
- "why": "Rows that carry no page_pin and are exempt from the publish check, one id at a time. An entry is a hold, not a pin: nothing here claims a page was verified. Each entry names the row, the page key, the computed sha of the store copy, the reason it is held, when the hold started and when it must be re-justified or the row leaves the bank. No wildcards, no counts.",
+ "why": "Rows that carry no page_pin and are exempt from the publish check, one id at a time. An entry is a hold, not a pin: nothing here claims a page was verified. Each entry names the row, the page key, the computed sha of the store copy, the reason it is held, when the hold started and when it must be re-justified or the row leaves the bank. No wildcards, no counts. Each entry also says what would clear it.",
  "deadline": "2026-12-22",
  "holds": [
   {
@@ -7,14 +7,16 @@
    "source_page": "NBK606118",
    "computed_sha256": "e40d757fec49",
    "reason": "no corroborating served row: the store copy exists but no other served row pins this key, so the pin would rest on one copy. Awaiting the store owner's attestation against store build 112295a9.",
-   "since": "2026-12-21"
+   "since": "2026-12-21",
+   "clears_with": "the store owner attests this page key in store build 112295a9, which turns the hold into a pin; failing that, the row leaves the bank on 2026-12-22"
   },
   {
    "id": "s1-hem-9443",
    "source_page": "NBK1193",
    "computed_sha256": "a248375029ca",
    "reason": "no corroborating served row: the store copy exists but no other served row pins this key, so the pin would rest on one copy. Awaiting the store owner's attestation against store build 112295a9.",
-   "since": "2026-12-21"
+   "since": "2026-12-21",
+   "clears_with": "the store owner attests this page key in store build 112295a9, which turns the hold into a pin; failing that, the row leaves the bank on 2026-12-22"
   }
  ]
 }

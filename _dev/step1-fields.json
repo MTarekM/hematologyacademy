@@ -1,0 +1,124 @@
+{
+ "why": "The served Step 1 row's field set, frozen deliberately. The field map kept measuring the same shape - page_pin, source_page, then block_kind - because the build inherited whatever a writer passed through. This is the field set the bank carried at 5,882 rows, before the block_kind blocks, frozen with the chunk's sha, so a new field cannot arrive without someone editing this file on purpose. A field the app reads is added here with the read site beside it; a field nobody reads is refused by name and the build stops.",
+ "frozen_from": {
+  "chunk": "step1-9f3d7d37fdf35cb1.js",
+  "sha256": "9f3d7d37fdf35cb1ea5c22d2b95883a2c5b977d68e8baa2f6b9324666d27a1e2",
+  "rows": 5882
+ },
+ "limit": "This is a freeze of the served field set, not an audit of every read site in the app. It stops silent growth; it does not prove every field below is read.",
+ "fields": {
+  "ak": {
+   "rows": 5882
+  },
+  "answer": {
+   "rows": 5882
+  },
+  "ask": {
+   "rows": 5882
+  },
+  "ch": {
+   "rows": 5882
+  },
+  "chapter": {
+   "rows": 5882
+  },
+  "distractors": {
+   "rows": 5882
+  },
+  "explanation": {
+   "rows": 5882
+  },
+  "faC": {
+   "rows": 5881
+  },
+  "faH": {
+   "rows": 5881
+  },
+  "faK": {
+   "rows": 2379
+  },
+  "faL": {
+   "rows": 5695
+  },
+  "faS": {
+   "rows": 5881
+  },
+  "grp": {
+   "rows": 3342
+  },
+  "id": {
+   "rows": 5882
+  },
+  "n": {
+   "rows": 4636
+  },
+  "objective": {
+   "rows": 632
+  },
+  "options": {
+   "rows": 5882
+  },
+  "page": {
+   "rows": 11
+  },
+  "page_pin": {
+   "rows": 5882
+  },
+  "part": {
+   "rows": 5
+  },
+  "qaKey": {
+   "rows": 614
+  },
+  "reviewer": {
+   "rows": 571
+  },
+  "sec": {
+   "rows": 5882
+  },
+  "source": {
+   "rows": 5881
+  },
+  "source_book": {
+   "rows": 3884
+  },
+  "source_page": {
+   "rows": 5771
+  },
+  "source_second": {
+   "rows": 12
+  },
+  "source_url": {
+   "rows": 672
+  },
+  "status": {
+   "rows": 753
+  },
+  "stem": {
+   "rows": 5882
+  },
+  "step": {
+   "rows": 3350
+  },
+  "tag": {
+   "rows": 3236
+  },
+  "teaching_point": {
+   "rows": 40
+  },
+  "topic": {
+   "rows": 5882
+  },
+  "unverified": {
+   "rows": 1
+  }
+ },
+ "refused": {
+  "block_kind": {
+   "appeared": "with every Step 1 block since block 6: 16 rows at 5,898, 20 at 5,902, 32 at 5,914",
+   "evidence": "read nowhere in the served app bundle or the entry chunk; the field map measured it only on the rows those blocks added, never on an older row",
+   "means": "a writer-side field passed straight through the applier into the served row",
+   "action": "the writer lane is told; the next publish strips it with _dev/field_filter_2026-12-21.py --write --strip block_kind"
+  }
+ }
+}

@@ -107,6 +107,11 @@ def measure(root):
         out[family] = {'name': name, 'bytes': len(raw), 'sha256': h, 'rows': len(rows), 'distinct_ids': distinct}
         if family == 'ug':
             out['pin_absent'] = [r.get('id') for r in rows if 'page_pin' not in r]
+            pol = json.load(open(os.path.join(root, '_dev', 'step1-fields.json')))
+            fields = set()
+            for r in rows:
+                fields |= set(r)
+            out['fields_unexpected'] = sorted(fields - set(pol['fields']))
     for name, family in ((re.search(r'registry-[0-9a-f]{16}\.js', html).group(0), 'registry'),
                          (re.search(r'step1-subtopics-[0-9a-f]{8}\.js', html).group(0), 'ug_subtopics')):
         p = os.path.join(root, name)
@@ -129,9 +134,14 @@ def holds(root):
     return d.get('holds', []), d.get('deadline')
 
 
-def pin_gate(root, absent):
-    """Fail on an unpinned row unless it is named in the hold list. Always print the exemption line."""
+def pin_gate(root, absent, today=None):
+    """Fail on an unpinned row unless it is named in the hold list. Always print the exemption line.
+
+    The deadline is enforced here, not merely printed: past it, the same line becomes a refusal, so a publish
+    after the deadline cannot go out with a held row still unpinned.
+    """
     held, deadline = holds(root)
+    today = today or datetime.date.today()
     held_ids = [h['id'] for h in held]
     exempt = [i for i in absent if i in held_ids]
     failing = [i for i in absent if i not in held_ids]
@@ -141,14 +151,42 @@ def pin_gate(root, absent):
     for h in held:
         if h['id'] in exempt:
             print('  HOLD %s %s sha %s: %s' % (h['id'], h.get('source_page'), h.get('computed_sha256'), h.get('reason')))
+            if h.get('clears_with'):
+                print('       clears with: %s' % h['clears_with'])
+    expired = False
+    if exempt and deadline:
+        try:
+            dl = datetime.date.fromisoformat(deadline)
+        except ValueError:
+            print('PIN CHECK FAILED: the hold deadline %r is not a date' % deadline)
+            return False
+        if today > dl:
+            print('PIN CHECK FAILED: the hold deadline %s has passed (today %s); the %d held row(s) above must be '
+                  'pinned or removed from the bank before this publish' % (deadline, today.isoformat(), len(exempt)))
+            expired = True
     if failing:
         print('PIN CHECK FAILED: %d served row(s) carry no page_pin and are not held: %s'
               % (len(failing), ', '.join(failing[:20])))
-        return False
-    return True
+    return not (failing or expired)
 
 
 AUTHORITATIVE = ('index.html ha-build', 'sw.js BUILD', 'version.json build', 'build.json build')
+
+
+def field_gate(root, unexpected):
+    """Fail the publish on a field the repo has not decided to serve. A writer adding one is telling us
+    something, so it stops the build rather than being dropped on the floor."""
+    if not unexpected:
+        print('FIELD CHECK OK: every field is in the frozen served set')
+        return True
+    pol = json.load(open(os.path.join(root, '_dev', 'step1-fields.json')))
+    refused = pol.get('refused') or {}
+    print('FIELD CHECK FAILED: %d field(s) outside the frozen served set: %s'
+          % (len(unexpected), ', '.join(unexpected)))
+    for f in unexpected:
+        note = refused.get(f)
+        print('  %s%s' % (f, ' - refused: ' + note['evidence'] if note else ' - no decision on record'))
+    return False
 
 
 def check_labels(root, only=None):
@@ -176,6 +214,8 @@ def main():
     ok, lab = check_labels(root)
     if a.check:
         m = measure(root)
+        if not field_gate(root, m.get('fields_unexpected') or []):
+            sys.exit(1)
         if not pin_gate(root, m.get('pin_absent') or []):
             print('run _dev/pin_pass_2026-12-21.py --write --chunk <chunk> before publishing')
             sys.exit(1)
@@ -192,6 +232,8 @@ def main():
         refuse('the authoritative labels disagree before the write; fix the label, not the records')
     build = lab_auth['version.json build']
     m = measure(root)
+    if not field_gate(root, m.get('fields_unexpected') or []):
+        refuse('the chunk carries a field the repo has not decided to serve; see FIELD CHECK above')
     if not pin_gate(root, m.get('pin_absent') or []):
         refuse('%d served row(s) carry no page_pin and are not held; run _dev/pin_pass_2026-12-21.py --write first'
                % len(m['pin_absent']))
