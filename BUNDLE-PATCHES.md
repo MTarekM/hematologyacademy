@@ -1,3 +1,7 @@
+## z1073 (2026-12-23): sealed gap pack v2 (ASH 2026 papers 51-88)
+
+- essays-1c5914b1b8676d8a.bin (829,284 bytes, sha256 matches name) appended last in essays-index.json. Sealed by Mo in Admin from essay-gaps-pack-v2.json.gz (data/fillOnly): 283 essay sets (ash24 103, ash25 68, sap8 25, sap9 49, ash26 51-88 38) and 38 lectures (ash26 51-88), built from the app's own items. Fills gaps only; existing sets and lectures stay.
+
 # Patches made to the served App chunk
 
 The app source is not reachable. Every change to the running app since 6 December is a byte patch to the built chunk, recorded here at the moment it is made. This file is append-only: an entry is written when the patch is applied, never reconstructed later.
