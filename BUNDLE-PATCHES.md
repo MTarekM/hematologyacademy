@@ -359,3 +359,10 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Members never see it: the Admin screen exists only for the owner, and the script does nothing anywhere else.
 - Verified before push: node --check; a fixture-only harness (commit 90c7a84, removed in the next commit, no network): no section while Admin is closed, one section after Recent activity in the same box style, back again after leaving and reopening Admin, and a made-up pack sealed, decrypted back byte for byte, name matched its hash, key not in the file.
 - Not verified: the live Admin screen with the owner's real sign-in.
+
+### z1066 - Save to Drive on the in-app sealer (23 Dec 2026)
+
+- Scope: admin-sealer-06f0a4a2e9c0c0d8.js replaces admin-sealer-cd34249aa85fee07.js in index.html (old file kept for rollback). Nothing else changes; admin.html keeps its own sealer.
+- After sealing, a Save to Drive button puts the same sealed-pack.json text into a "Hematology Academy sealed packs" folder in the owner's own Google Drive, named sealed-pack-YYYY-MM-DD-HHMM.json. It asks Google, on the button press, for the drive.file permission only (the site can see only files it made), with the app's own client id from window.__CFG and the owner's email as the hint. The download still happens as before. The content key is never in the upload.
+- Verified before push: node --check; a fixture-only harness (commits a97e706 to a889837, removed in the next commit; fake Google sign-in and fake Drive, no network) passed 13 checks: button off until sealed, drive.file only, client id and hint, folder made once and reused, file in that folder with the dated name, Drive copy identical to the download, Drive token sent only to Google, key absent, success and refusal messages.
+- Not verified: real Google consent and Drive upload with the owner's account.
