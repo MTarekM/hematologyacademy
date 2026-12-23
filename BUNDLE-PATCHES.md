@@ -393,3 +393,11 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Rebuild offline-files.json (python3 -I _dev/offline/build.py --manifest) whenever the page, entry or app chunk names new files; meta.json and essays-index.json packs are read live.
 - Verified before push: node --check on every new file; the entry minus the helper and splices equals the z1068 entry byte for byte; a fixture-only harness (_dev/offline-harness, removed in the next commit; fake server, Cache Storage, IndexedDB and DOM, no network) passed 81 checks across the worker, the grant, the essays fallback, saving and the section. tests/keep-list.test.mjs --local and tests/draw-dedupe.test.mjs fail the same way on z1068 before this change (a missing step1 rollback file; the dedupe call-site check).
 - Not verified: a real browser (none can run here) and a signed-in member's device going offline.
+
+### z1070 - the offline copy keeps itself current (23 Dec 2026)
+
+- Scope: offline-a10c0898c5c82c60.js replaces offline-a2eb2c64b5cf47c7.js in index.html (old file kept for rollback); offline-files.json rebuilt; build stamps. No worker logic, entry, essays script, pack or data changed.
+- A member who pressed Save everything is remembered (localStorage ha-off-all); on each online open, and when the app comes back to the screen at most every 30 minutes, every group is checked against the live meta.json and essays-index.json and anything new (packs, lecture pictures, downloads, atlas) is saved by itself. Remove pictures and downloads ends that.
+- The section says "New since your last save: ..." with an "Update saved copy (size)" button when something is not saved yet, and that new content is saved by itself.
+- Still a manual step for future builds: when a build names a new file outside meta.json and essays-index.json (a new add-on script or lazy chunk), run python3 -I _dev/offline/build.py --manifest so offline-files.json lists it. Script tags and import-map entries on the page are picked up at run time without it.
+- Verified before push: node --check; the fixture harness (_dev/offline-harness, removed in the next commit) passed 87 checks, including a lecture pack and an essays pack added after the first save being saved by themselves on the next online open.

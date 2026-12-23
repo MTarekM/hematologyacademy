@@ -1,4 +1,4 @@
-/* Hematology Academy - offline use (z1069).
+/* Hematology Academy - offline use (z1069, kept current z1070).
    1. After a member's bank opens online, the core (the app itself, the question bank, essays,
       conference packs) is saved on this device in the background, so the app opens with no
       internet next time. Skipped when the browser asks to save data.
@@ -192,20 +192,26 @@
   async function grant() { try { return window.__haOfflineGrant ? await window.__haOfflineGrant() : null; } catch (e) { return null; } }
   function saveData() { try { return !!(navigator.connection && navigator.connection.saveData); } catch (e) { return false; } }
   var autoTried = false;
+  function wantsAll() { try { return localStorage.getItem("ha-off-all") === "1"; } catch (e) { return false; } }
   async function autoCore() {
     if (autoTried || !hasCaches()) return;
     if (!window.__haAppReady || navigator.onLine === false || window.__haOfflineMode || saveData()) return;
     if (!(await grant())) return;
     autoTried = true;
+    window.__haOffChecked = Date.now();
     try {
       var p = await plan();
       var mark = p.build + "|" + p.sig;
       var s = await status(p);
+      // A member who pressed Save everything keeps everything current: new packs, lectures,
+      // downloads and atlas pictures are saved on each online open too.
+      var names = wantsAll() ? ["core", "lectures", "downloads", "atlas"] : ["core"];
       var done = false;
-      try { done = localStorage.getItem("ha-off-core") === mark; } catch (e) {}
-      if (done && s.groups.core.have === s.groups.core.n) return;
-      var r = await save(p, ["core"], { workers: 2, prune: true, progress: function () { render(); } });
-      if (!r.failed.length) { try { localStorage.setItem("ha-off-core", mark); } catch (e) {} }
+      try { done = localStorage.getItem("ha-off-core") === mark + "|" + names.length; } catch (e) {}
+      var complete = names.every(function (n) { return s.groups[n].have === s.groups[n].n; });
+      if (done && complete) return;
+      var r = await save(p, names, { workers: 2, prune: true, progress: function () { render(); } });
+      if (!r.failed.length) { try { localStorage.setItem("ha-off-core", mark + "|" + names.length); } catch (e) {} }
     } catch (e) {
       try { console.info("[offline] core save stopped:", e && e.message || e); } catch (_) {}
     }
@@ -262,8 +268,10 @@
           var t = s[n]; all += t.bytes;
           if (t.have < t.n) { missing.push(LABEL[n] + " (" + mb(t.bytes - t.haveBytes) + ")"); rest += t.bytes - t.haveBytes; }
         });
-        kids.push(line(missing.length ? "Not saved yet: " + missing.join(", ") + "."
+        var all2 = wantsAll();
+        kids.push(line(missing.length ? (all2 ? "New since your last save: " : "Not saved yet: ") + missing.join(", ") + "."
           : "Lecture pictures, downloads and atlas pictures are saved too (" + mb(all) + ")."));
+        if (all2) kids.push(line("New content is saved by itself each time you open the app online."));
         var run = RUN;
         if (run) {
           var pct = run.total ? Math.min(100, Math.round(run.done / run.total * 100)) : Math.round(run.filesDone / Math.max(1, run.files) * 100);
@@ -273,7 +281,8 @@
           if (run.big) kids.push(el("button", { type: "button", class: "en-mini en-mini-ghost", style: "margin-top:6px", text: "Stop", on: function () { run.stop = true; VIEW.msg = "Stopped. What was saved stays saved."; } }));
         } else {
           var btns = [];
-          if (missing.length && VIEW.g) btns.push(el("button", { type: "button", class: "en-mini", text: "Save everything (" + mb(rest) + ")", on: saveAll }));
+          var coreMissing = c.have < c.n;
+          if ((missing.length || (coreMissing && all2)) && VIEW.g) btns.push(el("button", { type: "button", class: "en-mini", text: (all2 ? "Update saved copy (" : "Save everything (") + mb(rest + (coreMissing ? c.bytes - c.haveBytes : 0)) + ")", on: saveAll }));
           if (s.lectures.have + s.downloads.have + s.atlas.have > 0) {
             btns.push(el("button", { type: "button", class: "en-mini en-mini-ghost", text: VIEW.armed ? "Press again to remove" : "Remove pictures and downloads", on: removeAll }));
           }
@@ -305,12 +314,14 @@
     if (RUN) RUN.big = true;
     render();
     var r = await pr;
+    if (!r.stop && !r.failed.length) { try { localStorage.setItem("ha-off-all", "1"); } catch (e) {} }
     VIEW.msg = r.stop ? VIEW.msg : (r.failed.length ? r.failed.length + " files could not be saved. Press Save again to retry them." : "Everything is saved for offline use.");
     await refresh();
   }
   async function removeAll() {
     if (!VIEW.armed) { VIEW.armed = true; render(); setTimeout(function () { VIEW.armed = false; render(); }, 5000); return; }
     VIEW.armed = false;
+    try { localStorage.removeItem("ha-off-all"); } catch (e) {}
     try { await removeExtras(VIEW.p); VIEW.msg = "Removed. The app and the question bank stay saved."; } catch (e) { VIEW.msg = "Could not remove them just now."; }
     await refresh();
   }
@@ -355,6 +366,12 @@
   } catch (e) {}
   setInterval(poll, 2000);
   window.addEventListener("online", function () { autoTried = false; poll(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible" || RUN) return;
+    if (BOX) refresh();
+    // At most every 30 minutes, look again for content added since the last save.
+    if (Date.now() - (window.__haOffChecked || 0) > 18e5) autoTried = false;
+  });
 
   // For tests and for the owner's console. No key or member data is reachable through this.
   window.__haOffline = { plan: plan, status: status, save: save, prune: prune, removeExtras: removeExtras, keyFor: keyFor, immutable: immutable, autoCore: autoCore };
