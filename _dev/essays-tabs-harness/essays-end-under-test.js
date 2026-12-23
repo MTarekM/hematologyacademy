@@ -932,7 +932,10 @@
     + '[data-ha-ash-body] ul,[data-ha-ash-body] ol{margin:6px 0 0;padding-left:20px}'
     + '[data-ha-ash-body] li{margin:4px 0}'
     + '[data-ha-ash-body] .ha-kind{font-weight:600}'
-    + '[data-ha-ash-body] *{overflow-wrap:anywhere}';
+    + '[data-ha-ash-body] *{overflow-wrap:anywhere}'
+    /* the essays panel puts its own Essay questions pill beside any Lecture button; inside our body that
+       pill duplicates our own tab, so it is hidden here and only here */
+    + '[data-ha-ash-body] [data-ha-essay],[data-ha-ash-body] [data-ha-abstract]{display:none!important}';
 
   function styleOnce() {
     var st = document.getElementById('ha-essays-end-style');
@@ -1301,7 +1304,7 @@
       + '<span style="font-size:12px;opacity:.7">' + esc(setCounts(s, key)) + '</span></button>';
   }
   function groupHead(t) { return '<div role="heading" aria-level="3" style="margin:10px 0 0;font-size:15px;font-weight:700">' + esc(t) + '</div>'; }
-  var LEAD = ', laid out the same way: short essays, long essays, and the model answer, mark scheme and references behind a button. Reading only. Your questions and progress are untouched.';
+  var LEAD = ', laid out the same way: a lecture first where one is written, then short and long essays with the model answer, mark scheme and references behind a button. Reading only. Your questions and progress are untouched.';
 
   function sapSets(D) {
     var sets = (D && D.sets) || {}, lx = (D && D.lectures) || {}, out = [], seen = {}, k, s, m, surf;
