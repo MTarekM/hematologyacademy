@@ -5,6 +5,7 @@
 window.ACADEMY_ADMIN={url:'https://fixture.invalid',anonKey:'fixture'}; window.__CFG={clientId:'fixture-client'};
 var KEY=new Uint8Array(32); for(var i=0;i<32;i++)KEY[i]=i*5+1;
 function b64(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}
+Object.keys(localStorage).forEach(function(k){if(k.indexOf('sb-')===0)localStorage.removeItem(k);});
 localStorage.setItem('sb-fixture-auth-token',JSON.stringify({access_token:'tok',refresh_token:'r',expires_at:Math.floor(Date.now()/1000)+3600,user:{email:'owner@example.test'}}));
 var calls=[], tokenReq=null, folders=[], uploads=[], DENY=false;
 window.google={accounts:{oauth2:{initTokenClient:function(c){tokenReq=c;return{requestAccessToken:function(){setTimeout(function(){c.callback(DENY?{error:'access_denied'}:{access_token:'drive-tok'});},10);}};}}}};
