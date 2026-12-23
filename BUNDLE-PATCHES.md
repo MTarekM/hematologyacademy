@@ -401,3 +401,11 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - The section says "New since your last save: ..." with an "Update saved copy (size)" button when something is not saved yet, and that new content is saved by itself.
 - Still a manual step for future builds: when a build names a new file outside meta.json and essays-index.json (a new add-on script or lazy chunk), run python3 -I _dev/offline/build.py --manifest so offline-files.json lists it. Script tags and import-map entries on the page are picked up at run time without it.
 - Verified before push: node --check; the fixture harness (_dev/offline-harness, removed in the next commit) passed 87 checks, including a lecture pack and an essays pack added after the first save being saved by themselves on the next online open.
+
+### z1071 - Admin: code and grant days capped at 10 years; a code's Days and expiry date move together (23 Dec 2026)
+
+- Scope: one new add-on script, admin-days-cf8a4f359eed3762.js, wired after admin-sealer-06f0a4a2e9c0c0d8.js in index.html; offline-files.json rebuilt so the offline copy lists it; build stamps. No App chunk, entry, worker logic, pack or data changed.
+- Why: a code made with a Days value in the millions made the database's redeem_code step fail with "timestamp out of range", so that code could not open the bank (seen 23 Dec 19:34 UTC with the owner's code in a fresh browser). Inferred from the error and the Admin form; the database function itself is not in any repository.
+- What it does, on the owner's Admin screen only: "Days the code gives" and "Days of access" cannot go above 3650; "Code expiry date" and "New expiry date" cannot go past 10 years from today. In the Create a code row, typing Days fills the expiry date (today plus that many days), and picking an expiry date fills Days, the second box filled just after the app takes the first.
+- Existing codes are untouched: a code that already carries a huge Days value still fails; make a new code for that person.
+- Verified before push: node --check; a fixture-only harness with React 18 controlled inputs under the app's own labels (commits 2f72b01 to 49b8a72, removed in the next commit) passed 9 checks: the note, days to date, date to days, huge days capped, far date capped, grant days capped and normal grant kept, existing-code new expiry capped and normal kept.
