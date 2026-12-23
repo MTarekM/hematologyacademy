@@ -402,7 +402,14 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Still a manual step for future builds: when a build names a new file outside meta.json and essays-index.json (a new add-on script or lazy chunk), run python3 -I _dev/offline/build.py --manifest so offline-files.json lists it. Script tags and import-map entries on the page are picked up at run time without it.
 - Verified before push: node --check; the fixture harness (_dev/offline-harness, removed in the next commit) passed 87 checks, including a lecture pack and an essays pack added after the first save being saved by themselves on the next online open.
 
-### z1071 - Admin: code and grant days capped at 10 years; a code's Days and expiry date move together (23 Dec 2026)
+### z1072 (2026-12-23): lectures and essays for ASH Education papers built on the member's device
+
+- essays-end-04518f5e12a41e2e.js replaced by essays-end-0ab6e9dbe16a5b1c.js (index.html, offline-files.json).
+- After the essay packs merge, every ASH Education paper whose questions the app holds in window.__D but that no pack covers gets a lecture and an essay set built in the browser from those questions only, with the same rules as _tools essay-lectures build.py / build_fill.py (checked: identical output on 38 papers). Today this is ASH 2026 papers 1-50. A pack's own set or lecture always wins (by canon key). Nothing is stored or sent; no content is in this repo, only the code and the 50 paper titles.
+- Waits up to 6 s for window.__waitD before building, so lazily loaded data is included.
+- ASH 2026 papers 51-88 keep their questions in the app chunk, not window.__D; their lectures and essays ship in the sealed gap pack (essay-gaps-pack-v2) instead.
+
+## z1071 - Admin: code and grant days capped at 10 years; a code's Days and expiry date move together (23 Dec 2026)
 
 - Scope: one new add-on script, admin-days-cf8a4f359eed3762.js, wired after admin-sealer-06f0a4a2e9c0c0d8.js in index.html; offline-files.json rebuilt so the offline copy lists it; build stamps. No App chunk, entry, worker logic, pack or data changed.
 - Why: a code made with a Days value in the millions made the database's redeem_code step fail with "timestamp out of range", so that code could not open the bank (seen 23 Dec 19:34 UTC with the owner's code in a fresh browser). Inferred from the error and the Admin form; the database function itself is not in any repository.
