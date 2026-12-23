@@ -20,3 +20,11 @@ Test: `node test-run.mjs <conf-updates-*.js> <conf-updates-data-*.json>` (fake D
 model answers, Area-chip follow, hide/show, removal).
 
 Not checked: a signed-in render on the live site.
+
+## v2 (build z1059)
+Diseases come from the app's own lists (the 49-chapter map and the disease clause map in the App chunk), regrouped
+into 52 entities under Transplant, Malignant and Classical (entities.py). build2.py maps every screened abstract to
+its diseases by title, scores it (phase 3, randomised, late-breaking, phase 2, size, meta-analysis), keeps every
+phase 3, randomised and late-breaking abstract plus the strongest others per section, and writes
+conf-updates-data-v2.json. Run: python3 build2.py <academy-conf-2026-12-05.json.gz>. Panel: conf-updates-v2.js.
+Test: node test-run-v2.mjs conf-updates-db81e2d22cd4da6d.js conf-updates-data-404ab893b61135ff.json

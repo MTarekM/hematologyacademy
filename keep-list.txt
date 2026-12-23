@@ -3440,3 +3440,5 @@ version.json                               # the served build pointer
 # --- atlas images: 979 .jpg files, 57741698 B
 conf-updates-e1f82c628e3c1851.js                # named by the served page (script src, conference key updates panel)
 conf-updates-data-e0a3cc7acaf4fd28.json         # named by conf-updates-e1f82c628e3c1851.js at runtime
+conf-updates-db81e2d22cd4da6d.js                # named by the served page (script src, conference key updates panel v2)
+conf-updates-data-404ab893b61135ff.json         # named by conf-updates-db81e2d22cd4da6d.js at runtime
