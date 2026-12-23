@@ -366,3 +366,11 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - After sealing, a Save to Drive button puts the same sealed-pack.json text into a "Hematology Academy sealed packs" folder in the owner's own Google Drive, named sealed-pack-YYYY-MM-DD-HHMM.json. It asks Google, on the button press, for the drive.file permission only (the site can see only files it made), with the app's own client id from window.__CFG and the owner's email as the hint. The download still happens as before. The content key is never in the upload.
 - Verified before push: node --check; a fixture-only harness (commits a97e706 to a889837, removed in the next commit; fake Google sign-in and fake Drive, no network) passed 13 checks: button off until sealed, drive.file only, client id and hint, folder made once and reused, file in that folder with the dated name, Drive copy identical to the download, Drive token sent only to Google, key absent, success and refusal messages.
 - Not verified: real Google consent and Drive upload with the owner's account.
+
+### z1067 - ASH Education 2025 essays and the essay lectures, as a locked pack (23 Dec 2026)
+
+- Scope: one new encrypted pack, essays-df37bd4c3b6d5c65.bin, appended as the last entry of essays-index.json. No script, App chunk or entry changes.
+- What it holds: 68 ASH Education 2025 essay sets and 245 lectures (keyed by set; ASH 2024, ASH 2025, ASH-SAP 8th and 9th), built in the private source repository (branch essay-lectures-2026-12-23). The z1063 tab code shows each lecture in the Lecture tab before its set's essay questions.
+- Sealed by the owner on the in-app Admin screen with the site's content key and saved to his Drive; the key never left his browser. The pack is AES-GCM ciphertext only; no plaintext content is in this repository.
+- Merging: sets, index, map and lectures merge per key, a later pack winning per key, so the existing 338 sets stay as they are.
+- Verified before push: the sealed file's sha256 matches its name and its "sha256" field; its length is the plain pack's length plus the 16-byte tag (824,717 + 16 = 824,733), and the sealer reported 68 essay sets and 245 lectures. Not verified: decrypting it here (no key here) or a signed-in member's view.
