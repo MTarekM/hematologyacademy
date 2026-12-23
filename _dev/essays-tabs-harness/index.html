@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Essay tabs harness (fixture data only)</title>
+<link rel="stylesheet" href="../../theme.css"/>
+<link rel="stylesheet" href="../../assets/index-90b32409.css"/>
+<script>
+/* Test harness for the ASH-SAP / ASH Education tabs. Fixture data only, a throwaway key, no real
+   content and no network beyond this folder. ?v=old loads the z1056 script, anything else the fix. */
+window.__log=[];window.addEventListener('error',function(e){window.__log.push('ERR '+e.message)});
+window.ACADEMY_ADMIN={url:'https://harness.invalid',anonKey:'fixture'};
+localStorage.setItem('sb-harness-auth-token',JSON.stringify({access_token:'fixture',refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+86400}));
+(function(){var of=window.fetch.bind(window);var FIX=null;
+ function fx(){return FIX?Promise.resolve(FIX):of('fixture.json').then(function(r){return r.json()}).then(function(j){FIX=j;return j})}
+ window.fetch=function(u,o){u=String(u&&u.url||u);
+  if(u.indexOf('/functions/v1/content-key')>=0)return fx().then(function(j){return new Response(JSON.stringify({key:j.key}),{headers:{'Content-Type':'application/json'}})});
+  if(/essays-index\.json$/.test(u))return fx().then(function(j){return new Response(JSON.stringify({v:1,packs:[{n:'fixture-pack.bin',iv:j.iv}]}),{headers:{'Content-Type':'application/json'}})});
+  if(u.indexOf('harness.invalid')>=0)return Promise.resolve(new Response('[]',{status:200}));
+  return of(u,o)}})();
+</script></head><body><div id="root"></div>
+<script>
+/* A small stand-in for the app's Review screen, built from the app's own JSX (function ud): same
+   nesting, classes and inline styles. Like React, it keeps its elements and patches only the props
+   whose value changed from its own last render, so a DOM change made by another script survives
+   until this "app" itself changes that prop. */
+(function(){
+ var GRPS=['Adult haematology','Guidelines','PACES','Paediatric haematology','General paediatrics'];
+ var TOP={'Adult haematology':['Iron deficiency','Acute GVHD','AML'],'Guidelines':['NCCN MDS','BSH ITP'],'PACES':['Respiratory examination'],'Paediatric haematology':['Sickle cell'],'General paediatrics':['Fever']};
+ var st={d:'Adult haematology'},prev={},btns={};
+ function tabCss(on){return 'padding:6px 12px;font-size:13px;white-space:nowrap;border-color:'+(on?'var(--ds-teal)':'var(--ds-hairline)')+';background:'+(on?'var(--accent-soft,#b3141f0f)':'var(--surface,#fff)')+';color:var(--ds-teal);font-weight:'+(on?700:600)}
+ var root=document.getElementById('root'),col=document.createElement('div');col.style.cssText='margin:6px 0 16px;max-width:720px';
+ var head=document.createElement('div');head.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px';
+ var back=document.createElement('button');back.type='button';back.className='qb-toggle';back.textContent='Back to start';
+ var b=document.createElement('b');b.textContent='Review (Lectures and Guidelines)';
+ var row=document.createElement('div');row.style.cssText='display:flex;gap:6px;flex-wrap:wrap;width:100%;margin:2px 0 0;padding-bottom:2px';
+ GRPS.forEach(function(g){var x=document.createElement('button');x.type='button';x.textContent=g;x.onclick=function(){set(g)};btns[g]=x;row.appendChild(x)});
+ head.appendChild(back);head.appendChild(b);head.appendChild(row);col.appendChild(head);
+ var search=document.createElement('input');search.type='search';search.placeholder='Search lectures and guidelines';search.style.cssText='width:100%;max-width:520px;padding:9px 12px;margin:4px 0 8px';col.appendChild(search);
+ var cnt=document.createElement('p');cnt.className='qb-stem';cnt.setAttribute('data-test','app-count');col.appendChild(cnt);
+ var list=document.createElement('div');list.style.cssText='display:grid;gap:10px';list.setAttribute('data-test','app-list');col.appendChild(list);
+ root.appendChild(col);
+ function render(){GRPS.forEach(function(g){var on=st.d===g,cls='qb-toggle'+(on?' on':''),css=tabCss(on);var p=prev[g]||{};
+   if(p.cls!==cls)btns[g].className=cls; if(p.css!==css)btns[g].style.cssText=css; prev[g]={cls:cls,css:css}});
+  cnt.textContent=TOP[st.d].length+' topics in this category, laid out the same way.';
+  list.innerHTML='';TOP[st.d].forEach(function(t){var x=document.createElement('button');x.type='button';x.className='qb-toggle';x.style.cssText='padding:14px 16px;text-align:left;cursor:pointer;width:100%';x.innerHTML='<b>'+t+'</b><br><span style="font-size:12.5px;opacity:.8">'+st.d+'</span>';list.appendChild(x)});}
+ function set(g){if(st.d===g)return;st.d=g;render()}  /* same value: no re-render, like useState */
+ render();window.__appState=st;
+})();
+</script>
+<script>
+var v=new URLSearchParams(location.search).get('v');
+var s1=document.createElement('script');s1.src='../../essays-panel-718f17c1c6ca1819.js';document.body.appendChild(s1);
+var s2=document.createElement('script');s2.src=v==='old'?'../../essays-end-1dfa0904653ded30.js':'essays-end-under-test.js';document.body.appendChild(s2);
+</script></body></html>
