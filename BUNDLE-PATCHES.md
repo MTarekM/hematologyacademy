@@ -357,3 +357,5 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Scope: one new add-on script, admin-sealer-cd34249aa85fee07.js, wired at the end of index.html. No App chunk, entry, pack, index or data changed; admin.html and pack-sealer-b4fbf74bd03c3201.js are untouched.
 - What it does: whenever the owner's Admin screen is open (it finds the "Recent activity" section), it adds one "Seal a content pack" section after it, styled like its neighbours. The sealing is the same as z1064's: own stored sign-in, key in memory only, one sealed-pack.json download.
 - Members never see it: the Admin screen exists only for the owner, and the script does nothing anywhere else.
+- Verified before push: node --check; a fixture-only harness (commit 90c7a84, removed in the next commit, no network): no section while Admin is closed, one section after Recent activity in the same box style, back again after leaving and reopening Admin, and a made-up pack sealed, decrypted back byte for byte, name matched its hash, key not in the file.
+- Not verified: the live Admin screen with the owner's real sign-in.
