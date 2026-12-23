@@ -344,3 +344,10 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - The lectures and the 2025 essay sets themselves are kept locked: built in the private source repository (branch essay-lectures-2026-12-23, tools/essay-lectures), to be encrypted with the content key and added as a pack.
 - The essays panel's own Essay questions pill is hidden inside the tab body only, where it duplicated the new tab.
 - Verified before push: node --check; a fixture-only harness (commit 80450b5, removed again in the next commit): lists with lecture-only entries, Lecture and Essay questions tabs, edition subtabs, year subtabs.
+
+### z1064 - pack sealer on the owner console (23 Dec 2026)
+
+- Scope: admin.html gains a "Seal a content pack" section, run by pack-sealer-b4fbf74bd03c3201.js. Nothing in the app, entry, packs, index or data changes.
+- What it does: in the owner's own browser, it reads the question bank's stored sign-in on this site, fetches the content key from the content-key function with that sign-in, locks a chosen .json.gz pack with AES-GCM and a fresh iv, checks it decrypts back byte for byte, and downloads one file, sealed-pack.json: { n: essays-<first 16 hex of the ciphertext sha256>.bin, iv, sha256, bytes, contains, data: base64 ciphertext }. The key is used in memory only: never shown, stored, logged or sent anywhere else, and not in the output file.
+- Deploying a sealed pack: write data to n as bytes, append { n, iv } as the last entry of essays-index.json, bump stamps.
+- Verified before push: node --check; a fixture-only harness (commit ff637e9, removed in the next commit) sealed a made-up pack, and the output decrypted with the fixture key, its name matched its hash, and the key did not appear in the file.
