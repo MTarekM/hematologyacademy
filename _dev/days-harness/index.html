@@ -31,9 +31,9 @@ window.addEventListener('load',async function(){
   await wait(300);
   ok('note shown', !!document.querySelector('[data-ha-days-note]'));
   type('Days the code gives','90'); await wait(100);
-  ok('days 90 sets expiry to today+90 (state '+ST.exp+')', ST.exp===plus(90) && ST.days==='90');
+  ok('days 90 sets expiry to today+90 (state '+ST.days+' / '+ST.exp+' want '+plus(90)+')', ST.exp===plus(90) && ST.days==='90');
   type('Code expiry date',plus(400)); await wait(100);
-  ok('expiry +400 sets days 400 (state '+ST.days+')', ST.days==='400' && ST.exp===plus(400));
+  ok('expiry +400 sets days 400 (state '+ST.days+' / '+ST.exp+' want '+plus(400)+')', ST.days==='400' && ST.exp===plus(400));
   type('Days the code gives','99999999'); await wait(100);
   ok('huge days capped at 3650 (state '+ST.days+', '+ST.exp+')', ST.days==='3650' && ST.exp===plus(3650));
   type('Code expiry date','2999-01-01'); await wait(100);
