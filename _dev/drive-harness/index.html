@@ -34,7 +34,7 @@ window.addEventListener('load',async function(){
   var dl=await new Promise(function(r){var x=new XMLHttpRequest();x.open('GET',captured);x.onload=function(){r(x.responseText);};x.send();});
   drive.click(); await until(function(){return uploads.length;}); await wait(100);
   ok('asks Google for drive.file only', tokenReq && tokenReq.scope==='https://www.googleapis.com/auth/drive.file');
-  ok('uses the app client id and owner email hint', tokenReq.client_id==='fixture-client' && tokenReq.login_hint==='owner@example.test');
+  ok('uses the app client id and owner email hint ['+tokenReq.client_id+' / '+tokenReq.login_hint+' / keys: '+Object.keys(localStorage).filter(function(k){return k.indexOf('sb-')===0;}).join(',')+']', tokenReq.client_id==='fixture-client' && tokenReq.login_hint==='owner@example.test');
   ok('creates the folder once', folders.length===1);
   var body=uploads[0].body, meta=JSON.parse(body.split('\r\n\r\n')[1].split('\r\n')[0]);
   ok('file goes in that folder', meta.parents[0]==='fold1' && /^sealed-pack-\d{4}-\d\d-\d\d-\d{4}\.json$/.test(meta.name));
