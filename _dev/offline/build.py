@@ -18,7 +18,7 @@ import hashlib, json, os, re, sys, datetime
 
 ROOT = os.getcwd()
 HERE = os.path.join(ROOT, '_dev', 'offline')
-BUILD = 'z1069'
+BUILD = 'z1070'
 OLD_ENTRY = 'assets/index-eeb71cc21b44390d.js'
 OLD_PANEL = 'essays-panel-bf9c62309fb06031.js'
 OLD_END = 'essays-end-9b757721232333b7.js'

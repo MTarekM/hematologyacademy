@@ -3454,5 +3454,6 @@ assets/index-d32d5acb8928fc7e.js           # served entry (z1069, offline grant)
 assets/index-eeb71cc21b44390d.js           # ROLLBACK - entry of z1061 to z1068
 essays-panel-460b1303efb8c459.js           # named by the served page (script src, essays panel, z1069)
 essays-end-04518f5e12a41e2e.js             # named by the served page (script src, essays end section, z1069)
-offline-a2eb2c64b5cf47c7.js                # named by the served page (script src, offline use, z1069)
+offline-a2eb2c64b5cf47c7.js                # ROLLBACK - offline use of z1069
 offline-files.json                         # read by offline-a2eb2c64b5cf47c7.js (offline file list)
+offline-a10c0898c5c82c60.js                # named by the served page (script src, offline use kept current, z1070)
