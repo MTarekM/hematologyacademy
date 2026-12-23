@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>in-app sealer harness (fixture only)</title></head><body>
+<div id="root"></div><pre id="out">running...</pre>
+<script>
+// Fixture only: made-up key, made-up session, made-up pack. No network.
+window.ACADEMY_ADMIN={url:'https://fixture.invalid',anonKey:'fixture'};
+var KEY=new Uint8Array(32); for(var i=0;i<32;i++)KEY[i]=i*7+3;
+function b64(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}
+localStorage.setItem('sb-fixture-auth-token',JSON.stringify({access_token:'tok',refresh_token:'r',expires_at:Math.floor(Date.now()/1000)+3600}));
+window.fetch=function(u){return Promise.resolve(new Response(JSON.stringify({key:b64(KEY)}),{status:200}));};
+var captured=null; var oc=HTMLAnchorElement.prototype.click;
+HTMLAnchorElement.prototype.click=function(){ if(this.download){captured=this.href;return;} return oc.call(this); };
+function screen(){ var r=document.getElementById('root'); r.innerHTML='<div><button class="qb-toggle">Back to the bank</button>'
+ +'<section style="border:1px solid #ccc;padding:12px;margin:10px 0" aria-label="People"><h3>People</h3></section>'
+ +'<section style="border:1px solid #ccc;padding:12px;margin:10px 0" aria-label="Recent activity"><h3>Recent activity</h3></section></div>'; }
+</script>
+<script defer src="../../admin-sealer-cd34249aa85fee07.js"></script>
+<script>
+var log=[]; function ok(n,c){log.push((c?'PASS ':'FAIL ')+n); document.getElementById('out').textContent=log.join('\n');}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+window.addEventListener('load',async function(){
+  await wait(100); ok('no section when Admin is closed', !document.querySelector('[data-ha-sealer]'));
+  screen(); await wait(150);
+  var s=document.querySelectorAll('section[data-ha-sealer]');
+  ok('one section after Recent activity', s.length===1 && s[0].previousElementSibling.getAttribute('aria-label')==='Recent activity');
+  ok('same box style as neighbours', s[0].style.cssText===document.querySelector('section[aria-label="Recent activity"]').style.cssText);
+  document.getElementById('root').innerHTML=''; await wait(100); screen(); await wait(150);
+  ok('comes back after leaving and reopening Admin', document.querySelectorAll('section[data-ha-sealer]').length===1);
+  var pack=JSON.stringify({'data/essays':{a:{},b:{}},'data/essayLectures':{x:{},y:{},z:{}}});
+  var gz=new Uint8Array(await new Response(new Blob([pack]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  var inp=document.querySelector('[data-ha-seal-file]'); var dt=new DataTransfer(); dt.items.add(new File([gz],'fixture.json.gz')); inp.files=dt.files; inp.dispatchEvent(new Event('change'));
+  var go=document.querySelector('[data-ha-seal-go]'); ok('button enabled after picking a file', !go.disabled); go.click();
+  for(var i=0;i<40&&!captured;i++) await wait(100);
+  ok('sealed-pack.json produced', !!captured);
+  var j=JSON.parse(await (await (window.Response && new Response(await (await window.XMLHttpRequest ? new Promise(function(r){var x=new XMLHttpRequest();x.open('GET',captured);x.responseType='text';x.onload=function(){r(x.response);};x.send();}):null))).text()));
+  var ct=Uint8Array.from(atob(j.data),c=>c.charCodeAt(0)), iv=Uint8Array.from(atob(j.iv),c=>c.charCodeAt(0));
+  var k=await crypto.subtle.importKey('raw',KEY,'AES-GCM',false,['decrypt']);
+  var back=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},k,ct));
+  ok('decrypts back to the pack', back.length===gz.length && back.every((b,i)=>b===gz[i]));
+  var h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',ct))).map(x=>('0'+x.toString(16)).slice(-2)).join('');
+  ok('name matches hash', j.n==='essays-'+h.slice(0,16)+'.bin');
+  ok('key not in file', JSON.stringify(j).indexOf(b64(KEY))<0);
+  ok('counts shown: '+j.contains, j.contains==='2 essay sets and 3 lectures');
+  log.push('MSG: '+document.querySelector('[data-ha-seal-msg]').textContent); document.getElementById('out').textContent=log.join('\n');
+});
+</script></body></html>

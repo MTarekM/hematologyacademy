@@ -351,3 +351,9 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - What it does: in the owner's own browser, it reads the question bank's stored sign-in on this site, fetches the content key from the content-key function with that sign-in, locks a chosen .json.gz pack with AES-GCM and a fresh iv, checks it decrypts back byte for byte, and downloads one file, sealed-pack.json: { n: essays-<first 16 hex of the ciphertext sha256>.bin, iv, sha256, bytes, contains, data: base64 ciphertext }. The key is used in memory only: never shown, stored, logged or sent anywhere else, and not in the output file.
 - Deploying a sealed pack: write data to n as bytes, append { n, iv } as the last entry of essays-index.json, bump stamps.
 - Verified before push: node --check; a fixture-only harness (commit ff637e9, removed in the next commit) sealed a made-up pack, and the output decrypted with the fixture key, its name matched its hash, and the key did not appear in the file.
+
+### z1065 - pack sealer on the in-app Admin screen (23 Dec 2026)
+
+- Scope: one new add-on script, admin-sealer-cd34249aa85fee07.js, wired at the end of index.html. No App chunk, entry, pack, index or data changed; admin.html and pack-sealer-b4fbf74bd03c3201.js are untouched.
+- What it does: whenever the owner's Admin screen is open (it finds the "Recent activity" section), it adds one "Seal a content pack" section after it, styled like its neighbours. The sealing is the same as z1064's: own stored sign-in, key in memory only, one sealed-pack.json download.
+- Members never see it: the Admin screen exists only for the owner, and the script does nothing anywhere else.
