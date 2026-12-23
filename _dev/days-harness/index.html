@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Admin days harness (fixture only)</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+</head><body><div id="root"></div><pre id="out">running...</pre>
+<script>
+// A stand-in for Admin's Personal codes form and grant row: React controlled inputs with the app's own aria-labels.
+var e=React.createElement, ST={};
+function App(){
+  var a=React.useState('30'),A=a[0],L=a[1], z=React.useState(''),Z=z[0],H=z[1], x=React.useState('30'),X=x[0],F=x[1], n=React.useState(''),N=n[0],M=n[1];
+  ST.days=A; ST.exp=Z; ST.grant=X; ST.newexp=N;
+  return e('div',null,
+    e('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},
+      e('input',{type:'text','aria-label':'Code label'}),
+      e('input',{type:'number',min:1,value:A,onChange:function(c){L(c.target.value)},'aria-label':'Days the code gives'}),
+      e('input',{type:'number',min:1,'aria-label':'How many times it can be used'}),
+      e('input',{type:'date',value:Z,onChange:function(c){H(c.target.value)},'aria-label':'Code expiry date'})),
+    e('div',null,e('input',{type:'number',min:1,value:X,onChange:function(c){F(c.target.value)},'aria-label':'Days of access'})),
+    e('div',null,e('input',{type:'date',value:N,onChange:function(c){M(c.target.value)},'aria-label':'New expiry date'})));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(e(App));
+</script>
+<script defer src="../../admin-days-11d7e2fc60cad6d1.js"></script>
+<script>
+var log=[];function ok(n,c){log.push((c?'PASS ':'FAIL ')+n);document.getElementById('out').textContent=log.join('\n');}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+var setV=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
+function type(label,v){var el=document.querySelector('input[aria-label="'+label+'"]');setV.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));}
+function pad(n){return (n<10?'0':'')+n}
+function plus(d){var t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()+d);return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
+window.addEventListener('load',async function(){
+  await wait(300);
+  ok('note shown', !!document.querySelector('[data-ha-days-note]'));
+  type('Days the code gives','90'); await wait(100);
+  ok('days 90 sets expiry to today+90 (state '+ST.exp+')', ST.exp===plus(90) && ST.days==='90');
+  type('Code expiry date',plus(400)); await wait(100);
+  ok('expiry +400 sets days 400 (state '+ST.days+')', ST.days==='400' && ST.exp===plus(400));
+  type('Days the code gives','99999999'); await wait(100);
+  ok('huge days capped at 3650 (state '+ST.days+', '+ST.exp+')', ST.days==='3650' && ST.exp===plus(3650));
+  type('Code expiry date','2999-01-01'); await wait(100);
+  ok('far expiry capped at 10 years (state '+ST.exp+', '+ST.days+')', ST.exp===plus(3650) && ST.days==='3650');
+  type('Days of access','500000'); await wait(100);
+  ok('grant days capped (state '+ST.grant+')', ST.grant==='3650');
+  type('Days of access','45'); await wait(100);
+  ok('normal grant days kept', ST.grant==='45');
+  type('New expiry date','3000-05-05'); await wait(100);
+  ok('existing code new expiry capped (state '+ST.newexp+')', ST.newexp===plus(3650));
+  type('New expiry date',plus(30)); await wait(100);
+  ok('normal new expiry kept', ST.newexp===plus(30));
+});
+</script></body></html>
