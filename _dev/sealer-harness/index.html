@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Pack sealer harness (fixture data only)</title>
+<style>body{font:16px/1.5 system-ui;margin:24px auto;max-width:760px;padding:0 16px}p.note{color:#555;font-size:13px}</style>
+<script>
+/* Fixture only: a throwaway key served by a stubbed content-key endpoint; no real key, no real content. */
+window.ACADEMY_ADMIN={url:'https://harness.invalid',anonKey:'fixture'};
+localStorage.setItem('sb-harness-auth-token',JSON.stringify({access_token:'fixture',refresh_token:'fixture',expires_at:Math.floor(Date.now()/1000)+86400}));
+var of=window.fetch.bind(window),FIX=null;
+window.fetch=function(u,o){u=String(u&&u.url||u);if(u.indexOf('/functions/v1/content-key')>=0)return of('fixture-key.json').then(function(r){return r.json()}).then(function(j){FIX=j;return new Response(JSON.stringify(j))});return of(u,o)};
+var oc=URL.createObjectURL;URL.createObjectURL=function(b){b.text().then(async function(t){var j=JSON.parse(t),el=document.getElementById('verify');try{var raw=Uint8Array.from(atob(FIX.key),c=>c.charCodeAt(0));var k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);var ct=Uint8Array.from(atob(j.data),c=>c.charCodeAt(0));var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:Uint8Array.from(atob(j.iv),c=>c.charCodeAt(0))},k,ct);var txt=await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text();var h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',ct))).map(x=>x.toString(16).padStart(2,'0')).join('');el.textContent='VERIFY OK name='+j.n+' nameMatchesHash='+(j.n==='essays-'+h.slice(0,16)+'.bin')+' contains='+j.contains+' plaintextStart='+txt.slice(0,40)+' keyInFile='+(t.indexOf(FIX.key)>=0)}catch(e){el.textContent='VERIFY FAILED '+e}});return oc.call(URL,b)};
+</script></head><body><h1>Owner console harness</h1><div id="ha-sealer"></div><p id="verify">not run</p>
+<script defer src="sealer-under-test.js"></script></body></html>
