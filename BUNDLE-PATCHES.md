@@ -335,3 +335,12 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Untouched: the lecture end-section (mount, identity, render, question markup), the essays panel script, the stored-tab repair, Back to start.
 - Verified before push: node --check; a harness with fixture data only (commit afa7841, _dev/essays-tabs-harness, removed before merge) reproduced both faults on the z1056 script and showed both fixed on this one: list, set, Show answer, year subtabs, ASH-SAP list, and return to Adult haematology and to Guidelines with their own lists back.
 - Not verified: the signed-in live app with the real 338-set pack, because that needs a member session.
+
+### z1063 - a Lecture tab before each set's essay questions (23 Dec 2026)
+
+- Scope: the end script only. New file essays-end-a5ff9d14227aa679.js replaces essays-end-76180aeabda7b80a.js in index.html; the old file stays for rollback. No App chunk, entry, pack, index or data changed.
+- The essay loader now also merges a `data/essayLectures` key from any pack (a later pack wins per set key). Opening a chapter or paper in the ASH-SAP or ASH Education tab shows two tabs, Lecture first, then Essay questions, in the lecture screen's own Lecture / Quick facts style. A chapter or paper that has a lecture but no essay set yet is listed too, marked "essay questions not written yet". ASH-SAP gets 9th / 8th edition subtabs when both are present.
+- Until a pack carrying `data/essayLectures` is added to essays-index.json, nothing changes for a member: no lecture exists, so the set opens straight on its essay questions as in z1057.
+- The lectures and the 2025 essay sets themselves are kept locked: built in the private source repository (branch essay-lectures-2026-12-23, tools/essay-lectures), to be encrypted with the content key and added as a pack.
+- The essays panel's own Essay questions pill is hidden inside the tab body only, where it duplicated the new tab.
+- Verified before push: node --check; a fixture-only harness (commit 80450b5, removed again in the next commit): lists with lecture-only entries, Lecture and Essay questions tabs, edition subtabs, year subtabs.
