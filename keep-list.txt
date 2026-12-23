@@ -3438,3 +3438,5 @@ tmp_served_mrcp.bin                        # page store part (not touched by thi
 version.json                               # the served build pointer
 # --- the page store is kept whole, not listed file by file: 2408 .bin files, 907598883 B
 # --- atlas images: 979 .jpg files, 57741698 B
+conf-updates-e1f82c628e3c1851.js                # named by the served page (script src, conference key updates panel)
+conf-updates-data-e0a3cc7acaf4fd28.json         # named by conf-updates-e1f82c628e3c1851.js at runtime
