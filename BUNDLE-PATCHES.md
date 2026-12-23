@@ -374,3 +374,10 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Sealed by the owner on the in-app Admin screen with the site's content key and saved to his Drive; the key never left his browser. The pack is AES-GCM ciphertext only; no plaintext content is in this repository.
 - Merging: sets, index, map and lectures merge per key, a later pack winning per key, so the existing 338 sets stay as they are.
 - Verified before push: the sealed file's sha256 matches its name and its "sha256" field; its length is the plain pack's length plus the 16-byte tag (824,717 + 16 = 824,733), and the sealer reported 68 essay sets and 245 lectures. Not verified: decrypting it here (no key here) or a signed-in member's view.
+
+### z1068 - lectures and essays meet across name forms; gap-only packs (23 Dec 2026)
+
+- Scope: essays-end-9b757721232333b7.js replaces essays-end-a5ff9d14227aa679.js, and essays-panel-bf9c62309fb06031.js replaces essays-panel-718f17c1c6ca1819.js, in index.html (old files kept for rollback). No pack, entry or App chunk changes.
+- Name forms: a lecture and an essay set now count as the same chapter or paper when one is filed as data/ash24-01-x and the other as ash24-01-x, or as sap8-01 and sap8-1. Before, the list showed them as two cards, one with only the lecture and one with only the essays.
+- Gap-only packs: a pack carrying "data/fillOnly": true is merged after every other pack, and each of its sets and lectures is used only where no other pack has one for that chapter or paper (by the same name rule). Nothing already written is replaced. The panel script follows the same rule for sets.
+- Verified before push: node --check; a fixture-only harness (commit da057b3, removed in the next commit; two made-up packs, the second gap-only): ASH-SAP 8th listed chapter 1 with its real two essays and its lecture, and chapter 2 with the lecture and the filled three essays; ASH Education 2024 showed Paper X as one card with its lecture and its real essay (the gap pack's copy not used) and Paper Y filled.
