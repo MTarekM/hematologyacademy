@@ -3443,3 +3443,9 @@ conf-updates-data-e0a3cc7acaf4fd28.json         # named by conf-updates-e1f82c62
 conf-updates-db81e2d22cd4da6d.js                # named by the served page (script src, conference key updates panel v2)
 conf-updates-data-404ab893b61135ff.json         # named by conf-updates-db81e2d22cd4da6d.js at runtime
 conf-essay-hide-3933ac3e80d2339a.js             # named by the served page (script src, hides essay controls on Conference Updates)
+assets/index-eeb71cc21b44390d.js           # served entry (z1061)
+assets/app-799d2b697dcfa4c1.js           # served app chunk (z1061)
+assets/morph-reports-9484e06de5fb355e.js           # imported by the served app chunk (z1061)
+essay-pointer-8b009fee5e4b8afb.js             # named by the served page (script src, lecture essay control points to the end section)
+assets/app-b8abb84d05187343.js             # ROLLBACK - app chunk of the z1060 deploy, imported by that entry
+assets/index-8a784d9ccbb4187a.js           # ROLLBACK - entry of the z1060 deploy
