@@ -10,6 +10,8 @@
     try { setVal.call(el, String(v)); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
     finally { BUSY = false; }
   }
+  /* the other box is filled after the app has taken this keystroke, so neither change is lost */
+  function later(el, v) { setTimeout(function () { put(el, v); }, 0); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function today0() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
@@ -44,12 +46,12 @@
     if (lab === 'Days the code gives' || lab === 'Days of access') {
       var n = parseInt(el.value, 10);
       if (!isNaN(n) && n > MAXD) { n = MAXD; put(el, n); }
-      if (lab === 'Days the code gives' && !isNaN(n) && n >= 1) put(sib(el, 'Code expiry date'), dateFromDays(n));
+      if (lab === 'Days the code gives' && !isNaN(n) && n >= 1) later(sib(el, 'Code expiry date'), dateFromDays(n));
     } else if (lab === 'Code expiry date' || lab === 'New expiry date') {
       var d = daysFromDate(el.value);
       if (d == null) return;
       if (d > MAXD) { d = MAXD; put(el, maxDate()); }
-      if (lab === 'Code expiry date' && d >= 1) put(sib(el, 'Days the code gives'), d);
+      if (lab === 'Code expiry date' && d >= 1) later(sib(el, 'Days the code gives'), d);
     }
   }, true);
   var q = false;
