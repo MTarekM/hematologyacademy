@@ -1,0 +1,136 @@
+/* ha-offline-grant v1 (z1069). Lets a member who opened the bank online open it again with no
+   network, for up to OFFLINE_DAYS days after that last online open.
+   - After the server hands this device the content key, the key is kept on this device only,
+     encrypted with a device key that the browser itself holds and will not hand out
+     (a non-extractable AES-GCM key in IndexedDB "ha-offline"). Nothing is sent anywhere.
+   - With no network, the sign-in check, the device check and the key request fall back to
+     that stored grant. With a network, they behave exactly as before.
+   - Signing out, or the server answering "no access" or "not active", removes the grant.
+   Wired in by two one-line splices at the gate's tt() call sites. */
+(function () {
+  if (typeof window === "undefined" || window.__haOffWrap) return;
+  var DB = "ha-offline", ST = "kv", OFFLINE_DAYS = 30;
+  function open() {
+    return new Promise(function (res, rej) {
+      var r;
+      try { r = indexedDB.open(DB, 1); } catch (e) { rej(e); return; }
+      r.onupgradeneeded = function () { try { r.result.createObjectStore(ST); } catch (e) {} };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  function tx(mode, fn) {
+    return open().then(function (db) {
+      return new Promise(function (res) {
+        try {
+          var st = db.transaction(ST, mode).objectStore(ST), q = fn(st);
+          q.onsuccess = function () { res(q.result === undefined ? null : q.result); };
+          q.onerror = function () { res(null); };
+        } catch (e) { res(null); }
+      });
+    }).catch(function () { return null; });
+  }
+  function get(k) { return tx("readonly", function (s) { return s.get(k); }); }
+  function put(k, v) { return tx("readwrite", function (s) { return s.put(v, k); }); }
+  function del(k) { return tx("readwrite", function (s) { return s.delete(k); }); }
+  function signedOut() { try { return localStorage.getItem("qb-signedout") === "1"; } catch (e) { return false; } }
+  async function deviceKey() {
+    var w = await get("wrap");
+    if (w) return w;
+    w = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    await put("wrap", w);
+    return w;
+  }
+  async function save(email, key) {
+    try {
+      if (!key) return;
+      var w = await deviceKey();
+      var iv = crypto.getRandomValues(new Uint8Array(12));
+      var ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, w, new TextEncoder().encode(String(key)));
+      await put("grant", { email: String(email || "").toLowerCase(), iv: iv, ct: ct, at: Date.now() });
+      try { localStorage.setItem("ha-off-grant", String(Date.now())); } catch (e) {}
+    } catch (e) {}
+  }
+  async function load() {
+    try {
+      if (signedOut()) return null;
+      var g = await get("grant");
+      if (!g || !g.ct || !g.iv) return null;
+      if (!(Date.now() - Number(g.at || 0) <= OFFLINE_DAYS * 864e5)) return null;
+      var w = await get("wrap");
+      if (!w) return null;
+      var pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: g.iv }, w, g.ct);
+      return { email: g.email || "", key: new TextDecoder().decode(pt), at: Number(g.at) };
+    } catch (e) { return null; }
+  }
+  async function clear() {
+    await del("grant");
+    try { localStorage.removeItem("ha-off-grant"); } catch (e) {}
+  }
+  /* "Offline" means the sign-in service cannot be reached at all, not that it said no. */
+  function unreachable() {
+    try { if (navigator.onLine === false) return Promise.resolve(true); } catch (e) {}
+    var a = window.ACADEMY_ADMIN || {};
+    if (!a.url) return Promise.resolve(false);
+    return new Promise(function (res) {
+      var done = false, t = setTimeout(function () { if (!done) { done = true; res(true); } }, 6000);
+      fetch(String(a.url).replace(/\/+$/, "") + "/auth/v1/health", { mode: "no-cors", cache: "no-store" })
+        .then(function () { if (!done) { done = true; clearTimeout(t); res(false); } },
+              function () { if (!done) { done = true; clearTimeout(t); res(true); } });
+    });
+  }
+  function mode(on) {
+    window.__haOfflineMode = !!on;
+    try { window.dispatchEvent(new CustomEvent("ha-offline-mode", { detail: { offline: !!on } })); } catch (e) {}
+  }
+  window.__haOffWrap = function (a) {
+    if (!a || a.qa || a.__haOff) return a;
+    var o = Object.assign({}, a);
+    o.__haOff = 1;
+    o.session = async function () {
+      var s = null;
+      try { s = await a.session(); } catch (e) { s = null; }
+      if (s) return s;
+      if (signedOut()) return null;
+      var g = await load();
+      if (!g || !g.email) return null;
+      if (!(await unreachable())) return null;
+      mode(true);
+      return { email: g.email, token: "", offline: true };
+    };
+    o.registerDevice = async function (d, l) {
+      try { return await a.registerDevice(d, l); } catch (e) {
+        if ((await load()) && (await unreachable())) { mode(true); return "ok"; }
+        throw e;
+      }
+    };
+    o.contentKey = async function () {
+      var k;
+      try { k = await a.contentKey(); } catch (e) {
+        var c = e && e.code;
+        if (c === "no_access" || c === "not_active") { await clear(); throw e; }
+        var g = await load();
+        if (g && (await unreachable())) { mode(true); return g.key; }
+        throw e;
+      }
+      var em = "";
+      try { var s = await a.session(); em = (s && s.email) || ""; } catch (e) {}
+      await save(em, k);
+      mode(false);
+      return k;
+    };
+    o.signOut = async function () {
+      await clear();
+      return a.signOut();
+    };
+    return o;
+  };
+  /* For the essays scripts, which fetch the key themselves: only after their own request
+     could not reach the server. */
+  window.__haOfflineKey = async function () { var g = await load(); return g ? g.key : null; };
+  window.__haOfflineGrant = async function () {
+    var g = await load();
+    return g ? { email: g.email, at: g.at, until: g.at + OFFLINE_DAYS * 864e5, days: OFFLINE_DAYS } : null;
+  };
+  window.__haOfflineClear = clear;
+})();
