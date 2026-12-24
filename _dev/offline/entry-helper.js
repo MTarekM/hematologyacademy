@@ -1,11 +1,14 @@
-/* ha-offline-grant v2 (z1074; v1 z1069). Lets a member who opened the bank online open it again with no
+/* ha-offline-grant v3 (z1078; v2 z1075, v1 z1069). Lets a member who opened the bank online open it again with no
    network, for up to OFFLINE_DAYS days after that last online open.
    - After the server hands this device the content key, the key is kept on this device only,
      encrypted with a device key that the browser itself holds and will not hand out
      (a non-extractable AES-GCM key in IndexedDB "ha-offline"). Nothing is sent anywhere.
    - With no network, the sign-in check, the device check and the key request fall back to
      that stored grant. With a network, they behave exactly as before.
-   - Signing out, or the server answering "no access" or "not active", removes the grant.
+   - The server answering "no access" or "not active" removes the grant. Signing out keeps it
+     but stops it from being used by itself: with no network the sign-in page then offers
+     "Sign in offline as <email>" (window.__haOfflineSignIn), which only works for the account
+     that last opened the bank online on this device, within the 30 days.
    Wired in by two one-line splices at the gate's tt() call sites. */
 (function () {
   if (typeof window === "undefined" || window.__haOffWrap) return;
@@ -51,9 +54,9 @@
       try { localStorage.setItem("ha-off-grant", String(Date.now())); } catch (e) {}
     } catch (e) {}
   }
-  async function load() {
+  async function load(evenSignedOut) {
     try {
-      if (signedOut()) return null;
+      if (signedOut() && !evenSignedOut) return null;
       var g = await get("grant");
       if (!g || !g.ct || !g.iv) return null;
       if (!(Date.now() - Number(g.at || 0) <= OFFLINE_DAYS * 864e5)) return null;
@@ -147,7 +150,6 @@
       return k;
     };
     o.signOut = async function () {
-      await clear();
       return a.signOut();
     };
     return o;
@@ -155,8 +157,23 @@
   /* For the essays scripts, which fetch the key themselves: only after their own request
      could not reach the server. */
   window.__haOfflineKey = async function () { var g = await load(); return g ? g.key : null; };
-  window.__haOfflineGrant = async function () {
-    var g = await load();
+  /* Offline sign-in: the account kept on this device, after Sign out or when the gate shows the
+     Google button with no network. Clears the signed-out mark and reloads; the gate then opens
+     the saved copy by itself. Refuses when the network answers (sign in with Google then). */
+  window.__haOfflineSignIn = async function () {
+    var g = await load(true);
+    if (!g) return false;
+    if (!(await unreachable())) return false;
+    try {
+      localStorage.removeItem("qb-signedout");
+      localStorage.setItem("qb-opened", "1");
+      localStorage.setItem("qb-remember", "1");
+    } catch (e) {}
+    try { location.reload(); } catch (e) {}
+    return true;
+  };
+  window.__haOfflineGrant = async function (evenSignedOut) {
+    var g = await load(!!evenSignedOut);
     return g ? { email: g.email, at: g.at, until: g.at + OFFLINE_DAYS * 864e5, days: OFFLINE_DAYS } : null;
   };
   window.__haOfflineClear = clear;

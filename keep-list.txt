@@ -3459,3 +3459,6 @@ offline-files.json                         # read by offline-a2eb2c64b5cf47c7.js
 offline-a10c0898c5c82c60.js                # named by the served page (script src, offline use kept current, z1070)
 assets/index-c3899aab6dc3820a.js           # served entry (z1074, offline grant v2)
 offline-6277447538434e15.js                # named by the served page (script src, offline use, z1074)
+assets/index-7f42b559ceca5cfa.js           # served entry (z1078, offline grant v2)
+assets/index-c3899aab6dc3820a.js           # ROLLBACK - entry before z1078
+offline-63c46b629e2b7cf7.js                # named by the served page (script src, offline use, z1078)
