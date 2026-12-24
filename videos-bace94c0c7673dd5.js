@@ -127,14 +127,14 @@
     '#ha-videos .hv-grid.t{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}' +
     '#ha-videos .hv-card{display:block;width:100%;text-align:left;padding:0;border:1px solid var(--ds-hairline,#d9dde3);border-radius:12px;background:var(--surface,#fff);color:inherit;font:inherit;cursor:pointer;overflow:hidden}' +
     '#ha-videos .hv-card.cur{outline:3px solid var(--ds-teal,#b3141f)}' +
-    '#ha-videos .hv-th{position:relative;background:#111 center/cover no-repeat;aspect-ratio:16/9}' +
+    '#ha-videos .hv-th{display:block;position:relative;background:#111 center/cover no-repeat;aspect-ratio:16/9}' +
     '#ha-videos .hv-grid.t .hv-th{aspect-ratio:9/16}' +
     '#ha-videos .hv-th i{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.78);color:#fff;font-style:normal;font-size:12px;padding:1px 6px;border-radius:6px}' +
     '#ha-videos .hv-th u{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(179,20,31,.92);text-decoration:none}' +
     '#ha-videos .hv-th u:after{content:"";position:absolute;left:18px;top:14px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}' +
     '#ha-videos .hv-th em{position:absolute;left:6px;top:6px;background:#0f766e;color:#fff;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px}' +
     '#ha-videos .hv-bar{position:absolute;left:0;bottom:0;height:3px;background:var(--ds-teal,#b3141f)}' +
-    '#ha-videos .hv-ct{padding:8px 10px 10px;font-size:14px;line-height:1.3}#ha-videos .hv-ct b{display:block}' +
+    '#ha-videos .hv-ct{display:block;padding:8px 10px 10px;font-size:14px;line-height:1.3}#ha-videos .hv-ct b{display:block}' +
     '#ha-videos .hv-ct small{color:var(--ds-ink-2,#5b6470)}';
 
   function render() {
@@ -167,8 +167,8 @@
       for (var j = 0; j < vs.length; j++) { var v = vs[j]; if (v.kind === 'short') shorts.push(v); else if (v.kind === 'full') full.push(v); else { parts.push(v); tot += +v.sec || 0; if (watched(v.id)) nw++; } }
       html += '<section class="hv-ch"><button type="button" class="hv-chh" data-v="ch" data-k="' + esc(c.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
         '<span style="flex:1"><small>' + esc(c.book) + '</small><b>' + esc(c.title) + '</b><small>' +
-        (parts.length ? parts.length + ' parts · ' + dur(tot) + (nw ? ' · ' + nw + ' watched' : '') : '') +
-        (shorts.length ? (parts.length ? ' · ' : '') + shorts.length + ' quick reviews' : '') + '</small></span><span aria-hidden="true">' + (open ? '▾' : '▸') + '</span></button>';
+        (parts.length ? parts.length + (parts.length === 1 ? ' part · ' : ' parts · ') + dur(tot) + (nw ? ' · ' + nw + ' watched' : '') : '') +
+        (shorts.length ? (parts.length ? ' · ' : '') + shorts.length + (shorts.length === 1 ? ' quick review' : ' quick reviews') : '') + '</small></span><span aria-hidden="true">' + (open ? '▾' : '▸') + '</span></button>';
       if (open) {
         html += '<div class="hv-chb">';
         if (parts.length) html += '<div class="hv-sec">Lecture parts</div><div class="hv-grid">' + parts.map(function (v) { return card(c, v, 'Part ' + (v.n || '')); }).join('') + '</div>';

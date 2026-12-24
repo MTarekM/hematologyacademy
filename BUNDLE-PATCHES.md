@@ -1,6 +1,6 @@
 ## z1074 (2026-12-24): Videos main tab
 
-- videos-585155e6515ecccb.js (new add-on, wired in index.html before offline-*.js) adds a "Videos" pill after "Conference Updates" in the main nav bar and opens a full-screen Videos screen: chapters, lecture parts, full lecture and quick-review shorts, played as unlisted YouTube embeds (youtube-nocookie.com, autoplay on press, connections warmed when the tab is touched). Remembers watched videos and resume points on the device (localStorage ha.vid.*), offers "Next: Part n".
+- videos-bace94c0c7673dd5.js (new add-on, wired in index.html before offline-*.js) adds a "Videos" pill after "Conference Updates" in the main nav bar and opens a full-screen Videos screen: chapters, lecture parts, full lecture and quick-review shorts, played as unlisted YouTube embeds (youtube-nocookie.com, autoplay on press, connections warmed when the tab is touched). Remembers watched videos and resume points on the device (localStorage ha.vid.*), offers "Next: Part n".
 - videos-data-7ba56bac6dda7c43.json lists the videos. A video with an empty id is hidden; while none has an id the pill shows only to the owner (Admin pill present). Rebuild both with python3 -I _dev/videos/build.py after filling ids in _dev/videos/videos-data.json.
 - Touches no App chunk byte, no data, no other add-on.
 
