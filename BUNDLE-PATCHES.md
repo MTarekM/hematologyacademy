@@ -1,3 +1,9 @@
+## z1074 (2026-12-24): lectures beside essays, and tab topics that find their lecture by name
+
+- essays-panel-460b1303efb8c459.js -> essays-panel-c76a97f5621f25e3.js: the essay panel on chapter and lecture pages shows the lecture first (collapsible) where one exists, and takes the sets the essays tab builds on the device.
+- essays-end-0ab6e9dbe16a5b1c.js -> essays-end-b7b72bf8684ca850.js: builds again when window.__D grows after the bank first opened; exposes __haEssaysEndLoad, __haLectureHTML, __haLectureByTitle.
+- new lecture-finder-efbeea66bb786bf0.js: a tab topic with no lecture link (window.__haLecPH = {label}, "The lecture for this topic has not been written yet.") is looked up by name in data/lectures LECTURES (same name, or the one clearly closest) and opened through the app's own ha-open-tab event; the saved home record is restored straight after. If only an essays-tab lecture matches, it is shown in the card. Section buttons in lectures shown outside the essays tab scroll to their section.
+
 ## z1073 (2026-12-23): sealed gap pack v2 (ASH 2026 papers 51-88)
 
 - essays-1c5914b1b8676d8a.bin (829,284 bytes, sha256 matches name) appended last in essays-index.json. Sealed by Mo in Admin from essay-gaps-pack-v2.json.gz (data/fillOnly): 283 essay sets (ash24 103, ash25 68, sap8 25, sap9 49, ash26 51-88 38) and 38 lectures (ash26 51-88), built from the app's own items. Fills gaps only; existing sets and lectures stay.
