@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1074",
+"build":"z1075",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -88,16 +88,16 @@
 "sz":3177
 },
 {
-"p":"essays-end-0ab6e9dbe16a5b1c.js",
-"sz":106623
+"p":"essays-end-b7b72bf8684ca850.js",
+"sz":108100
 },
 {
 "p":"essays-index.json",
 "sz":354
 },
 {
-"p":"essays-panel-460b1303efb8c459.js",
-"sz":66831
+"p":"essays-panel-c76a97f5621f25e3.js",
+"sz":68202
 },
 {
 "p":"favicon-v2.ico",
@@ -117,7 +117,11 @@
 },
 {
 "p":"index.html",
-"sz":28931
+"sz":28997
+},
+{
+"p":"lecture-finder-efbeea66bb786bf0.js",
+"sz":6269
 },
 {
 "p":"manifest.webmanifest",
@@ -137,7 +141,7 @@
 },
 {
 "p":"offline-files.json",
-"sz":47850
+"sz":47907
 },
 {
 "p":"paywall-ui.css",

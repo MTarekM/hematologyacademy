@@ -1,3 +1,9 @@
+## z1074 (2026-12-24): lectures beside essays, and tab topics that find their lecture by name
+
+- essays-panel-460b1303efb8c459.js -> essays-panel-c76a97f5621f25e3.js: the essay panel on chapter and lecture pages shows the lecture first (collapsible) where one exists, and takes the sets the essays tab builds on the device.
+- essays-end-0ab6e9dbe16a5b1c.js -> essays-end-b7b72bf8684ca850.js: builds again when window.__D grows after the bank first opened; exposes __haEssaysEndLoad, __haLectureHTML, __haLectureByTitle.
+- new lecture-finder-efbeea66bb786bf0.js: a tab topic with no lecture link (window.__haLecPH = {label}, "The lecture for this topic has not been written yet.") is looked up by name in data/lectures LECTURES (same name, or the one clearly closest) and opened through the app's own ha-open-tab event; the saved home record is restored straight after. If only an essays-tab lecture matches, it is shown in the card. Section buttons in lectures shown outside the essays tab scroll to their section.
+
 ## z1073 (2026-12-23): sealed gap pack v2 (ASH 2026 papers 51-88)
 
 - essays-1c5914b1b8676d8a.bin (829,284 bytes, sha256 matches name) appended last in essays-index.json. Sealed by Mo in Admin from essay-gaps-pack-v2.json.gz (data/fillOnly): 283 essay sets (ash24 103, ash25 68, sap8 25, sap9 49, ash26 51-88 38) and 38 lectures (ash26 51-88), built from the app's own items. Fills gaps only; existing sets and lectures stay.
@@ -421,11 +427,11 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Existing codes are untouched: a code that already carries a huge Days value still fails; make a new code for that person.
 - Verified before push: node --check; a fixture-only harness with React 18 controlled inputs under the app's own labels (commits 2f72b01 to 49b8a72, removed in the next commit) passed 9 checks: the note, days to date, date to days, huge days capped, far date capped, grant days capped and normal grant kept, existing-code new expiry capped and normal kept.
 
-### z1074 - the service worker is actually registered; offline opening no longer waits 30 s (24 Dec 2026)
+### z1075 - the service worker is actually registered; offline opening no longer waits 30 s (24 Dec 2026)
 
 - Fault (reported by the owner: offline the phone showed the browser's own "No internet" page after saving): the only registration of sw.js was in the entry, on window "load". The entry starts after DOMContentLoaded (index.html's boot script) and normally runs after "load" has fired, so the listener never ran and many phones had no service worker at all. Saved files were in Cache Storage but nothing served them.
 - Fix: offline-6277447538434e15.js (replaces offline-a10c0898c5c82c60.js) registers sw.js as soon as it runs (a deferred classic script runs before "load"). Its Offline use section now opens with a readiness line: "Ready: this device will open the app with no internet" only when the worker is active, the member has an offline grant and the core is saved; otherwise it says what is missing.
 - Entry assets/index-c3899aab6dc3820a.js (replaces index-d32d5acb8928fc7e.js, which the import map now maps to it; the body after the helper is unchanged): helper v2 answers session, device check and key from the grant at once when navigator.onLine is false, and after 8 s (session) or 10 s (key) when the network is silent, instead of waiting for the sign-in library's ~30 s token-refresh retries.
-- sw.js: cache lookups also ignore Vary. Build stamps z1074. New tool: _dev/offline/bump.py <build> re-stamps after editing entry-helper.js or offline.js.
+- sw.js: cache lookups also ignore Vary. Build stamps z1075 (merged after z1074, the lecture fix). New tool: _dev/offline/bump.py <build> re-stamps after editing entry-helper.js or offline.js.
 - Verified before push: node --check; fixture harness (_dev/offline-harness, removed in the next commit) 92 checks, including registration before load, the readiness line, and the offline answers without waiting.
 - Not verified: a real phone. A phone that never had the worker needs one online open of this build (the worker registers), then the bank opened once so the core is saved and the section says Ready.
