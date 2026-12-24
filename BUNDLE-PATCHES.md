@@ -1,3 +1,8 @@
+## z1076 (2026-12-24): ASH Education lectures found for every paper
+
+- The app names ASH 2024 and 2025 papers ash24-01, ash25-02 (no slug); the lectures and gap-pack essays are filed as ash24-01-aml-mrd. Name matching (canon) now treats an ASH paper as year + number, in essays-end (essays-end-4edf5b8dc43e0400.js) and essays-panel (essays-panel-491fd0c32dad03e8.js), so 2024/2025 papers find their lecture, and duplicate cards from the gap pack collapse into one.
+- The panel's set lookup falls back to the same name rule when the essay map has no entry for a page, so ASH and ASH-SAP pages the map misses still get their essays and lecture.
+
 ## z1074 (2026-12-24): lectures beside essays, and tab topics that find their lecture by name
 
 - essays-panel-460b1303efb8c459.js -> essays-panel-c76a97f5621f25e3.js: the essay panel on chapter and lecture pages shows the lecture first (collapsible) where one exists, and takes the sets the essays tab builds on the device.
