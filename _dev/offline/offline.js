@@ -1,4 +1,4 @@
-/* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1074).
+/* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078).
    1. After a member's bank opens online, the core (the app itself, the question bank, essays,
       conference packs) is saved on this device in the background, so the app opens with no
       internet next time. Skipped when the browser asks to save data.
@@ -321,6 +321,10 @@
       if (VIEW.msg) kids.push(el("p", { class: "en-note", role: "status", style: "margin:6px 0 0", text: VIEW.msg }));
       var est = VIEW.est;
       if (est && est.quota) kids.push(line("Storage: this site uses " + mb(est.usage) + "; about " + mb(Math.max(0, est.quota - est.usage)) + " more is available to it on this device."));
+      if (VIEW.g && !RUN) {
+        kids.push(line("Signing out keeps offline sign-in for this account on this device. On a shared device, remove it:"));
+        kids.push(el("button", { type: "button", class: "en-mini en-mini-ghost", style: "margin-top:4px", text: VIEW.armedG ? "Press again to remove offline sign-in" : "Remove offline sign-in from this device", on: forgetGrant }));
+      }
       if (ios() && !standalone()) kids.push(line("On iPhone and iPad, add Hematology Academy to your Home Screen so the phone keeps this copy."));
       kids.push(line("ASH Image Bank pictures come from ASH's own site, so they still need internet."));
     }
@@ -347,6 +351,12 @@
     VIEW.msg = r.stop ? VIEW.msg : (r.failed.length ? r.failed.length + " files could not be saved. Press Save again to retry them." : "Everything is saved for offline use.");
     await refresh();
   }
+  async function forgetGrant() {
+    if (!VIEW.armedG) { VIEW.armedG = true; render(); setTimeout(function () { VIEW.armedG = false; render(); }, 5000); return; }
+    VIEW.armedG = false;
+    try { if (window.__haOfflineClear) await window.__haOfflineClear(); VIEW.msg = "Offline sign-in removed from this device. It comes back the next time you open the bank online."; } catch (e) {}
+    await refresh();
+  }
   async function removeAll() {
     if (!VIEW.armed) { VIEW.armed = true; render(); setTimeout(function () { VIEW.armed = false; render(); }, 5000); return; }
     VIEW.armed = false;
@@ -370,6 +380,39 @@
     if (BOX && !BOX.isConnected) BOX = null;
   }
 
+  /* ---------- offline sign-in on the sign-in page ---------- */
+  var GATE = null;
+  async function gateBox() {
+    var card = null, gbtn = null, cards = document.querySelectorAll(".en-card");
+    for (var ci = 0; ci < cards.length && !gbtn; ci++) {
+      var cand = cards[ci].querySelectorAll(".en-g");
+      for (var cj = 0; cj < cand.length; cj++) if (!(cand[cj].closest && cand[cj].closest('[data-ha-offline-gate="1"]'))) { card = cards[ci]; gbtn = cand[cj]; break; }
+    }
+    var off = navigator.onLine === false;
+    if (!card || !gbtn || !off) { if (GATE) { try { GATE.remove(); } catch (e) {} GATE = null; } return; }
+    if (GATE && GATE.isConnected) return;
+    var g = null;
+    try { g = window.__haOfflineGrant ? await window.__haOfflineGrant(true) : null; } catch (e) { g = null; }
+    if (GATE && GATE.isConnected) return;
+    var kids = [el("b", { text: "You're offline" })];
+    if (g && g.email) {
+      kids.push(line("This device can open your saved copy without internet until " + new Date(g.until).toLocaleDateString() + "."));
+      var b = el("button", { type: "button", class: "en-g", style: "margin-top:8px", text: "Sign in offline as " + g.email, on: async function () {
+        b.disabled = true; b.textContent = "Opening your saved copy...";
+        var ok = false;
+        try { ok = await window.__haOfflineSignIn(); } catch (e) { ok = false; }
+        if (!ok) { b.disabled = false; b.textContent = "Sign in offline as " + g.email; msg.textContent = "The internet is back, so sign in with Google above."; }
+      } });
+      var msg = el("p", { class: "en-note", role: "status", style: "margin:6px 0 0" });
+      kids.push(b, msg);
+    } else {
+      kids.push(line("Signing in needs internet the first time on this device. After you open the question bank once online, you can sign in here without internet for 30 days."));
+    }
+    GATE = el("section", { class: "en-step", "aria-label": "Offline sign-in", "data-ha-offline-gate": "1", style: "display:block" }, [el("div", { class: "en-body" }, kids)]);
+    var form = card.querySelector("form");
+    if (form) form.insertBefore(GATE, form.firstChild); else card.appendChild(GATE);
+  }
+
   /* ---------- the brief Offline note ---------- */
   var noted = false;
   function note() {
@@ -387,6 +430,7 @@
     tick++;
     try { mount(); } catch (e) {}
     try { note(); } catch (e) {}
+    try { gateBox(); } catch (e) {}
     if (window.__haAppReady && !autoTried && !poll.auto) { poll.auto = 1; setTimeout(function () { poll.auto = 0; autoCore(); }, 4000); }
   }
   try {
@@ -395,6 +439,7 @@
   } catch (e) {}
   setInterval(poll, 2000);
   window.addEventListener("online", function () { autoTried = false; poll(); });
+  window.addEventListener("offline", function () { poll(); });
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState !== "visible" || RUN) return;
     if (BOX) refresh();

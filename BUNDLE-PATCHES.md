@@ -445,3 +445,11 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - sw.js: cache lookups also ignore Vary. Build stamps z1075 (merged after z1074, the lecture fix). New tool: _dev/offline/bump.py <build> re-stamps after editing entry-helper.js or offline.js.
 - Verified before push: node --check; fixture harness (_dev/offline-harness, removed in the next commit) 92 checks, including registration before load, the readiness line, and the offline answers without waiting.
 - Not verified: a real phone. A phone that never had the worker needs one online open of this build (the worker registers), then the bank opened once so the core is saved and the section says Ready.
+
+### z1078 - sign in offline (24 Dec 2026)
+
+- Owner's ask: members should be able to log in even when offline.
+- Entry assets/index-7f42b559ceca5cfa.js (helper v3; body after the helper unchanged; the old entry is mapped to it in the import map): Sign out no longer deletes the device's offline grant; it only stops the grant being used by itself. New window.__haOfflineSignIn(): with no network, for the account that last opened the bank online on this device within 30 days, it clears the signed-out mark and reloads so the gate opens the saved copy. Refused when the network answers. Access ended (403) or not active (503) still deletes the grant.
+- offline-63c46b629e2b7cf7.js: on the sign-in page with no network and the Google button showing, a "You're offline" step at the top of the form offers "Sign in offline as <email>" (until-date shown), or says that the first sign-in on a device needs internet. Removed again when the network is back. The profile's Offline use section gains "Remove offline sign-in from this device" (asks twice) for shared devices.
+- A first-ever sign-in on a device still needs internet: Google and the membership check run on the server.
+- Verified before push: node --check; fixture harness (_dev/offline-harness, removed in the next commit) 104 checks, including Sign out keeping the grant, offline sign-in clearing the mark and opening the bank, refusal when online, removal, and the sign-in page step online/offline/with and without a kept account.
