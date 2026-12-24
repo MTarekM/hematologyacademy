@@ -1,3 +1,9 @@
+## z1074 (2026-12-24): Videos main tab
+
+- videos-585155e6515ecccb.js (new add-on, wired in index.html before offline-*.js) adds a "Videos" pill after "Conference Updates" in the main nav bar and opens a full-screen Videos screen: chapters, lecture parts, full lecture and quick-review shorts, played as unlisted YouTube embeds (youtube-nocookie.com, autoplay on press, connections warmed when the tab is touched). Remembers watched videos and resume points on the device (localStorage ha.vid.*), offers "Next: Part n".
+- videos-data-7ba56bac6dda7c43.json lists the videos. A video with an empty id is hidden; while none has an id the pill shows only to the owner (Admin pill present). Rebuild both with python3 -I _dev/videos/build.py after filling ids in _dev/videos/videos-data.json.
+- Touches no App chunk byte, no data, no other add-on.
+
 ## z1073 (2026-12-23): sealed gap pack v2 (ASH 2026 papers 51-88)
 
 - essays-1c5914b1b8676d8a.bin (829,284 bytes, sha256 matches name) appended last in essays-index.json. Sealed by Mo in Admin from essay-gaps-pack-v2.json.gz (data/fillOnly): 283 essay sets (ash24 103, ash25 68, sap8 25, sap9 49, ash26 51-88 38) and 38 lectures (ash26 51-88), built from the app's own items. Fills gaps only; existing sets and lectures stay.

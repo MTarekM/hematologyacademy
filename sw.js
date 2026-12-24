@@ -23,7 +23,7 @@
 // marker is redirected once, to the same root with ?v=<BUILD>.
 //
 // BUILD is baked in at publish and must equal the build in version.json.
-const BUILD = 'z1073';
+const BUILD = 'z1074';
 const ROOT = new URL(self.registration.scope).pathname;
 const BARE = ROOT.replace(/\/$/, '');
 const SHELL = 'ha-off-shell-v1';

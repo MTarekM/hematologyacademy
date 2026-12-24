@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "note": "YouTube video ids (unlisted, Mo's channel). A video with an empty id is not shown to members.",
+  "chapters": [
+    {
+      "key": "sap9-25",
+      "book": "ASH-SAP 9th edition",
+      "title": "Chapter 25: Thrombotic thrombocytopenic purpura (TTP)",
+      "videos": [
+        { "kind": "part", "n": 1, "title": "Is this a TMA?", "sec": 360, "id": "" },
+        { "kind": "part", "n": 2, "title": "ADAMTS13", "sec": 360, "id": "" },
+        { "kind": "part", "n": 3, "title": "Diagnosis", "sec": 338, "id": "" },
+        { "kind": "part", "n": 4, "title": "Acute treatment", "sec": 422, "id": "" },
+        { "kind": "part", "n": 5, "title": "Remission and relapse", "sec": 342, "id": "" },
+        { "kind": "part", "n": 6, "title": "Congenital TTP and look-alikes", "sec": 324, "id": "" },
+        { "kind": "full", "title": "Full lecture (all six parts)", "sec": 2147, "id": "" },
+        { "kind": "short", "title": "TTP in 2 minutes", "sec": 120, "id": "" },
+        { "kind": "short", "title": "PLASMIC score in 60 seconds", "sec": 82, "id": "" },
+        { "kind": "short", "title": "TTP vs HUS vs DIC", "sec": 83, "id": "" },
+        { "kind": "short", "title": "TTP: what changed", "sec": 83, "id": "" }
+      ]
+    }
+  ]
+}

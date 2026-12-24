@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Videos tab test</title>
+<style>:root{--ds-teal:#b3141f;--ds-hairline:#d9dde3;--ds-ink:#1b2430;--ds-ink-2:#5b6470}body{font-family:system-ui;margin:0}.nav-grid{display:flex;gap:6px;overflow-x:auto;padding:8px}.nav-pill{border:1px solid var(--ds-hairline);background:#fff;color:var(--ds-teal);border-radius:999px;padding:9px 14px;font-weight:600;white-space:nowrap}.nav-pill.on{background:var(--ds-teal);color:#fff}</style></head>
+<body><p>Test page for the Videos tab (not the live app). Uses public test videos.</p>
+<div id="root"></div>
+<script>
+function draw(){document.getElementById('root').innerHTML='<nav class="nav-bar" aria-label="Main"><div class="nav-grid">'+['Home','My Tabs','Conference Updates','USMLE','MRCP','Admin'].map(function(t){return '<button type="button" class="nav-pill">'+t+'</button>'}).join('')+'</div></nav>';}
+draw(); setTimeout(draw,1500); /* simulate React redrawing the bar */
+</script>
+<script defer src="./test-videos.js"></script></body></html>
