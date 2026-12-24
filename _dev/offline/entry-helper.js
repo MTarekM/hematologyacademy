@@ -1,4 +1,4 @@
-/* ha-offline-grant v1 (z1069). Lets a member who opened the bank online open it again with no
+/* ha-offline-grant v2 (z1074; v1 z1069). Lets a member who opened the bank online open it again with no
    network, for up to OFFLINE_DAYS days after that last online open.
    - After the server hands this device the content key, the key is kept on this device only,
      encrypted with a device key that the browser itself holds and will not hand out
@@ -79,6 +79,14 @@
               function () { if (!done) { done = true; clearTimeout(t); res(true); } });
     });
   }
+  /* The phone says it has no network: answer from the grant at once. Without this the sign-in
+     library spends up to 30 seconds retrying a token refresh before it gives up. */
+  function surelyOffline() { try { return navigator.onLine === false; } catch (e) { return false; } }
+  function slow(p, ms) {
+    var SLOW = {};
+    return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(SLOW); }, ms); })])
+      .then(function (v) { return { slow: v === SLOW, v: v }; });
+  }
   function mode(on) {
     window.__haOfflineMode = !!on;
     try { window.dispatchEvent(new CustomEvent("ha-offline-mode", { detail: { offline: !!on } })); } catch (e) {}
@@ -88,8 +96,17 @@
     var o = Object.assign({}, a);
     o.__haOff = 1;
     o.session = async function () {
-      var s = null;
-      try { s = await a.session(); } catch (e) { s = null; }
+      if (surelyOffline() && !signedOut()) {
+        var g0 = await load();
+        if (g0 && g0.email) { mode(true); return { email: g0.email, token: "", offline: true }; }
+      }
+      var s = null, call = a.session().catch(function () { return null; });
+      var r = await slow(call, 8000);
+      if (r.slow) {
+        var g1 = await load();
+        if (g1 && g1.email && !signedOut() && (await unreachable())) { mode(true); return { email: g1.email, token: "", offline: true }; }
+        s = await call;
+      } else s = r.v;
       if (s) return s;
       if (signedOut()) return null;
       var g = await load();
@@ -99,6 +116,7 @@
       return { email: g.email, token: "", offline: true };
     };
     o.registerDevice = async function (d, l) {
+      if (surelyOffline() && (await load())) { mode(true); return "ok"; }
       try { return await a.registerDevice(d, l); } catch (e) {
         if ((await load()) && (await unreachable())) { mode(true); return "ok"; }
         throw e;
@@ -106,7 +124,16 @@
     };
     o.contentKey = async function () {
       var k;
-      try { k = await a.contentKey(); } catch (e) {
+      if (surelyOffline()) { var g0 = await load(); if (g0) { mode(true); return g0.key; } }
+      try {
+        var call = a.contentKey(), r = await slow(call.catch(function (e) { return { __err: e }; }), 10000);
+        if (r.slow) {
+          var g1 = await load();
+          if (g1 && (await unreachable())) { mode(true); call.catch(function () {}); return g1.key; }
+          k = await call;
+        } else if (r.v && r.v.__err) throw r.v.__err;
+        else k = r.v;
+      } catch (e) {
         var c = e && e.code;
         if (c === "no_access" || c === "not_active") { await clear(); throw e; }
         var g = await load();
