@@ -1,8 +1,18 @@
-## z1074 (2026-12-24): Videos main tab
+## z1077 (2026-12-24): lecture builder reads any answer format; status line on paper pages
 
-- videos-bace94c0c7673dd5.js (new add-on, wired in index.html before offline-*.js) adds a "Videos" pill after "Conference Updates" in the main nav bar and opens a full-screen Videos screen: chapters, lecture parts, full lecture and quick-review shorts, played as unlisted YouTube embeds (youtube-nocookie.com, autoplay on press, connections warmed when the tab is touched). Remembers watched videos and resume points on the device (localStorage ha.vid.*), offers "Next: Part n".
-- videos-data-7ba56bac6dda7c43.json lists the videos. A video with an empty id is hidden; while none has an id the pill shows only to the owner (Admin pill present). Rebuild both with python3 -I _dev/videos/build.py after filling ids in _dev/videos/videos-data.json.
-- Touches no App chunk byte, no data, no other add-on.
+- essays-end-4edf5b8dc43e0400.js -> essays-end-02e7b61e85f593b9.js. The on-device lecture and essay builder takes the answer as a number, a digit, a letter or the option text (and a top-level question list), so papers whose questions are stored another way still get their lecture.
+- A paper page with no lecture now says, in one small line, the build the phone runs and how many of the paper's questions it read, so a screenshot shows whether the phone is current and whether the questions are there.
+
+## z1076 (2026-12-24): ASH Education lectures found for every paper
+
+- The app names ASH 2024 and 2025 papers ash24-01, ash25-02 (no slug); the lectures and gap-pack essays are filed as ash24-01-aml-mrd. Name matching (canon) now treats an ASH paper as year + number, in essays-end (essays-end-4edf5b8dc43e0400.js) and essays-panel (essays-panel-491fd0c32dad03e8.js), so 2024/2025 papers find their lecture, and duplicate cards from the gap pack collapse into one.
+- The panel's set lookup falls back to the same name rule when the essay map has no entry for a page, so ASH and ASH-SAP pages the map misses still get their essays and lecture.
+
+## z1074 (2026-12-24): lectures beside essays, and tab topics that find their lecture by name
+
+- essays-panel-460b1303efb8c459.js -> essays-panel-c76a97f5621f25e3.js: the essay panel on chapter and lecture pages shows the lecture first (collapsible) where one exists, and takes the sets the essays tab builds on the device.
+- essays-end-0ab6e9dbe16a5b1c.js -> essays-end-b7b72bf8684ca850.js: builds again when window.__D grows after the bank first opened; exposes __haEssaysEndLoad, __haLectureHTML, __haLectureByTitle.
+- new lecture-finder-efbeea66bb786bf0.js: a tab topic with no lecture link (window.__haLecPH = {label}, "The lecture for this topic has not been written yet.") is looked up by name in data/lectures LECTURES (same name, or the one clearly closest) and opened through the app's own ha-open-tab event; the saved home record is restored straight after. If only an essays-tab lecture matches, it is shown in the card. Section buttons in lectures shown outside the essays tab scroll to their section.
 
 ## z1073 (2026-12-23): sealed gap pack v2 (ASH 2026 papers 51-88)
 
@@ -426,3 +436,27 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - What it does, on the owner's Admin screen only: "Days the code gives" and "Days of access" cannot go above 3650; "Code expiry date" and "New expiry date" cannot go past 10 years from today. In the Create a code row, typing Days fills the expiry date (today plus that many days), and picking an expiry date fills Days, the second box filled just after the app takes the first.
 - Existing codes are untouched: a code that already carries a huge Days value still fails; make a new code for that person.
 - Verified before push: node --check; a fixture-only harness with React 18 controlled inputs under the app's own labels (commits 2f72b01 to 49b8a72, removed in the next commit) passed 9 checks: the note, days to date, date to days, huge days capped, far date capped, grant days capped and normal grant kept, existing-code new expiry capped and normal kept.
+
+### z1075 - the service worker is actually registered; offline opening no longer waits 30 s (24 Dec 2026)
+
+- Fault (reported by the owner: offline the phone showed the browser's own "No internet" page after saving): the only registration of sw.js was in the entry, on window "load". The entry starts after DOMContentLoaded (index.html's boot script) and normally runs after "load" has fired, so the listener never ran and many phones had no service worker at all. Saved files were in Cache Storage but nothing served them.
+- Fix: offline-6277447538434e15.js (replaces offline-a10c0898c5c82c60.js) registers sw.js as soon as it runs (a deferred classic script runs before "load"). Its Offline use section now opens with a readiness line: "Ready: this device will open the app with no internet" only when the worker is active, the member has an offline grant and the core is saved; otherwise it says what is missing.
+- Entry assets/index-c3899aab6dc3820a.js (replaces index-d32d5acb8928fc7e.js, which the import map now maps to it; the body after the helper is unchanged): helper v2 answers session, device check and key from the grant at once when navigator.onLine is false, and after 8 s (session) or 10 s (key) when the network is silent, instead of waiting for the sign-in library's ~30 s token-refresh retries.
+- sw.js: cache lookups also ignore Vary. Build stamps z1075 (merged after z1074, the lecture fix). New tool: _dev/offline/bump.py <build> re-stamps after editing entry-helper.js or offline.js.
+- Verified before push: node --check; fixture harness (_dev/offline-harness, removed in the next commit) 92 checks, including registration before load, the readiness line, and the offline answers without waiting.
+- Not verified: a real phone. A phone that never had the worker needs one online open of this build (the worker registers), then the bank opened once so the core is saved and the section says Ready.
+
+### z1079 (2026-12-24): Videos main tab and videos on the lecture page
+
+- videos-060d84782cd1b4eb.js (new add-on, wired in index.html before offline-*.js) adds a "Videos" pill after "Conference Updates" in the main nav bar. It opens a full-screen Videos screen with two sections, "Video lectures" (each chapter's parts and full lecture) and "Shorts". Videos play as YouTube embeds (youtube-nocookie.com, autoplay on the press, connections warmed when the pill or strip is touched). Watched videos and resume points are kept on the device (localStorage ha.vid.*); "Next: Part n" after a part.
+- On a lecture page whose window.__haLecPH.id is a chapter's key or alias (canon: lower case, no data/ prefix, no leading zero in the chapter number), and whose LECTURE title card heading equals the lecture's title, a "Watch this chapter" strip is placed right under the title card; a press opens the player.
+- videos-data-f2f2d1d4b9522170.json lists the videos: TTP (ASH-SAP 9, chapter 25, key sap9-25), 6 parts and 4 shorts on the Hematology Academy YouTube channel. A video with an empty id is hidden (the full lecture, not uploaded). Rebuild with python3 -I _dev/videos/build.py after editing _dev/videos/videos-data.json, then python3 -I _dev/offline/bump.py <next build>.
+- Touches no App chunk byte, no data, no other add-on.
+
+## z1078 - sign in offline (24 Dec 2026)
+
+- Owner's ask: members should be able to log in even when offline.
+- Entry assets/index-7f42b559ceca5cfa.js (helper v3; body after the helper unchanged; the old entry is mapped to it in the import map): Sign out no longer deletes the device's offline grant; it only stops the grant being used by itself. New window.__haOfflineSignIn(): with no network, for the account that last opened the bank online on this device within 30 days, it clears the signed-out mark and reloads so the gate opens the saved copy. Refused when the network answers. Access ended (403) or not active (503) still deletes the grant.
+- offline-63c46b629e2b7cf7.js: on the sign-in page with no network and the Google button showing, a "You're offline" step at the top of the form offers "Sign in offline as <email>" (until-date shown), or says that the first sign-in on a device needs internet. Removed again when the network is back. The profile's Offline use section gains "Remove offline sign-in from this device" (asks twice) for shared devices.
+- A first-ever sign-in on a device still needs internet: Google and the membership check run on the server.
+- Verified before push: node --check; fixture harness (_dev/offline-harness, removed in the next commit) 104 checks, including Sign out keeping the grant, offline sign-in clearing the mark and opening the bank, refusal when online, removal, and the sign-in page step online/offline/with and without a kept account.

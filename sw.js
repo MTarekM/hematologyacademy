@@ -23,7 +23,7 @@
 // marker is redirected once, to the same root with ?v=<BUILD>.
 //
 // BUILD is baked in at publish and must equal the build in version.json.
-const BUILD = 'z1074';
+const BUILD = 'z1079';
 const ROOT = new URL(self.registration.scope).pathname;
 const BARE = ROOT.replace(/\/$/, '');
 const SHELL = 'ha-off-shell-v1';
@@ -52,7 +52,7 @@ async function fromStore(key, first) {
   for (const name of order) {
     try {
       const c = await caches.open(name);
-      const hit = await c.match(key, { ignoreSearch: true });
+      const hit = await c.match(key, { ignoreSearch: true, ignoreVary: true });
       if (hit) return hit;
     } catch (e) {}
   }

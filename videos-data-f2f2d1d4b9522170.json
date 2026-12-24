@@ -1,6 +1,6 @@
 {
  "v": 1,
- "note": "YouTube video ids (unlisted, Mo's channel). A video with an empty id is not shown to members.",
+ "note": "YouTube video ids (Hematology Academy channel). A video with an empty id is not shown. 'key' and 'aliases' are lecture ids (canon: lower case, no data/ prefix, no leading zero in the chapter) whose lecture page shows the chapter's videos.",
  "chapters": [
   {
    "key": "sap9-25",
@@ -12,42 +12,42 @@
      "n": 1,
      "title": "Is this a TMA?",
      "sec": 360,
-     "id": ""
+     "id": "F2MOnztJ3Uk"
     },
     {
      "kind": "part",
      "n": 2,
-     "title": "ADAMTS13",
+     "title": "ADAMTS13 and von Willebrand factor",
      "sec": 360,
-     "id": ""
+     "id": "Q8X320YO7oE"
     },
     {
      "kind": "part",
      "n": 3,
-     "title": "Diagnosis",
+     "title": "Diagnosis and the PLASMIC score",
      "sec": 338,
-     "id": ""
+     "id": "V0g1uGdZKm0"
     },
     {
      "kind": "part",
      "n": 4,
-     "title": "Acute treatment",
+     "title": "Plasma exchange, steroids, rituximab, caplacizumab",
      "sec": 422,
-     "id": ""
+     "id": "AN4XnYKaXoo"
     },
     {
      "kind": "part",
      "n": 5,
-     "title": "Remission and relapse",
+     "title": "Remission, relapse and ADAMTS13 monitoring",
      "sec": 342,
-     "id": ""
+     "id": "UWgl_hbKkPY"
     },
     {
      "kind": "part",
      "n": 6,
      "title": "Congenital TTP and look-alikes",
      "sec": 324,
-     "id": ""
+     "id": "S3Kj71dS3zw"
     },
     {
      "kind": "full",
@@ -59,26 +59,29 @@
      "kind": "short",
      "title": "TTP in 2 minutes",
      "sec": 120,
-     "id": ""
+     "id": "Fc8NnXxh2Og"
     },
     {
      "kind": "short",
-     "title": "PLASMIC score in 60 seconds",
+     "title": "The PLASMIC score",
      "sec": 82,
-     "id": ""
+     "id": "WFg35rfz7Pg"
     },
     {
      "kind": "short",
      "title": "TTP vs HUS vs DIC",
      "sec": 83,
-     "id": ""
+     "id": "veFpstXYhQg"
     },
     {
      "kind": "short",
-     "title": "TTP: what changed",
+     "title": "TTP: what's new in treatment",
      "sec": 83,
-     "id": ""
+     "id": "aOFmC01k4lA"
     }
+   ],
+   "aliases": [
+    "sap9-25"
    ]
   }
  ]

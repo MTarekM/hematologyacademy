@@ -1,7 +1,9 @@
-/* ha-videos v1 (z1074): a "Videos" main tab for the rapid-review video lectures.
+/* ha-videos v2 (z1079): a "Videos" main tab for the rapid-review video lectures, and the videos on each lecture page.
    - Adds one nav pill, "Videos", after "Conference Updates" in the main nav bar (re-added if React redraws the bar).
-   - A press opens a full-screen Videos screen over the app (like the Morphology AI reporter): chapters, their
-     lecture parts, the full lecture and the quick-review shorts. Pressing a video starts it at once.
+   - A press opens a full-screen Videos screen over the app (like the Morphology AI reporter) with two sections,
+     "Video lectures" (each chapter's parts and full lecture) and "Shorts". Pressing a video starts it at once.
+   - On a lecture page whose lecture id (window.__haLecPH.id, confirmed by the page's own LECTURE heading) is a
+     chapter's key or alias, a "Watch this chapter" strip goes under the lecture's title card; a press plays there.
    - Videos are unlisted YouTube videos, played through youtube-nocookie.com. Thumbnails come from i.ytimg.com,
      the connections are warmed when the screen opens, and the player loads with autoplay on the press itself.
    - Remembers on this device which videos were watched and where each one stopped, and resumes from there.
@@ -17,6 +19,8 @@
   var LS = 'ha.vid.';
   var DATA = null, LOADING = null, LOADERR = '';
   var SCREEN = null, PILL = null, CUR = null, LASTSAVE = 0, PUSHED = false, Q = '';
+  var VIEW = 'lec';
+  try { VIEW = localStorage.getItem('ha.vid.view') === 'short' ? 'short' : 'lec'; } catch (e) {}
   var OPEN = {};
   try { OPEN = JSON.parse(localStorage.getItem(LS + 'open') || '{}') || {}; } catch (e) { OPEN = {}; }
 
@@ -31,7 +35,7 @@
   function load() {
     if (DATA || LOADING) return LOADING;
     LOADING = fetch(DATA_URL, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (j) { DATA = j; LOADERR = ''; tidyPill(); if (SCREEN) render(); })
+      .then(function (j) { DATA = j; LOADERR = ''; tidyPill(); try { tidyLecture(); } catch (x) {} if (SCREEN) render(); })
       .catch(function (e) { LOADERR = 'The video list could not be loaded right now. Check your connection and open Videos again.'; LOADING = null; try { console.warn('[videos]', e); } catch (x) {} if (SCREEN) render(); });
     return LOADING;
   }
@@ -40,7 +44,7 @@
     for (var i = 0; i < cs.length; i++) {
       var c = cs[i], vs = [];
       for (var j = 0; j < (c.videos || []).length; j++) if (okId(c.videos[j].id)) vs.push(c.videos[j]);
-      if (vs.length) out.push({ key: c.key, book: c.book || '', title: c.title || '', videos: vs });
+      if (vs.length) out.push({ key: c.key, aliases: c.aliases || [], book: c.book || '', title: c.title || '', videos: vs });
     }
     return out;
   }
@@ -77,7 +81,7 @@
   }
 
   /* ---- the screen ---- */
-  function openScreen() {
+  function openScreen(playId) {
     warm();
     if (!SCREEN) {
       SCREEN = document.createElement('div');
@@ -92,6 +96,7 @@
     if (PILL) { PILL.classList.add('on'); PILL.setAttribute('aria-current', 'page'); }
     if (!PUSHED) { try { history.pushState({ haVideos: 1 }, ''); PUSHED = true; } catch (e) {} }
     render(); load();
+    if (playId) { var pf = find(playId); if (pf) { VIEW = pf.v.kind === 'short' ? 'short' : 'lec'; renderList(); play(playId); } }
   }
   function closeScreen(fromPop) {
     if (!SCREEN) return;
@@ -110,6 +115,9 @@
     '#ha-videos h2{margin:6px 0;flex:1}' +
     '#ha-videos .hv-btn{padding:8px 14px;border-radius:10px;border:1px solid var(--ds-hairline,#d9dde3);background:var(--surface,#fff);color:var(--ds-teal,#b3141f);font:inherit;font-weight:600;cursor:pointer}' +
     '#ha-videos .hv-btn.pri{background:var(--ds-teal,#b3141f);color:#fff;border-color:var(--ds-teal,#b3141f)}' +
+    '#ha-videos .hv-tabs{display:flex;gap:4px;border-bottom:1px solid var(--ds-hairline,#d9dde3);margin:0 0 14px}' +
+    '#ha-videos .hv-tabs button{flex:0 0 auto;padding:10px 14px;border:0;border-bottom:3px solid transparent;background:none;font:inherit;font-weight:700;color:var(--ds-ink-2,#5b6470);cursor:pointer}' +
+    '#ha-videos .hv-tabs button[aria-selected="true"]{color:var(--ds-teal,#b3141f);border-bottom-color:var(--ds-teal,#b3141f)}' +
     '#ha-videos .hv-note{color:var(--ds-ink-2,#5b6470);margin:2px 0 12px;font-size:14px}' +
     '#ha-videos .hv-player{margin:0 0 18px}' +
     '#ha-videos .hv-frame{position:relative;width:100%;background:#000;border-radius:12px;overflow:hidden}' +
@@ -135,25 +143,40 @@
     '#ha-videos .hv-th em{position:absolute;left:6px;top:6px;background:#0f766e;color:#fff;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px}' +
     '#ha-videos .hv-bar{position:absolute;left:0;bottom:0;height:3px;background:var(--ds-teal,#b3141f)}' +
     '#ha-videos .hv-ct{display:block;padding:8px 10px 10px;font-size:14px;line-height:1.3}#ha-videos .hv-ct b{display:block}' +
-    '#ha-videos .hv-ct small{color:var(--ds-ink-2,#5b6470)}';
+    '#ha-videos .hv-ct small{color:var(--ds-ink-2,#5b6470)}' +
+    '.hv-lec .hv-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,210px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}' +
+    '.hv-lec .hv-row.t{grid-auto-columns:minmax(110px,130px)}.hv-lec .hv-row > *{scroll-snap-align:start}' +
+    '.hv-lec .hv-sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ds-ink-2,#5b6470);margin:8px 0 6px}' +
+    '.hv-lec .hv-btn{padding:6px 12px;border-radius:10px;border:1px solid var(--ds-hairline,#d9dde3);background:var(--surface,#fff);color:var(--ds-teal,#b3141f);font:inherit;font-weight:600;cursor:pointer}' +
+    '.hv-lec .hv-card{display:block;width:100%;text-align:left;padding:0;border:1px solid var(--ds-hairline,#d9dde3);border-radius:12px;background:var(--surface,#fff);color:inherit;font:inherit;cursor:pointer;overflow:hidden}' +
+    '.hv-lec .hv-th{display:block;position:relative;background:#111 center/cover no-repeat;aspect-ratio:16/9}.hv-lec .hv-row.t .hv-th{aspect-ratio:9/16}' +
+    '.hv-lec .hv-th i{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.78);color:#fff;font-style:normal;font-size:12px;padding:1px 6px;border-radius:6px}' +
+    '.hv-lec .hv-th u{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(179,20,31,.92)}' +
+    '.hv-lec .hv-th u:after{content:"";position:absolute;left:15px;top:12px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff}' +
+    '.hv-lec .hv-th em{position:absolute;left:6px;top:6px;background:#0f766e;color:#fff;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px}' +
+    '.hv-lec .hv-ct{display:block;padding:7px 9px 9px;font-size:13.5px;line-height:1.3}.hv-lec .hv-ct b{display:block}.hv-lec .hv-ct small{color:var(--ds-ink-2,#5b6470)}';
 
   function render() {
     if (!SCREEN) return;
     if (!document.getElementById('ha-videos-css')) { var s = document.createElement('style'); s.id = 'ha-videos-css'; s.textContent = CSS; document.head.appendChild(s); }
     if (!SCREEN.firstChild) {
       SCREEN.innerHTML = '<div class="hv-wrap"><div class="hv-top"><h2>Videos</h2><button type="button" class="hv-btn" data-v="close">Close</button></div>' +
-        '<p class="hv-note" data-v="note"></p><div class="hv-player" data-v="player" hidden></div><div data-v="list"></div></div>';
+        '<p class="hv-note" data-v="note"></p><div class="hv-player" data-v="player" hidden></div>' +
+        '<div class="hv-tabs" role="tablist"><button type="button" role="tab" data-v="view" data-w="lec">Video lectures</button><button type="button" role="tab" data-v="view" data-w="short">Shorts</button></div>' +
+        '<div data-v="list"></div></div>';
     }
     var note = SCREEN.querySelector('[data-v="note"]');
     var off = (typeof navigator !== 'undefined' && navigator.onLine === false);
     note.textContent = off ? 'You are offline. The videos play from YouTube, so they need an internet connection.' :
-      'Rapid-review video lectures. Press any part and it starts playing; it picks up where you stopped last time.';
+      'Rapid-review video lectures and shorts. Press any video and it starts playing; it picks up where you stopped last time.';
     renderList();
   }
   function renderList() {
     var box = SCREEN && SCREEN.querySelector('[data-v="list"]');
     if (!box) return;
     if (!DATA) { box.innerHTML = LOADERR ? '<p class="hv-note">' + esc(LOADERR) + '</p>' : '<p class="hv-note">Loading the videos…</p>'; return; }
+    var tb = SCREEN.querySelectorAll('[data-v="view"]');
+    for (var ti = 0; ti < tb.length; ti++) tb[ti].setAttribute('aria-selected', tb[ti].getAttribute('data-w') === VIEW ? 'true' : 'false');
     var cs = chapters();
     if (!cs.length) { box.innerHTML = '<p class="hv-note">The first video lectures are coming soon.</p>'; return; }
     var q = Q.trim().toLowerCase(), html = cs.length > 1 ? '<input class="hv-q" data-v="q" type="search" placeholder="Search videos" value="' + esc(Q) + '">' : '';
@@ -165,20 +188,22 @@
       shown++;
       var open = q || cs.length === 1 || OPEN[c.key] !== 0, tot = 0, nw = 0, parts = [], full = [], shorts = [];
       for (var j = 0; j < vs.length; j++) { var v = vs[j]; if (v.kind === 'short') shorts.push(v); else if (v.kind === 'full') full.push(v); else { parts.push(v); tot += +v.sec || 0; if (watched(v.id)) nw++; } }
+      if (VIEW === 'short') { parts = []; full = []; } else shorts = [];
+      if (!parts.length && !full.length && !shorts.length) { shown--; continue; }
       html += '<section class="hv-ch"><button type="button" class="hv-chh" data-v="ch" data-k="' + esc(c.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
         '<span style="flex:1"><small>' + esc(c.book) + '</small><b>' + esc(c.title) + '</b><small>' +
         (parts.length ? parts.length + (parts.length === 1 ? ' part · ' : ' parts · ') + dur(tot) + (nw ? ' · ' + nw + ' watched' : '') : '') +
-        (shorts.length ? (parts.length ? ' · ' : '') + shorts.length + (shorts.length === 1 ? ' quick review' : ' quick reviews') : '') + '</small></span><span aria-hidden="true">' + (open ? '▾' : '▸') + '</span></button>';
+        (shorts.length ? shorts.length + (shorts.length === 1 ? ' short' : ' shorts') : '') + '</small></span><span aria-hidden="true">' + (open ? '▾' : '▸') + '</span></button>';
       if (open) {
         html += '<div class="hv-chb">';
         if (parts.length) html += '<div class="hv-sec">Lecture parts</div><div class="hv-grid">' + parts.map(function (v) { return card(c, v, 'Part ' + (v.n || '')); }).join('') + '</div>';
         if (full.length) html += '<div class="hv-sec">Full lecture</div><div class="hv-grid">' + full.map(function (v) { return card(c, v, ''); }).join('') + '</div>';
-        if (shorts.length) html += '<div class="hv-sec">Quick reviews</div><div class="hv-grid t">' + shorts.map(function (v) { return card(c, v, ''); }).join('') + '</div>';
+        if (shorts.length) html += '<div class="hv-grid t">' + shorts.map(function (v) { return card(c, v, ''); }).join('') + '</div>';
         html += '</div>';
       }
       html += '</section>';
     }
-    if (!shown) html += '<p class="hv-note">No video matches that search.</p>';
+    if (!shown) html += '<p class="hv-note">' + (q ? 'No video matches that search.' : (VIEW === 'short' ? 'No shorts yet.' : 'No video lectures yet.')) + '</p>';
     var had = box.querySelector('[data-v="q"]'), focused = had && document.activeElement === had;
     box.innerHTML = html;
     if (focused) { var n = box.querySelector('[data-v="q"]'); if (n) { n.focus(); try { n.setSelectionRange(n.value.length, n.value.length); } catch (e) {} } }
@@ -211,6 +236,7 @@
     else if (a === 'play') play(t.getAttribute('data-id'));
     else if (a === 'next') play(t.getAttribute('data-id'));
     else if (a === 'stop') { stop(); renderList(); }
+    else if (a === 'view') { VIEW = t.getAttribute('data-w') === 'short' ? 'short' : 'lec'; lsSet('view', VIEW); renderList(); }
   }
 
   /* ---- the player ---- */
@@ -263,9 +289,74 @@
     }
   });
 
+
+  /* ---- videos on a lecture page ---- */
+  function canon(k) { return String(k || '').toLowerCase().trim().replace(/^data\//, '').replace(/^(sap\d+)-0+(\d)/, '$1-$2'); }
+  function chapterForLecture() {
+    var P = window.__haLecPH;
+    if (!P || typeof P !== 'object' || typeof P.id !== 'string' || !P.id) return null;
+    var id = canon(P.id), cs = chapters();
+    for (var i = 0; i < cs.length; i++) {
+      var ks = [cs[i].key].concat(cs[i].aliases);
+      for (var j = 0; j < ks.length; j++) if (canon(ks[j]) === id) return cs[i];
+    }
+    return null;
+  }
+  function lectureHeadCard(label) {
+    /* the app's lecture title card: a .qb-card holding the "LECTURE" kicker and an h2 equal to the lecture's title */
+    function nt(x) { return String(x || '').replace(/[*_`#]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+    var want = nt(label);
+    if (!want) return null;
+    var hs = document.querySelectorAll('.qb-card > h2');
+    for (var i = 0; i < hs.length; i++) {
+      var h = hs[i], card = h.parentNode, k = h.previousElementSibling;
+      if (nt(h.textContent) !== want) continue;
+      if (!k || String(k.textContent || '').trim() !== 'LECTURE') continue;
+      if (SCREEN && SCREEN.contains(card)) continue;
+      return card;
+    }
+    return null;
+  }
+  function tidyLecture() {
+    var old = document.querySelectorAll('[data-ha-videos-lec]'), c = DATA ? chapterForLecture() : null, card = c ? lectureHeadCard((window.__haLecPH || {}).label) : null, i;
+    for (i = 0; i < old.length; i++) {
+      var keep = card && old[i].previousElementSibling === card && old[i].getAttribute('data-ha-videos-lec') === c.key;
+      if (!keep && old[i].parentNode) old[i].parentNode.removeChild(old[i]);
+    }
+    if (!card || !card.parentNode) return;
+    if (card.nextElementSibling && card.nextElementSibling.getAttribute('data-ha-videos-lec') === c.key) return;
+    if (!document.getElementById('ha-videos-css')) { var st = document.createElement('style'); st.id = 'ha-videos-css'; st.textContent = CSS; document.head.appendChild(st); }
+    var parts = [], shorts = [], tot = 0;
+    for (i = 0; i < c.videos.length; i++) { var v = c.videos[i]; if (v.kind === 'short') shorts.push(v); else if (v.kind === 'part') { parts.push(v); tot += +v.sec || 0; } else parts.push(v); }
+    var sec = document.createElement('section');
+    sec.className = 'qb-card hv-lec'; sec.id = 'ha-videos-lec';
+    sec.setAttribute('data-ha-videos-lec', c.key);
+    sec.style.cssText = 'padding:14px 16px;margin:0 0 14px';
+    sec.innerHTML = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px"><h3 style="margin:0;font-size:17px;flex:1">Watch this chapter</h3>' +
+      '<button type="button" class="hv-btn" data-v="all">All videos</button></div>' +
+      (parts.length ? '<div class="hv-sec">Video lecture' + (tot ? ' · ' + dur(tot) : '') + '</div><div class="hv-row">' + parts.map(function (v) { return card2(v, v.kind === 'part' ? 'Part ' + v.n : ''); }).join('') + '</div>' : '') +
+      (shorts.length ? '<div class="hv-sec">Shorts</div><div class="hv-row t">' + shorts.map(function (v) { return card2(v, ''); }).join('') + '</div>' : '');
+    sec.addEventListener('pointerenter', warm);
+    sec.addEventListener('touchstart', warm, { passive: true });
+    sec.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-v]') : null;
+      if (!t) return;
+      if (t.getAttribute('data-v') === 'all') openScreen();
+      else if (t.getAttribute('data-v') === 'play') openScreen(t.getAttribute('data-id'));
+    });
+    card.parentNode.insertBefore(sec, card.nextSibling);
+  }
+  function card2(v, tag) {
+    var w = watched(v.id), p = pos(v.id);
+    return '<button type="button" class="hv-card" data-v="play" data-id="' + esc(v.id) + '" aria-label="Play ' + esc((tag ? tag + ': ' : '') + v.title) + '">' +
+      '<span class="hv-th" style="background-image:url(https://i.ytimg.com/vi/' + v.id + '/' + (v.kind === 'short' ? 'hqdefault' : 'mqdefault') + '.jpg)"><u></u>' +
+      (w ? '<em>Watched</em>' : '') + (v.sec ? '<i>' + dur(v.sec) + '</i>' : '') + '</span>' +
+      '<span class="hv-ct">' + (tag ? '<small>' + esc(tag) + '</small>' : '') + '<b>' + esc(v.title) + '</b>' + (p && !w ? '<small>Resume at ' + dur(p) + '</small>' : '') + '</span></button>';
+  }
+
   /* ---- keep the pill in the nav bar ---- */
   var pending = false;
-  function schedule() { if (pending) return; pending = true; setTimeout(function () { pending = false; try { if (document.querySelector('nav.nav-bar .nav-grid')) { if (!DATA && !LOADING) load(); tidyPill(); } } catch (e) {} }, 200); }
+  function schedule() { if (pending) return; pending = true; setTimeout(function () { pending = false; try { if (document.querySelector('nav.nav-bar .nav-grid') || (window.__haLecPH && window.__haLecPH.id)) { if (!DATA && !LOADING) load(); tidyPill(); tidyLecture(); } } catch (e) {} }, 200); }
   function start() {
     try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
     schedule();
