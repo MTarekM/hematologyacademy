@@ -3457,3 +3457,5 @@ essays-end-04518f5e12a41e2e.js             # named by the served page (script sr
 offline-a2eb2c64b5cf47c7.js                # ROLLBACK - offline use of z1069
 offline-files.json                         # read by offline-a2eb2c64b5cf47c7.js (offline file list)
 offline-a10c0898c5c82c60.js                # named by the served page (script src, offline use kept current, z1070)
+assets/index-c3899aab6dc3820a.js           # served entry (z1074, offline grant v2)
+offline-6277447538434e15.js                # named by the served page (script src, offline use, z1074)

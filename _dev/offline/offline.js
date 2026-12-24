@@ -1,4 +1,4 @@
-/* Hematology Academy - offline use (z1069, kept current z1070).
+/* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1074).
    1. After a member's bank opens online, the core (the app itself, the question bank, essays,
       conference packs) is saved on this device in the background, so the app opens with no
       internet next time. Skipped when the browser asks to save data.
@@ -16,6 +16,20 @@
   window.__haOfflineUI = 1;
 
   var SHELL = "ha-off-shell-v1", FILES = "ha-off-files-v1";
+
+  /* Register the service worker here. The entry registers it on window "load", but the entry
+     starts after DOMContentLoaded and usually runs after "load" has fired, so that listener
+     never ran and phones had no worker: offline, the browser showed its own "No internet"
+     page. This script is a deferred classic script, so it runs before "load". */
+  var SWREG = null;
+  try {
+    if ("serviceWorker" in navigator && navigator.serviceWorker && navigator.serviceWorker.register) {
+      SWREG = navigator.serviceWorker.register("sw.js").catch(function (e) {
+        try { console.warn("[offline] service worker not registered:", e && e.message || e); } catch (_) {}
+        return null;
+      });
+    }
+  } catch (e) {}
   var MANIFEST = "offline-files.json";
   var BASE = new URL("./", location.href);
   var ROOTP = BASE.pathname;
@@ -234,7 +248,16 @@
   function standalone() { try { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; } catch (e) { return false; } }
   function line(t) { return el("small", { style: "display:block;margin-top:4px", text: t }); }
 
+  async function workerReady() {
+    try {
+      if (!navigator.serviceWorker) return false;
+      if (navigator.serviceWorker.controller) return true;
+      var r = SWREG ? await SWREG : null;
+      return !!(r && r.active);
+    } catch (e) { return false; }
+  }
   async function refresh() {
+    try { VIEW.sw = await workerReady(); } catch (e) { VIEW.sw = false; }
     try { VIEW.g = await grant(); } catch (e) { VIEW.g = null; }
     if (hasCaches()) {
       try { VIEW.p = await plan(); VIEW.s = await status(VIEW.p); } catch (e) { VIEW.msg = VIEW.msg || ""; }
@@ -260,6 +283,12 @@
       var s = VIEW.s && VIEW.s.groups;
       if (s) {
         var c = s.core;
+        var ready = !!VIEW.g && VIEW.sw && c.have === c.n;
+        kids.push(el("p", { class: ready ? "en-ok" : "en-note", role: "status", style: "margin:6px 0 0;font-weight:700",
+          text: ready ? "Ready: this device will open the app with no internet."
+            : !VIEW.sw ? "Not ready yet: close the app and open it again once while online to finish setting up offline use."
+            : !VIEW.g ? "Not ready yet: open the question bank once while online."
+            : "Not ready yet: saving the app and question bank (" + c.have + " of " + c.n + " files). Keep the app open online until this says Ready." }));
         kids.push(line(c.have === c.n
           ? "Saved for offline: the app, " + LABEL.core + " (" + mb(c.bytes) + ")."
           : "Saving the app, " + LABEL.core + ": " + c.have + " of " + c.n + " files."));
