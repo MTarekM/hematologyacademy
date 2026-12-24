@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "note": "YouTube video ids (Hematology Academy channel). A video with an empty id is not shown. 'key' and 'aliases' are lecture ids (canon: lower case, no data/ prefix, no leading zero in the chapter) whose lecture page shows the chapter's videos.",
+ "chapters": [
+  {
+   "key": "sap9-25",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 25: Thrombotic thrombocytopenic purpura (TTP)",
+   "videos": [
+    {
+     "kind": "part",
+     "n": 1,
+     "title": "Is this a TMA?",
+     "sec": 360,
+     "id": "F2MOnztJ3Uk"
+    },
+    {
+     "kind": "part",
+     "n": 2,
+     "title": "ADAMTS13 and von Willebrand factor",
+     "sec": 360,
+     "id": "Q8X320YO7oE"
+    },
+    {
+     "kind": "part",
+     "n": 3,
+     "title": "Diagnosis and the PLASMIC score",
+     "sec": 338,
+     "id": "V0g1uGdZKm0"
+    },
+    {
+     "kind": "part",
+     "n": 4,
+     "title": "Plasma exchange, steroids, rituximab, caplacizumab",
+     "sec": 422,
+     "id": "AN4XnYKaXoo"
+    },
+    {
+     "kind": "part",
+     "n": 5,
+     "title": "Remission, relapse and ADAMTS13 monitoring",
+     "sec": 342,
+     "id": "UWgl_hbKkPY"
+    },
+    {
+     "kind": "part",
+     "n": 6,
+     "title": "Congenital TTP and look-alikes",
+     "sec": 324,
+     "id": "S3Kj71dS3zw"
+    },
+    {
+     "kind": "full",
+     "title": "Full lecture (all six parts)",
+     "sec": 2147,
+     "id": ""
+    },
+    {
+     "kind": "short",
+     "title": "TTP in 2 minutes",
+     "sec": 120,
+     "id": "Fc8NnXxh2Og"
+    },
+    {
+     "kind": "short",
+     "title": "The PLASMIC score",
+     "sec": 82,
+     "id": "WFg35rfz7Pg"
+    },
+    {
+     "kind": "short",
+     "title": "TTP vs HUS vs DIC",
+     "sec": 83,
+     "id": "veFpstXYhQg"
+    },
+    {
+     "kind": "short",
+     "title": "TTP: what's new in treatment",
+     "sec": 83,
+     "id": "aOFmC01k4lA"
+    }
+   ],
+   "aliases": [
+    "sap9-25"
+   ]
+  }
+ ]
+}

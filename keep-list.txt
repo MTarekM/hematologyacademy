@@ -3462,3 +3462,5 @@ offline-6277447538434e15.js                # named by the served page (script sr
 assets/index-7f42b559ceca5cfa.js           # served entry (z1078, offline grant v2)
 assets/index-c3899aab6dc3820a.js           # ROLLBACK - entry before z1078
 offline-63c46b629e2b7cf7.js                # named by the served page (script src, offline use, z1078)
+videos-060d84782cd1b4eb.js                 # named by the served page (script src, Videos tab, z1079)
+videos-data-f2f2d1d4b9522170.json          # named by videos-060d84782cd1b4eb.js at runtime

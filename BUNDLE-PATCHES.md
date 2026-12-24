@@ -446,7 +446,14 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Verified before push: node --check; fixture harness (_dev/offline-harness, removed in the next commit) 92 checks, including registration before load, the readiness line, and the offline answers without waiting.
 - Not verified: a real phone. A phone that never had the worker needs one online open of this build (the worker registers), then the bank opened once so the core is saved and the section says Ready.
 
-### z1078 - sign in offline (24 Dec 2026)
+### z1079 (2026-12-24): Videos main tab and videos on the lecture page
+
+- videos-060d84782cd1b4eb.js (new add-on, wired in index.html before offline-*.js) adds a "Videos" pill after "Conference Updates" in the main nav bar. It opens a full-screen Videos screen with two sections, "Video lectures" (each chapter's parts and full lecture) and "Shorts". Videos play as YouTube embeds (youtube-nocookie.com, autoplay on the press, connections warmed when the pill or strip is touched). Watched videos and resume points are kept on the device (localStorage ha.vid.*); "Next: Part n" after a part.
+- On a lecture page whose window.__haLecPH.id is a chapter's key or alias (canon: lower case, no data/ prefix, no leading zero in the chapter number), and whose LECTURE title card heading equals the lecture's title, a "Watch this chapter" strip is placed right under the title card; a press opens the player.
+- videos-data-f2f2d1d4b9522170.json lists the videos: TTP (ASH-SAP 9, chapter 25, key sap9-25), 6 parts and 4 shorts on the Hematology Academy YouTube channel. A video with an empty id is hidden (the full lecture, not uploaded). Rebuild with python3 -I _dev/videos/build.py after editing _dev/videos/videos-data.json, then python3 -I _dev/offline/bump.py <next build>.
+- Touches no App chunk byte, no data, no other add-on.
+
+## z1078 - sign in offline (24 Dec 2026)
 
 - Owner's ask: members should be able to log in even when offline.
 - Entry assets/index-7f42b559ceca5cfa.js (helper v3; body after the helper unchanged; the old entry is mapped to it in the import map): Sign out no longer deletes the device's offline grant; it only stops the grant being used by itself. New window.__haOfflineSignIn(): with no network, for the account that last opened the bank online on this device within 30 days, it clears the signed-out mark and reloads so the gate opens the saved copy. Refused when the network answers. Access ended (403) or not active (503) still deletes the grant.

@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1078",
+"build":"z1079",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -117,7 +117,7 @@
 },
 {
 "p":"index.html",
-"sz":29073
+"sz":29131
 },
 {
 "p":"lecture-finder-efbeea66bb786bf0.js",
@@ -194,6 +194,14 @@
 {
 "p":"version.json",
 "sz":60
+},
+{
+"p":"videos-060d84782cd1b4eb.js",
+"sz":28005
+},
+{
+"p":"videos-data-f2f2d1d4b9522170.json",
+"sz":1879
 }
 ],
 "essays":[
