@@ -1,3 +1,8 @@
+## z1077 (2026-12-24): lecture builder reads any answer format; status line on paper pages
+
+- essays-end-4edf5b8dc43e0400.js -> essays-end-02e7b61e85f593b9.js. The on-device lecture and essay builder takes the answer as a number, a digit, a letter or the option text (and a top-level question list), so papers whose questions are stored another way still get their lecture.
+- A paper page with no lecture now says, in one small line, the build the phone runs and how many of the paper's questions it read, so a screenshot shows whether the phone is current and whether the questions are there.
+
 ## z1076 (2026-12-24): ASH Education lectures found for every paper
 
 - The app names ASH 2024 and 2025 papers ash24-01, ash25-02 (no slug); the lectures and gap-pack essays are filed as ash24-01-aml-mrd. Name matching (canon) now treats an ASH paper as year + number, in essays-end (essays-end-4edf5b8dc43e0400.js) and essays-panel (essays-panel-491fd0c32dad03e8.js), so 2024/2025 papers find their lecture, and duplicate cards from the gap pack collapse into one.
