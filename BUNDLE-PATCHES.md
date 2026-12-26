@@ -469,3 +469,8 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - offline-4239d9bc2e32641e.js replaces offline-63c46b629e2b7cf7.js. Build z1080.
 - Verified before push: node --check; fixture harness (_dev/offline-harness, removed in the next commit) 110 checks, including the splices applied once and reversible to the z1068 entry, the owner and admin-question lookups returning at once offline against a sign-in client that never answers, Ready staying Ready when a later build adds a file, and not-ready when a bank part is missing.
 - Not verified: a real phone.
+
+## z1081 - Back to the tab, essay pop-up, full tab question lists (PR #25, rebuilt on z1080)
+- tab-back-ad13f5f41209ddc2.js (new): a lecture or review topic opened from a tab (MD1, MD2, own tabs) gets "Back to <tab>" before the app's Back buttons; it reopens the tab through ha-open-tab with a home record that is put back straight after.
+- essay-pointer-712be1653015f944.js (v2, replaces 8b009fee5e4b8afb): the lecture's Essay questions button opens the essays in a pop-up (the end section, or the essays tab's panel), Close / Escape / tap outside.
+- essays-end-03bd8161036b1300.js (replaces 02e7b61e85f593b9): the app cut an opened tab's qids to 400 (`qids:q.slice(0,400)` in the tab pills), so the card's "N questions across" line and Practice all saw part of big tabs; the open tab gets its full qids back from its own shared_tabs row (id match) or, for own tabs, from the profile. Leaves the section alone while it sits in the pop-up.
