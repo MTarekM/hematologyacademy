@@ -3467,3 +3467,7 @@ videos-data-f2f2d1d4b9522170.json          # named by videos-060d84782cd1b4eb.js
 assets/index-38a29271ee0410e1.js           # served entry (z1080, offline)
 assets/index-7f42b559ceca5cfa.js           # ROLLBACK - entry before z1080
 offline-4239d9bc2e32641e.js                # named by the served page (script src, offline use, z1080)
+assets/app-ec79cca4ea5e48f3.js             # served app chunk (z1082, exam simulator hooks)
+exam-sim-20f814e69dc5eb1b.js               # named by the served page (script src, z1082)
+assets/index-f2468ff4f6d6069e.js           # served entry (z1082, offline)
+assets/index-38a29271ee0410e1.js           # ROLLBACK - entry before z1082

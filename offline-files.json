@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1081",
+"build":"z1082",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -24,20 +24,16 @@
 "sz":8299
 },
 {
-"p":"assets/app-799d2b697dcfa4c1.js",
-"sz":7675725
-},
-{
 "p":"assets/app-DnmnapCJ.css",
 "sz":1698
 },
 {
-"p":"assets/dist-DszU2M6f.js",
-"sz":234138
+"p":"assets/app-ec79cca4ea5e48f3.js",
+"sz":7676542
 },
 {
-"p":"assets/index-38a29271ee0410e1.js",
-"sz":91631
+"p":"assets/dist-DszU2M6f.js",
+"sz":234138
 },
 {
 "p":"assets/index-90b32409.css",
@@ -46,6 +42,10 @@
 {
 "p":"assets/index-Bz-b-Tc6.js",
 "sz":82664
+},
+{
+"p":"assets/index-f2468ff4f6d6069e.js",
+"sz":91631
 },
 {
 "p":"assets/lhimg-BLJsT809-BLJsT809.js",
@@ -100,6 +100,10 @@
 "sz":68945
 },
 {
+"p":"exam-sim-20f814e69dc5eb1b.js",
+"sz":62490
+},
+{
 "p":"favicon-v2.ico",
 "sz":3269
 },
@@ -117,7 +121,7 @@
 },
 {
 "p":"index.html",
-"sz":29268
+"sz":29404
 },
 {
 "p":"lecture-finder-efbeea66bb786bf0.js",
@@ -141,7 +145,7 @@
 },
 {
 "p":"offline-files.json",
-"sz":48013
+"sz":48064
 },
 {
 "p":"paywall-ui.css",
