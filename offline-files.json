@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1082",
+"build":"z1083",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -133,7 +133,7 @@
 },
 {
 "p":"membership.html",
-"sz":4858
+"sz":4924
 },
 {
 "p":"meta.json",
@@ -145,7 +145,7 @@
 },
 {
 "p":"offline-files.json",
-"sz":48064
+"sz":48116
 },
 {
 "p":"paywall-ui.css",
