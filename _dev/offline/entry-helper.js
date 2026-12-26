@@ -1,4 +1,4 @@
-/* ha-offline-grant v3 (z1078; v2 z1075, v1 z1069). Lets a member who opened the bank online open it again with no
+/* ha-offline-grant v4 (z1080; v3 z1078, v2 z1075, v1 z1069). Lets a member who opened the bank online open it again with no
    network, for up to OFFLINE_DAYS days after that last online open.
    - After the server hands this device the content key, the key is kept on this device only,
      encrypted with a device key that the browser itself holds and will not hand out
@@ -12,6 +12,10 @@
    Wired in by two one-line splices at the gate's tt() call sites. */
 (function () {
   if (typeof window === "undefined" || window.__haOffWrap) return;
+  /* With no network from the start, the gate's owner, protect and admin-question lookups skip
+     the sign-in service at once (entry splices z1080) instead of each waiting ~30 s on the
+     sign-in library's token-refresh retries. */
+  try { if (navigator.onLine === false) window.__haOfflineMode = true; } catch (e) {}
   var DB = "ha-offline", ST = "kv", OFFLINE_DAYS = 30;
   function open() {
     return new Promise(function (res, rej) {

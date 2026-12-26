@@ -1,0 +1,6 @@
+[
+ ["async function at(){if(window.__CFG?.qaNoOwner)return!1;", "async function at(){if(window.__CFG?.qaNoOwner||window.__haOfflineMode)return!1;"],
+ ["async function ia(){try{if(window.__D=window.__D||{},bt()){", "async function ia(){if(window.__haOfflineMode)return;try{if(window.__D=window.__D||{},bt()){"],
+ ["try{let T=await(await K()).rpc(\"my_protect\");", "try{if(window.__haOfflineMode)throw 0;let T=await(await K()).rpc(\"my_protect\");"],
+ ["try{let t=document.querySelector('meta[name=\"ha-build\"]');t&&t.content&&e.push(String(t.content).slice(0,40))}catch{}", ""]
+]

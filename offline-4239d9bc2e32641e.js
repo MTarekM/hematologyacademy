@@ -1,0 +1,480 @@
+/* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078, essentials-based Ready and kept storage z1080).
+   1. After a member's bank opens online, the core (the app itself, the question bank, essays,
+      conference packs) is saved on this device in the background, so the app opens with no
+      internet next time. Skipped when the browser asks to save data.
+   2. An "Offline use" section after "Your devices" on the profile screen shows what is saved,
+      the device storage, how long offline opening lasts, and a button to save everything else
+      (lecture pictures, lecture and guideline downloads, atlas pictures) with progress.
+   3. A small "Offline" note shows for a few seconds when the app opened without network.
+   Every file saved is the same file the site serves to anyone: the packs stay encrypted. The
+   content key is handled by the entry's offline grant (ha-offline-grant), never here.
+   Stores: Cache Storage ha-off-files-v1 (files whose name changes with their bytes) and
+   ha-off-shell-v1 (files that keep their name); sw.js reads both. */
+(function () {
+  "use strict";
+  if (window.__haOfflineUI) return;
+  window.__haOfflineUI = 1;
+
+  var SHELL = "ha-off-shell-v1", FILES = "ha-off-files-v1";
+
+  /* Register the service worker here. The entry registers it on window "load", but the entry
+     starts after DOMContentLoaded and usually runs after "load" has fired, so that listener
+     never ran and phones had no worker: offline, the browser showed its own "No internet"
+     page. This script is a deferred classic script, so it runs before "load". */
+  var SWREG = null;
+  try {
+    if ("serviceWorker" in navigator && navigator.serviceWorker && navigator.serviceWorker.register) {
+      SWREG = navigator.serviceWorker.register("sw.js").catch(function (e) {
+        try { console.warn("[offline] service worker not registered:", e && e.message || e); } catch (_) {}
+        return null;
+      });
+    }
+  } catch (e) {}
+  var MANIFEST = "offline-files.json";
+  var BASE = new URL("./", location.href);
+  var ROOTP = BASE.pathname;
+  var LABEL = { core: "question bank, essays and conference updates", lectures: "lecture pictures",
+                downloads: "lecture and guideline downloads", atlas: "atlas pictures" };
+
+  function abs(p) { return new URL(p, BASE).href; }
+  function immutable(path) {
+    if (/\.bin$/.test(path)) return true;
+    if (path.indexOf(ROOTP + "assets/") === 0) return true;
+    if (path.indexOf(ROOTP + "atlas/") === 0) return true;
+    if (/-[0-9a-f]{16}\.(js|json|css)$/.test(path)) return true;
+    return false;
+  }
+  function keyFor(url) {
+    var u = new URL(url), p = u.pathname;
+    if (p === ROOTP || p === ROOTP.replace(/\/$/, "")) p = ROOTP + "index.html";
+    return u.origin + p;
+  }
+  function mb(n) { n = Number(n) || 0; return n >= 1e9 ? (Math.round(n / 1e8) / 10) + " GB" : Math.max(n > 0 ? 1 : 0, Math.round(n / 1e6)) + " MB"; }
+  function hex(buf) { var a = new Uint8Array(buf), s = ""; for (var i = 0; i < a.length; i++) s += a[i].toString(16).padStart(2, "0"); return s; }
+  function hasCaches() { try { return !!window.caches && !!window.caches.open; } catch (e) { return false; } }
+
+  async function readJSON(p) {
+    var r = await fetch(abs(p) + "?_=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(p + " " + r.status);
+    return r.json();
+  }
+
+  /* What there is to save, in four groups, read from the served files of this moment. */
+  async function plan() {
+    var man = await readJSON(MANIFEST);
+    var meta = await readJSON("meta.json");
+    var ei = null;
+    try { ei = await readJSON("essays-index.json"); } catch (e) {}
+    var g = { core: [], lectures: [], downloads: [], atlas: [] }, seen = {};
+    var entry = "";
+    try { var em0 = document.querySelector('meta[name="ha-entry"]'); entry = em0 && em0.content ? keyFor(abs(em0.content)) : ""; } catch (e) {}
+    /* Essential: what the app needs to start and open the bank. Ready depends on these only, so
+       a new add-on file or pack from a later build is saved in the background without the
+       section saying the copy is not ready. */
+    function essential(path, k, metaKey) {
+      if (metaKey !== undefined) return /^(d|s|l|x)$/.test(metaKey);
+      var rel = new URL(abs(path)).pathname.slice(ROOTP.length);
+      if (/^(index\.html|config\.json|meta\.json|version\.json|admin-config\.js)$/.test(rel)) return true;
+      if (/^assets\/.+\.(js|css)$/.test(rel)) return true;
+      return k === entry;
+    }
+    function add(group, path, sz, h, metaKey) {
+      var url = abs(path), k = keyFor(url);
+      if (seen[k]) return;
+      seen[k] = 1;
+      g[group].push({ url: url, key: k, sz: Number(sz) || 0, h: h || "", imm: immutable(new URL(url).pathname), ess: group === "core" && essential(path, k, metaKey) });
+    }
+    (man.shell || []).forEach(function (f) { add("core", f.p, f.sz); });
+    try {
+      var em = document.querySelector('meta[name="ha-entry"]');
+      if (em && em.content) add("core", em.content);
+      Array.prototype.forEach.call(document.querySelectorAll("script[src]"), function (s) {
+        var u = new URL(s.src, location.href);
+        if (u.origin === location.origin && u.pathname.indexOf(ROOTP) === 0) add("core", u.pathname.slice(ROOTP.length));
+      });
+      var im = document.querySelector("script[type=importmap]");
+      var map = im ? JSON.parse(im.textContent || "{}") : {};
+      Object.keys((map && map.imports) || {}).forEach(function (k) { add("core", map.imports[k]); });
+    } catch (e) {}
+    var esz = {};
+    (man.essays || []).forEach(function (f) { esz[f.p] = f.sz; });
+    ((ei && ei.packs) || []).forEach(function (p) { if (p && p.n) add("core", p.n, esz[p.n]); });
+    (meta.files || []).forEach(function (f) {
+      var k = String(f.k || "");
+      var grp = k.indexOf("dl:") === 0 ? "downloads" : (/^L\d+$/.test(k) ? "lectures" : "core");
+      add(grp, f.n, f.sz, f.h, k);
+    });
+    (man.atlas || []).forEach(function (f) { add("atlas", f.p, f.sz); });
+    return { groups: g, build: man.build || "", sig: String((meta.files || []).length) + ":" + String(meta.build || "") };
+  }
+
+  async function storedKeys() {
+    var have = {};
+    for (var name of [FILES, SHELL]) {
+      try {
+        var c = await caches.open(name), ks = await c.keys();
+        ks.forEach(function (r) { have[keyFor(r.url)] = 1; });
+      } catch (e) {}
+    }
+    return have;
+  }
+  async function status(p) {
+    var have = await storedKeys(), out = {};
+    Object.keys(p.groups).forEach(function (n) {
+      var t = { n: 0, have: 0, bytes: 0, haveBytes: 0, ess: 0, essHave: 0 };
+      p.groups[n].forEach(function (it) {
+        t.n++; t.bytes += it.sz;
+        if (it.ess) t.ess++;
+        if (have[it.key]) { t.have++; t.haveBytes += it.sz; if (it.ess) t.essHave++; }
+      });
+      out[n] = t;
+    });
+    return { groups: out, have: have };
+  }
+
+  async function saveOne(it, onBytes) {
+    var res = await fetch(it.url, { cache: it.imm ? "force-cache" : "no-store", headers: { "x-ha-offline": "1" } });
+    if (!res.ok) throw new Error("http " + res.status);
+    var parts = [], got = 0;
+    if (res.body && res.body.getReader) {
+      var rd = res.body.getReader();
+      for (;;) {
+        var x = await rd.read();
+        if (x.done) break;
+        parts.push(x.value); got += x.value.length;
+        if (onBytes) onBytes(x.value.length);
+      }
+    } else {
+      var b = new Uint8Array(await res.arrayBuffer());
+      parts.push(b); got = b.length;
+      if (onBytes) onBytes(b.length);
+    }
+    var buf = new Uint8Array(got), off = 0;
+    parts.forEach(function (p) { buf.set(p, off); off += p.length; });
+    if (it.sz && it.imm && got !== it.sz) throw new Error("short read " + got + " of " + it.sz);
+    if (it.h && it.h.length === 64) {
+      var d = hex(await crypto.subtle.digest("SHA-256", buf));
+      if (d !== it.h) throw new Error("hash mismatch");
+    }
+    var type = res.headers.get("content-type") || "";
+    if (!type && /\.m?js$/.test(it.url)) type = "text/javascript";
+    var c = await caches.open(it.imm ? FILES : SHELL);
+    await c.put(it.key, new Response(buf, { status: 200, headers: type ? { "content-type": type } : {} }));
+  }
+
+  var RUN = null;
+  /* Save every missing item of the named groups. Never runs twice at once. */
+  async function save(p, names, opt) {
+    if (RUN) return RUN.promise;
+    opt = opt || {};
+    var have = await storedKeys(), todo = [], total = 0;
+    names.forEach(function (n) {
+      p.groups[n].forEach(function (it) {
+        // The page itself is always refreshed: it must match the files saved with it.
+        if (!have[it.key] || !it.imm) { todo.push(it); total += it.sz; }
+      });
+    });
+    var st = { total: total, done: 0, files: todo.length, filesDone: 0, failed: [], stop: false };
+    RUN = st;
+    var workers = opt.workers || 4, i = 0;
+    st.promise = (async function () {
+      async function worker() {
+        while (!st.stop && i < todo.length) {
+          var it = todo[i++], counted = 0;
+          try {
+            await saveOne(it, function (n) { counted += n; st.done += n; if (opt.progress) opt.progress(st); });
+          } catch (e) {
+            st.done -= counted;
+            st.failed.push(it.url);
+          }
+          st.filesDone++;
+          if (opt.progress) opt.progress(st);
+        }
+      }
+      var ws = [];
+      for (var w = 0; w < workers; w++) ws.push(worker());
+      await Promise.all(ws);
+      if (!st.stop && opt.prune) await prune(p);
+      return st;
+    })().finally(function () { RUN = null; });
+    return st.promise;
+  }
+  /* Drop saved page-store parts that the served meta.json no longer names (replaced packs). */
+  async function prune(p) {
+    var keep = {};
+    Object.keys(p.groups).forEach(function (n) { p.groups[n].forEach(function (it) { keep[it.key] = 1; }); });
+    try {
+      var c = await caches.open(FILES), ks = await c.keys();
+      for (var r of ks) { var k = keyFor(r.url); if (/\.bin$/.test(k) && !keep[k]) await c.delete(r); }
+    } catch (e) {}
+  }
+  async function removeExtras(p) {
+    var c = await caches.open(FILES);
+    for (var n of ["lectures", "downloads", "atlas"]) {
+      for (var it of p.groups[n]) { try { await c.delete(it.key); } catch (e) {} }
+    }
+  }
+
+  /* ---------- background save of the core ---------- */
+  async function grant() { try { return window.__haOfflineGrant ? await window.__haOfflineGrant() : null; } catch (e) { return null; } }
+  function saveData() { try { return !!(navigator.connection && navigator.connection.saveData); } catch (e) { return false; } }
+  var autoTried = false;
+  function wantsAll() { try { return localStorage.getItem("ha-off-all") === "1"; } catch (e) { return false; } }
+  async function autoCore() {
+    if (autoTried || !hasCaches()) return;
+    if (!window.__haAppReady || navigator.onLine === false || window.__haOfflineMode || saveData()) return;
+    if (!(await grant())) return;
+    autoTried = true;
+    window.__haOffChecked = Date.now();
+    /* Ask the browser to keep this site's storage (Chrome decides by itself, without a prompt),
+       so the saved copy is not cleared under storage pressure. */
+    try { await persisted(true); } catch (e) {}
+    try {
+      var p = await plan();
+      var mark = p.build + "|" + p.sig;
+      var s = await status(p);
+      // A member who pressed Save everything keeps everything current: new packs, lectures,
+      // downloads and atlas pictures are saved on each online open too.
+      var names = wantsAll() ? ["core", "lectures", "downloads", "atlas"] : ["core"];
+      var done = false;
+      try { done = localStorage.getItem("ha-off-core") === mark + "|" + names.length; } catch (e) {}
+      var complete = names.every(function (n) { return s.groups[n].have === s.groups[n].n; });
+      if (done && complete) return;
+      var r = await save(p, names, { workers: 2, prune: true, progress: function () { render(); } });
+      if (!r.failed.length) { try { localStorage.setItem("ha-off-core", mark + "|" + names.length); } catch (e) {} }
+    } catch (e) {
+      try { console.info("[offline] core save stopped:", e && e.message || e); } catch (_) {}
+    }
+    render();
+  }
+
+  /* ---------- the Offline use section ---------- */
+  var BOX = null, VIEW = { p: null, s: null, est: null, g: null, msg: "", armed: false };
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") e.textContent = attrs[k];
+      else if (k === "on") e.addEventListener("click", attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+  function ios() { try { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); } catch (e) { return false; } }
+  function standalone() { try { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; } catch (e) { return false; } }
+  function line(t) { return el("small", { style: "display:block;margin-top:4px", text: t }); }
+
+  async function workerReady() {
+    try {
+      if (!navigator.serviceWorker) return false;
+      if (navigator.serviceWorker.controller) return true;
+      var r = SWREG ? await SWREG : null;
+      return !!(r && r.active);
+    } catch (e) { return false; }
+  }
+  async function persisted(ask) {
+    try {
+      if (!navigator.storage || !navigator.storage.persisted) return null;
+      if (await navigator.storage.persisted()) return true;
+      if (ask && navigator.storage.persist && !/Firefox\//.test(navigator.userAgent || "")) return await navigator.storage.persist();
+      return false;
+    } catch (e) { return null; }
+  }
+  async function refresh() {
+    VIEW.persisted = await persisted(false);
+    try { VIEW.sw = await workerReady(); } catch (e) { VIEW.sw = false; }
+    try { VIEW.g = await grant(); } catch (e) { VIEW.g = null; }
+    if (hasCaches()) {
+      try { VIEW.p = await plan(); VIEW.s = await status(VIEW.p); } catch (e) { VIEW.msg = VIEW.msg || ""; }
+    }
+    try { VIEW.est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; } catch (e) { VIEW.est = null; }
+    render();
+  }
+
+  function render() {
+    if (!BOX) return;
+    var kids = [el("b", { text: "Offline use" })];
+    if (!hasCaches()) {
+      kids.push(line("This browser cannot keep an offline copy. Use Chrome, Edge, Safari or Firefox."));
+    } else {
+      var g = VIEW.g;
+      if (g) {
+        var until = new Date(g.until);
+        kids.push(line("This device can open the bank without internet until " + until.toLocaleDateString() +
+          ". Each time you open it online, that date moves " + g.days + " days on."));
+      } else {
+        kids.push(line("Open the bank once while online on this device, and it will also open here without internet."));
+      }
+      var s = VIEW.s && VIEW.s.groups;
+      if (s) {
+        var c = s.core;
+        var ready = !!VIEW.g && VIEW.sw && c.essHave === c.ess && c.ess > 0;
+        kids.push(el("p", { class: ready ? "en-ok" : "en-note", role: "status", style: "margin:6px 0 0;font-weight:700",
+          text: ready ? "Ready: this device will open the app with no internet" + (c.have < c.n ? ". New content (" + (c.n - c.have) + " files, " + mb(c.bytes - c.haveBytes) + ") is being added in the background." : ".")
+            : !VIEW.sw ? "Not ready yet: close the app and open it again once while online to finish setting up offline use."
+            : !VIEW.g ? "Not ready yet: open the question bank once while online."
+            : "Not ready yet: saving the app and question bank (" + c.essHave + " of " + c.ess + " files). Keep the app open online until this says Ready." }));
+        if (VIEW.persisted !== null && VIEW.persisted !== undefined) kids.push(line(VIEW.persisted
+          ? "This copy stays on the device until you remove it; only changed files are fetched again."
+          : "This browser may clear the copy if the phone runs low on space. Installing the app (Add to Home screen) helps it stay."));
+        kids.push(line(c.have === c.n
+          ? "Saved for offline: the app, " + LABEL.core + " (" + mb(c.bytes) + ")."
+          : "Saved for offline: the app, " + LABEL.core + " (" + c.have + " of " + c.n + " files; the rest are new and on their way)."));
+        var missing = [], rest = 0, all = 0;
+        ["lectures", "downloads", "atlas"].forEach(function (n) {
+          var t = s[n]; all += t.bytes;
+          if (t.have < t.n) { missing.push(LABEL[n] + " (" + mb(t.bytes - t.haveBytes) + ")"); rest += t.bytes - t.haveBytes; }
+        });
+        var all2 = wantsAll();
+        kids.push(line(missing.length ? (all2 ? "New since your last save: " : "Not saved yet: ") + missing.join(", ") + "."
+          : "Lecture pictures, downloads and atlas pictures are saved too (" + mb(all) + ")."));
+        if (all2) kids.push(line("New content is saved by itself each time you open the app online."));
+        var run = RUN;
+        if (run) {
+          var pct = run.total ? Math.min(100, Math.round(run.done / run.total * 100)) : Math.round(run.filesDone / Math.max(1, run.files) * 100);
+          kids.push(el("div", { class: "en-bar", role: "progressbar", "aria-label": "Saving for offline use", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), style: "margin-top:8px" },
+            [el("i", { style: "width:" + pct + "%" })]));
+          kids.push(line("Saving: " + mb(run.done) + " of " + mb(run.total) + " (" + run.filesDone + " of " + run.files + " files)."));
+          if (run.big) kids.push(el("button", { type: "button", class: "en-mini en-mini-ghost", style: "margin-top:6px", text: "Stop", on: function () { run.stop = true; VIEW.msg = "Stopped. What was saved stays saved."; } }));
+        } else {
+          var btns = [];
+          var coreMissing = c.have < c.n;
+          if ((missing.length || (coreMissing && all2)) && VIEW.g) btns.push(el("button", { type: "button", class: "en-mini", text: (all2 ? "Update saved copy (" : "Save everything (") + mb(rest + (coreMissing ? c.bytes - c.haveBytes : 0)) + ")", on: saveAll }));
+          if (s.lectures.have + s.downloads.have + s.atlas.have > 0) {
+            btns.push(el("button", { type: "button", class: "en-mini en-mini-ghost", text: VIEW.armed ? "Press again to remove" : "Remove pictures and downloads", on: removeAll }));
+          }
+          if (btns.length) kids.push(el("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" }, btns));
+        }
+      }
+      if (VIEW.msg) kids.push(el("p", { class: "en-note", role: "status", style: "margin:6px 0 0", text: VIEW.msg }));
+      var est = VIEW.est;
+      if (est && est.quota) kids.push(line("Storage: this site uses " + mb(est.usage) + "; about " + mb(Math.max(0, est.quota - est.usage)) + " more is available to it on this device."));
+      if (VIEW.g && !RUN) {
+        kids.push(line("Signing out keeps offline sign-in for this account on this device. On a shared device, remove it:"));
+        kids.push(el("button", { type: "button", class: "en-mini en-mini-ghost", style: "margin-top:4px", text: VIEW.armedG ? "Press again to remove offline sign-in" : "Remove offline sign-in from this device", on: forgetGrant }));
+      }
+      if (ios() && !standalone()) kids.push(line("On iPhone and iPad, add Hematology Academy to your Home Screen so the phone keeps this copy."));
+      kids.push(line("ASH Image Bank pictures come from ASH's own site, so they still need internet."));
+    }
+    BOX.textContent = "";
+    kids.forEach(function (k) { BOX.appendChild(k); });
+  }
+
+  async function saveAll() {
+    if (RUN || !VIEW.p) return;
+    VIEW.msg = ""; VIEW.armed = false;
+    try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
+    var s = VIEW.s.groups, need = 0;
+    ["core", "lectures", "downloads", "atlas"].forEach(function (n) { need += s[n].bytes - s[n].haveBytes; });
+    var est = VIEW.est;
+    if (est && est.quota && need > (est.quota - est.usage) * 0.95) {
+      VIEW.msg = "This device has about " + mb(est.quota - est.usage) + " free for the site, and saving everything needs " + mb(need) + ". Free some space and try again.";
+      render(); return;
+    }
+    var pr = save(VIEW.p, ["core", "lectures", "downloads", "atlas"], { workers: 4, prune: true, progress: render });
+    if (RUN) RUN.big = true;
+    render();
+    var r = await pr;
+    if (!r.stop && !r.failed.length) { try { localStorage.setItem("ha-off-all", "1"); } catch (e) {} }
+    VIEW.msg = r.stop ? VIEW.msg : (r.failed.length ? r.failed.length + " files could not be saved. Press Save again to retry them." : "Everything is saved for offline use.");
+    await refresh();
+  }
+  async function forgetGrant() {
+    if (!VIEW.armedG) { VIEW.armedG = true; render(); setTimeout(function () { VIEW.armedG = false; render(); }, 5000); return; }
+    VIEW.armedG = false;
+    try { if (window.__haOfflineClear) await window.__haOfflineClear(); VIEW.msg = "Offline sign-in removed from this device. It comes back the next time you open the bank online."; } catch (e) {}
+    await refresh();
+  }
+  async function removeAll() {
+    if (!VIEW.armed) { VIEW.armed = true; render(); setTimeout(function () { VIEW.armed = false; render(); }, 5000); return; }
+    VIEW.armed = false;
+    try { localStorage.removeItem("ha-off-all"); } catch (e) {}
+    try { await removeExtras(VIEW.p); VIEW.msg = "Removed. The app and the question bank stay saved."; } catch (e) { VIEW.msg = "Could not remove them just now."; }
+    await refresh();
+  }
+
+  function mount() {
+    var devs = document.querySelectorAll('[aria-label="Your devices"]');
+    for (var i = 0; i < devs.length; i++) {
+      var d = devs[i];
+      if (d.closest && d.closest(".en-card")) continue; // the sign-in gate's device-limit box
+      if (d.nextElementSibling && d.nextElementSibling.getAttribute("data-ha-offline") === "1") { BOX = d.nextElementSibling; return; }
+      BOX = el("div", { class: "en-devs", role: "region", "aria-label": "Offline use", "data-ha-offline": "1", style: "flex-basis:100%" });
+      d.parentNode.insertBefore(BOX, d.nextSibling);
+      render();
+      refresh();
+      return;
+    }
+    if (BOX && !BOX.isConnected) BOX = null;
+  }
+
+  /* ---------- offline sign-in on the sign-in page ---------- */
+  var GATE = null;
+  async function gateBox() {
+    var card = null, gbtn = null, cards = document.querySelectorAll(".en-card");
+    for (var ci = 0; ci < cards.length && !gbtn; ci++) {
+      var cand = cards[ci].querySelectorAll(".en-g");
+      for (var cj = 0; cj < cand.length; cj++) if (!(cand[cj].closest && cand[cj].closest('[data-ha-offline-gate="1"]'))) { card = cards[ci]; gbtn = cand[cj]; break; }
+    }
+    var off = navigator.onLine === false;
+    if (!card || !gbtn || !off) { if (GATE) { try { GATE.remove(); } catch (e) {} GATE = null; } return; }
+    if (GATE && GATE.isConnected) return;
+    var g = null;
+    try { g = window.__haOfflineGrant ? await window.__haOfflineGrant(true) : null; } catch (e) { g = null; }
+    if (GATE && GATE.isConnected) return;
+    var kids = [el("b", { text: "You're offline" })];
+    if (g && g.email) {
+      kids.push(line("This device can open your saved copy without internet until " + new Date(g.until).toLocaleDateString() + "."));
+      var b = el("button", { type: "button", class: "en-g", style: "margin-top:8px", text: "Sign in offline as " + g.email, on: async function () {
+        b.disabled = true; b.textContent = "Opening your saved copy...";
+        var ok = false;
+        try { ok = await window.__haOfflineSignIn(); } catch (e) { ok = false; }
+        if (!ok) { b.disabled = false; b.textContent = "Sign in offline as " + g.email; msg.textContent = "The internet is back, so sign in with Google above."; }
+      } });
+      var msg = el("p", { class: "en-note", role: "status", style: "margin:6px 0 0" });
+      kids.push(b, msg);
+    } else {
+      kids.push(line("Signing in needs internet the first time on this device. After you open the question bank once online, you can sign in here without internet for 30 days."));
+    }
+    GATE = el("section", { class: "en-step", "aria-label": "Offline sign-in", "data-ha-offline-gate": "1", style: "display:block" }, [el("div", { class: "en-body" }, kids)]);
+    var form = card.querySelector("form");
+    if (form) form.insertBefore(GATE, form.firstChild); else card.appendChild(GATE);
+  }
+
+  /* ---------- the brief Offline note ---------- */
+  var noted = false;
+  function note() {
+    if (noted || !(window.__haOfflineMode || navigator.onLine === false) || !window.__haAppReady) return;
+    noted = true;
+    var n = el("div", { role: "status", "data-ha-offline-note": "1",
+      style: "position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;background:#222;color:#fff;font:13px/1.4 system-ui,-apple-system,sans-serif;padding:6px 14px;border-radius:14px;opacity:.92",
+      text: "Offline: you are using the copy saved on this device." });
+    (document.body || document.documentElement).appendChild(n);
+    setTimeout(function () { try { n.remove(); } catch (e) {} }, 5000);
+  }
+
+  var tick = 0;
+  function poll() {
+    tick++;
+    try { mount(); } catch (e) {}
+    try { note(); } catch (e) {}
+    try { gateBox(); } catch (e) {}
+    if (window.__haAppReady && !autoTried && !poll.auto) { poll.auto = 1; setTimeout(function () { poll.auto = 0; autoCore(); }, 4000); }
+  }
+  try {
+    new MutationObserver(function () { if (!poll.q) { poll.q = 1; setTimeout(function () { poll.q = 0; poll(); }, 300); } })
+      .observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  setInterval(poll, 2000);
+  window.addEventListener("online", function () { autoTried = false; poll(); });
+  window.addEventListener("offline", function () { poll(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible" || RUN) return;
+    if (BOX) refresh();
+    // At most every 30 minutes, look again for content added since the last save.
+    if (Date.now() - (window.__haOffChecked || 0) > 18e5) autoTried = false;
+  });
+
+  // For tests and for the owner's console. No key or member data is reachable through this.
+  window.__haOffline = { plan: plan, status: status, save: save, prune: prune, removeExtras: removeExtras, keyFor: keyFor, immutable: immutable, autoCore: autoCore };
+})();

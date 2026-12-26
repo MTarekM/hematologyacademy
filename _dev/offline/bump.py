@@ -18,8 +18,22 @@ helper_new = rd('_dev/offline/entry-helper.js')
 et = rd(old_entry)
 m = re.match(r'(/\* ha-offline-grant.*?\n\}\)\(\);\n)\n', et, re.S)
 if not m: sys.exit('refused: served entry does not start with the offline helper')
-if m.group(1) != helper_new:
-    body = et[m.end():]
+body0 = et[m.end():]
+body = body0
+# Optional one-line splices on the entry body, kept in _dev/offline/entry-splices.json as
+# [old, new] pairs; each must be found exactly once, or already applied.
+if os.path.isfile('_dev/offline/entry-splices.json'):
+    for old_s, new_s in json.load(open('_dev/offline/entry-splices.json')):
+        n_old = body.count(old_s)
+        if n_old == 1 and (not new_s or old_s not in new_s or body.count(new_s) == 0):
+            body = body.replace(old_s, new_s)
+        elif new_s and body.count(new_s) == 1:
+            pass
+        elif not new_s and n_old == 0:
+            pass
+        else:
+            sys.exit('refused: splice found %d times: %s' % (n_old, old_s[:60]))
+if m.group(1) != helper_new or body != body0:
     nt = helper_new + '\n' + body
     new_entry = 'assets/index-%s.js' % h16(nt)
     wr(new_entry, nt)
@@ -29,7 +43,7 @@ if m.group(1) != helper_new:
     imap = json.loads(im.group(1)); imap['imports']['./' + old_entry] = './' + new_entry
     html = html[:im.start(1)] + json.dumps(imap) + html[im.end(1):]
     ver['entry'] = new_entry
-    keep += ['%-42s # served entry (%s, offline grant v2)' % (new_entry, B), '%-42s # ROLLBACK - entry before %s' % (old_entry, B)]
+    keep += ['%-42s # served entry (%s, offline)' % (new_entry, B), '%-42s # ROLLBACK - entry before %s' % (old_entry, B)]
 off_old = re.search(r'offline-[0-9a-f]{16}\.js', html).group(0)
 ot = rd('_dev/offline/offline.js')
 off_new = 'offline-%s.js' % h16(ot)
