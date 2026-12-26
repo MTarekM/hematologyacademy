@@ -9,7 +9,7 @@ writeFileSync(join(dir, 'fn.mjs'), readFileSync(join(here, 'index.ts'), 'utf8'))
 const { handle } = await import(join(dir, 'fn.mjs'));
 
 const SB = 'https://proj.supabase.co', X = 'https://staging.xpay.app';
-const env = { SUPABASE_URL: SB, SUPABASE_SERVICE_ROLE_KEY: 'eyJservice', XPAY_API_KEY: 'k1', XPAY_COMMUNITY_ID: 'C1', OWNER_EMAIL: 'owner@x.org' };
+const env = { SUPABASE_URL: SB, SUPABASE_SERVICE_ROLE_KEY: 'eyJservice', XPAY_API_KEY: 'k1', XPAY_COMMUNITY_ID: 'C1' };
 let orders = [], tx = {}, grants = [], created = [], seq = 0, grantFails = false;
 const users = { 'tok-a': { id: 'u-a', email: 'A@ex.com', user_metadata: { full_name: 'Amal Hassan' } }, 'tok-b': { id: 'u-b', email: 'b@ex.com', user_metadata: {} } };
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json' } });
@@ -26,7 +26,7 @@ async function fake(url, init = {}) {
       if (f.transaction_uuid && orders.some((o) => o.transaction_uuid === f.transaction_uuid && o.id !== id)) return J({ message: 'duplicate key' }, 409);
       Object.assign(orders.find((o) => o.id === id), f); return new Response(null, { status: 204 });
     }
-    if (p === 'rpc/xpay_apply_grant') { const b = JSON.parse(init.body); if (grantFails) return J({ message: 'owner_grant failed' }, 400); const o = orders.find((x) => x.id === b.p_order); if (o.status !== 'paid' && o.status !== 'granted') return J({ message: 'order is not paid' }, 400); o.status = 'granted'; grants.push([o.email, o.days, b.p_owner_email]); return J('granted'); }
+    if (p === 'rpc/xpay_apply_grant') { const b = JSON.parse(init.body); if (grantFails) return J({ message: 'owner_grant failed' }, 400); const o = orders.find((x) => x.id === b.p_order); if (o.status !== 'paid' && o.status !== 'granted') return J({ message: 'order is not paid' }, 400); o.status = 'granted'; grants.push([o.email, o.days, Object.keys(b).join()]); return J('granted'); }
   }
   if (url === X + '/api/orders/create-direct-order/') {
     if (h['x-api-key'] !== 'k1') return J({ status: { code: 401 } }, 401);
@@ -74,7 +74,7 @@ ok(grants.length === 0, 'old transaction');
 // real payment via callback (field name transaction_id, as in XPay's example)
 tx['dddddddd-0000-0000-0000-000000000004'] = { uuid: 'dddddddd-0000-0000-0000-000000000004', status: 'SUCCESSFUL', total_amount_piasters: 25000, total_amount_currency: 'EGP', created: new Date().toISOString() };
 r = await call('?action=callback&o=' + o1.token, { method: 'POST', body: { transaction_id: 'dddddddd-0000-0000-0000-000000000004', transaction_status: 'SUCCESSFUL' } });
-ok(r.b.status === 'granted' && grants.length === 1 && grants[0][0] === 'a@ex.com' && grants[0][1] === 30 && grants[0][2] === 'owner@x.org', 'granted once');
+ok(r.b.status === 'granted' && grants.length === 1 && grants[0][0] === 'a@ex.com' && grants[0][1] === 30 && grants[0][2] === 'p_order', 'granted once');
 // repeat callback does not grant twice
 await call('?action=callback&o=' + o1.token, { method: 'POST', body: { transaction_id: 'dddddddd-0000-0000-0000-000000000004' } });
 ok(grants.length === 1, 'idempotent');

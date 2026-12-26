@@ -25,45 +25,42 @@ drop policy if exists xpay_orders_own on public.xpay_orders;
 create policy xpay_orders_own on public.xpay_orders for select to authenticated using (user_id = auth.uid());
 revoke insert, update, delete on public.xpay_orders from anon, authenticated;
 
--- Gives the paid days through the app's own owner steps (the same ones the Admin screen uses),
--- acting as the owner for this one call. Only the Edge Function (service role) may run it.
-create or replace function public.xpay_apply_grant(p_order uuid, p_owner_email text)
-returns text
+-- Gives the paid days the same way the Admin screen's owner_grant does (members + entitlements,
+-- added on top of any access the member still has), recorded with source 'xpay' and the amount.
+-- Only the Edge Function (service role) may run it.
+create or replace function public.xpay_apply_grant(p_order uuid)
+returns timestamptz
 language plpgsql
 security definer
-set search_path = public, auth
+set search_path = public, extensions
 as $$
 declare
   o public.xpay_orders;
-  owner_id uuid;
-  claims text;
-  msg text := '';
+  v_cur timestamptz;
+  v_end timestamptz;
 begin
   select * into o from public.xpay_orders where id = p_order for update;
   if not found then raise exception 'no such order'; end if;
-  if o.status = 'granted' then return 'already'; end if;
+  if o.status = 'granted' then return null; end if;
   if o.status <> 'paid' then raise exception 'order is not paid'; end if;
 
-  select id into owner_id from auth.users where lower(email) = lower(p_owner_email) limit 1;
-  if owner_id is null then raise exception 'owner account not found'; end if;
+  insert into members(email, removed_at) values (lower(trim(o.email)), null)
+    on conflict (email) do update set removed_at = null;
+  update access_requests set status = 'approved', decided_at = now()
+    where email = lower(trim(o.email)) and status = 'open';
 
-  claims := json_build_object('sub', owner_id, 'email', lower(p_owner_email), 'role', 'authenticated')::text;
-  perform set_config('request.jwt.claims', claims, true);
-  perform set_config('request.jwt.claim.sub', owner_id::text, true);
-  perform set_config('request.jwt.claim.email', lower(p_owner_email), true);
-  perform set_config('request.jwt.claim.role', 'authenticated', true);
+  select max(ends_at) into v_cur from entitlements
+    where user_id = o.user_id and status = 'active' and ends_at > now();
+  v_end := coalesce(v_cur, now()) + (o.days || ' days')::interval;
+  insert into entitlements(user_id, source, plan, amount, currency, ref, ends_at)
+    values (o.user_id, 'xpay', 'all', o.amount_egp, 'EGP', o.transaction_uuid, v_end);
+  insert into audit_log(actor, action, subject)
+    values (o.user_id, 'xpay.grant', lower(o.email) || ' +' || o.days || 'd ' || coalesce(o.transaction_uuid, ''));
 
-  begin
-    perform public.owner_approve_member(o.email);
-  exception when others then
-    msg := 'approve: ' || sqlerrm || '; ';   -- already approved is fine
-  end;
-
-  perform public.owner_grant(o.email, o.days, 'all');   -- an error here rolls back and is reported
-
-  update public.xpay_orders set status = 'granted', granted_at = now(), error = nullif(msg, '') where id = o.id;
-  return 'granted';
+  update public.xpay_orders set status = 'granted', granted_at = now() where id = o.id;
+  return v_end;
 end $$;
 
-revoke all on function public.xpay_apply_grant(uuid, text) from public, anon, authenticated;
-grant execute on function public.xpay_apply_grant(uuid, text) to service_role;
+drop function if exists public.xpay_apply_grant(uuid, text);
+revoke all on function public.xpay_apply_grant(uuid) from public, anon, authenticated;
+grant execute on function public.xpay_apply_grant(uuid) to service_role;

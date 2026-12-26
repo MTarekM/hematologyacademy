@@ -1,4 +1,4 @@
-/* Membership page: pay online through XPay (card). Shown only when pay-config.json says xpay:true.
+/* Membership page: optional support payment through XPay (card); access itself is free. Shown only when pay-config.json says xpay:true.
    The price and the days come from the server; this page only picks the plan. The member must be
    signed in to the app on this device, so the payment is tied to their own account email. */
 (function () {
@@ -17,19 +17,19 @@
   function build(cfg, who) {
     var card = document.querySelector('.card'), plans = card.querySelector('.plans');
     box = el('div', { class: 'box', 'data-xpay': '' });
-    var sel = el('select', { 'aria-label': 'Plan' }, [el('option', { value: 'monthly', text: 'Monthly, EGP 250' }), el('option', { value: 'yearly', text: 'Yearly, EGP 2,500' })]);
+    var sel = el('select', { 'aria-label': 'Plan' }, [el('option', { value: 'monthly', text: 'EGP 250 (one month)' }), el('option', { value: 'yearly', text: 'EGP 2,500 (one year)' })]);
     var tel = el('input', { type: 'tel', inputmode: 'tel', autocomplete: 'tel', placeholder: 'Mobile, e.g. 010 1234 5678', 'aria-label': 'Mobile number' });
-    var go = el('button', { type: 'button', text: 'Pay with card' });
+    var go = el('button', { type: 'button', text: 'Support with card' });
     [sel, tel].forEach(function (x) { x.style.cssText = 'font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin:4px 0;width:100%'; });
     go.style.cssText = 'margin:6px 0 0;width:100%';
-    box.appendChild(el('b', { text: 'Pay online with XPay' }));
+    box.appendChild(el('b', { text: 'Support Hematology Academy (optional)' }));
     if (who) {
-      box.appendChild(el('p', { class: 'muted', text: 'Your access is added to ' + who.email + ' as soon as the payment goes through.' }));
+      box.appendChild(el('p', { class: 'muted', text: 'Access is free. If you would like to support the project, you can pay by card through XPay; the support is linked to ' + who.email + '.' }));
       box.appendChild(sel); box.appendChild(tel); box.appendChild(go);
     }
     box.appendChild(el('p', { class: 'muted', 'data-pay-msg': '' }));
     plans.parentNode.insertBefore(box, plans.nextSibling);
-    if (!who) { say('Sign in to the question bank on this device first, then come back here to pay.', [['Open the question bank', './']]); return; }
+    if (!who) { say('Access is free. To support the project by card, sign in to the question bank on this device first, then come back here.', [['Open the question bank', './']]); return; }
     go.onclick = function () {
       go.disabled = true; say('Opening the XPay payment page…');
       token(cfg).then(function (s) {
@@ -38,7 +38,7 @@
       }).then(function (j) {
         if (j.url && /^https:\/\/[a-z0-9.-]*xpay\.app\//.test(j.url)) { location.href = j.url; return; }
         var m = { bad_mobile: 'Please enter a mobile number, for example 010 1234 5678.', signed_out: 'Please sign in to the question bank again first.' }[j.error];
-        throw { m: m || 'Online payment is not available right now. You can still pay with InstaPay below.' };
+        throw { m: m || 'Online payment is not available right now. You can still support through InstaPay below.' };
       }).catch(function (e) { go.disabled = false; say((e && e.m) || 'Could not reach the payment service. Check your connection and try again.'); });
     };
   }
@@ -49,10 +49,10 @@
       token(cfg).then(function (s) {
         if (!s) { say('Sign in to the question bank to see your payment.', [['Open the question bank', './']]); return; }
         return api(cfg, '?action=status&o=' + encodeURIComponent(order) + (tx ? '&tx=' + encodeURIComponent(tx) : ''), s.t).then(function (j) {
-          if (j.status === 'granted') { say('Payment received. Your membership is active.', [['Open the question bank', './']]); return; }
-          if (j.status === 'paid') { say('Payment received. Your access is being added; if the question bank does not open within an hour, send your XPay receipt on WhatsApp to the number below.'); return; }
+          if (j.status === 'granted') { say('Thank you, your support payment was received.', [['Open the question bank', './']]); return; }
+          if (j.status === 'paid') { say('Thank you, your support payment was received.'); return; }
           if (++n < 10) { say('Checking your payment…'); setTimeout(poll, 3000); return; }
-          say('The payment has not shown up yet. If you were charged, send your XPay receipt on WhatsApp to the number below and your access will be added.');
+          say('The payment has not shown up yet. If you were charged, send your XPay receipt on WhatsApp to the number below.');
         });
       }).catch(function () { say('Could not check the payment just now. Reload this page in a minute.'); });
     })();

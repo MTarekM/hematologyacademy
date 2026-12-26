@@ -2,7 +2,7 @@
 // also runs in the Node test harness. Deploy with "Verify JWT" OFF: XPay's callback carries no
 // Supabase token; checkout and status check the member's token themselves.
 //
-// Secrets (Edge Functions > Secrets): XPAY_API_KEY, XPAY_COMMUNITY_ID, OWNER_EMAIL,
+// Secrets (Edge Functions > Secrets): XPAY_API_KEY, XPAY_COMMUNITY_ID,
 // optional XPAY_BASE (default https://staging.xpay.app = test mode; live is https://community.xpay.app),
 // optional XPAY_METHODS (default card; e.g. card,fawry,kiosk), optional SITE_URL (default https://mtarekm.github.io/hematologyacademy).
 // SUPABASE_URL and the service key are provided by Supabase itself.
@@ -21,7 +21,7 @@ function cfg(env) {
   return {
     sb: (env.SUPABASE_URL || '').replace(/\/$/, ''), secret, anon: anon || PUBLISHABLE,
     xbase: (env.XPAY_BASE || 'https://staging.xpay.app').replace(/\/$/, ''),
-    xkey: env.XPAY_API_KEY || '', cid: env.XPAY_COMMUNITY_ID || '', owner: env.OWNER_EMAIL || '',
+    xkey: env.XPAY_API_KEY || '', cid: env.XPAY_COMMUNITY_ID || '',
     methods: String(env.XPAY_METHODS || 'card').split(',').map((m) => m.trim()).filter(Boolean),
     site: (env.SITE_URL || 'https://mtarekm.github.io/hematologyacademy').replace(/\/$/, ''),
   };
@@ -139,7 +139,7 @@ async function verifyAndGrant(c, f, order, tx) {
     catch (e) { await patchOrder(c, f, order.id, { error: 'tx reuse? ' + String(e.message).slice(0, 200) }).catch(() => {}); return order.status; }
   }
   try {
-    await db(c, f, 'rpc/xpay_apply_grant', { method: 'POST', body: JSON.stringify({ p_order: order.id, p_owner_email: c.owner }) });
+    await db(c, f, 'rpc/xpay_apply_grant', { method: 'POST', body: JSON.stringify({ p_order: order.id }) });
     return 'granted';
   } catch (e) {
     await patchOrder(c, f, order.id, { error: 'grant: ' + String(e.message).slice(0, 300) }).catch(() => {});
@@ -169,7 +169,7 @@ export async function handle(req, env, f) {
   const c = cfg(env); f = f || fetch;
   const h = cors(c, req);
   if (req.method === 'OPTIONS') return new Response('ok', { headers: h });
-  if (!c.sb || !c.secret || !c.xkey || !c.cid || !c.owner) return json({ error: 'not_configured' }, 503, h);
+  if (!c.sb || !c.secret || !c.xkey || !c.cid) return json({ error: 'not_configured' }, 503, h);
   const url = new URL(req.url);
   const action = url.searchParams.get('action') || '';
   try {
