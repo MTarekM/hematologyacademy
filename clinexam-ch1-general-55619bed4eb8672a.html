@@ -24,7 +24,7 @@ th{background:var(--card);font-weight:700}.tw{overflow-x:auto}
 .heme{background:#FFF1F2;border-color:var(--brand)}.heme b.t{color:var(--brand)}
 .steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
 .steps li:before{content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;text-align:center;line-height:28px;font-size:14px}
-figure{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}figure svg{width:100%;height:auto;display:block}
+figure{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}figure{overflow-x:auto}figure svg{width:100%;min-width:600px;height:auto;display:block}
 figcaption{font-size:13.5px;color:var(--mut);margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.chip b{color:var(--dark)}
@@ -43,7 +43,7 @@ svg text{font-family:Inter,Arial,sans-serif}
 <h2 id="route"><span class="n">0</span>The route: Look, then Hand, Head, Heels</h2>
 <p>Every general examination in this section follows the same order. First you <b>look</b> from the foot of the bed without touching. Then you work through the <b>three Hs</b>: start at the <b>hand</b> (pulse, nails, palms), move up to the <b>head</b> (face, eyes, mouth, neck), and finish down at the <b>heels</b> (legs, then the back). Vitals fit naturally while you hold the hand.</p>
 <figure><svg viewBox="0 0 820 250" role="img" aria-label="Examination route">
-<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B3141F"/></marker></defs>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#B3141F"/></marker></defs>
 <g font-size="13" text-anchor="middle">
 <path d="M70 70 H750" stroke="#F2B8BD" stroke-width="6" fill="none"/><path d="M750 70 C800 70 800 180 750 180 H130" stroke="#F2B8BD" stroke-width="6" fill="none" marker-end="url(#ar)"/>
 <g><circle cx="70" cy="70" r="30" fill="#7A0C14"/><text x="70" y="76" fill="#fff" font-size="18" font-weight="700">1</text><text x="70" y="122" font-weight="700">Look</text><text x="70" y="138" fill="#5B6470" font-size="11">foot of bed</text></g>
@@ -127,7 +127,7 @@ svg text{font-family:Inter,Arial,sans-serif}
 <figure><svg viewBox="0 0 520 520" role="img" aria-label="Pulse sites">
 <g fill="#EEF1F5" stroke="#C4CBD3" stroke-width="2"><circle cx="260" cy="60" r="38"/><rect x="215" y="102" width="90" height="170" rx="30"/><path d="M215 120 L140 230 L110 330" fill="none" stroke-width="26" stroke-linecap="round"/><path d="M305 120 L380 230 L410 330" fill="none" stroke-width="26" stroke-linecap="round"/><path d="M235 265 L220 380 L215 495" fill="none" stroke-width="30" stroke-linecap="round"/><path d="M285 265 L300 380 L305 495" fill="none" stroke-width="30" stroke-linecap="round"/><rect x="245" y="96" width="30" height="14" rx="6"/></g>
 <g fill="#B3141F"><circle cx="244" cy="108" r="7"/><circle cx="150" cy="218" r="7"/><circle cx="117" cy="318" r="7"/><circle cx="384" cy="318" r="7"/><circle cx="238" cy="282" r="7"/><circle cx="222" cy="380" r="7"/><circle cx="206" cy="480" r="7"/><circle cx="222" cy="498" r="7"/><circle cx="276" cy="72" r="6"/></g>
-<g font-size="13" fill="#1B2430"><text x="300" y="76">Facial / temporal</text><text x="150" y="104" text-anchor="end">Carotid</text><text x="140" y="214" text-anchor="end">Brachial</text><text x="106" y="314" text-anchor="end">Radial</text><text x="396" y="314">Ulnar</text><text x="310" y="292">Femoral</text><text x="326" y="384">Popliteal (behind knee)</text><text x="196" y="470" text-anchor="end">Posterior tibial</text><text x="196" y="502" text-anchor="end">Dorsalis pedis</text></g></svg>
+<g font-size="13" fill="#1B2430"><text x="300" y="76">Facial / temporal</text><text x="234" y="116" text-anchor="end">Carotid</text><text x="140" y="214" text-anchor="end">Brachial</text><text x="106" y="314" text-anchor="end">Radial</text><text x="396" y="314">Ulnar</text><text x="226" y="288" text-anchor="end">Femoral</text><text x="204" y="374" text-anchor="end">Popliteal</text><text x="204" y="390" text-anchor="end" font-size="11" fill="#5B6470">(behind knee)</text><text x="196" y="470" text-anchor="end">Posterior tibial</text><text x="196" y="502" text-anchor="end">Dorsalis pedis</text></g></svg>
 <figcaption>Where to feel each pulse. Compare the two sides every time.</figcaption></figure>
 <div class="tw"><table><tr><th>Pulse</th><th>Where exactly</th></tr>
 <tr><td>Carotid</td><td>At the level of the cricoid cartilage, medial to sternomastoid, pressed back toward the transverse process of C6. One side at a time.</td></tr>

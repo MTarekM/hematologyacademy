@@ -24,7 +24,7 @@ th{background:var(--card);font-weight:700}.tw{overflow-x:auto}
 .heme{background:#FFF1F2;border-color:var(--brand)}.heme b.t{color:var(--brand)}
 .steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
 .steps li:before{content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;text-align:center;line-height:28px;font-size:14px}
-figure{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}figure svg{width:100%;height:auto;display:block}
+figure{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}figure{overflow-x:auto}figure svg{width:100%;min-width:600px;height:auto;display:block}
 figcaption{font-size:13.5px;color:var(--mut);margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.chip b{color:var(--dark)}
