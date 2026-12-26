@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1080",
+"build":"z1081",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -84,12 +84,12 @@
 "sz":134
 },
 {
-"p":"essay-pointer-8b009fee5e4b8afb.js",
-"sz":3177
+"p":"essay-pointer-712be1653015f944.js",
+"sz":6950
 },
 {
-"p":"essays-end-02e7b61e85f593b9.js",
-"sz":110203
+"p":"essays-end-03bd8161036b1300.js",
+"sz":112045
 },
 {
 "p":"essays-index.json",
@@ -117,7 +117,7 @@
 },
 {
 "p":"index.html",
-"sz":29207
+"sz":29268
 },
 {
 "p":"lecture-finder-efbeea66bb786bf0.js",
@@ -186,6 +186,10 @@
 {
 "p":"support.html",
 "sz":4469
+},
+{
+"p":"tab-back-ad13f5f41209ddc2.js",
+"sz":4855
 },
 {
 "p":"theme.css",
