@@ -5320,7 +5320,6 @@
 "ak": "aqs1-add-res-0003"
 },
 {
-"id": "MRCP2-PSYCH-A-0005",
 "topic": "Anorexia nervosa",
 "stem": "A 16-year-old girl has BMI 15, intense fear of gaining weight and amenorrhea.",
 "ask": "Which of the following is the most serious medical complication?",
@@ -5339,15 +5338,18 @@
 "added": "2026-12-26",
 "difficulty": "easy",
 "batch": "2026-12-26-b01",
-"part": 2,
-"system": "Psychiatry",
-"style": "academy",
-"chapter": "academy",
-"member": "mrcp",
-"ak": "MRCP2-PSYCH-A-0005"
+"id": "s1-add-psy-0001",
+"chapter": "Psychiatry",
+"ch": "Psychiatry",
+"sec": "ug",
+"step": "1",
+"tag": "Psychiatry",
+"grp": "Hematology Academy original",
+"status": "new",
+"ak": "aqs1-add-psy-0001",
+"moved_from": "MRCP2-PSYCH-A-0005"
 },
 {
-"id": "MRCP2-PSYCH-A-0006",
 "topic": "Somatic symptom disorder",
 "stem": "A 35-year-old woman has many years of multiple bodily complaints, with excessive time and anxiety devoted to them despite normal investigations. She is not feigning.",
 "ask": "Which of the following is the most appropriate management?",
@@ -5366,12 +5368,16 @@
 "added": "2026-12-26",
 "difficulty": "medium",
 "batch": "2026-12-26-b01",
-"part": 2,
-"system": "Psychiatry",
-"style": "academy",
-"chapter": "academy",
-"member": "mrcp",
-"ak": "MRCP2-PSYCH-A-0006"
+"id": "s1-add-psy-0002",
+"chapter": "Psychiatry",
+"ch": "Psychiatry",
+"sec": "ug",
+"step": "1",
+"tag": "Psychiatry",
+"grp": "Hematology Academy original",
+"status": "new",
+"ak": "aqs1-add-psy-0002",
+"moved_from": "MRCP2-PSYCH-A-0006"
 },
 {
 "id": "s1-add-msk-0001",
