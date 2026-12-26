@@ -3471,3 +3471,6 @@ assets/app-ec79cca4ea5e48f3.js             # served app chunk (z1082, exam simul
 exam-sim-20f814e69dc5eb1b.js               # named by the served page (script src, z1082)
 assets/index-f2468ff4f6d6069e.js           # served entry (z1082, offline)
 assets/index-38a29271ee0410e1.js           # ROLLBACK - entry before z1082
+assets/app-5d098c53198b3609.js             # served app chunk (MRCP PACES tile opens PACES lectures)
+assets/index-4f96e97da3f5c528.js           # served entry (z1088, offline)
+assets/index-f2468ff4f6d6069e.js           # ROLLBACK - entry before z1088
