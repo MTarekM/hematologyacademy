@@ -1,4 +1,4 @@
-/* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078).
+/* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078, essentials-based Ready and kept storage z1080).
    1. After a member's bank opens online, the core (the app itself, the question bank, essays,
       conference packs) is saved on this device in the background, so the app opens with no
       internet next time. Skipped when the browser asks to save data.
@@ -66,11 +66,23 @@
     var ei = null;
     try { ei = await readJSON("essays-index.json"); } catch (e) {}
     var g = { core: [], lectures: [], downloads: [], atlas: [] }, seen = {};
-    function add(group, path, sz, h) {
+    var entry = "";
+    try { var em0 = document.querySelector('meta[name="ha-entry"]'); entry = em0 && em0.content ? keyFor(abs(em0.content)) : ""; } catch (e) {}
+    /* Essential: what the app needs to start and open the bank. Ready depends on these only, so
+       a new add-on file or pack from a later build is saved in the background without the
+       section saying the copy is not ready. */
+    function essential(path, k, metaKey) {
+      if (metaKey !== undefined) return /^(d|s|l|x)$/.test(metaKey);
+      var rel = new URL(abs(path)).pathname.slice(ROOTP.length);
+      if (/^(index\.html|config\.json|meta\.json|version\.json|admin-config\.js)$/.test(rel)) return true;
+      if (/^assets\/.+\.(js|css)$/.test(rel)) return true;
+      return k === entry;
+    }
+    function add(group, path, sz, h, metaKey) {
       var url = abs(path), k = keyFor(url);
       if (seen[k]) return;
       seen[k] = 1;
-      g[group].push({ url: url, key: k, sz: Number(sz) || 0, h: h || "", imm: immutable(new URL(url).pathname) });
+      g[group].push({ url: url, key: k, sz: Number(sz) || 0, h: h || "", imm: immutable(new URL(url).pathname), ess: group === "core" && essential(path, k, metaKey) });
     }
     (man.shell || []).forEach(function (f) { add("core", f.p, f.sz); });
     try {
@@ -90,7 +102,7 @@
     (meta.files || []).forEach(function (f) {
       var k = String(f.k || "");
       var grp = k.indexOf("dl:") === 0 ? "downloads" : (/^L\d+$/.test(k) ? "lectures" : "core");
-      add(grp, f.n, f.sz, f.h);
+      add(grp, f.n, f.sz, f.h, k);
     });
     (man.atlas || []).forEach(function (f) { add("atlas", f.p, f.sz); });
     return { groups: g, build: man.build || "", sig: String((meta.files || []).length) + ":" + String(meta.build || "") };
@@ -109,10 +121,11 @@
   async function status(p) {
     var have = await storedKeys(), out = {};
     Object.keys(p.groups).forEach(function (n) {
-      var t = { n: 0, have: 0, bytes: 0, haveBytes: 0 };
+      var t = { n: 0, have: 0, bytes: 0, haveBytes: 0, ess: 0, essHave: 0 };
       p.groups[n].forEach(function (it) {
         t.n++; t.bytes += it.sz;
-        if (have[it.key]) { t.have++; t.haveBytes += it.sz; }
+        if (it.ess) t.ess++;
+        if (have[it.key]) { t.have++; t.haveBytes += it.sz; if (it.ess) t.essHave++; }
       });
       out[n] = t;
     });
@@ -213,6 +226,9 @@
     if (!(await grant())) return;
     autoTried = true;
     window.__haOffChecked = Date.now();
+    /* Ask the browser to keep this site's storage (Chrome decides by itself, without a prompt),
+       so the saved copy is not cleared under storage pressure. */
+    try { await persisted(true); } catch (e) {}
     try {
       var p = await plan();
       var mark = p.build + "|" + p.sig;
@@ -256,7 +272,16 @@
       return !!(r && r.active);
     } catch (e) { return false; }
   }
+  async function persisted(ask) {
+    try {
+      if (!navigator.storage || !navigator.storage.persisted) return null;
+      if (await navigator.storage.persisted()) return true;
+      if (ask && navigator.storage.persist && !/Firefox\//.test(navigator.userAgent || "")) return await navigator.storage.persist();
+      return false;
+    } catch (e) { return null; }
+  }
   async function refresh() {
+    VIEW.persisted = await persisted(false);
     try { VIEW.sw = await workerReady(); } catch (e) { VIEW.sw = false; }
     try { VIEW.g = await grant(); } catch (e) { VIEW.g = null; }
     if (hasCaches()) {
@@ -283,15 +308,18 @@
       var s = VIEW.s && VIEW.s.groups;
       if (s) {
         var c = s.core;
-        var ready = !!VIEW.g && VIEW.sw && c.have === c.n;
+        var ready = !!VIEW.g && VIEW.sw && c.essHave === c.ess && c.ess > 0;
         kids.push(el("p", { class: ready ? "en-ok" : "en-note", role: "status", style: "margin:6px 0 0;font-weight:700",
-          text: ready ? "Ready: this device will open the app with no internet."
+          text: ready ? "Ready: this device will open the app with no internet" + (c.have < c.n ? ". New content (" + (c.n - c.have) + " files, " + mb(c.bytes - c.haveBytes) + ") is being added in the background." : ".")
             : !VIEW.sw ? "Not ready yet: close the app and open it again once while online to finish setting up offline use."
             : !VIEW.g ? "Not ready yet: open the question bank once while online."
-            : "Not ready yet: saving the app and question bank (" + c.have + " of " + c.n + " files). Keep the app open online until this says Ready." }));
+            : "Not ready yet: saving the app and question bank (" + c.essHave + " of " + c.ess + " files). Keep the app open online until this says Ready." }));
+        if (VIEW.persisted !== null && VIEW.persisted !== undefined) kids.push(line(VIEW.persisted
+          ? "This copy stays on the device until you remove it; only changed files are fetched again."
+          : "This browser may clear the copy if the phone runs low on space. Installing the app (Add to Home screen) helps it stay."));
         kids.push(line(c.have === c.n
           ? "Saved for offline: the app, " + LABEL.core + " (" + mb(c.bytes) + ")."
-          : "Saving the app, " + LABEL.core + ": " + c.have + " of " + c.n + " files."));
+          : "Saved for offline: the app, " + LABEL.core + " (" + c.have + " of " + c.n + " files; the rest are new and on their way)."));
         var missing = [], rest = 0, all = 0;
         ["lectures", "downloads", "atlas"].forEach(function (n) {
           var t = s[n]; all += t.bytes;
