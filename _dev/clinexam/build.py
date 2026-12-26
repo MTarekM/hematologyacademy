@@ -41,6 +41,9 @@ else:
     assert a, 'offline script tag not found'
     idx = idx[:a.start()] + tag + idx[a.start():]
 open(idx_p, 'w', encoding='utf-8').write(idx)
+tp = os.path.join(root, '_dev', 'clinexam', 'test.html')
+if os.path.isfile(tp):
+    t = open(tp, encoding='utf-8').read(); open(tp, 'w', encoding='utf-8').write(re.sub(r'clinexam-[0-9a-f]{16}\.js', jname, t))
 for f in glob.glob(os.path.join(root, 'clinexam-*')):
     if os.path.basename(f) not in written: os.remove(f)
 print(jname, len(jb)); [print(c['f']) for c in chapters]
