@@ -9,9 +9,9 @@ root = os.getcwd()
 src = os.path.join(root, '_dev', 'podcasts')
 def h16(b): return hashlib.sha256(b).hexdigest()[:16]
 data = json.load(open(os.path.join(src, 'podcasts-data.json'), encoding='utf-8'))
-ids = [e['key'] for e in data['episodes'] if e.get('yt')]
+ids = [e['key'] for e in data['episodes'] if e.get('file')]
 for e in data['episodes']:
-    if not re.fullmatch(r'[A-Za-z0-9_-]{11}', e.get('yt', '')): sys.exit('bad YouTube id for %s' % e.get('key'))
+    if not str(e.get('file','')).startswith('https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@'): sys.exit('bad audio URL for %s' % e.get('key'))
 db = (json.dumps(data, ensure_ascii=False, indent=1) + '\n').encode('utf-8')
 dname = 'podcasts-data-%s.json' % h16(db)
 js = open(os.path.join(src, 'podcasts.src.js'), encoding='utf-8').read()
@@ -30,4 +30,4 @@ else:
 open(os.path.join(root, dname), 'wb').write(db)
 open(os.path.join(root, jname), 'wb').write(jb)
 open(idx_p, 'w', encoding='utf-8').write(idx)
-print(jname, len(jb)); print(dname, len(db), 'episodes on YouTube:', len(ids))
+print(jname, len(jb)); print(dname, len(db), 'episodes with audio:', len(ids))

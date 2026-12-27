@@ -1,11 +1,346 @@
 {
- "v": 2,
+ "v": 3,
+ "base": "",
  "episodes": [
+  {
+   "key": "sap9-2",
+   "book": "ASH-SAP 9th edition · Chapter 2",
+   "title": "Common outpatient and inpatient consultations",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-2-outpatient-consults.m4a",
+   "sec": 1518,
+   "summary": "Approach to thrombocytopenia, chronic liver disease and TPO agonists before procedures, infection and drug-induced thrombocytopenia, the bleeding patient, prolonged clotting times and mixing studies, hemophilia carriers, erythrocytosis, leukocytosis and lymphadenopathy.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 39.9,
+     "title": "Thrombocytopenia"
+    },
+    {
+     "t": 128.2,
+     "title": "Chronic liver disease"
+    },
+    {
+     "t": 218.4,
+     "title": "Infection and drugs"
+    },
+    {
+     "t": 389.6,
+     "title": "The bleeding patient"
+    },
+    {
+     "t": 467.3,
+     "title": "Prolonged clotting times"
+    },
+    {
+     "t": 546.6,
+     "title": "Hemophilia carriers"
+    },
+    {
+     "t": 591.7,
+     "title": "High counts and lymph nodes"
+    },
+    {
+     "t": 716.8,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1051.1,
+     "title": "Pearls for consults"
+    },
+    {
+     "t": 1091.8,
+     "title": "Three more common referrals"
+    },
+    {
+     "t": 1280.8,
+     "title": "Writing a good consult"
+    },
+    {
+     "t": 1341.4,
+     "title": "Exam traps"
+    },
+    {
+     "t": 1383.6,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-5",
+   "book": "ASH-SAP 9th edition · Chapter 5",
+   "title": "Hematopoietic growth factors",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-5-growth-factors.m4a",
+   "sec": 1555,
+   "summary": "G-CSF biology and products, primary and secondary prophylaxis of febrile neutropenia, pegfilgrastim timing, mobilization, ESAs in chemotherapy-induced anemia with IV iron, safety limits, thrombopoietin biology and TPO receptor agonists, and luspatercept.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 38.3,
+     "title": "G-CSF biology"
+    },
+    {
+     "t": 168.3,
+     "title": "Febrile neutropenia prophylaxis"
+    },
+    {
+     "t": 368.2,
+     "title": "Mobilization"
+    },
+    {
+     "t": 423.6,
+     "title": "ESAs"
+    },
+    {
+     "t": 521.9,
+     "title": "Thrombopoietin"
+    },
+    {
+     "t": 700.7,
+     "title": "Other agents"
+    },
+    {
+     "t": 745.3,
+     "title": "Case rounds"
+    },
+    {
+     "t": 931.3,
+     "title": "How the factors are used in other settings"
+    },
+    {
+     "t": 1052.8,
+     "title": "Pearls"
+    },
+    {
+     "t": 1110.8,
+     "title": "Febrile neutropenia in practice"
+    },
+    {
+     "t": 1239.6,
+     "title": "The biology behind the drugs"
+    },
+    {
+     "t": 1356.5,
+     "title": "Exam traps"
+    },
+    {
+     "t": 1414.1,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-6",
+   "book": "ASH-SAP 9th edition · Chapter 6",
+   "title": "Iron physiology, iron overload and the porphyrias",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-6-iron-porphyria.m4a",
+   "sec": 1485,
+   "summary": "Hepcidin and ferroportin, reading ferritin and transferrin saturation, HFE hemochromatosis and other genotypes, phlebotomy targets, transfusional overload, heme synthesis, acute hepatic and cutaneous porphyrias.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 41.1,
+     "title": "Iron physiology"
+    },
+    {
+     "t": 193.1,
+     "title": "Iron tests"
+    },
+    {
+     "t": 283.2,
+     "title": "Hereditary hemochromatosis"
+    },
+    {
+     "t": 472.3,
+     "title": "Treatment of hemochromatosis"
+    },
+    {
+     "t": 564.3,
+     "title": "Other iron overload"
+    },
+    {
+     "t": 602.2,
+     "title": "Heme synthesis and porphyrias"
+    },
+    {
+     "t": 804.5,
+     "title": "Cutaneous porphyrias"
+    },
+    {
+     "t": 936.2,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1190.7,
+     "title": "Pearls"
+    },
+    {
+     "t": 1266.6,
+     "title": "Measuring iron overload"
+    },
+    {
+     "t": 1357.3,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-8",
+   "book": "ASH-SAP 9th edition · Chapter 8",
+   "title": "Anemia of inflammation",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-8-anemia-of-inflammation.m4a",
+   "sec": 1448,
+   "summary": "Cytokines, hepcidin and ferroportin, blunted erythropoietin and shorter red cell survival, telling inflammation from iron deficiency, combined deficiency, IV iron, ESAs, anemia in critical illness, children and older adults, and new hepcidin-targeted drugs.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 38.9,
+     "title": "Causes and mechanisms"
+    },
+    {
+     "t": 192.4,
+     "title": "Diagnosis"
+    },
+    {
+     "t": 279.9,
+     "title": "Combined iron deficiency"
+    },
+    {
+     "t": 362.0,
+     "title": "Treatment"
+    },
+    {
+     "t": 444.6,
+     "title": "Special settings"
+    },
+    {
+     "t": 536.1,
+     "title": "New therapies"
+    },
+    {
+     "t": 585.6,
+     "title": "Case rounds"
+    },
+    {
+     "t": 790.5,
+     "title": "Diagnostic tools in depth"
+    },
+    {
+     "t": 890.8,
+     "title": "Hepcidin regulation in depth"
+    },
+    {
+     "t": 1016.4,
+     "title": "Disease by disease"
+    },
+    {
+     "t": 1114.9,
+     "title": "Treatment details"
+    },
+    {
+     "t": 1237.8,
+     "title": "Explaining it to patients"
+    },
+    {
+     "t": 1282.0,
+     "title": "Exam traps"
+    },
+    {
+     "t": 1325.5,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-9",
+   "book": "ASH-SAP 9th edition · Chapter 9",
+   "title": "Anemia of kidney disease, heart failure, endocrine disease and aging",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-9-anemia-organ-disease-aging.m4a",
+   "sec": 1515,
+   "summary": "Erythropoietin deficiency in CKD, iron targets, ESA dosing and risks from the big trials, HIF-PH inhibitors, iron in heart failure, endocrine and liver causes, and unexplained anemia in older adults.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 35.2,
+     "title": "Defining anemia"
+    },
+    {
+     "t": 73.2,
+     "title": "Anemia of kidney disease"
+    },
+    {
+     "t": 175.5,
+     "title": "Iron in CKD"
+    },
+    {
+     "t": 258.1,
+     "title": "ESAs"
+    },
+    {
+     "t": 381.4,
+     "title": "HIF-PH inhibitors"
+    },
+    {
+     "t": 464.3,
+     "title": "Heart failure"
+    },
+    {
+     "t": 548.7,
+     "title": "Endocrine and liver disease"
+    },
+    {
+     "t": 610.1,
+     "title": "Anemia of aging"
+    },
+    {
+     "t": 677.0,
+     "title": "Case rounds"
+    },
+    {
+     "t": 937.1,
+     "title": "Pearls"
+    },
+    {
+     "t": 1007.8,
+     "title": "Iron, transfusion and the new drugs in practice"
+    },
+    {
+     "t": 1190.3,
+     "title": "Other organ anemias"
+    },
+    {
+     "t": 1282.4,
+     "title": "Older adults: what to do"
+    },
+    {
+     "t": 1340.1,
+     "title": "Exam traps"
+    },
+    {
+     "t": 1375.7,
+     "title": "Rapid recap"
+    }
+   ]
+  },
   {
    "key": "sap9-12",
    "book": "ASH-SAP 9th edition · Chapter 12",
    "title": "Autoimmune hemolytic anemia",
-   "yt": "74ABkypytfc",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-12-aiha.m4a",
    "sec": 1572,
    "summary": "Warm AIHA, cold agglutinin disease, PCH and drug-induced hemolysis; the DAT and its pitfalls, transfusing incompatible blood, steroids, rituximab and newer drugs, sutimlimab.",
    "chapters": [
@@ -53,13 +388,420 @@
      "t": 1409.9,
      "title": "Rapid recap"
     }
+   ],
+   "yt": "74ABkypytfc"
+  },
+  {
+   "key": "sap9-14",
+   "book": "ASH-SAP 9th edition · Chapter 14",
+   "title": "Complement-related disorders",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-14-complement.m4a",
+   "sec": 1556,
+   "summary": "Complement pathways, PNH diagnosis by flow cytometry, C5 versus proximal inhibitors, extravascular hemolysis, meningococcal protection, complement-mediated TMA and other TMAs.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 48.3,
+     "title": "Complement basics"
+    },
+    {
+     "t": 136.9,
+     "title": "PNH biology and clinical picture"
+    },
+    {
+     "t": 260.7,
+     "title": "Diagnosing PNH"
+    },
+    {
+     "t": 340.7,
+     "title": "Treating PNH"
+    },
+    {
+     "t": 589.3,
+     "title": "Thrombotic microangiopathy"
+    },
+    {
+     "t": 813.2,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1117.8,
+     "title": "Pearls"
+    },
+    {
+     "t": 1197.5,
+     "title": "More on the complement system in disease"
+    },
+    {
+     "t": 1347.1,
+     "title": "Living with PNH"
+    },
+    {
+     "t": 1408.4,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-16",
+   "book": "ASH-SAP 9th edition · Chapter 16",
+   "title": "Thrombosis at unusual sites",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-16-unusual-site-thrombosis.m4a",
+   "sec": 1491,
+   "summary": "Cerebral venous thrombosis, splanchnic vein thrombosis, Budd-Chiari, portal vein thrombosis in cirrhosis, testing for JAK2 and PNH, upper extremity and catheter clots, retinal and renal vein thrombosis, DOAC limits and treatment duration.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 45.8,
+     "title": "General principles"
+    },
+    {
+     "t": 129.8,
+     "title": "Cerebral venous thrombosis"
+    },
+    {
+     "t": 292.9,
+     "title": "Splanchnic vein thrombosis"
+    },
+    {
+     "t": 441.8,
+     "title": "Portal vein thrombosis in cirrhosis"
+    },
+    {
+     "t": 519.6,
+     "title": "Upper extremity and catheter clots"
+    },
+    {
+     "t": 595.3,
+     "title": "Other sites"
+    },
+    {
+     "t": 639.5,
+     "title": "Treatment duration"
+    },
+    {
+     "t": 674.3,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1025.6,
+     "title": "Pearls"
+    },
+    {
+     "t": 1093.4,
+     "title": "Diagnosis and anticoagulant choice"
+    },
+    {
+     "t": 1266.3,
+     "title": "Special situations"
+    },
+    {
+     "t": 1373.2,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-17",
+   "book": "ASH-SAP 9th edition · Chapter 17",
+   "title": "Antiphospholipid syndrome",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-17-aps.m4a",
+   "sec": 1544,
+   "summary": "The antibodies and how common they are, lupus anticoagulant testing and its traps, 2023 ACR/EULAR criteria, warfarin versus DOACs, obstetric APS, catastrophic APS.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 45.0,
+     "title": "The antibodies"
+    },
+    {
+     "t": 170.8,
+     "title": "Clinical features"
+    },
+    {
+     "t": 237.8,
+     "title": "Lupus anticoagulant testing"
+    },
+    {
+     "t": 412.9,
+     "title": "Solid phase tests and persistence"
+    },
+    {
+     "t": 481.5,
+     "title": "Classification criteria"
+    },
+    {
+     "t": 562.3,
+     "title": "Treatment of thrombotic APS"
+    },
+    {
+     "t": 698.2,
+     "title": "Obstetric APS"
+    },
+    {
+     "t": 781.4,
+     "title": "Catastrophic APS"
+    },
+    {
+     "t": 852.6,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1095.5,
+     "title": "Pearls and pitfalls"
+    },
+    {
+     "t": 1170.6,
+     "title": "Living with APS"
+    },
+    {
+     "t": 1335.7,
+     "title": "Who to test"
+    },
+    {
+     "t": 1388.8,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-18",
+   "book": "ASH-SAP 9th edition · Chapter 18",
+   "title": "Cancer-associated thrombosis",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-18-cancer-thrombosis.m4a",
+   "sec": 1492,
+   "summary": "Why cancer clots, risk factors and the Khorana score, primary prophylaxis, DOACs versus LMWH, GI and GU cancers, thrombocytopenia, catheters, brain tumors and occult cancer screening.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 47.9,
+     "title": "Epidemiology and mechanisms"
+    },
+    {
+     "t": 166.9,
+     "title": "Khorana score and prophylaxis"
+    },
+    {
+     "t": 285.9,
+     "title": "Treatment"
+    },
+    {
+     "t": 474.9,
+     "title": "Special situations"
+    },
+    {
+     "t": 652.7,
+     "title": "Occult cancer screening"
+    },
+    {
+     "t": 729.8,
+     "title": "Case rounds"
+    },
+    {
+     "t": 959.2,
+     "title": "Pearls"
+    },
+    {
+     "t": 1042.2,
+     "title": "Special populations"
+    },
+    {
+     "t": 1188.9,
+     "title": "Talking to patients"
+    },
+    {
+     "t": 1247.5,
+     "title": "Exam traps"
+    },
+    {
+     "t": 1353.6,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-21",
+   "book": "ASH-SAP 9th edition · Chapter 21",
+   "title": "Hemophilia A and B",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-21-hemophilia.m4a",
+   "sec": 1472,
+   "summary": "Genetics and severity, carriers and women with hemophilia, assay pitfalls, factor dosing, extended half-life products, emicizumab and rebalancing agents, inhibitors and gene therapy.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 46.3,
+     "title": "Genetics"
+    },
+    {
+     "t": 189.5,
+     "title": "Severity and bleeding"
+    },
+    {
+     "t": 324.9,
+     "title": "Women and carriers"
+    },
+    {
+     "t": 405.1,
+     "title": "Laboratory diagnosis"
+    },
+    {
+     "t": 566.5,
+     "title": "Factor replacement"
+    },
+    {
+     "t": 765.1,
+     "title": "Nonfactor therapies"
+    },
+    {
+     "t": 921.7,
+     "title": "Inhibitors"
+    },
+    {
+     "t": 1134.3,
+     "title": "Surgery and comprehensive care"
+    },
+    {
+     "t": 1213.1,
+     "title": "Gene therapy"
+    },
+    {
+     "t": 1295.9,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-22",
+   "book": "ASH-SAP 9th edition · Chapter 22",
+   "title": "HHT and other bleeding disorders",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-22-hht-rare-bleeding.m4a",
+   "sec": 1522,
+   "summary": "HHT genetics and Curacao criteria, AVM screening, epistaxis, iron, tranexamic acid and bevacizumab; rare factor deficiencies including XI, fibrinogen, VII, X, XIII; acquired inhibitors and bleeding of unknown cause.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 54.7,
+     "title": "HHT basics"
+    },
+    {
+     "t": 205.0,
+     "title": "Screening for AVMs"
+    },
+    {
+     "t": 298.3,
+     "title": "Managing bleeding in HHT"
+    },
+    {
+     "t": 507.5,
+     "title": "Rare factor deficiencies"
+    },
+    {
+     "t": 755.6,
+     "title": "Acquired inhibitors and bleeding of unknown cause"
+    },
+    {
+     "t": 823.6,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1109.8,
+     "title": "Rare factor deficiencies in more detail"
+    },
+    {
+     "t": 1174.1,
+     "title": "Fibrinogen disorders and women with rare bleeding disorders"
+    },
+    {
+     "t": 1308.7,
+     "title": "Bleeding of unknown cause in practice"
+    },
+    {
+     "t": 1366.6,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-24",
+   "book": "ASH-SAP 9th edition · Chapter 24",
+   "title": "HIT and other anti-PF4 disorders",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-24-hit.m4a",
+   "sec": 1622,
+   "summary": "How HIT works, the 4Ts score, ELISA and functional tests, nonheparin anticoagulants, the warfarin trap, VITT, autoimmune HIT and MGTS.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 67.1,
+     "title": "Mechanism"
+    },
+    {
+     "t": 220.8,
+     "title": "Who gets it"
+    },
+    {
+     "t": 306.9,
+     "title": "Clinical picture"
+    },
+    {
+     "t": 464.4,
+     "title": "The 4Ts score"
+    },
+    {
+     "t": 615.8,
+     "title": "Laboratory testing"
+    },
+    {
+     "t": 802.3,
+     "title": "Treatment"
+    },
+    {
+     "t": 966.5,
+     "title": "The warfarin trap"
+    },
+    {
+     "t": 1045.7,
+     "title": "How long, and what else"
+    },
+    {
+     "t": 1116.6,
+     "title": "Cardiac surgery and re-exposure"
+    },
+    {
+     "t": 1194.5,
+     "title": "VITT and anti-PF4 disorders"
+    },
+    {
+     "t": 1437.3,
+     "title": "Rapid recap"
+    }
    ]
   },
   {
    "key": "sap9-25",
    "book": "ASH-SAP 9th edition · Chapter 25",
    "title": "Thrombotic thrombocytopenic purpura (TTP)",
-   "yt": "Fqz219njdbc",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-25-ttp.m4a",
    "sec": 1702,
    "summary": "ADAMTS13 biology, PLASMIC and French scores, TMA mimics, plasma exchange, caplacizumab, rituximab, congenital TTP and recombinant ADAMTS13, long-term care.",
    "chapters": [
@@ -119,13 +861,490 @@
      "t": 1524.1,
      "title": "Rapid recap"
     }
+   ],
+   "yt": "Fqz219njdbc"
+  },
+  {
+   "key": "sap9-29",
+   "book": "ASH-SAP 9th edition · Chapter 29",
+   "title": "Therapeutic apheresis",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-29-apheresis.m4a",
+   "sec": 1532,
+   "summary": "How apheresis works, ASFA categories, plasma exchange kinetics and replacement fluids, citrate and heparin anticoagulation, adverse events, red cell exchange, leukapheresis, photopheresis and stem cell collection.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 38.0,
+     "title": "How it works"
+    },
+    {
+     "t": 144.6,
+     "title": "ASFA categories"
+    },
+    {
+     "t": 240.7,
+     "title": "Plasma exchange kinetics"
+    },
+    {
+     "t": 403.1,
+     "title": "Replacement fluids"
+    },
+    {
+     "t": 513.8,
+     "title": "Anticoagulation"
+    },
+    {
+     "t": 583.0,
+     "title": "Adverse events"
+    },
+    {
+     "t": 626.8,
+     "title": "Red cell exchange and other procedures"
+    },
+    {
+     "t": 797.9,
+     "title": "Apheresis in specific diseases"
+    },
+    {
+     "t": 1017.3,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1185.6,
+     "title": "Practical details"
+    },
+    {
+     "t": 1330.0,
+     "title": "A few more indications"
+    },
+    {
+     "t": 1399.8,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-30",
+   "book": "ASH-SAP 9th edition · Chapter 30",
+   "title": "HCT and cellular therapy 1: basics",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-30-hct-basics.m4a",
+   "sec": 1491,
+   "summary": "Autologous versus allogeneic transplant, indications and eligibility, comorbidity scores, donor selection and HLA, stem cell sources, conditioning intensity, and early complications like SOS, DAH and engraftment syndrome.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 32.1,
+     "title": "Types of transplant"
+    },
+    {
+     "t": 162.7,
+     "title": "Eligibility and referral"
+    },
+    {
+     "t": 272.8,
+     "title": "Donor selection"
+    },
+    {
+     "t": 416.5,
+     "title": "Stem cell sources and conditioning"
+    },
+    {
+     "t": 502.3,
+     "title": "Early complications"
+    },
+    {
+     "t": 685.4,
+     "title": "Case rounds"
+    },
+    {
+     "t": 937.0,
+     "title": "Timing and the referral"
+    },
+    {
+     "t": 1011.6,
+     "title": "The first hundred days"
+    },
+    {
+     "t": 1212.7,
+     "title": "Late effects and survivorship"
+    },
+    {
+     "t": 1311.2,
+     "title": "Exam traps"
+    },
+    {
+     "t": 1361.3,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-31",
+   "book": "ASH-SAP 9th edition · Chapter 31",
+   "title": "HCT and cellular therapy 2: autologous transplant",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-31-autologous-transplant.m4a",
+   "sec": 1516,
+   "summary": "Mobilization with G-CSF, plerixafor and motixafortide, CD34 targets, conditioning by disease, myeloma and lymphoma indications, CAR-T versus transplant, toxicities like engraftment syndrome, late effects.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 38.2,
+     "title": "Mobilization and collection"
+    },
+    {
+     "t": 235.0,
+     "title": "Conditioning"
+    },
+    {
+     "t": 340.3,
+     "title": "Indications and evidence"
+    },
+    {
+     "t": 476.4,
+     "title": "Toxicities"
+    },
+    {
+     "t": 570.2,
+     "title": "More indications"
+    },
+    {
+     "t": 658.7,
+     "title": "Case rounds"
+    },
+    {
+     "t": 875.9,
+     "title": "Practical details"
+    },
+    {
+     "t": 949.8,
+     "title": "Conditioning and supportive care in detail"
+    },
+    {
+     "t": 1165.8,
+     "title": "Who is eligible, and what about older patients?"
+    },
+    {
+     "t": 1297.5,
+     "title": "Myeloma kidney and special cases"
+    },
+    {
+     "t": 1378.3,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-32",
+   "book": "ASH-SAP 9th edition · Chapter 32",
+   "title": "HCT and cellular therapy 3: allogeneic transplant and GVHD",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-32-allogeneic-gvhd.m4a",
+   "sec": 1555,
+   "summary": "Graft-versus-tumor evidence, HLA biology and mismatches, donor choice, ABO issues, conditioning, GVHD prophylaxis with PTCy, acute and chronic GVHD with ruxolitinib, belumosudil and axatilimab, CMV and letermovir, relapse and DLI.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 49.0,
+     "title": "Graft versus tumor"
+    },
+    {
+     "t": 102.1,
+     "title": "HLA and donor choice"
+    },
+    {
+     "t": 308.4,
+     "title": "Conditioning"
+    },
+    {
+     "t": 353.3,
+     "title": "GVHD prophylaxis"
+    },
+    {
+     "t": 435.8,
+     "title": "Acute GVHD"
+    },
+    {
+     "t": 590.1,
+     "title": "Chronic GVHD"
+    },
+    {
+     "t": 778.4,
+     "title": "Infections"
+    },
+    {
+     "t": 893.5,
+     "title": "Relapse after transplant"
+    },
+    {
+     "t": 948.0,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1224.9,
+     "title": "Pearls"
+    },
+    {
+     "t": 1295.6,
+     "title": "Immune reconstitution and infections in detail"
+    },
+    {
+     "t": 1420.5,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-33",
+   "book": "ASH-SAP 9th edition · Chapter 33",
+   "title": "HCT and cellular therapy 4: adoptive cellular therapy",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-33-cellular-therapy.m4a",
+   "sec": 1594,
+   "summary": "CAR design and generations, manufacturing and lymphodepletion, the seven approved products, CRS, ICANS and IEC-HS grading and treatment, off-tumor effects, TCR-T, TILs, NK cells and allogeneic off-the-shelf cells.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 40.0,
+     "title": "CAR design"
+    },
+    {
+     "t": 154.3,
+     "title": "Manufacturing and infusion"
+    },
+    {
+     "t": 217.8,
+     "title": "Approved products"
+    },
+    {
+     "t": 326.6,
+     "title": "Toxicities"
+    },
+    {
+     "t": 630.1,
+     "title": "Other cellular therapies"
+    },
+    {
+     "t": 750.4,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1005.1,
+     "title": "Practical CAR-T care"
+    },
+    {
+     "t": 1150.2,
+     "title": "Manufacturing problems and new directions"
+    },
+    {
+     "t": 1312.9,
+     "title": "Choosing a product"
+    },
+    {
+     "t": 1405.7,
+     "title": "Exam traps"
+    },
+    {
+     "t": 1460.0,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-35",
+   "book": "ASH-SAP 9th edition · Chapter 35",
+   "title": "Inherited bone marrow failure syndromes",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-35-inherited-marrow-failure.m4a",
+   "sec": 1594,
+   "summary": "When to suspect an inherited cause, Fanconi anemia and breakage testing, telomere biology disorders, Diamond-Blackfan anemia, Shwachman-Diamond syndrome, GATA2 deficiency, SAMD9 and SAMD9L, TAR, and transplant with attenuated conditioning.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 47.5,
+     "title": "When to suspect"
+    },
+    {
+     "t": 130.0,
+     "title": "Fanconi anemia"
+    },
+    {
+     "t": 290.3,
+     "title": "Telomere biology disorders"
+    },
+    {
+     "t": 402.8,
+     "title": "Diamond Blackfan anemia"
+    },
+    {
+     "t": 481.9,
+     "title": "Shwachman Diamond syndrome"
+    },
+    {
+     "t": 560.6,
+     "title": "GATA2 deficiency"
+    },
+    {
+     "t": 635.2,
+     "title": "SAMD9 and other syndromes"
+    },
+    {
+     "t": 790.2,
+     "title": "Transplant"
+    },
+    {
+     "t": 827.2,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1054.2,
+     "title": "Germline predisposition in adults"
+    },
+    {
+     "t": 1166.6,
+     "title": "Diamond Blackfan and Shwachman Diamond in practice"
+    },
+    {
+     "t": 1324.0,
+     "title": "Telomere disorders in more depth"
+    },
+    {
+     "t": 1400.9,
+     "title": "Exam traps"
+    },
+    {
+     "t": 1453.4,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-36",
+   "book": "ASH-SAP 9th edition · Chapter 36",
+   "title": "Chronic myeloid leukemia (CML)",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-36-cml.m4a",
+   "sec": 1574,
+   "summary": "BCR::ABL1 biology and transcripts, phases and risk scores, choosing a TKI by side effects, molecular milestones, resistance and T315I, treatment-free remission, pregnancy and blast phase.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 47.5,
+     "title": "Biology and epidemiology"
+    },
+    {
+     "t": 200.8,
+     "title": "Presentation and diagnosis"
+    },
+    {
+     "t": 319.7,
+     "title": "Phases and risk"
+    },
+    {
+     "t": 424.0,
+     "title": "Choosing a TKI"
+    },
+    {
+     "t": 618.5,
+     "title": "Monitoring and milestones"
+    },
+    {
+     "t": 747.5,
+     "title": "Resistance"
+    },
+    {
+     "t": 832.3,
+     "title": "Treatment-free remission"
+    },
+    {
+     "t": 917.9,
+     "title": "Pregnancy"
+    },
+    {
+     "t": 1001.2,
+     "title": "Advanced disease"
+    },
+    {
+     "t": 1059.1,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1363.2,
+     "title": "Pearls"
+    },
+    {
+     "t": 1415.0,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-38",
+   "book": "ASH-SAP 9th edition · Chapter 38",
+   "title": "Beyond the classical Ph-negative MPNs",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-38-beyond-mpn.m4a",
+   "sec": 1566,
+   "summary": "Systemic mastocytosis and KIT D816V, avapritinib and midostaurin, eosinophilia workup and the tyrosine kinase fusion neoplasms, CNL and CSF3R, MDS/MPN overlap including CMML and MDS/MPN with neutrophilia.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 56.7,
+     "title": "Systemic mastocytosis"
+    },
+    {
+     "t": 319.8,
+     "title": "Eosinophilia"
+    },
+    {
+     "t": 528.1,
+     "title": "Chronic neutrophilic leukemia"
+    },
+    {
+     "t": 644.7,
+     "title": "MDS/MPN overlap neoplasms"
+    },
+    {
+     "t": 819.8,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1157.3,
+     "title": "Pearls"
+    },
+    {
+     "t": 1244.9,
+     "title": "Diagnosis in practice"
+    },
+    {
+     "t": 1396.8,
+     "title": "Rapid recap"
+    }
    ]
   },
   {
    "key": "sap9-39",
    "book": "ASH-SAP 9th edition · Chapter 39",
    "title": "Acquired bone marrow failure: aplastic anemia and PRCA",
-   "yt": "LsUo-ulPKB8",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-39-aplastic-anemia.m4a",
    "sec": 1545,
    "summary": "Immune pathophysiology, severity criteria, excluding inherited syndromes, PNH clones and clonal evolution, transplant versus horse ATG, cyclosporine and eltrombopag, supportive care, pure red cell aplasia.",
    "chapters": [
@@ -181,13 +1400,72 @@
      "t": 1396.6,
      "title": "Rapid recap"
     }
+   ],
+   "yt": "LsUo-ulPKB8"
+  },
+  {
+   "key": "sap9-41",
+   "book": "ASH-SAP 9th edition · Chapter 41",
+   "title": "Acute myeloid leukemia (AML)",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-41-aml.m4a",
+   "sec": 1673,
+   "summary": "Classification, ELN 2022 risk, germline predisposition, emergencies, APL, intensive induction, venetoclax for the less fit, FLT3, IDH and menin inhibitors, MRD and transplant.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 49.5,
+     "title": "What AML is"
+    },
+    {
+     "t": 172.6,
+     "title": "Emergencies at diagnosis"
+    },
+    {
+     "t": 253.4,
+     "title": "Classification and risk"
+    },
+    {
+     "t": 486.0,
+     "title": "Germline predisposition"
+    },
+    {
+     "t": 592.3,
+     "title": "Acute promyelocytic leukemia"
+    },
+    {
+     "t": 743.8,
+     "title": "Intensive treatment"
+    },
+    {
+     "t": 884.3,
+     "title": "Less fit patients"
+    },
+    {
+     "t": 1023.2,
+     "title": "Targeted therapy and relapse"
+    },
+    {
+     "t": 1168.0,
+     "title": "MRD and transplant"
+    },
+    {
+     "t": 1325.6,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1455.7,
+     "title": "Rapid recap"
+    }
    ]
   },
   {
    "key": "sap9-42",
    "book": "ASH-SAP 9th edition · Chapter 42",
    "title": "Acute lymphoblastic leukemia (ALL)",
-   "yt": "XBWXcR6DrEI",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-42-all.m4a",
    "sec": 1657,
    "summary": "B and T lineage, genetic risk groups, Ph-positive and Ph-like ALL, pediatric-inspired therapy, asparaginase toxicity, MRD, blinatumomab, inotuzumab and CAR-T.",
    "chapters": [
@@ -243,13 +1521,142 @@
      "t": 1461.9,
      "title": "Rapid recap"
     }
+   ],
+   "yt": "XBWXcR6DrEI"
+  },
+  {
+   "key": "sap9-43",
+   "book": "ASH-SAP 9th edition · Chapter 43",
+   "title": "Hodgkin lymphoma",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-43-hodgkin.m4a",
+   "sec": 1626,
+   "summary": "Reed-Sternberg biology and 9p24.1, classic versus nodular lymphocyte predominant disease, PET staging, early and advanced stage trials, PD-1 and brentuximab, relapse, late effects.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 44.4,
+     "title": "Biology"
+    },
+    {
+     "t": 155.1,
+     "title": "Two diseases"
+    },
+    {
+     "t": 268.6,
+     "title": "Presentation and diagnosis"
+    },
+    {
+     "t": 369.1,
+     "title": "Staging and risk"
+    },
+    {
+     "t": 471.2,
+     "title": "Early stage treatment"
+    },
+    {
+     "t": 602.0,
+     "title": "Advanced stage treatment"
+    },
+    {
+     "t": 801.9,
+     "title": "Relapsed disease"
+    },
+    {
+     "t": 902.3,
+     "title": "Special groups and late effects"
+    },
+    {
+     "t": 1021.7,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1304.1,
+     "title": "Pearls"
+    },
+    {
+     "t": 1363.7,
+     "title": "Exam traps"
+    },
+    {
+     "t": 1447.0,
+     "title": "Rapid recap"
+    }
+   ]
+  },
+  {
+   "key": "sap9-44",
+   "book": "ASH-SAP 9th edition · Chapter 44",
+   "title": "Indolent non-Hodgkin B-cell lymphomas",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-44-indolent-lymphoma.m4a",
+   "sec": 1557,
+   "summary": "Follicular lymphoma grading and GELF criteria, watch and wait, rituximab and maintenance, POD24, bispecifics and CAR-T, marginal zone lymphomas and MALT with H. pylori, splenic lymphoma and hairy cell leukemia.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 47.6,
+     "title": "Follicular lymphoma basics"
+    },
+    {
+     "t": 184.6,
+     "title": "When to treat follicular lymphoma"
+    },
+    {
+     "t": 270.5,
+     "title": "Treating advanced follicular lymphoma"
+    },
+    {
+     "t": 370.7,
+     "title": "Relapsed follicular lymphoma and transformation"
+    },
+    {
+     "t": 474.1,
+     "title": "Marginal zone lymphomas"
+    },
+    {
+     "t": 643.6,
+     "title": "Splenic marginal zone lymphoma"
+    },
+    {
+     "t": 712.4,
+     "title": "Hairy cell leukemia"
+    },
+    {
+     "t": 842.1,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1125.2,
+     "title": "Pearls"
+    },
+    {
+     "t": 1182.5,
+     "title": "Marginal zone lymphomas by site"
+    },
+    {
+     "t": 1293.4,
+     "title": "Living with an indolent lymphoma"
+    },
+    {
+     "t": 1344.3,
+     "title": "Exam traps"
+    },
+    {
+     "t": 1406.1,
+     "title": "Rapid recap"
+    }
    ]
   },
   {
    "key": "sap9-45",
    "book": "ASH-SAP 9th edition · Chapter 45",
    "title": "Aggressive non-Hodgkin and Burkitt lymphomas",
-   "yt": "kdXYdnhK1DU",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-45-aggressive-lymphoma.m4a",
    "sec": 1634,
    "summary": "DLBCL subtypes and IPI, R-CHOP versus Pola-R-CHP, limited stage, CNS risk, high-grade B-cell lymphoma, PMBCL, Burkitt, mantle cell, primary CNS lymphoma, CAR-T and bispecifics.",
    "chapters": [
@@ -309,7 +1716,125 @@
      "t": 1436.9,
      "title": "Rapid recap"
     }
+   ],
+   "yt": "kdXYdnhK1DU"
+  },
+  {
+   "key": "sap9-47",
+   "book": "ASH-SAP 9th edition · Chapter 47",
+   "title": "CLL and SLL",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-47-cll.m4a",
+   "sec": 1718,
+   "summary": "MBL and the iwCLL definition, prognostic markers and FISH hierarchy, when to treat, BTK inhibitors versus fixed-duration venetoclax, toxicities, relapse, Richter transformation and immune complications.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 47.2,
+     "title": "Definitions"
+    },
+    {
+     "t": 153.7,
+     "title": "Diagnosis"
+    },
+    {
+     "t": 293.4,
+     "title": "Prognosis"
+    },
+    {
+     "t": 432.9,
+     "title": "When to treat"
+    },
+    {
+     "t": 525.6,
+     "title": "Treatment choices"
+    },
+    {
+     "t": 696.3,
+     "title": "Toxicities"
+    },
+    {
+     "t": 836.2,
+     "title": "Relapse"
+    },
+    {
+     "t": 940.6,
+     "title": "Richter transformation"
+    },
+    {
+     "t": 1043.4,
+     "title": "Immune complications"
+    },
+    {
+     "t": 1164.6,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1477.1,
+     "title": "Pearls"
+    },
+    {
+     "t": 1540.1,
+     "title": "Rapid recap"
+    }
    ]
+  },
+  {
+   "key": "sap9-49",
+   "book": "ASH-SAP 9th edition · Chapter 49",
+   "title": "AL amyloidosis, Waldenstrom macroglobulinemia and POEMS",
+   "file": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@1066633baeeb8f1ceb1a509ca8b393a2a07e1e08/sap9-49-amyloid-wm-poems.m4a",
+   "sec": 1546,
+   "summary": "Light chain amyloid diagnosis and typing, cardiac staging, daratumumab-CyBorD, Waldenstrom biology with MYD88 and CXCR4, hyperviscosity and plasmapheresis, BTK inhibitors, POEMS criteria and VEGF.",
+   "chapters": [
+    {
+     "t": 0.0,
+     "title": "Welcome"
+    },
+    {
+     "t": 43.3,
+     "title": "AL amyloidosis: what it is"
+    },
+    {
+     "t": 155.9,
+     "title": "Diagnosing AL amyloidosis"
+    },
+    {
+     "t": 265.9,
+     "title": "Staging and prognosis"
+    },
+    {
+     "t": 336.3,
+     "title": "Treating AL amyloidosis"
+    },
+    {
+     "t": 457.9,
+     "title": "Waldenstrom macroglobulinemia"
+    },
+    {
+     "t": 729.7,
+     "title": "POEMS syndrome"
+    },
+    {
+     "t": 888.5,
+     "title": "Case rounds"
+    },
+    {
+     "t": 1194.1,
+     "title": "Pearls"
+    },
+    {
+     "t": 1250.7,
+     "title": "Monitoring and response"
+    },
+    {
+     "t": 1379.8,
+     "title": "Rapid recap"
+    }
+   ],
+   "yt": "HyptOocUA8E"
   }
  ]
 }
