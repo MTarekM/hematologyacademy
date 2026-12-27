@@ -1,27 +1,30 @@
-/* Admin Console additions (z1096): app statistics, access renewal (one by one, everyone, automatic),
+/* Admin Console additions (z1096, theme and countries z1103): app statistics, access renewal (one by one, everyone, automatic),
    email all members, and scrolling, searchable lists. Owner/admin screen only: every call goes to an
    admin-only database function (is_owner() on the server), through the app's own signed-in client
    (window.__haAdminRpc, set by the Admin screen). Nothing here polls: data loads when a panel opens
    or when a button is pressed. Statistics come from a summary the server keeps for 10 minutes. */
 (function () {
+  /* Colours come from the app's own theme variables, so the panels follow light, sepia, night and the red brand theme. */
+  var INK = 'var(--ds-ink,#1b2430)', LINE = 'var(--ds-hairline,#d9dde3)', SURF = 'var(--surface,#fff)', ACC = 'var(--ds-teal,var(--brand,#b3141f))', SOFT = 'var(--accent-soft,rgba(179,20,31,.06))';
   var CSS = '[data-ha-admin] table:not(.hap-t){display:block;max-height:min(62vh,560px);overflow:auto;-webkit-overflow-scrolling:touch}'
-    + '[data-ha-admin] table:not(.hap-t) thead th{position:sticky;top:0;background:#fffdf7;z-index:1}'
-    + '.hap-sec{border:1px solid #e2dccb;border-radius:12px;padding:12px;margin:12px 0;background:#fffdf7}'
-    + '.hap-sec>summary{cursor:pointer;font-weight:700;font-size:17px;list-style:revert}'
-    + '.hap-note{font-size:13px;color:#3c4a52;margin:6px 0}'
-    + '.hap-msg{font-size:13.5px;margin:6px 0;min-height:1em}.hap-msg.err{color:#a11d1d}.hap-msg.ok{color:#1e6b3a}'
+    + '[data-ha-admin] table:not(.hap-t) thead th{position:sticky;top:0;background:' + SURF + ';z-index:1}'
+    + '.hap-sec{color:' + INK + '}.hap-sec>summary{cursor:pointer;list-style:revert;margin:0 0 6px}'
+    + '.hap-note{font-size:13px;opacity:.75;margin:6px 0}'
+    + '.hap-msg{font-size:13.5px;margin:6px 0;min-height:1em}.hap-msg.err{color:var(--bad,#b00020)}.hap-msg.ok{color:var(--ok,#0f766e)}'
     + '.hap-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}'
-    + '.hap-card{border:1px solid #e8e1cf;border-radius:10px;padding:8px 10px;background:#fff}'
-    + '.hap-card b{display:block;font-size:22px;line-height:1.2}.hap-card span{font-size:12.5px;color:#4b5563}'
-    + '.hap-h{margin:12px 0 4px;font-size:14px;font-weight:700}'
+    + '.hap-card{border:1px solid ' + LINE + ';border-radius:4px;padding:8px 10px;background:' + SURF + '}'
+    + '.hap-card b{display:block;font-size:22px;line-height:1.2;color:' + ACC + '}.hap-card span{font-size:12.5px;opacity:.8}'
+    + '.hap-h{margin:14px 0 4px;font-size:15px;font-weight:700}'
     + '.hap-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}'
-    + '.hap-in{padding:7px 9px;border:1px solid #cfc6ae;border-radius:8px;font:inherit;font-size:14px;background:#fff}'
-    + '.hap-box{max-height:min(62vh,560px);overflow:auto;border:1px solid #eee5d0;border-radius:8px;margin-top:6px}'
-    + '.hap-t{border-collapse:collapse;width:100%;font-size:13.5px}.hap-t th,.hap-t td{padding:6px 8px;border-bottom:1px solid #f0ead8;text-align:left;vertical-align:middle}'
-    + '.hap-t th{position:sticky;top:0;background:#f7f1e1;z-index:1}.hap-bar{display:inline-block;height:8px;background:#7b1e2b;border-radius:4px;margin-left:6px;vertical-align:middle;opacity:.75}'
-    + '.hap-btn{padding:7px 12px;border-radius:8px;border:1px solid #7b1e2b;background:#7b1e2b;color:#fff;font-weight:700;cursor:pointer;font-size:13.5px}'
-    + '.hap-btn.sec{background:#fff;color:#7b1e2b}.hap-btn[disabled]{opacity:.5;cursor:default}.hap-btn.warn{background:#b45309;border-color:#b45309}'
-    + '.hap-filter{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px;color:#4b5563}';
+    + '.hap-in{min-height:40px;padding:7px 9px;border:1px solid ' + LINE + ';border-radius:4px;font:inherit;font-size:14px;background:' + SURF + ';color:' + INK + ';box-sizing:border-box}'
+    + '.hap-box{max-height:min(62vh,560px);overflow:auto;border:1px solid ' + LINE + ';border-radius:4px;margin-top:6px}'
+    + '.hap-t{border-collapse:collapse;width:100%;font-size:13.5px}.hap-t th,.hap-t td{padding:6px 8px;border-bottom:1px solid ' + LINE + ';text-align:left;vertical-align:middle}'
+    + '.hap-t th{position:sticky;top:0;background:' + SURF + ';z-index:1}.hap-bar{display:inline-block;height:8px;background:' + ACC + ';border-radius:4px;margin-left:6px;vertical-align:middle;opacity:.7}'
+    + '.hap-btn{font:inherit;font-size:14px;min-height:44px;padding:8px 12px;border-radius:4px;border:1px solid ' + ACC + ';background:' + ACC + ';color:' + SURF + ';font-weight:600;cursor:pointer}'
+    + '.hap-btn.sec{background:' + SURF + ';color:' + ACC + ';border-color:' + LINE + '}.hap-btn[disabled]{opacity:.5;cursor:default}'
+    + '.hap-btn.warn{background:var(--bad,#b00020);border-color:var(--bad,#b00020);color:#fff}'
+    + '.hap-filter{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px}.hap-filter span{opacity:.75}'
+    + '.hap-chip{display:inline-block;border:1px solid ' + LINE + ';background:' + SOFT + ';border-radius:999px;padding:3px 10px;margin:3px 6px 3px 0;font-size:13px}';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(n) { return n == null ? '–' : Number(n).toLocaleString(); }
@@ -54,6 +57,20 @@
       + '<p class="hap-note">Which sections people open, question-bank use and quiz scores stay on each learner\'s device, so they are not counted here.</p>';
     var msg = sec.querySelector('[data-m]'), body = sec.querySelector('[data-body]'), at = sec.querySelector('[data-at]'), btn = sec.querySelector('[data-r]');
     function card(v, label) { return '<div class="hap-card"><b>' + num(v) + '</b><span>' + esc(label) + '</span></div>'; }
+    function adminsHtml(list) {
+      if (!list.length) return '';
+      return '<div class="hap-h">Admins (' + list.length + ')</div><div>' + list.map(function (x) {
+        return '<span class="hap-chip">' + esc(x.email) + (x.role === 'owner' ? ' · owner' : ' · admin') + '</span>'; }).join('') + '</div>';
+    }
+    function countriesHtml(rows) {
+      if (!rows.length) return '';
+      var mx = Math.max.apply(null, [1].concat(rows.map(function (x) { return x.members || 0; })));
+      return '<div class="hap-h">Members by country (' + rows.length + ')</div>'
+        + '<p class="hap-note">From the country code of the WhatsApp number in each member\'s latest access request. "Not given" means no number was left.</p>'
+        + '<div class="hap-box"><table class="hap-t"><thead><tr><th>Country</th><th>Members</th><th>With access now</th></tr></thead><tbody>'
+        + rows.map(function (x) { return '<tr><td>' + esc(x.country) + '</td><td>' + num(x.members) + '<span class="hap-bar" style="width:' + Math.round(60 * (x.members || 0) / mx) + 'px"></span></td><td>' + num(x.active) + '</td></tr>'; }).join('')
+        + '</tbody></table></div>';
+    }
     function draw(d) {
       var m = d.members || {}, a = d.access || {}, r = d.requests || {}, c = d.codes || {}, ml = d.mail || {}, ac = d.activity || {}, dv = d.devices || {}, ct = d.content || {}, ms = d.messages || {};
       var senders = ml.by_sender_24h || {}, sk = Object.keys(senders);
@@ -61,6 +78,7 @@
         + card(m.total, 'members') + card(a.active, 'with access now') + card(a.expiring_7d, 'access ends within 7 days')
         + card(a.expired, 'access ended') + card(a.never_redeemed, 'approved, no code used yet') + card(m.never_signed_in, 'approved, never signed in')
         + card(a.auto_renew_on, 'set to renew automatically') + card(m.registered, 'Google accounts signed in') + card(m.admins, 'admins') + '</div>'
+        + adminsHtml(d.admin_list || []) + countriesHtml(d.countries || [])
         + '<div class="hap-h">Learning activity</div><div class="hap-cards">'
         + card(ac.today, 'learners active today') + card(ac.last_7d, 'active in the last 7 days') + card(ac.last_30d, 'active in the last 30 days')
         + card(dv.active, 'devices registered') + card(dv.seen_24h, 'devices used in 24 hours') + card(ct.downloads_7d, 'downloads in 7 days')
@@ -286,6 +304,18 @@
     if (span.textContent !== txt) span.textContent = txt;
   }
 
+  /* ---------- look: copy the console's own section and heading style ---------- */
+  function matchLook(ref, secs) {
+    try {
+      var cs = getComputedStyle(ref), h = ref.querySelector('h3'), hs = h ? getComputedStyle(h) : null;
+      secs.forEach(function (sec) {
+        ['border', 'borderRadius', 'padding', 'background', 'boxShadow', 'margin', 'fontFamily'].forEach(function (k) { if (cs[k]) sec.style[k] = cs[k]; });
+        var sm = sec.querySelector('summary');
+        if (sm && hs) ['fontSize', 'fontWeight', 'fontFamily', 'color', 'letterSpacing'].forEach(function (k) { if (hs[k]) sm.style[k] = hs[k]; });
+      });
+    } catch (e) {}
+  }
+
   /* ---------- placing ---------- */
   function place() {
     var people = document.querySelector('section[aria-label="People"]');
@@ -301,6 +331,7 @@
       wrap.appendChild(a); wrap.appendChild(b); wrap.appendChild(c);
       root.insertBefore(wrap, people);
       statsPanel(a); accessPanel(b); mailPanel(c);
+      matchLook(people, [a, b, c]);
     }
     filterTables(root);
   }

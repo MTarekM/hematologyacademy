@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1102",
+"build":"z1103",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -16,8 +16,8 @@
 "sz":3624
 },
 {
-"p":"admin-plus-c30b51b97ad123f1.js",
-"sz":26706
+"p":"admin-plus-748b1a55c940df4d.js",
+"sz":29329
 },
 {
 "p":"admin-sealer-06f0a4a2e9c0c0d8.js",
