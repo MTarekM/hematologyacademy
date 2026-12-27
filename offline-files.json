@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1101",
+"build":"z1102",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -189,7 +189,7 @@
 },
 {
 "p":"offline-files.json",
-"sz":48866
+"sz":48921
 },
 {
 "p":"paywall-ui.css",
@@ -200,12 +200,12 @@
 "sz":7432
 },
 {
-"p":"podcasts-af9e087ef6ad73c1.js",
-"sz":27930
+"p":"podcasts-4ee25c08fbb5c7e4.js",
+"sz":25066
 },
 {
-"p":"podcasts-data-870954451be7aee4.json",
-"sz":6098
+"p":"podcasts-data-8ed3fdaa8964afa9.json",
+"sz":40421
 },
 {
 "p":"presence.js",

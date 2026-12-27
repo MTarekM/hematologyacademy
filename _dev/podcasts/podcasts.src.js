@@ -3,13 +3,13 @@
    - A press opens a full-screen Podcasts screen over the app with a search box and one card per episode.
    - The player keeps playing when the screen is closed; a small "Now playing" button then reopens it.
      Controls: play/pause, back 15 s, forward 30 s, speed (0.8x to 2x), a seek bar, and a list of the episode's
-     sections that jump to their start.
+     sections that jump to their start. Lock-screen controls through the Media Session API where the phone offers it.
    - Remembers on this device where each episode stopped, and which were finished, and resumes from there.
    - On a lecture page whose lecture id (window.__haLecPH.id, confirmed by the page's LECTURE heading) is an
      episode's key or alias, a "Listen to this chapter" strip goes under the lecture's title card.
-   - Episodes play from the Hematology Academy YouTube channel through youtube-nocookie.com, in a small player in the
-     corner of the screen (YouTube asks that its player stays visible). The data file gives each episode's YouTube id (yt).
-     Controls talk to that player with postMessage; nothing is cached offline. Lock-screen controls are not available.
+   - Audio files are m4a files on the repo's podcast-audio branch, served by jsDelivr (each file's full URL is in the data
+     file, pinned to a commit). A plain audio element plays them, so playback carries on with the screen off or the app in
+     the background, with lock-screen controls through Media Session. Nothing is cached offline.
    - Content is read from one JSON file named in DATA_URL. While no episode has a file, the pill shows only to the
      owner (the nav bar has an Admin pill), with a "coming soon" screen.
    Touches no data, no other script's state and no React-managed element except adding its own pill. */
@@ -39,10 +39,14 @@
       .catch(function (e) { LOADERR = 'The podcast list could not be loaded right now. Check your connection and open Podcasts again.'; LOADING = null; try { console.warn('[podcasts]', e); } catch (x) {} if (SCREEN) render(); });
     return LOADING;
   }
-  function src(ep) { var y = String(ep.yt || ''); return /^[A-Za-z0-9_-]{11}$/.test(y) ? y : ''; }
+  function src(ep) {
+    var f = String(ep.file || '');
+    if (/^https:\/\//.test(f)) return f;
+    return String((DATA && DATA.base) || '') + f;
+  }
   function episodes() {
     var out = [], es = (DATA && DATA.episodes) || [];
-    for (var i = 0; i < es.length; i++) if (es[i] && src(es[i])) out.push(es[i]);
+    for (var i = 0; i < es.length; i++) if (es[i] && es[i].file && /^https:\/\//.test(src(es[i]))) out.push(es[i]);
     return out;
   }
   function find(k) { var es = episodes(); for (var i = 0; i < es.length; i++) if (es[i].key === k) return es[i]; return null; }
@@ -66,65 +70,33 @@
     PILL = b;
   }
 
-  /* ---- the player: a YouTube embed kept outside the screen, wrapped so it behaves like an audio element ---- */
+  /* ---- the audio element, kept outside the screen so it plays on after the screen closes ---- */
   function audio() {
     if (AUDIO) return AUDIO;
-    var box = document.createElement('div'), fr = null, ready = false, H = {}, vid = '', want = false, lastInfo = 0;
-    box.setAttribute('data-ha-podcasts-player', '1');
-    box.style.cssText = 'position:fixed;right:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));width:min(320px,62vw);aspect-ratio:16/9;z-index:99999;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.3);background:#000;display:none';
-    document.body.appendChild(box);
-    var A = { paused: true, duration: 0, _t: 0, _r: 1,
-      addEventListener: function (n, f) { (H[n] = H[n] || []).push(f); },
-      removeEventListener: function (n, f) { var a = H[n] || []; var i = a.indexOf(f); if (i >= 0) a.splice(i, 1); },
-      play: function () { want = true; if (ready) cmd('playVideo'); box.style.display = 'block'; return null; },
-      pause: function () { want = false; if (ready) cmd('pauseVideo'); return null; },
-      hide: function () { box.style.display = 'none'; }
-    };
-    function fire(n) { (H[n] || []).slice().forEach(function (f) { try { f(); } catch (e) {} }); }
-    function cmd(f, args) { try { fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: f, args: args || [] }), '*'); } catch (e) {} }
-    Object.defineProperty(A, 'currentTime', { get: function () { return A._t; }, set: function (v) { v = Math.max(0, +v || 0); A._t = v; if (ready) cmd('seekTo', [v, true]); else A._start = v; } });
-    Object.defineProperty(A, 'playbackRate', { get: function () { return A._r; }, set: function (v) { A._r = +v || 1; if (ready) cmd('setPlaybackRate', [A._r]); } });
-    Object.defineProperty(A, 'src', { get: function () { return vid; }, set: function (v) {
-      vid = String(v || ''); ready = false; A.paused = true; A._t = 0; A.duration = 0; A._start = 0;
-      box.innerHTML = '';
-      if (!vid) { box.style.display = 'none'; return; }
-      setTimeout(function () {
-        var st = Math.floor(A._start || 0);
-        fr = document.createElement('iframe');
-        fr.title = 'Podcast player';
-        fr.allow = 'autoplay; encrypted-media; picture-in-picture';
-        fr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-        fr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
-        fr.src = 'https://www.youtube-nocookie.com/embed/' + vid + '?enablejsapi=1&playsinline=1&rel=0&modestbranding=1' + (want ? '&autoplay=1' : '') + (st ? '&start=' + st : '') + '&origin=' + encodeURIComponent(location.origin);
-        fr.addEventListener('load', function () { var n = 0; (function ping() { if (ready || !fr.isConnected || n++ > 12) return; try { fr.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ha-podcasts', channel: 'widget' }), '*'); } catch (e) {} setTimeout(ping, 600); })(); });
-        box.appendChild(fr); box.style.display = 'block';
-      }, 0);
-    } });
-    window.addEventListener('message', function (e) {
-      if (!fr || e.source !== fr.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
-      var d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
-      if (!d) return;
-      if (d.event === 'onError') { var m = SCREEN && SCREEN.querySelector('[data-p="err"]'); if (m) m.textContent = 'This episode could not be played right now. Check your connection and press play again.'; return; }
-      if (d.event === 'onReady' || d.event === 'initialDelivery') { if (!ready) { ready = true; if (A._r !== 1) cmd('setPlaybackRate', [A._r]); if (A._start && Math.abs(A._start - A._t) > 3) cmd('seekTo', [A._start, true]); if (want) cmd('playVideo'); } }
-      var info = d.info; if (!info || typeof info !== 'object') return;
-      if (!ready) ready = true;
-      if (typeof info.duration === 'number' && info.duration > 0 && info.duration !== A.duration) { A.duration = info.duration; fire('loadedmetadata'); }
-      if (typeof info.currentTime === 'number') { A._t = info.currentTime; fire('timeupdate'); }
-      if (typeof info.playbackRate === 'number' && info.playbackRate > 0 && info.playbackRate !== A._r && Date.now() - lastInfo > 1500) { A._r = info.playbackRate; }
-      if (typeof info.playerState === 'number') {
-        var ps = info.playerState;
-        if (ps === 1 && A.paused) { A.paused = false; fire('play'); }
-        else if (ps === 2 && !A.paused) { A.paused = true; fire('pause'); }
-        else if (ps === 0) { A.paused = true; want = false; fire('ended'); }
+    AUDIO = document.createElement('audio');
+    AUDIO.preload = 'metadata';
+    AUDIO.setAttribute('data-ha-podcasts-audio', '1');
+    AUDIO.style.display = 'none';
+    document.body.appendChild(AUDIO);
+    AUDIO.addEventListener('timeupdate', onTime);
+    AUDIO.addEventListener('play', function () { PAUSEDBYUSER = false; paint(); chip(); });
+    AUDIO.addEventListener('pause', function () { save(true); paint(); chip(); });
+    AUDIO.addEventListener('loadedmetadata', paint);
+    AUDIO.addEventListener('ended', function () { if (CUR) { lsSet('d.' + CUR.key, '1'); lsSet('p.' + CUR.key, null); } paint(); chip(); if (SCREEN) renderList(); });
+    AUDIO.addEventListener('error', function () {
+      /* the file host hands out links that expire after about an hour: on an error, ask for a fresh link once and carry on from the same place */
+      var now = Date.now();
+      if (CUR && now - RETRY > 15000) {
+        RETRY = now;
+        var at = LASTT, wasOn = !PAUSEDBYUSER, ep = CUR;
+        AUDIO.src = src(ep) + (src(ep).indexOf('?') < 0 ? '?' : '&') + 'r=' + now;
+        var once = function () { AUDIO.removeEventListener('loadedmetadata', once); try { AUDIO.currentTime = at; } catch (e) {} if (wasOn) { var p = AUDIO.play(); if (p && p.catch) p.catch(function () {}); } };
+        AUDIO.addEventListener('loadedmetadata', once);
+        return;
       }
+      var m = SCREEN && SCREEN.querySelector('[data-p="err"]'); if (m) m.textContent = 'This episode could not be played right now. Check your connection and press play again.';
     });
-    AUDIO = A;
-    A.addEventListener('timeupdate', onTime);
-    A.addEventListener('play', function () { PAUSEDBYUSER = false; paint(); chip(); });
-    A.addEventListener('pause', function () { save(true); paint(); chip(); });
-    A.addEventListener('loadedmetadata', paint);
-    A.addEventListener('ended', function () { if (CUR) { lsSet('d.' + CUR.key, '1'); lsSet('p.' + CUR.key, null); } paint(); chip(); if (SCREEN) renderList(); });
-    return A;
+    return AUDIO;
   }
   function save(force) {
     if (!CUR || !AUDIO) return;
@@ -142,16 +114,17 @@
     if (!CUR || CUR.key !== ep.key) {
       save(true);
       CUR = ep; lsSet('last', ep.key); LASTT = at != null ? at : pos(ep.key);
-      var start = at != null ? at : pos(ep.key);
-      a.play();
       a.src = src(ep);
-      a._start = start || 0;
+      var start = at != null ? at : pos(ep.key);
+      if (start) { var once = function () { a.removeEventListener('loadedmetadata', once); try { a.currentTime = start; } catch (e) {} }; a.addEventListener('loadedmetadata', once); }
       a.playbackRate = speed();
+      media(ep);
     } else if (at != null) { try { a.currentTime = at; } catch (e) {} }
-    a.play();
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+    a.playbackRate = speed();
     if (SCREEN && SCREEN.style.display !== 'none') { renderPlayer(); renderList(); }
   }
-  function toggle() { if (!AUDIO || !CUR) return; if (AUDIO.paused) AUDIO.play(); else { PAUSEDBYUSER = true; AUDIO.pause(); } }
+  function toggle() { if (!AUDIO || !CUR) return; if (AUDIO.paused) { var p = AUDIO.play(); if (p && p.catch) p.catch(function () {}); } else { PAUSEDBYUSER = true; AUDIO.pause(); } }
   function skip(s) { if (!AUDIO || !CUR) return; try { AUDIO.currentTime = Math.max(0, Math.min((AUDIO.duration || 1e9) - 1, AUDIO.currentTime + s)); } catch (e) {} }
   function media(ep) {
     var ms = navigator.mediaSession; if (!ms) return;
@@ -161,6 +134,7 @@
       ms.setActionHandler('pause', function () { toggle(); });
       ms.setActionHandler('seekbackward', function () { skip(-15); });
       ms.setActionHandler('seekforward', function () { skip(30); });
+      try { ms.setActionHandler('seekto', function (d) { if (AUDIO && d && typeof d.seekTime === 'number') AUDIO.currentTime = d.seekTime; }); } catch (x) {}
     } catch (e) {}
   }
 
@@ -175,7 +149,7 @@
       CHIP.addEventListener('click', function (e) {
         var t = e.target && e.target.closest ? e.target.closest('[data-c]') : null;
         if (t && t.getAttribute('data-c') === 'pp') { toggle(); return; }
-        if (t && t.getAttribute('data-c') === 'x') { if (AUDIO) { AUDIO.pause(); AUDIO.hide(); } CHIP.style.display = 'none'; return; }
+        if (t && t.getAttribute('data-c') === 'x') { if (AUDIO) AUDIO.pause(); CHIP.style.display = 'none'; return; }
         openScreen();
       });
       document.body.appendChild(CHIP);
@@ -248,7 +222,7 @@
   function render() {
     if (!document.getElementById('ha-podcasts-css')) { var st = document.createElement('style'); st.id = 'ha-podcasts-css'; st.textContent = CSS; document.head.appendChild(st); }
     SCREEN.innerHTML = '<div class="hp-wrap"><div class="hp-top"><h2>Podcasts</h2><button type="button" class="hp-btn" data-p="close">Close</button></div>' +
-      '<p class="hp-note">Audio episodes for each ASH-SAP chapter: a conversation between two Academy voices, from the basics to the bedside, with a recap at the end. Episodes play from our YouTube channel in the small player at the corner, and keep playing when you close this screen (on a phone, keep the screen on).</p>' +
+      '<p class="hp-note">Audio episodes for each ASH-SAP chapter: a conversation between two Academy voices, from the basics to the bedside, with a recap at the end. The audio keeps playing when you close this screen, switch apps or turn the phone screen off.</p>' +
       '<div data-p="player"></div><div data-p="list"></div></div>';
     renderPlayer(); renderList();
   }
