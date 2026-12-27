@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1098",
+"build":"z1099",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -24,19 +24,19 @@
 "sz":8299
 },
 {
-"p":"assets/app-8091ccb4504c2910.js",
-"sz":7681396
-},
-{
 "p":"assets/app-DnmnapCJ.css",
 "sz":1698
+},
+{
+"p":"assets/app-e11ab2db055163a5.js",
+"sz":7681588
 },
 {
 "p":"assets/dist-DszU2M6f.js",
 "sz":234138
 },
 {
-"p":"assets/index-8de2d853b25f8e1c.js",
+"p":"assets/index-550ac2511e4bc937.js",
 "sz":91631
 },
 {
@@ -161,7 +161,7 @@
 },
 {
 "p":"index.html",
-"sz":30082
+"sz":30158
 },
 {
 "p":"lecture-finder-efbeea66bb786bf0.js",
