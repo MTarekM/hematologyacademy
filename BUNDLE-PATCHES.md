@@ -1,6 +1,6 @@
 ## z1104 (2026-12-27): Videos tab carries every ASH-SAP chapter
 
-- videos-3896d1044c384ac0.js replaces videos-060d84782cd1b4eb.js (kept for rollback). videos-data-caafa6aea27fbeaa.json lists 49 chapters (ASH-SAP 9th edition chapters 1-49, chapters 8 and 9 in one set, plus 8th edition chapter 1 molecular), 287 videos: each chapter's parts and shorts. Full lectures are left out (over jsDelivr's 20 MB file limit).
+- videos-09e058b8904be7ab.js replaces videos-060d84782cd1b4eb.js (kept for rollback). videos-data-caafa6aea27fbeaa.json lists 49 chapters (ASH-SAP 9th edition chapters 1-49, chapters 8 and 9 in one set, plus 8th edition chapter 1 molecular), 287 videos: each chapter's parts and shorts. Full lectures are left out (over jsDelivr's 20 MB file limit).
 - The video files and poster frames live on branch video-files (orphan history, tip 6991879), remuxed with faststart so playback starts at once, and are played from https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@6991879af0bd8ea3707e10a3b6d7e63651aa6c6b/v/<key>/<file> in a plain video element (progress, resume, auto next part). YouTube ids still play through the old embed path.
 - Chapters start collapsed when there are more than three; the lecture-page strip now shows for every chapter key (sap9-1..49, sap9-9 alias of sap9-8, sap8-1).
 - Data built by /home/user/vstage/make_data.py from the rendered files (titles from the video scripts). Touches no App chunk byte, no data, no other add-on.

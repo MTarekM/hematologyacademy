@@ -3501,5 +3501,5 @@ admin-plus-c30b51b97ad123f1.js             # ROLLBACK - admin additions before t
 assets/index-bf81b86da3f5ed79.js           # served entry (z1101, offline)
 assets/index-ac24bb3e7755e60a.js           # ROLLBACK - entry before z1101
 admin-plus-748b1a55c940df4d.js             # named by the served page (admin statistics, renewal, email all, app theme, countries)
-videos-3896d1044c384ac0.js                 # named by the served page (script src, Videos tab, z1104)
-videos-data-caafa6aea27fbeaa.json          # named by videos-3896d1044c384ac0.js at runtime
+videos-09e058b8904be7ab.js                 # named by the served page (script src, Videos tab, z1104)
+videos-data-caafa6aea27fbeaa.json          # named by videos-09e058b8904be7ab.js at runtime

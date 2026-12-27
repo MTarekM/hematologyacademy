@@ -251,6 +251,7 @@
     if (!f || !SCREEN) return;
     stop(true);
     CUR = f; LASTSAVE = 0;
+    if (OPEN[f.c.key] !== 1) { OPEN[f.c.key] = 1; lsSet('open', JSON.stringify(OPEN)); }
     var start = watched(id) ? 0 : pos(id);
     var mp4 = !!f.v.src;
     var src = mp4 ? base() + f.v.src : EMBED + f.v.id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (start ? '&start=' + start : '');
@@ -290,7 +291,8 @@
       if (b) { b.classList.add('pri'); b.textContent = 'Playing next in 5 s: Part ' + nx.v.n; setTimeout(function () { if (b.isConnected && CUR && CUR.v._u === u) play(nx.v._u); }, 5000); }
     });
     vd.addEventListener('error', function () {
-      if (err++) return;
+      if (err < 2) { var at = vd.currentTime || start || 0; err++; setTimeout(function () { if (!vd.isConnected) return; vd.src = String(vd.currentSrc || vd.src).replace(/[?#].*$/, '') + '?r=' + err; start = at; try { vd.load(); var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (x) {} }, 1200 * err); return; }
+      if (err++ > 2) return;
       var n = document.createElement('p'); n.className = 'hv-note';
       n.textContent = navigator.onLine === false ? 'You are offline, so this video cannot play now.' : 'This video could not load. Check your connection and press it again.';
       if (vd.parentNode && vd.parentNode.parentNode) vd.parentNode.parentNode.insertBefore(n, vd.parentNode.nextSibling);
@@ -383,6 +385,17 @@
       (w ? '<em>Watched</em>' : '') + (v.sec ? '<i>' + dur(v.sec) + '</i>' : '') + '</span>' +
       '<span class="hv-ct">' + (tag ? '<small>' + esc(tag) + '</small>' : '') + '<b>' + esc(v.title) + '</b>' + (p && !w ? '<small>Resume at ' + dur(p) + '</small>' : '') + '</span></button>';
   }
+
+  /* The CDN can fail the first request for a file it has not cached yet; a second request succeeds. */
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'IMG' || !t.closest || !t.closest('.hv-th')) return;
+    var n = +(t.getAttribute('data-r') || 0);
+    if (n >= 2) { t.style.visibility = 'hidden'; return; }
+    t.setAttribute('data-r', n + 1);
+    var u = String(t.src).replace(/[?#].*$/, '');
+    setTimeout(function () { t.src = u + '?r=' + (n + 1); }, 1200 * (n + 1));
+  }, true);
 
   /* ---- keep the pill in the nav bar ---- */
   var pending = false;
