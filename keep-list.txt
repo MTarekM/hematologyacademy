@@ -3462,8 +3462,8 @@ offline-6277447538434e15.js                # named by the served page (script sr
 assets/index-7f42b559ceca5cfa.js           # served entry (z1078, offline grant v2)
 assets/index-c3899aab6dc3820a.js           # ROLLBACK - entry before z1078
 offline-63c46b629e2b7cf7.js                # named by the served page (script src, offline use, z1078)
-videos-060d84782cd1b4eb.js                 # named by the served page (script src, Videos tab, z1079)
-videos-data-f2f2d1d4b9522170.json          # named by videos-060d84782cd1b4eb.js at runtime
+videos-060d84782cd1b4eb.js                 # ROLLBACK - Videos tab before z1104
+videos-data-f2f2d1d4b9522170.json          # ROLLBACK - read by videos-060d84782cd1b4eb.js
 assets/index-38a29271ee0410e1.js           # served entry (z1080, offline)
 assets/index-7f42b559ceca5cfa.js           # ROLLBACK - entry before z1080
 offline-4239d9bc2e32641e.js                # named by the served page (script src, offline use, z1080)
@@ -3501,3 +3501,5 @@ admin-plus-c30b51b97ad123f1.js             # ROLLBACK - admin additions before t
 assets/index-bf81b86da3f5ed79.js           # served entry (z1101, offline)
 assets/index-ac24bb3e7755e60a.js           # ROLLBACK - entry before z1101
 admin-plus-748b1a55c940df4d.js             # named by the served page (admin statistics, renewal, email all, app theme, countries)
+videos-09e058b8904be7ab.js                 # named by the served page (script src, Videos tab, z1104)
+videos-data-caafa6aea27fbeaa.json          # named by videos-09e058b8904be7ab.js at runtime

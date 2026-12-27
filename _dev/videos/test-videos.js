@@ -1,4 +1,5 @@
-/* ha-videos v2 (z1079): a "Videos" main tab for the rapid-review video lectures, and the videos on each lecture page.
+/* ha-videos v3 (z1104): every ASH-SAP chapter's videos, played from the app's own files (video-files branch via jsDelivr); YouTube ids still work.
+   v2 (z1079): a "Videos" main tab for the rapid-review video lectures, and the videos on each lecture page.
    - Adds one nav pill, "Videos", after "Conference Updates" in the main nav bar (re-added if React redraws the bar).
    - A press opens a full-screen Videos screen over the app (like the Morphology AI reporter) with two sections,
      "Video lectures" (each chapter's parts and full lecture) and "Shorts". Pressing a video starts it at once.
@@ -14,7 +15,7 @@
   if (window.__haVideos) return;
   window.__haVideos = 1;
 
-  var DATA_URL = './test-data.json';
+  var DATA_URL = './videos-data.json';
   var EMBED = 'https://www.youtube-nocookie.com/embed/';
   var LS = 'ha.vid.';
   var DATA = null, LOADING = null, LOADERR = '';
@@ -26,6 +27,10 @@
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function okId(id) { return /^[A-Za-z0-9_-]{11}$/.test(String(id || '')); }
+  function okSrc(u) { return /^[A-Za-z0-9_\/.-]+\.mp4$/i.test(String(u || '')) && String(u).indexOf('..') < 0; }
+  function base() { var b = String((DATA && DATA.base) || ''); return /^https:\/\/cdn\.jsdelivr\.net\/gh\/MTarekM\/hematologyacademy@[0-9a-f]{40}\/$/.test(b) ? b : './'; }
+  function thumb(v) { return v.src ? (v.poster && okSrc(String(v.poster).replace(/\.jpg$/i, '.mp4')) ? base() + v.poster : '') : 'https://i.ytimg.com/vi/' + v.id + '/' + (v.kind === 'short' ? 'hqdefault' : 'mqdefault') + '.jpg'; }
+  function thImg(v) { var t = thumb(v); return t ? '<img src="' + esc(t) + '" alt="" loading="lazy" decoding="async">' : ''; }
   function dur(s) { s = Math.round(+s || 0); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
   function lsGet(k) { try { return localStorage.getItem(LS + k); } catch (e) { return null; } }
   function lsSet(k, v) { try { if (v == null) localStorage.removeItem(LS + k); else localStorage.setItem(LS + k, String(v)); } catch (e) {} }
@@ -43,7 +48,7 @@
     var out = [], cs = (DATA && DATA.chapters) || [];
     for (var i = 0; i < cs.length; i++) {
       var c = cs[i], vs = [];
-      for (var j = 0; j < (c.videos || []).length; j++) if (okId(c.videos[j].id)) vs.push(c.videos[j]);
+      for (var j = 0; j < (c.videos || []).length; j++) { var x = c.videos[j]; if (okId(x.id)) x._u = x.id; else if (okSrc(x.src)) x._u = c.key + '/' + String(x.src).replace(/^.*\//, '').replace(/\.mp4$/i, ''); else continue; vs.push(x); }
       if (vs.length) out.push({ key: c.key, aliases: c.aliases || [], book: c.book || '', title: c.title || '', videos: vs });
     }
     return out;
@@ -122,7 +127,8 @@
     '#ha-videos .hv-player{margin:0 0 18px}' +
     '#ha-videos .hv-frame{position:relative;width:100%;background:#000;border-radius:12px;overflow:hidden}' +
     '#ha-videos .hv-frame.w{aspect-ratio:16/9}#ha-videos .hv-frame.t{aspect-ratio:9/16;max-width:380px;margin:0 auto}' +
-    '#ha-videos .hv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}' +
+    '#ha-videos .hv-frame iframe,#ha-videos .hv-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}' +
+    '#ha-videos .hv-th img,.hv-lec .hv-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}' +
     '#ha-videos .hv-ptitle{font-weight:700;margin:10px 0 4px}' +
     '#ha-videos .hv-pbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}' +
     '#ha-videos .hv-q{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--ds-hairline,#d9dde3);font:inherit;margin:0 0 14px;background:var(--surface,#fff);color:inherit}' +
@@ -168,7 +174,7 @@
     var note = SCREEN.querySelector('[data-v="note"]');
     var off = (typeof navigator !== 'undefined' && navigator.onLine === false);
     note.textContent = off ? 'You are offline. The videos play from YouTube, so they need an internet connection.' :
-      'Rapid-review video lectures and shorts. Press any video and it starts playing; it picks up where you stopped last time.';
+      'Rapid-review video lectures and shorts for every ASH-SAP chapter. Press a chapter to open it, then any video to play it; it picks up where you stopped last time.';
     renderList();
   }
   function renderList() {
@@ -186,8 +192,8 @@
       if (q) { var hay = (c.book + ' ' + c.title).toLowerCase(); vs = hay.indexOf(q) >= 0 ? vs : vs.filter(function (v) { return String(v.title).toLowerCase().indexOf(q) >= 0; }); }
       if (!vs.length) continue;
       shown++;
-      var open = q || cs.length === 1 || OPEN[c.key] !== 0, tot = 0, nw = 0, parts = [], full = [], shorts = [];
-      for (var j = 0; j < vs.length; j++) { var v = vs[j]; if (v.kind === 'short') shorts.push(v); else if (v.kind === 'full') full.push(v); else { parts.push(v); tot += +v.sec || 0; if (watched(v.id)) nw++; } }
+      var open = q || cs.length === 1 || (cs.length > 3 ? OPEN[c.key] === 1 : OPEN[c.key] !== 0), tot = 0, nw = 0, parts = [], full = [], shorts = [];
+      for (var j = 0; j < vs.length; j++) { var v = vs[j]; if (v.kind === 'short') shorts.push(v); else if (v.kind === 'full') full.push(v); else { parts.push(v); tot += +v.sec || 0; if (watched(v._u)) nw++; } }
       if (VIEW === 'short') { parts = []; full = []; } else shorts = [];
       if (!parts.length && !full.length && !shorts.length) { shown--; continue; }
       html += '<section class="hv-ch"><button type="button" class="hv-chh" data-v="ch" data-k="' + esc(c.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
@@ -209,16 +215,16 @@
     if (focused) { var n = box.querySelector('[data-v="q"]'); if (n) { n.focus(); try { n.setSelectionRange(n.value.length, n.value.length); } catch (e) {} } }
   }
   function card(c, v, tag) {
-    var p = pos(v.id), w = watched(v.id), pct = v.sec ? Math.min(100, Math.round(p / v.sec * 100)) : 0;
-    var cur = CUR && CUR.v.id === v.id;
-    return '<button type="button" class="hv-card' + (cur ? ' cur' : '') + '" data-v="play" data-id="' + esc(v.id) + '" aria-label="Play ' + esc((tag ? tag + ': ' : '') + v.title) + '">' +
-      '<span class="hv-th" style="background-image:url(https://i.ytimg.com/vi/' + v.id + '/' + (v.kind === 'short' ? 'hqdefault' : 'mqdefault') + '.jpg)"><u></u>' +
+    var p = pos(v._u), w = watched(v._u), pct = v.sec ? Math.min(100, Math.round(p / v.sec * 100)) : 0;
+    var cur = CUR && CUR.v._u === v._u;
+    return '<button type="button" class="hv-card' + (cur ? ' cur' : '') + '" data-v="play" data-id="' + esc(v._u) + '" aria-label="Play ' + esc((tag ? tag + ': ' : '') + v.title) + '">' +
+      '<span class="hv-th">' + thImg(v) + '<u></u>' +
       (w ? '<em>Watched</em>' : '') + (v.sec ? '<i>' + dur(v.sec) + '</i>' : '') + (p && !w ? '<span class="hv-bar" style="width:' + pct + '%"></span>' : '') + '</span>' +
       '<span class="hv-ct">' + (tag ? '<small>' + esc(tag) + '</small>' : '') + '<b>' + esc(v.title) + '</b>' + (p && !w ? '<small>Resume at ' + dur(p) + '</small>' : '') + '</span></button>';
   }
   function find(id) {
     var cs = chapters();
-    for (var i = 0; i < cs.length; i++) for (var j = 0; j < cs[i].videos.length; j++) if (cs[i].videos[j].id === id) return { c: cs[i], v: cs[i].videos[j] };
+    for (var i = 0; i < cs.length; i++) for (var j = 0; j < cs[i].videos.length; j++) if (cs[i].videos[j]._u === id) return { c: cs[i], v: cs[i].videos[j] };
     return null;
   }
   function nextOf(f) {
@@ -245,18 +251,21 @@
     if (!f || !SCREEN) return;
     stop(true);
     CUR = f; LASTSAVE = 0;
+    if (OPEN[f.c.key] !== 1) { OPEN[f.c.key] = 1; lsSet('open', JSON.stringify(OPEN)); }
     var start = watched(id) ? 0 : pos(id);
-    var src = EMBED + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (start ? '&start=' + start : '');
+    var mp4 = !!f.v.src;
+    var src = mp4 ? base() + f.v.src : EMBED + f.v.id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (start ? '&start=' + start : '');
     var box = SCREEN.querySelector('[data-v="player"]');
     var nx = nextOf(f);
     box.hidden = false;
-    box.innerHTML = '<div class="hv-frame ' + (f.v.kind === 'short' ? 't' : 'w') + '"><iframe title="' + esc(f.v.title) + '" src="' + esc(src) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+    box.innerHTML = '<div class="hv-frame ' + (f.v.kind === 'short' ? 't' : 'w') + '">' + (mp4 ? '<video controls autoplay playsinline preload="auto"' + (thumb(f.v) ? ' poster="' + esc(thumb(f.v)) + '"' : '') + ' src="' + esc(src) + '"></video>' : '<iframe title="' + esc(f.v.title) + '" src="' + esc(src) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>') + '</div>' +
       '<div class="hv-ptitle">' + esc((f.v.kind === 'part' ? 'Part ' + f.v.n + ': ' : '') + f.v.title) + '</div>' +
       '<div class="hv-pbar"><span class="hv-note" style="margin:0;flex:1">' + esc(f.c.book + ' · ' + f.c.title) + '</span>' +
-      (nx ? '<button type="button" class="hv-btn" data-v="next" data-id="' + esc(nx.v.id) + '">Next: Part ' + esc(nx.v.n) + '</button>' : '') +
+      (nx ? '<button type="button" class="hv-btn" data-v="next" data-id="' + esc(nx.v._u) + '">Next: Part ' + esc(nx.v.n) + '</button>' : '') +
       '<button type="button" class="hv-btn" data-v="stop">Close player</button></div>';
-    var fr = box.querySelector('iframe');
-    fr.addEventListener('load', function () { listen(fr); });
+    var fr = box.querySelector('iframe'), vd = box.querySelector('video');
+    if (fr) fr.addEventListener('load', function () { listen(fr); });
+    if (vd) wireVideo(vd, f, start, nx);
     var top = box.getBoundingClientRect().top + SCREEN.scrollTop - 60;
     try { SCREEN.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (x) { SCREEN.scrollTop = Math.max(0, top); }
     renderList();
@@ -267,6 +276,29 @@
     if (box) { box.innerHTML = ''; box.hidden = true; }
     if (!keep) CUR = null;
   }
+  /* Progress for the app's own files: the video element's own events. A part that ends moves on to the next part. */
+  function wireVideo(vd, f, start, nx) {
+    var u = f.v._u, err = 0;
+    vd.addEventListener('loadedmetadata', function () { if (start && start < (vd.duration || 0) - 5) { try { vd.currentTime = start; } catch (e) {} } });
+    vd.addEventListener('timeupdate', function () {
+      var now = Date.now(), t = vd.currentTime || 0, d = vd.duration || f.v.sec || 0;
+      if (now - LASTSAVE > 4000) { LASTSAVE = now; if (t > 5) lsSet('p.' + u, Math.floor(t)); }
+      if (d && t > d * 0.92 && !watched(u)) { lsSet('w.' + u, '1'); lsSet('p.' + u, null); }
+    });
+    vd.addEventListener('ended', function () {
+      lsSet('w.' + u, '1'); lsSet('p.' + u, null);
+      var b = SCREEN && SCREEN.querySelector('[data-v="next"]');
+      if (b) { b.classList.add('pri'); b.textContent = 'Playing next in 5 s: Part ' + nx.v.n; setTimeout(function () { if (b.isConnected && CUR && CUR.v._u === u) play(nx.v._u); }, 5000); }
+    });
+    vd.addEventListener('error', function () {
+      if (err < 2) { var at = vd.currentTime || start || 0; err++; setTimeout(function () { if (!vd.isConnected) return; vd.src = String(vd.currentSrc || vd.src).replace(/[?#].*$/, '') + '?r=' + err; start = at; try { vd.load(); var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (x) {} }, 1200 * err); return; }
+      if (err++ > 2) return;
+      var n = document.createElement('p'); n.className = 'hv-note';
+      n.textContent = navigator.onLine === false ? 'You are offline, so this video cannot play now.' : 'This video could not load. Check your connection and press it again.';
+      if (vd.parentNode && vd.parentNode.parentNode) vd.parentNode.parentNode.insertBefore(n, vd.parentNode.nextSibling);
+    });
+    try { var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+  }
   /* Progress: the YouTube player posts infoDelivery messages once told we are listening (no API script needed). */
   function listen(fr) {
     var n = 0;
@@ -276,7 +308,7 @@
     if (!CUR || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
     var d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
     if (!d || d.event !== 'infoDelivery' || !d.info) return;
-    var id = CUR.v.id, info = d.info;
+    var id = CUR.v._u, info = d.info;
     if (typeof info.currentTime === 'number') {
       var now = Date.now();
       if (now - LASTSAVE > 4000) { LASTSAVE = now; lsSet('p.' + id, Math.floor(info.currentTime)); }
@@ -347,12 +379,23 @@
     card.parentNode.insertBefore(sec, card.nextSibling);
   }
   function card2(v, tag) {
-    var w = watched(v.id), p = pos(v.id);
-    return '<button type="button" class="hv-card" data-v="play" data-id="' + esc(v.id) + '" aria-label="Play ' + esc((tag ? tag + ': ' : '') + v.title) + '">' +
-      '<span class="hv-th" style="background-image:url(https://i.ytimg.com/vi/' + v.id + '/' + (v.kind === 'short' ? 'hqdefault' : 'mqdefault') + '.jpg)"><u></u>' +
+    var w = watched(v._u), p = pos(v._u);
+    return '<button type="button" class="hv-card" data-v="play" data-id="' + esc(v._u) + '" aria-label="Play ' + esc((tag ? tag + ': ' : '') + v.title) + '">' +
+      '<span class="hv-th">' + thImg(v) + '<u></u>' +
       (w ? '<em>Watched</em>' : '') + (v.sec ? '<i>' + dur(v.sec) + '</i>' : '') + '</span>' +
       '<span class="hv-ct">' + (tag ? '<small>' + esc(tag) + '</small>' : '') + '<b>' + esc(v.title) + '</b>' + (p && !w ? '<small>Resume at ' + dur(p) + '</small>' : '') + '</span></button>';
   }
+
+  /* The CDN can fail the first request for a file it has not cached yet; a second request succeeds. */
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'IMG' || !t.closest || !t.closest('.hv-th')) return;
+    var n = +(t.getAttribute('data-r') || 0);
+    if (n >= 2) { t.style.visibility = 'hidden'; return; }
+    t.setAttribute('data-r', n + 1);
+    var u = String(t.src).replace(/[?#].*$/, '');
+    setTimeout(function () { t.src = u + '?r=' + (n + 1); }, 1200 * (n + 1));
+  }, true);
 
   /* ---- keep the pill in the nav bar ---- */
   var pending = false;
