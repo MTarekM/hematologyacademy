@@ -1,0 +1,2544 @@
+{
+ "v": 2,
+ "base": "https://cdn.jsdelivr.net/gh/MTarekM/hematologyacademy@6991879af0bd8ea3707e10a3b6d7e63651aa6c6b/",
+ "note": "Rapid-review videos per chapter. src and poster are paths under base (branch video-files, pinned commit). A video may instead carry a YouTube id. 'key' and 'aliases' are lecture ids (canon: lower case, no data/ prefix, no leading zero in the chapter) whose lecture page shows the chapter's videos.",
+ "chapters": [
+  {
+   "key": "sap9-1",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 1: Perioperative management of anticoagulants and antiplatelets",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Stopping anticoagulants before surgery",
+     "sec": 224,
+     "src": "v/sap9-1/PER-1-stopping-anticoagulants.mp4",
+     "poster": "v/sap9-1/PER-1-stopping-anticoagulants.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Bridging and VTE prophylaxis",
+     "sec": 211,
+     "src": "v/sap9-1/PER-2-bridging-and-prophylaxis.mp4",
+     "poster": "v/sap9-1/PER-2-bridging-and-prophylaxis.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Reversal in bleeding",
+     "sec": 225,
+     "src": "v/sap9-1/PER-3-reversal.mp4",
+     "poster": "v/sap9-1/PER-3-reversal.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Perioperative anticoagulation in 2 minutes",
+     "sec": 63,
+     "src": "v/sap9-1/short-1-perioperative-anticoagulation-in-2-minutes.mp4",
+     "poster": "v/sap9-1/short-1-perioperative-anticoagulation-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Antidotes",
+     "sec": 38,
+     "src": "v/sap9-1/short-2-antidotes.mp4",
+     "poster": "v/sap9-1/short-2-antidotes.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-2",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 2: Common outpatient and inpatient consultations",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Low platelets in clinic",
+     "sec": 245,
+     "src": "v/sap9-2/OPC-1-low-platelets.mp4",
+     "poster": "v/sap9-2/OPC-1-low-platelets.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "The bleeding consult",
+     "sec": 215,
+     "src": "v/sap9-2/OPC-2-bleeding-history-and-tests.mp4",
+     "poster": "v/sap9-2/OPC-2-bleeding-history-and-tests.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "White cells and lymph nodes",
+     "sec": 215,
+     "src": "v/sap9-2/OPC-3-white-cells-and-nodes.mp4",
+     "poster": "v/sap9-2/OPC-3-white-cells-and-nodes.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Outpatient consults in 2 minutes",
+     "sec": 60,
+     "src": "v/sap9-2/short-1-outpatient-consults-in-2-minutes.mp4",
+     "poster": "v/sap9-2/short-1-outpatient-consults-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Bleeding patterns",
+     "sec": 40,
+     "src": "v/sap9-2/short-2-bleeding-patterns.mp4",
+     "poster": "v/sap9-2/short-2-bleeding-patterns.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-3",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 3: Hematology in women's health and pregnancy",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Clots in pregnancy",
+     "sec": 217,
+     "src": "v/sap9-3/WOM-1-VTE-in-pregnancy.mp4",
+     "poster": "v/sap9-3/WOM-1-VTE-in-pregnancy.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Low platelets in pregnancy",
+     "sec": 228,
+     "src": "v/sap9-3/WOM-2-low-platelets-in-pregnancy.mp4",
+     "poster": "v/sap9-3/WOM-2-low-platelets-in-pregnancy.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Heavy periods, hormones and IVF",
+     "sec": 225,
+     "src": "v/sap9-3/WOM-3-heavy-periods-and-hormones.mp4",
+     "poster": "v/sap9-3/WOM-3-heavy-periods-and-hormones.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Women's health in 2 minutes",
+     "sec": 67,
+     "src": "v/sap9-3/short-1-womens-health-in-2-minutes.mp4",
+     "poster": "v/sap9-3/short-1-womens-health-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Anticoagulants in pregnancy",
+     "sec": 36,
+     "src": "v/sap9-3/short-2-pregnancy-anticoagulants.mp4",
+     "poster": "v/sap9-3/short-2-pregnancy-anticoagulants.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-4",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 4: Neonatal and pediatric hematology",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Newborn blood",
+     "sec": 239,
+     "src": "v/sap9-4/PED-1-newborn-blood.mp4",
+     "poster": "v/sap9-4/PED-1-newborn-blood.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Childhood anemia and neutropenia",
+     "sec": 252,
+     "src": "v/sap9-4/PED-2-anemia-and-neutropenia.mp4",
+     "poster": "v/sap9-4/PED-2-anemia-and-neutropenia.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Bleeding and clots in children",
+     "sec": 239,
+     "src": "v/sap9-4/PED-3-bleeding-and-clots.mp4",
+     "poster": "v/sap9-4/PED-3-bleeding-and-clots.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Pediatric hematology in 2 minutes",
+     "sec": 63,
+     "src": "v/sap9-4/short-1-pediatric-hematology-in-2-minutes.mp4",
+     "poster": "v/sap9-4/short-1-pediatric-hematology-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "TEC or DBA?",
+     "sec": 50,
+     "src": "v/sap9-4/short-2-TEC-or-DBA.mp4",
+     "poster": "v/sap9-4/short-2-TEC-or-DBA.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-5",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 5: Hematopoietic growth factors",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Myeloid growth factors",
+     "sec": 225,
+     "src": "v/sap9-5/GF-1-myeloid-growth-factors.mp4",
+     "poster": "v/sap9-5/GF-1-myeloid-growth-factors.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Erythropoiesis-stimulating agents",
+     "sec": 207,
+     "src": "v/sap9-5/GF-2-ESAs.mp4",
+     "poster": "v/sap9-5/GF-2-ESAs.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "TPO receptor agonists",
+     "sec": 223,
+     "src": "v/sap9-5/GF-3-TPO-receptor-agonists.mp4",
+     "poster": "v/sap9-5/GF-3-TPO-receptor-agonists.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Growth factors in 2 minutes",
+     "sec": 63,
+     "src": "v/sap9-5/short-1-growth-factors-in-2-minutes.mp4",
+     "poster": "v/sap9-5/short-1-growth-factors-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Who gets G-CSF?",
+     "sec": 43,
+     "src": "v/sap9-5/short-2-who-gets-G-CSF.mp4",
+     "poster": "v/sap9-5/short-2-who-gets-G-CSF.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-6",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 6: Iron physiology, iron overload and the porphyrias",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Iron: physiology and deficiency",
+     "sec": 242,
+     "src": "v/sap9-6/IRON-1-iron-physiology-and-deficiency.mp4",
+     "poster": "v/sap9-6/IRON-1-iron-physiology-and-deficiency.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Iron overload",
+     "sec": 257,
+     "src": "v/sap9-6/IRON-2-iron-overload.mp4",
+     "poster": "v/sap9-6/IRON-2-iron-overload.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Acute porphyrias",
+     "sec": 220,
+     "src": "v/sap9-6/IRON-3-acute-porphyrias.mp4",
+     "poster": "v/sap9-6/IRON-3-acute-porphyrias.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Cutaneous porphyrias",
+     "sec": 201,
+     "src": "v/sap9-6/IRON-4-cutaneous-porphyrias.mp4",
+     "poster": "v/sap9-6/IRON-4-cutaneous-porphyrias.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "Iron in 2 minutes",
+     "sec": 65,
+     "src": "v/sap9-6/short-1-iron-in-2-minutes.mp4",
+     "poster": "v/sap9-6/short-1-iron-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Porphyrias in 60 seconds",
+     "sec": 39,
+     "src": "v/sap9-6/short-2-porphyrias-in-60-seconds.mp4",
+     "poster": "v/sap9-6/short-2-porphyrias-in-60-seconds.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-7",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 7: Iron deficiency, B12, folate and copper deficiency",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Iron deficiency in practice",
+     "sec": 245,
+     "src": "v/sap9-7/NUT-1-iron-deficiency-in-practice.mp4",
+     "poster": "v/sap9-7/NUT-1-iron-deficiency-in-practice.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Vitamin B12 deficiency",
+     "sec": 228,
+     "src": "v/sap9-7/NUT-2-B12-deficiency.mp4",
+     "poster": "v/sap9-7/NUT-2-B12-deficiency.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Folate, drugs and copper",
+     "sec": 226,
+     "src": "v/sap9-7/NUT-3-folate-drugs-and-copper.mp4",
+     "poster": "v/sap9-7/NUT-3-folate-drugs-and-copper.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Nutritional anemias in 2 minutes",
+     "sec": 62,
+     "src": "v/sap9-7/short-1-nutritional-anemias-in-2-minutes.mp4",
+     "poster": "v/sap9-7/short-1-nutritional-anemias-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "MMA and homocysteine",
+     "sec": 36,
+     "src": "v/sap9-7/short-2-MMA-and-homocysteine.mp4",
+     "poster": "v/sap9-7/short-2-MMA-and-homocysteine.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-8",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapters 8 and 9: Anemia of inflammation, kidney disease and other organ disease",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Anemia of inflammation",
+     "sec": 227,
+     "src": "v/sap9-8/AOI-1-mechanism-and-diagnosis.mp4",
+     "poster": "v/sap9-8/AOI-1-mechanism-and-diagnosis.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Treating it, and when to give iron",
+     "sec": 223,
+     "src": "v/sap9-8/AOI-2-treatment-and-iron.mp4",
+     "poster": "v/sap9-8/AOI-2-treatment-and-iron.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Kidney disease and aging",
+     "sec": 231,
+     "src": "v/sap9-8/AOI-3-kidney-disease-and-aging.mp4",
+     "poster": "v/sap9-8/AOI-3-kidney-disease-and-aging.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Anemia of inflammation in 2 minutes",
+     "sec": 66,
+     "src": "v/sap9-8/short-1-anemia-of-inflammation-in-2-minutes.mp4",
+     "poster": "v/sap9-8/short-1-anemia-of-inflammation-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Iron deficiency thresholds",
+     "sec": 48,
+     "src": "v/sap9-8/short-2-iron-deficiency-thresholds.mp4",
+     "poster": "v/sap9-8/short-2-iron-deficiency-thresholds.jpg"
+    }
+   ],
+   "aliases": [
+    "sap9-9"
+   ]
+  },
+  {
+   "key": "sap9-10",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 10: Thalassemia syndromes and other hemoglobinopathies",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Thalassemia: genetics and diagnosis",
+     "sec": 275,
+     "src": "v/sap9-10/THAL-1-genetics-and-diagnosis.mp4",
+     "poster": "v/sap9-10/THAL-1-genetics-and-diagnosis.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Transfusion-dependent thalassemia",
+     "sec": 240,
+     "src": "v/sap9-10/THAL-2-transfusion-dependent.mp4",
+     "poster": "v/sap9-10/THAL-2-transfusion-dependent.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Iron overload and chelation",
+     "sec": 246,
+     "src": "v/sap9-10/THAL-3-iron-overload.mp4",
+     "poster": "v/sap9-10/THAL-3-iron-overload.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "New treatments and cure",
+     "sec": 206,
+     "src": "v/sap9-10/THAL-4-new-therapies-and-cure.mp4",
+     "poster": "v/sap9-10/THAL-4-new-therapies-and-cure.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "Thalassemia in 2 minutes",
+     "sec": 67,
+     "src": "v/sap9-10/short-1-thalassemia-in-2-minutes.mp4",
+     "poster": "v/sap9-10/short-1-thalassemia-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Iron chelators",
+     "sec": 36,
+     "src": "v/sap9-10/short-2-iron-chelators.mp4",
+     "poster": "v/sap9-10/short-2-iron-chelators.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-11",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 11: Sickle cell disease",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Sickle cell disease: the basics",
+     "sec": 247,
+     "src": "v/sap9-11/SCD-1-basics-and-screening.mp4",
+     "poster": "v/sap9-11/SCD-1-basics-and-screening.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Acute complications",
+     "sec": 244,
+     "src": "v/sap9-11/SCD-2-acute-complications.mp4",
+     "poster": "v/sap9-11/SCD-2-acute-complications.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Disease-modifying therapy",
+     "sec": 234,
+     "src": "v/sap9-11/SCD-3-disease-modifying-therapy.mp4",
+     "poster": "v/sap9-11/SCD-3-disease-modifying-therapy.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Cure, pregnancy and adult care",
+     "sec": 225,
+     "src": "v/sap9-11/SCD-4-cure-pregnancy.mp4",
+     "poster": "v/sap9-11/SCD-4-cure-pregnancy.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "Sickle cell in 2 minutes",
+     "sec": 63,
+     "src": "v/sap9-11/short-1-sickle-cell-in-2-minutes.mp4",
+     "poster": "v/sap9-11/short-1-sickle-cell-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Sickle cell emergencies",
+     "sec": 40,
+     "src": "v/sap9-11/short-2-sickle-cell-emergencies.mp4",
+     "poster": "v/sap9-11/short-2-sickle-cell-emergencies.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-12",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 12: Autoimmune hemolytic anemia",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Autoimmune hemolysis: diagnosis",
+     "sec": 276,
+     "src": "v/sap9-12/AIHA-1-diagnosis-and-types.mp4",
+     "poster": "v/sap9-12/AIHA-1-diagnosis-and-types.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Treating warm AIHA",
+     "sec": 216,
+     "src": "v/sap9-12/AIHA-2-warm-AIHA-treatment.mp4",
+     "poster": "v/sap9-12/AIHA-2-warm-AIHA-treatment.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Cold AIHA and PCH",
+     "sec": 242,
+     "src": "v/sap9-12/AIHA-3-cold-AIHA-and-PCH.mp4",
+     "poster": "v/sap9-12/AIHA-3-cold-AIHA-and-PCH.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Drug-induced immune hemolysis",
+     "sec": 213,
+     "src": "v/sap9-12/AIHA-4-drug-induced-hemolysis.mp4",
+     "poster": "v/sap9-12/AIHA-4-drug-induced-hemolysis.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "AIHA in 2 minutes",
+     "sec": 66,
+     "src": "v/sap9-12/short-1-AIHA-in-2-minutes.mp4",
+     "poster": "v/sap9-12/short-1-AIHA-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Warm vs cold AIHA",
+     "sec": 37,
+     "src": "v/sap9-12/short-2-warm-vs-cold-AIHA.mp4",
+     "poster": "v/sap9-12/short-2-warm-vs-cold-AIHA.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-13",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 13: Red cell membrane disorders and enzymopathies",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Hereditary spherocytosis and elliptocytosis",
+     "sec": 262,
+     "src": "v/sap9-13/RBC-1-spherocytosis-and-elliptocytosis.mp4",
+     "poster": "v/sap9-13/RBC-1-spherocytosis-and-elliptocytosis.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Stomatocytosis and xerocytosis",
+     "sec": 229,
+     "src": "v/sap9-13/RBC-2-stomatocytosis.mp4",
+     "poster": "v/sap9-13/RBC-2-stomatocytosis.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Enzymopathies: G6PD and PK",
+     "sec": 236,
+     "src": "v/sap9-13/RBC-3-enzymopathies.mp4",
+     "poster": "v/sap9-13/RBC-3-enzymopathies.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Membrane and enzyme disorders in 2 minutes",
+     "sec": 68,
+     "src": "v/sap9-13/short-1-membrane-and-enzymes-in-2-minutes.mp4",
+     "poster": "v/sap9-13/short-1-membrane-and-enzymes-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "G6PD: drugs to avoid",
+     "sec": 41,
+     "src": "v/sap9-13/short-2-G6PD-drugs.mp4",
+     "poster": "v/sap9-13/short-2-G6PD-drugs.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-14",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 14: Complement-related disorders",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "PNH: biology and diagnosis",
+     "sec": 252,
+     "src": "v/sap9-14/COMP-1-PNH-diagnosis.mp4",
+     "poster": "v/sap9-14/COMP-1-PNH-diagnosis.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Treating PNH",
+     "sec": 256,
+     "src": "v/sap9-14/COMP-2-PNH-treatment.mp4",
+     "poster": "v/sap9-14/COMP-2-PNH-treatment.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Thrombotic microangiopathy and aHUS",
+     "sec": 246,
+     "src": "v/sap9-14/COMP-3-TMA-and-aHUS.mp4",
+     "poster": "v/sap9-14/COMP-3-TMA-and-aHUS.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Secondary TMA",
+     "sec": 200,
+     "src": "v/sap9-14/COMP-4-secondary-TMA.mp4",
+     "poster": "v/sap9-14/COMP-4-secondary-TMA.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "PNH in 2 minutes",
+     "sec": 64,
+     "src": "v/sap9-14/short-1-PNH-in-2-minutes.mp4",
+     "poster": "v/sap9-14/short-1-PNH-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Sorting TMA",
+     "sec": 43,
+     "src": "v/sap9-14/short-2-TMA-sorting.mp4",
+     "poster": "v/sap9-14/short-2-TMA-sorting.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-15",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 15: Introduction to VTE and antithrombotic drugs",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Diagnosing VTE",
+     "sec": 249,
+     "src": "v/sap9-15/VTE-1-diagnosis.mp4",
+     "poster": "v/sap9-15/VTE-1-diagnosis.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Treating acute VTE",
+     "sec": 229,
+     "src": "v/sap9-15/VTE-2-initial-treatment.mp4",
+     "poster": "v/sap9-15/VTE-2-initial-treatment.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "How long to anticoagulate",
+     "sec": 239,
+     "src": "v/sap9-15/VTE-3-duration.mp4",
+     "poster": "v/sap9-15/VTE-3-duration.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Bleeding and reversal",
+     "sec": 226,
+     "src": "v/sap9-15/VTE-4-bleeding-and-reversal.mp4",
+     "poster": "v/sap9-15/VTE-4-bleeding-and-reversal.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "VTE in 2 minutes",
+     "sec": 60,
+     "src": "v/sap9-15/short-1-VTE-in-2-minutes.mp4",
+     "poster": "v/sap9-15/short-1-VTE-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Anticoagulant reversal",
+     "sec": 39,
+     "src": "v/sap9-15/short-2-anticoagulant-reversal.mp4",
+     "poster": "v/sap9-15/short-2-anticoagulant-reversal.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-16",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 16: Thrombosis at unusual sites",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Cerebral vein thrombosis",
+     "sec": 211,
+     "src": "v/sap9-16/ATS-1-cerebral-vein-thrombosis.mp4",
+     "poster": "v/sap9-16/ATS-1-cerebral-vein-thrombosis.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Splanchnic vein thrombosis",
+     "sec": 221,
+     "src": "v/sap9-16/ATS-2-splanchnic-thrombosis.mp4",
+     "poster": "v/sap9-16/ATS-2-splanchnic-thrombosis.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Arm and other sites",
+     "sec": 207,
+     "src": "v/sap9-16/ATS-3-arm-and-other-sites.mp4",
+     "poster": "v/sap9-16/ATS-3-arm-and-other-sites.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Unusual-site clots in 2 minutes",
+     "sec": 62,
+     "src": "v/sap9-16/short-1-unusual-site-clots-in-2-minutes.mp4",
+     "poster": "v/sap9-16/short-1-unusual-site-clots-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Who gets JAK2 testing?",
+     "sec": 40,
+     "src": "v/sap9-16/short-2-who-gets-JAK2-testing.mp4",
+     "poster": "v/sap9-16/short-2-who-gets-JAK2-testing.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-17",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 17: Antiphospholipid syndrome",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Antiphospholipid syndrome: who has it?",
+     "sec": 272,
+     "src": "v/sap9-17/APS-1-who-has-APS.mp4",
+     "poster": "v/sap9-17/APS-1-who-has-APS.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Testing for APS",
+     "sec": 237,
+     "src": "v/sap9-17/APS-2-lab-testing.mp4",
+     "poster": "v/sap9-17/APS-2-lab-testing.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Treating thrombotic APS",
+     "sec": 205,
+     "src": "v/sap9-17/APS-3-treatment.mp4",
+     "poster": "v/sap9-17/APS-3-treatment.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Pregnancy, CAPS and bleeding",
+     "sec": 237,
+     "src": "v/sap9-17/APS-4-pregnancy-and-CAPS.mp4",
+     "poster": "v/sap9-17/APS-4-pregnancy-and-CAPS.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "APS in 2 minutes",
+     "sec": 66,
+     "src": "v/sap9-17/short-1-APS-in-2-minutes.mp4",
+     "poster": "v/sap9-17/short-1-APS-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "LAC testing traps",
+     "sec": 40,
+     "src": "v/sap9-17/short-2-LAC-testing-traps.mp4",
+     "poster": "v/sap9-17/short-2-LAC-testing-traps.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-18",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 18: Cancer-associated thrombosis",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Cancer-associated thrombosis: risk",
+     "sec": 266,
+     "src": "v/sap9-18/CAT-1-risk-and-prevention.mp4",
+     "poster": "v/sap9-18/CAT-1-risk-and-prevention.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Treating cancer thrombosis",
+     "sec": 223,
+     "src": "v/sap9-18/CAT-2-treatment.mp4",
+     "poster": "v/sap9-18/CAT-2-treatment.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Hard cases in cancer thrombosis",
+     "sec": 242,
+     "src": "v/sap9-18/CAT-3-hard-cases.mp4",
+     "poster": "v/sap9-18/CAT-3-hard-cases.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Cancer thrombosis in 2 minutes",
+     "sec": 63,
+     "src": "v/sap9-18/short-1-cancer-thrombosis-in-2-minutes.mp4",
+     "poster": "v/sap9-18/short-1-cancer-thrombosis-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "DOAC or LMWH?",
+     "sec": 43,
+     "src": "v/sap9-18/short-2-DOAC-or-LMWH-in-cancer.mp4",
+     "poster": "v/sap9-18/short-2-DOAC-or-LMWH-in-cancer.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-19",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 19: Inherited thrombophilias",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "The inherited thrombophilias",
+     "sec": 268,
+     "src": "v/sap9-19/THR-1-the-five-thrombophilias.mp4",
+     "poster": "v/sap9-19/THR-1-the-five-thrombophilias.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Testing: when, how, and when not",
+     "sec": 236,
+     "src": "v/sap9-19/THR-2-testing.mp4",
+     "poster": "v/sap9-19/THR-2-testing.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Pregnancy and management",
+     "sec": 253,
+     "src": "v/sap9-19/THR-3-pregnancy-and-management.mp4",
+     "poster": "v/sap9-19/THR-3-pregnancy-and-management.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Thrombophilia in 2 minutes",
+     "sec": 62,
+     "src": "v/sap9-19/short-1-thrombophilia-in-2-minutes.mp4",
+     "poster": "v/sap9-19/short-1-thrombophilia-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Testing pitfalls",
+     "sec": 37,
+     "src": "v/sap9-19/short-2-testing-pitfalls.mp4",
+     "poster": "v/sap9-19/short-2-testing-pitfalls.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-20",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 20: von Willebrand disease",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Meet von Willebrand factor",
+     "sec": 335,
+     "src": "v/sap9-20/VWD-1-meet-VWF.mp4",
+     "poster": "v/sap9-20/VWD-1-meet-VWF.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Making the diagnosis",
+     "sec": 348,
+     "src": "v/sap9-20/VWD-2-diagnosis.mp4",
+     "poster": "v/sap9-20/VWD-2-diagnosis.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Type 2 and type 3: the subtypes",
+     "sec": 325,
+     "src": "v/sap9-20/VWD-3-subtypes.mp4",
+     "poster": "v/sap9-20/VWD-3-subtypes.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Treating VWD",
+     "sec": 356,
+     "src": "v/sap9-20/VWD-4-treatment.mp4",
+     "poster": "v/sap9-20/VWD-4-treatment.jpg",
+     "n": 4
+    },
+    {
+     "kind": "part",
+     "title": "Women, pregnancy and acquired VWD",
+     "sec": 314,
+     "src": "v/sap9-20/VWD-5-women-pregnancy-acquired.mp4",
+     "poster": "v/sap9-20/VWD-5-women-pregnancy-acquired.jpg",
+     "n": 5
+    },
+    {
+     "kind": "short",
+     "title": "VWD in 2 minutes",
+     "sec": 69,
+     "src": "v/sap9-20/short-1-VWD-in-2-minutes.mp4",
+     "poster": "v/sap9-20/short-1-VWD-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "VWD subtypes",
+     "sec": 42,
+     "src": "v/sap9-20/short-2-VWD-subtypes.mp4",
+     "poster": "v/sap9-20/short-2-VWD-subtypes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Desmopressin in VWD",
+     "sec": 37,
+     "src": "v/sap9-20/short-3-desmopressin.mp4",
+     "poster": "v/sap9-20/short-3-desmopressin.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-21",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 21: Hemophilia A and B",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Hemophilia: diagnosis and genetics",
+     "sec": 259,
+     "src": "v/sap9-21/HEM-1-diagnosis-and-genetics.mp4",
+     "poster": "v/sap9-21/HEM-1-diagnosis-and-genetics.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Treating bleeds and prophylaxis",
+     "sec": 236,
+     "src": "v/sap9-21/HEM-2-treatment-and-prophylaxis.mp4",
+     "poster": "v/sap9-21/HEM-2-treatment-and-prophylaxis.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Inhibitors",
+     "sec": 225,
+     "src": "v/sap9-21/HEM-3-inhibitors.mp4",
+     "poster": "v/sap9-21/HEM-3-inhibitors.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Gene therapy and lifelong care",
+     "sec": 221,
+     "src": "v/sap9-21/HEM-4-gene-therapy-and-care.mp4",
+     "poster": "v/sap9-21/HEM-4-gene-therapy-and-care.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "Hemophilia in 2 minutes",
+     "sec": 66,
+     "src": "v/sap9-21/short-1-hemophilia-in-2-minutes.mp4",
+     "poster": "v/sap9-21/short-1-hemophilia-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Hemophilia dose math",
+     "sec": 38,
+     "src": "v/sap9-21/short-2-hemophilia-dose-math.mp4",
+     "poster": "v/sap9-21/short-2-hemophilia-dose-math.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-22",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 22: HHT and other bleeding disorders",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "HHT: diagnosis and screening",
+     "sec": 234,
+     "src": "v/sap9-22/HHT-1-diagnosis-and-screening.mp4",
+     "poster": "v/sap9-22/HHT-1-diagnosis-and-screening.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Treating HHT bleeding",
+     "sec": 217,
+     "src": "v/sap9-22/HHT-2-treating-bleeding.mp4",
+     "poster": "v/sap9-22/HHT-2-treating-bleeding.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Rare factor deficiencies",
+     "sec": 233,
+     "src": "v/sap9-22/HHT-3-rare-factor-deficiencies.mp4",
+     "poster": "v/sap9-22/HHT-3-rare-factor-deficiencies.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "HHT in 2 minutes",
+     "sec": 62,
+     "src": "v/sap9-22/short-1-HHT-in-2-minutes.mp4",
+     "poster": "v/sap9-22/short-1-HHT-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Which factor?",
+     "sec": 37,
+     "src": "v/sap9-22/short-2-which-factor.mp4",
+     "poster": "v/sap9-22/short-2-which-factor.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-23",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 23: Immune thrombocytopenia (ITP)",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Is it really ITP?",
+     "sec": 441,
+     "src": "v/sap9-23/ITP-1-is-it-ITP.mp4",
+     "poster": "v/sap9-23/ITP-1-is-it-ITP.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Who to treat, and how",
+     "sec": 377,
+     "src": "v/sap9-23/ITP-2-first-line-and-emergencies.mp4",
+     "poster": "v/sap9-23/ITP-2-first-line-and-emergencies.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Second-line treatment",
+     "sec": 373,
+     "src": "v/sap9-23/ITP-3-second-line.mp4",
+     "poster": "v/sap9-23/ITP-3-second-line.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Refractory ITP and new drugs",
+     "sec": 360,
+     "src": "v/sap9-23/ITP-4-refractory-and-new-drugs.mp4",
+     "poster": "v/sap9-23/ITP-4-refractory-and-new-drugs.jpg",
+     "n": 4
+    },
+    {
+     "kind": "part",
+     "title": "Pregnancy, drugs and children",
+     "sec": 347,
+     "src": "v/sap9-23/ITP-5-pregnancy-drugs-children.mp4",
+     "poster": "v/sap9-23/ITP-5-pregnancy-drugs-children.jpg",
+     "n": 5
+    },
+    {
+     "kind": "short",
+     "title": "ITP in 2 minutes",
+     "sec": 82,
+     "src": "v/sap9-23/short-1-ITP-in-2-minutes.mp4",
+     "poster": "v/sap9-23/short-1-ITP-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "ITP in pregnancy",
+     "sec": 52,
+     "src": "v/sap9-23/short-2-ITP-in-pregnancy.mp4",
+     "poster": "v/sap9-23/short-2-ITP-in-pregnancy.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "ITP: what's new",
+     "sec": 62,
+     "src": "v/sap9-23/short-3-ITP-whats-new.mp4",
+     "poster": "v/sap9-23/short-3-ITP-whats-new.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-24",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 24: HIT and other anti-PF4 disorders",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Spot HIT early",
+     "sec": 386,
+     "src": "v/sap9-24/HIT-1-spot-HIT.mp4",
+     "poster": "v/sap9-24/HIT-1-spot-HIT.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "The 4Ts and the tests",
+     "sec": 380,
+     "src": "v/sap9-24/HIT-2-4Ts-and-tests.mp4",
+     "poster": "v/sap9-24/HIT-2-4Ts-and-tests.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Treating HIT",
+     "sec": 336,
+     "src": "v/sap9-24/HIT-3-treatment.mp4",
+     "poster": "v/sap9-24/HIT-3-treatment.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Surgery and refractory HIT",
+     "sec": 305,
+     "src": "v/sap9-24/HIT-4-surgery-and-refractory.mp4",
+     "poster": "v/sap9-24/HIT-4-surgery-and-refractory.jpg",
+     "n": 4
+    },
+    {
+     "kind": "part",
+     "title": "Beyond heparin: VITT and friends",
+     "sec": 369,
+     "src": "v/sap9-24/HIT-5-VITT-and-anti-PF4.mp4",
+     "poster": "v/sap9-24/HIT-5-VITT-and-anti-PF4.jpg",
+     "n": 5
+    },
+    {
+     "kind": "short",
+     "title": "HIT in 2 minutes",
+     "sec": 70,
+     "src": "v/sap9-24/short-1-HIT-in-2-minutes.mp4",
+     "poster": "v/sap9-24/short-1-HIT-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "The 4Ts score",
+     "sec": 46,
+     "src": "v/sap9-24/short-2-4Ts-in-60-seconds.mp4",
+     "poster": "v/sap9-24/short-2-4Ts-in-60-seconds.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "HIT vs VITT",
+     "sec": 40,
+     "src": "v/sap9-24/short-3-HIT-vs-VITT.mp4",
+     "poster": "v/sap9-24/short-3-HIT-vs-VITT.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-25",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 25: Thrombotic thrombocytopenic purpura (TTP)",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Is this a TMA?",
+     "sec": 360,
+     "src": "v/sap9-25/TTP-1-is-this-a-TMA.mp4",
+     "poster": "v/sap9-25/TTP-1-is-this-a-TMA.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "ADAMTS13 and von Willebrand factor",
+     "sec": 360,
+     "src": "v/sap9-25/TTP-2-ADAMTS13.mp4",
+     "poster": "v/sap9-25/TTP-2-ADAMTS13.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Diagnosis and the PLASMIC score",
+     "sec": 338,
+     "src": "v/sap9-25/TTP-3-diagnosis.mp4",
+     "poster": "v/sap9-25/TTP-3-diagnosis.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Plasma exchange, steroids, rituximab, caplacizumab",
+     "sec": 422,
+     "src": "v/sap9-25/TTP-4-acute-treatment.mp4",
+     "poster": "v/sap9-25/TTP-4-acute-treatment.jpg",
+     "n": 4
+    },
+    {
+     "kind": "part",
+     "title": "Remission, relapse and ADAMTS13 monitoring",
+     "sec": 342,
+     "src": "v/sap9-25/TTP-5-remission-relapse.mp4",
+     "poster": "v/sap9-25/TTP-5-remission-relapse.jpg",
+     "n": 5
+    },
+    {
+     "kind": "part",
+     "title": "Congenital TTP and look-alikes",
+     "sec": 324,
+     "src": "v/sap9-25/TTP-6-congenital-and-lookalikes.mp4",
+     "poster": "v/sap9-25/TTP-6-congenital-and-lookalikes.jpg",
+     "n": 6
+    },
+    {
+     "kind": "short",
+     "title": "TTP in 2 minutes",
+     "sec": 120,
+     "src": "v/sap9-25/short-1-TTP-in-2-minutes.mp4",
+     "poster": "v/sap9-25/short-1-TTP-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "The PLASMIC score",
+     "sec": 82,
+     "src": "v/sap9-25/short-2-PLASMIC-in-60-seconds.mp4",
+     "poster": "v/sap9-25/short-2-PLASMIC-in-60-seconds.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "TTP vs HUS vs DIC",
+     "sec": 83,
+     "src": "v/sap9-25/short-3-TTP-vs-HUS-vs-DIC.mp4",
+     "poster": "v/sap9-25/short-3-TTP-vs-HUS-vs-DIC.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "TTP: what's new in treatment",
+     "sec": 83,
+     "src": "v/sap9-25/short-4-TTP-whats-new.mp4",
+     "poster": "v/sap9-25/short-4-TTP-whats-new.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-26",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 26: Hereditary thrombocytopenia and qualitative platelet disorders",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Platelet function disorders",
+     "sec": 277,
+     "src": "v/sap9-26/PLT-1-function-disorders.mp4",
+     "poster": "v/sap9-26/PLT-1-function-disorders.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Inherited thrombocytopenias",
+     "sec": 247,
+     "src": "v/sap9-26/PLT-2-inherited-thrombocytopenias.mp4",
+     "poster": "v/sap9-26/PLT-2-inherited-thrombocytopenias.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Acquired platelet dysfunction",
+     "sec": 220,
+     "src": "v/sap9-26/PLT-3-acquired-platelet-dysfunction.mp4",
+     "poster": "v/sap9-26/PLT-3-acquired-platelet-dysfunction.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Platelet disorders in 2 minutes",
+     "sec": 64,
+     "src": "v/sap9-26/short-1-platelet-disorders-in-2-minutes.mp4",
+     "poster": "v/sap9-26/short-1-platelet-disorders-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Aggregation patterns",
+     "sec": 42,
+     "src": "v/sap9-26/short-2-aggregation-patterns.mp4",
+     "poster": "v/sap9-26/short-2-aggregation-patterns.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-27",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 27: Laboratory hematology",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "CBC artifacts",
+     "sec": 240,
+     "src": "v/sap9-27/LAB-1-CBC-artifacts.mp4",
+     "poster": "v/sap9-27/LAB-1-CBC-artifacts.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Coagulation testing",
+     "sec": 239,
+     "src": "v/sap9-27/LAB-2-coagulation-testing.mp4",
+     "poster": "v/sap9-27/LAB-2-coagulation-testing.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Flow cytometry and molecular tests",
+     "sec": 216,
+     "src": "v/sap9-27/LAB-3-flow-and-molecular.mp4",
+     "poster": "v/sap9-27/LAB-3-flow-and-molecular.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Lab pitfalls in 2 minutes",
+     "sec": 59,
+     "src": "v/sap9-27/short-1-lab-pitfalls-in-2-minutes.mp4",
+     "poster": "v/sap9-27/short-1-lab-pitfalls-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Mixing studies",
+     "sec": 38,
+     "src": "v/sap9-27/short-2-mixing-studies.mp4",
+     "poster": "v/sap9-27/short-2-mixing-studies.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-28",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 28: Transfusion medicine",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Transfusion: groups and products",
+     "sec": 248,
+     "src": "v/sap9-28/TXN-1-blood-groups-and-products.mp4",
+     "poster": "v/sap9-28/TXN-1-blood-groups-and-products.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Acute transfusion reactions",
+     "sec": 220,
+     "src": "v/sap9-28/TXN-2-acute-reactions.mp4",
+     "poster": "v/sap9-28/TXN-2-acute-reactions.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Delayed reactions and refractoriness",
+     "sec": 238,
+     "src": "v/sap9-28/TXN-3-delayed-reactions-and-refractoriness.mp4",
+     "poster": "v/sap9-28/TXN-3-delayed-reactions-and-refractoriness.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Massive transfusion and special cases",
+     "sec": 206,
+     "src": "v/sap9-28/TXN-4-massive-transfusion.mp4",
+     "poster": "v/sap9-28/TXN-4-massive-transfusion.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "Transfusion in 2 minutes",
+     "sec": 64,
+     "src": "v/sap9-28/short-1-transfusion-in-2-minutes.mp4",
+     "poster": "v/sap9-28/short-1-transfusion-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "TRALI vs TACO",
+     "sec": 39,
+     "src": "v/sap9-28/short-2-TRALI-vs-TACO.mp4",
+     "poster": "v/sap9-28/short-2-TRALI-vs-TACO.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-29",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 29: Therapeutic apheresis",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Therapeutic plasma exchange",
+     "sec": 244,
+     "src": "v/sap9-29/APH-1-plasma-exchange.mp4",
+     "poster": "v/sap9-29/APH-1-plasma-exchange.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Red cell exchange",
+     "sec": 206,
+     "src": "v/sap9-29/APH-2-red-cell-exchange.mp4",
+     "poster": "v/sap9-29/APH-2-red-cell-exchange.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Cytapheresis and photopheresis",
+     "sec": 227,
+     "src": "v/sap9-29/APH-3-cytapheresis-and-ECP.mp4",
+     "poster": "v/sap9-29/APH-3-cytapheresis-and-ECP.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Apheresis in 2 minutes",
+     "sec": 63,
+     "src": "v/sap9-29/short-1-apheresis-in-2-minutes.mp4",
+     "poster": "v/sap9-29/short-1-apheresis-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "ASFA categories",
+     "sec": 37,
+     "src": "v/sap9-29/short-2-ASFA-categories.mp4",
+     "poster": "v/sap9-29/short-2-ASFA-categories.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-30",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 30: HCT and cellular therapy 1: basics",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Transplant basics",
+     "sec": 226,
+     "src": "v/sap9-30/HCT1-1-auto-vs-allo.mp4",
+     "poster": "v/sap9-30/HCT1-1-auto-vs-allo.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Choosing the donor",
+     "sec": 208,
+     "src": "v/sap9-30/HCT1-2-donors.mp4",
+     "poster": "v/sap9-30/HCT1-2-donors.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Early complications",
+     "sec": 210,
+     "src": "v/sap9-30/HCT1-3-early-complications.mp4",
+     "poster": "v/sap9-30/HCT1-3-early-complications.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Late effects and survivorship",
+     "sec": 211,
+     "src": "v/sap9-30/HCT1-4-late-effects.mp4",
+     "poster": "v/sap9-30/HCT1-4-late-effects.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "Transplant basics in 2 minutes",
+     "sec": 60,
+     "src": "v/sap9-30/short-1-transplant-basics-in-2-minutes.mp4",
+     "poster": "v/sap9-30/short-1-transplant-basics-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Early transplant emergencies",
+     "sec": 38,
+     "src": "v/sap9-30/short-2-early-transplant-emergencies.mp4",
+     "poster": "v/sap9-30/short-2-early-transplant-emergencies.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-31",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 31: HCT and cellular therapy 2: autologous transplant",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Autologous transplant: collecting cells",
+     "sec": 223,
+     "src": "v/sap9-31/HCT2-1-mobilization.mp4",
+     "poster": "v/sap9-31/HCT2-1-mobilization.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Conditioning regimens",
+     "sec": 205,
+     "src": "v/sap9-31/HCT2-2-conditioning.mp4",
+     "poster": "v/sap9-31/HCT2-2-conditioning.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "When to use an autologous transplant",
+     "sec": 212,
+     "src": "v/sap9-31/HCT2-3-indications.mp4",
+     "poster": "v/sap9-31/HCT2-3-indications.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Autologous transplant in 2 minutes",
+     "sec": 59,
+     "src": "v/sap9-31/short-1-autologous-transplant-in-2-minutes.mp4",
+     "poster": "v/sap9-31/short-1-autologous-transplant-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Conditioning toxicities",
+     "sec": 36,
+     "src": "v/sap9-31/short-2-conditioning-toxicities.mp4",
+     "poster": "v/sap9-31/short-2-conditioning-toxicities.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-32",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 32: HCT and cellular therapy 3: allogeneic transplant and GVHD",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Acute GVHD",
+     "sec": 269,
+     "src": "v/sap9-32/HCT3-1-prophylaxis-and-acute-GVHD.mp4",
+     "poster": "v/sap9-32/HCT3-1-prophylaxis-and-acute-GVHD.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Chronic GVHD",
+     "sec": 236,
+     "src": "v/sap9-32/HCT3-2-chronic-GVHD.mp4",
+     "poster": "v/sap9-32/HCT3-2-chronic-GVHD.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "CMV and relapse",
+     "sec": 221,
+     "src": "v/sap9-32/HCT3-3-CMV-and-relapse.mp4",
+     "poster": "v/sap9-32/HCT3-3-CMV-and-relapse.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "GVHD in 2 minutes",
+     "sec": 66,
+     "src": "v/sap9-32/short-1-GVHD-in-2-minutes.mp4",
+     "poster": "v/sap9-32/short-1-GVHD-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "GVHD drugs",
+     "sec": 35,
+     "src": "v/sap9-32/short-2-GVHD-drugs.mp4",
+     "poster": "v/sap9-32/short-2-GVHD-drugs.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-33",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 33: HCT and cellular therapy 4: adoptive cellular therapy",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "CAR T cells: how they work",
+     "sec": 240,
+     "src": "v/sap9-33/HCT4-1-how-CAR-T-works.mp4",
+     "poster": "v/sap9-33/HCT4-1-how-CAR-T-works.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "CRS and ICANS",
+     "sec": 230,
+     "src": "v/sap9-33/HCT4-2-CRS-and-ICANS.mp4",
+     "poster": "v/sap9-33/HCT4-2-CRS-and-ICANS.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Late effects and new cell therapies",
+     "sec": 223,
+     "src": "v/sap9-33/HCT4-3-late-effects-and-new-cells.mp4",
+     "poster": "v/sap9-33/HCT4-3-late-effects-and-new-cells.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "CAR T in 2 minutes",
+     "sec": 62,
+     "src": "v/sap9-33/short-1-CAR-T-in-2-minutes.mp4",
+     "poster": "v/sap9-33/short-1-CAR-T-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "CRS grading",
+     "sec": 36,
+     "src": "v/sap9-33/short-2-CRS-grading.mp4",
+     "poster": "v/sap9-33/short-2-CRS-grading.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-34",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 34: Disorders of white blood cells",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Neutropenia in adults",
+     "sec": 230,
+     "src": "v/sap9-34/WBC-1-approach-to-neutropenia.mp4",
+     "poster": "v/sap9-34/WBC-1-approach-to-neutropenia.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Congenital neutropenias",
+     "sec": 229,
+     "src": "v/sap9-34/WBC-2-congenital-neutropenias.mp4",
+     "poster": "v/sap9-34/WBC-2-congenital-neutropenias.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "When neutrophils don't work",
+     "sec": 240,
+     "src": "v/sap9-34/WBC-3-neutrophil-function.mp4",
+     "poster": "v/sap9-34/WBC-3-neutrophil-function.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "White cell disorders in 2 minutes",
+     "sec": 62,
+     "src": "v/sap9-34/short-1-white-cell-disorders-in-2-minutes.mp4",
+     "poster": "v/sap9-34/short-1-white-cell-disorders-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "CGD",
+     "sec": 37,
+     "src": "v/sap9-34/short-2-CGD-in-60-seconds.mp4",
+     "poster": "v/sap9-34/short-2-CGD-in-60-seconds.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-35",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 35: Inherited bone marrow failure syndromes",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Fanconi anemia",
+     "sec": 257,
+     "src": "v/sap9-35/IBMFS-1-Fanconi-anemia.mp4",
+     "poster": "v/sap9-35/IBMFS-1-Fanconi-anemia.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Diamond-Blackfan, Shwachman-Diamond and congenital neutropenia",
+     "sec": 240,
+     "src": "v/sap9-35/IBMFS-2-DBA-SDS-and-neutropenia.mp4",
+     "poster": "v/sap9-35/IBMFS-2-DBA-SDS-and-neutropenia.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Telomeres, GATA2 and other clues",
+     "sec": 265,
+     "src": "v/sap9-35/IBMFS-3-telomeres-GATA2-and-friends.mp4",
+     "poster": "v/sap9-35/IBMFS-3-telomeres-GATA2-and-friends.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Inherited marrow failure in 2 minutes",
+     "sec": 65,
+     "src": "v/sap9-35/short-1-marrow-failure-syndromes-in-2-minutes.mp4",
+     "poster": "v/sap9-35/short-1-marrow-failure-syndromes-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Which gene?",
+     "sec": 39,
+     "src": "v/sap9-35/short-2-which-gene.mp4",
+     "poster": "v/sap9-35/short-2-which-gene.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-36",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 36: Chronic myeloid leukemia (CML)",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Diagnosing CML",
+     "sec": 328,
+     "src": "v/sap9-36/CML-1-diagnosis-and-phases.mp4",
+     "poster": "v/sap9-36/CML-1-diagnosis-and-phases.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Choosing the first TKI",
+     "sec": 275,
+     "src": "v/sap9-36/CML-2-first-line-TKI.mp4",
+     "poster": "v/sap9-36/CML-2-first-line-TKI.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Monitoring and resistance",
+     "sec": 282,
+     "src": "v/sap9-36/CML-3-monitoring-and-resistance.mp4",
+     "poster": "v/sap9-36/CML-3-monitoring-and-resistance.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Stopping, pregnancy and blast phase",
+     "sec": 287,
+     "src": "v/sap9-36/CML-4-TFR-pregnancy-advanced.mp4",
+     "poster": "v/sap9-36/CML-4-TFR-pregnancy-advanced.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "CML in 2 minutes",
+     "sec": 67,
+     "src": "v/sap9-36/short-1-CML-in-2-minutes.mp4",
+     "poster": "v/sap9-36/short-1-CML-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "TKI side effects",
+     "sec": 41,
+     "src": "v/sap9-36/short-2-CML-TKI-side-effects.mp4",
+     "poster": "v/sap9-36/short-2-CML-TKI-side-effects.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-37",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 37: Myeloproliferative neoplasms: PV, ET and myelofibrosis",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "MPN drivers and diagnosis",
+     "sec": 370,
+     "src": "v/sap9-37/MPN-1-drivers-and-diagnosis.mp4",
+     "poster": "v/sap9-37/MPN-1-drivers-and-diagnosis.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Treating PV and ET",
+     "sec": 294,
+     "src": "v/sap9-37/MPN-2-PV-and-ET.mp4",
+     "poster": "v/sap9-37/MPN-2-PV-and-ET.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Myelofibrosis: risk and transplant",
+     "sec": 272,
+     "src": "v/sap9-37/MPN-3-myelofibrosis-risk-and-transplant.mp4",
+     "poster": "v/sap9-37/MPN-3-myelofibrosis-risk-and-transplant.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "JAK inhibitors and anemia",
+     "sec": 255,
+     "src": "v/sap9-37/MPN-4-JAK-inhibitors-and-anemia.mp4",
+     "poster": "v/sap9-37/MPN-4-JAK-inhibitors-and-anemia.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "MPN drivers in 2 minutes",
+     "sec": 77,
+     "src": "v/sap9-37/short-1-MPN-drivers-in-2-minutes.mp4",
+     "poster": "v/sap9-37/short-1-MPN-drivers-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Who needs cytoreduction?",
+     "sec": 41,
+     "src": "v/sap9-37/short-2-PV-ET-who-needs-cytoreduction.mp4",
+     "poster": "v/sap9-37/short-2-PV-ET-who-needs-cytoreduction.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-38",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 38: Beyond the classical Ph-negative MPNs",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Systemic mastocytosis: diagnosis",
+     "sec": 266,
+     "src": "v/sap9-38/BMPN-1-mastocytosis-diagnosis.mp4",
+     "poster": "v/sap9-38/BMPN-1-mastocytosis-diagnosis.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Treating mastocytosis",
+     "sec": 207,
+     "src": "v/sap9-38/BMPN-2-mastocytosis-treatment.mp4",
+     "poster": "v/sap9-38/BMPN-2-mastocytosis-treatment.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Eosinophilia",
+     "sec": 235,
+     "src": "v/sap9-38/BMPN-3-eosinophilia.mp4",
+     "poster": "v/sap9-38/BMPN-3-eosinophilia.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "CNL, aCML and CMML",
+     "sec": 250,
+     "src": "v/sap9-38/BMPN-4-CNL-aCML-CMML.mp4",
+     "poster": "v/sap9-38/BMPN-4-CNL-aCML-CMML.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "Mastocytosis in 2 minutes",
+     "sec": 67,
+     "src": "v/sap9-38/short-1-mastocytosis-in-2-minutes.mp4",
+     "poster": "v/sap9-38/short-1-mastocytosis-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Eosinophilia fusions",
+     "sec": 38,
+     "src": "v/sap9-38/short-2-eosinophilia-fusions.mp4",
+     "poster": "v/sap9-38/short-2-eosinophilia-fusions.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-39",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 39: Acquired bone marrow failure: aplastic anemia and PRCA",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Aplastic anemia: diagnosis",
+     "sec": 254,
+     "src": "v/sap9-39/AA-1-diagnosis-and-severity.mp4",
+     "poster": "v/sap9-39/AA-1-diagnosis-and-severity.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Is it really aplastic anemia?",
+     "sec": 249,
+     "src": "v/sap9-39/AA-2-differential.mp4",
+     "poster": "v/sap9-39/AA-2-differential.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Treating severe aplastic anemia",
+     "sec": 217,
+     "src": "v/sap9-39/AA-3-treatment.mp4",
+     "poster": "v/sap9-39/AA-3-treatment.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Pure red cell aplasia",
+     "sec": 228,
+     "src": "v/sap9-39/AA-4-pure-red-cell-aplasia.mp4",
+     "poster": "v/sap9-39/AA-4-pure-red-cell-aplasia.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "Aplastic anemia in 2 minutes",
+     "sec": 62,
+     "src": "v/sap9-39/short-1-aplastic-anemia-in-2-minutes.mp4",
+     "poster": "v/sap9-39/short-1-aplastic-anemia-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "PRCA causes",
+     "sec": 37,
+     "src": "v/sap9-39/short-2-PRCA-causes.mp4",
+     "poster": "v/sap9-39/short-2-PRCA-causes.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-40",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 40: MDS and premalignant clonal hematopoiesis",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "MDS: from clone to diagnosis",
+     "sec": 333,
+     "src": "v/sap9-40/MDS-1-clonal-hematopoiesis-and-diagnosis.mp4",
+     "poster": "v/sap9-40/MDS-1-clonal-hematopoiesis-and-diagnosis.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Scoring risk in MDS",
+     "sec": 244,
+     "src": "v/sap9-40/MDS-2-risk-scores.mp4",
+     "poster": "v/sap9-40/MDS-2-risk-scores.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Treating lower-risk MDS",
+     "sec": 274,
+     "src": "v/sap9-40/MDS-3-lower-risk-treatment.mp4",
+     "poster": "v/sap9-40/MDS-3-lower-risk-treatment.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Treating higher-risk MDS",
+     "sec": 236,
+     "src": "v/sap9-40/MDS-4-higher-risk-and-transplant.mp4",
+     "poster": "v/sap9-40/MDS-4-higher-risk-and-transplant.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "MDS in 2 minutes",
+     "sec": 65,
+     "src": "v/sap9-40/short-1-MDS-in-2-minutes.mp4",
+     "poster": "v/sap9-40/short-1-MDS-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Lower-risk MDS anemia",
+     "sec": 37,
+     "src": "v/sap9-40/short-2-lower-risk-MDS-anemia.mp4",
+     "poster": "v/sap9-40/short-2-lower-risk-MDS-anemia.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-41",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 41: Acute myeloid leukemia (AML)",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Diagnosing AML",
+     "sec": 355,
+     "src": "v/sap9-41/AML-1-diagnosis-and-APL.mp4",
+     "poster": "v/sap9-41/AML-1-diagnosis-and-APL.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Risk groups: ELN 2022",
+     "sec": 326,
+     "src": "v/sap9-41/AML-2-ELN-risk.mp4",
+     "poster": "v/sap9-41/AML-2-ELN-risk.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Intensive treatment",
+     "sec": 325,
+     "src": "v/sap9-41/AML-3-intensive-treatment.mp4",
+     "poster": "v/sap9-41/AML-3-intensive-treatment.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Less fit? The venetoclax era",
+     "sec": 326,
+     "src": "v/sap9-41/AML-4-venetoclax-era.mp4",
+     "poster": "v/sap9-41/AML-4-venetoclax-era.jpg",
+     "n": 4
+    },
+    {
+     "kind": "part",
+     "title": "Relapse and targeted drugs",
+     "sec": 319,
+     "src": "v/sap9-41/AML-5-relapse-targeted.mp4",
+     "poster": "v/sap9-41/AML-5-relapse-targeted.jpg",
+     "n": 5
+    },
+    {
+     "kind": "short",
+     "title": "AML in 2 minutes",
+     "sec": 70,
+     "src": "v/sap9-41/short-1-AML-in-2-minutes.mp4",
+     "poster": "v/sap9-41/short-1-AML-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "ELN 2022 risk",
+     "sec": 45,
+     "src": "v/sap9-41/short-2-ELN-2022-risk.mp4",
+     "poster": "v/sap9-41/short-2-ELN-2022-risk.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "AML: what's new",
+     "sec": 49,
+     "src": "v/sap9-41/short-3-AML-whats-new.mp4",
+     "poster": "v/sap9-41/short-3-AML-whats-new.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-42",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 42: Acute lymphoblastic leukemia (ALL)",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "ALL: diagnosis and genetics",
+     "sec": 290,
+     "src": "v/sap9-42/ALL-1-diagnosis-and-genetics.mp4",
+     "poster": "v/sap9-42/ALL-1-diagnosis-and-genetics.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Frontline treatment",
+     "sec": 279,
+     "src": "v/sap9-42/ALL-2-frontline-therapy.mp4",
+     "poster": "v/sap9-42/ALL-2-frontline-therapy.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "MRD and blinatumomab",
+     "sec": 249,
+     "src": "v/sap9-42/ALL-3-MRD-and-blinatumomab.mp4",
+     "poster": "v/sap9-42/ALL-3-MRD-and-blinatumomab.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Relapsed ALL",
+     "sec": 233,
+     "src": "v/sap9-42/ALL-4-relapse-and-cellular-therapy.mp4",
+     "poster": "v/sap9-42/ALL-4-relapse-and-cellular-therapy.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "ALL in 2 minutes",
+     "sec": 65,
+     "src": "v/sap9-42/short-1-ALL-in-2-minutes.mp4",
+     "poster": "v/sap9-42/short-1-ALL-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "ALL immunotherapy",
+     "sec": 38,
+     "src": "v/sap9-42/short-2-ALL-antibodies-and-CAR-T.mp4",
+     "poster": "v/sap9-42/short-2-ALL-antibodies-and-CAR-T.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-43",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 43: Hodgkin lymphoma",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Hodgkin lymphoma: diagnosis and staging",
+     "sec": 265,
+     "src": "v/sap9-43/HL-1-diagnosis-and-staging.mp4",
+     "poster": "v/sap9-43/HL-1-diagnosis-and-staging.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Early-stage Hodgkin",
+     "sec": 248,
+     "src": "v/sap9-43/HL-2-early-stage.mp4",
+     "poster": "v/sap9-43/HL-2-early-stage.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Advanced-stage Hodgkin",
+     "sec": 251,
+     "src": "v/sap9-43/HL-3-advanced-stage.mp4",
+     "poster": "v/sap9-43/HL-3-advanced-stage.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Relapsed Hodgkin",
+     "sec": 263,
+     "src": "v/sap9-43/HL-4-relapsed-and-refractory.mp4",
+     "poster": "v/sap9-43/HL-4-relapsed-and-refractory.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "Hodgkin in 2 minutes",
+     "sec": 68,
+     "src": "v/sap9-43/short-1-Hodgkin-in-2-minutes.mp4",
+     "poster": "v/sap9-43/short-1-Hodgkin-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Hodgkin regimens",
+     "sec": 40,
+     "src": "v/sap9-43/short-2-Hodgkin-regimens.mp4",
+     "poster": "v/sap9-43/short-2-Hodgkin-regimens.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-44",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 44: Indolent non-Hodgkin B-cell lymphomas",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Follicular lymphoma: when to treat",
+     "sec": 258,
+     "src": "v/sap9-44/IND-1-follicular-lymphoma-diagnosis.mp4",
+     "poster": "v/sap9-44/IND-1-follicular-lymphoma-diagnosis.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Treating follicular lymphoma",
+     "sec": 264,
+     "src": "v/sap9-44/IND-2-follicular-lymphoma-treatment.mp4",
+     "poster": "v/sap9-44/IND-2-follicular-lymphoma-treatment.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Marginal zone lymphoma",
+     "sec": 236,
+     "src": "v/sap9-44/IND-3-marginal-zone-lymphoma.mp4",
+     "poster": "v/sap9-44/IND-3-marginal-zone-lymphoma.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Hairy cell leukemia",
+     "sec": 257,
+     "src": "v/sap9-44/IND-4-hairy-cell-leukemia.mp4",
+     "poster": "v/sap9-44/IND-4-hairy-cell-leukemia.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "Indolent lymphoma in 2 minutes",
+     "sec": 68,
+     "src": "v/sap9-44/short-1-indolent-lymphoma-in-2-minutes.mp4",
+     "poster": "v/sap9-44/short-1-indolent-lymphoma-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Indolent lymphoma genetics",
+     "sec": 41,
+     "src": "v/sap9-44/short-2-indolent-lymphoma-genetics.mp4",
+     "poster": "v/sap9-44/short-2-indolent-lymphoma-genetics.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-45",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 45: Aggressive non-Hodgkin and Burkitt lymphomas",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "DLBCL: first-line treatment",
+     "sec": 304,
+     "src": "v/sap9-45/AGGB-1-DLBCL-first-line.mp4",
+     "poster": "v/sap9-45/AGGB-1-DLBCL-first-line.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Relapsed DLBCL",
+     "sec": 251,
+     "src": "v/sap9-45/AGGB-2-relapsed-DLBCL.mp4",
+     "poster": "v/sap9-45/AGGB-2-relapsed-DLBCL.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Burkitt, PMBCL and double hit",
+     "sec": 253,
+     "src": "v/sap9-45/AGGB-3-special-aggressive-types.mp4",
+     "poster": "v/sap9-45/AGGB-3-special-aggressive-types.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "CNS lymphoma and mantle cell",
+     "sec": 276,
+     "src": "v/sap9-45/AGGB-4-CNS-and-mantle-cell.mp4",
+     "poster": "v/sap9-45/AGGB-4-CNS-and-mantle-cell.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "DLBCL in 2 minutes",
+     "sec": 64,
+     "src": "v/sap9-45/short-1-DLBCL-in-2-minutes.mp4",
+     "poster": "v/sap9-45/short-1-DLBCL-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Aggressive lymphoma clues",
+     "sec": 41,
+     "src": "v/sap9-45/short-2-aggressive-lymphoma-clues.mp4",
+     "poster": "v/sap9-45/short-2-aggressive-lymphoma-clues.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-46",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 46: T-cell lymphomas",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Peripheral T-cell lymphoma",
+     "sec": 257,
+     "src": "v/sap9-46/TCL-1-nodal-PTCL.mp4",
+     "poster": "v/sap9-46/TCL-1-nodal-PTCL.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Relapsed PTCL",
+     "sec": 207,
+     "src": "v/sap9-46/TCL-2-relapsed-PTCL.mp4",
+     "poster": "v/sap9-46/TCL-2-relapsed-PTCL.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Cutaneous T-cell lymphoma",
+     "sec": 236,
+     "src": "v/sap9-46/TCL-3-cutaneous-T-cell-lymphoma.mp4",
+     "poster": "v/sap9-46/TCL-3-cutaneous-T-cell-lymphoma.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Rare T-cell lymphomas",
+     "sec": 237,
+     "src": "v/sap9-46/TCL-4-rare-T-cell-lymphomas.mp4",
+     "poster": "v/sap9-46/TCL-4-rare-T-cell-lymphomas.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "T-cell lymphoma in 2 minutes",
+     "sec": 66,
+     "src": "v/sap9-46/short-1-T-cell-lymphoma-in-2-minutes.mp4",
+     "poster": "v/sap9-46/short-1-T-cell-lymphoma-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "T-cell lymphoma drugs",
+     "sec": 37,
+     "src": "v/sap9-46/short-2-T-cell-drugs.mp4",
+     "poster": "v/sap9-46/short-2-T-cell-drugs.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-47",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 47: CLL and SLL",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Diagnosing CLL",
+     "sec": 275,
+     "src": "v/sap9-47/CLL-1-diagnosis-and-when-to-treat.mp4",
+     "poster": "v/sap9-47/CLL-1-diagnosis-and-when-to-treat.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Frontline treatment",
+     "sec": 253,
+     "src": "v/sap9-47/CLL-2-frontline-choice.mp4",
+     "poster": "v/sap9-47/CLL-2-frontline-choice.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Toxicity and relapse",
+     "sec": 268,
+     "src": "v/sap9-47/CLL-3-toxicity-and-relapse.mp4",
+     "poster": "v/sap9-47/CLL-3-toxicity-and-relapse.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Complications and Richter",
+     "sec": 240,
+     "src": "v/sap9-47/CLL-4-complications-and-Richter.mp4",
+     "poster": "v/sap9-47/CLL-4-complications-and-Richter.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "CLL in 2 minutes",
+     "sec": 65,
+     "src": "v/sap9-47/short-1-CLL-in-2-minutes.mp4",
+     "poster": "v/sap9-47/short-1-CLL-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "BTKi side effects",
+     "sec": 39,
+     "src": "v/sap9-47/short-2-CLL-BTKi-side-effects.mp4",
+     "poster": "v/sap9-47/short-2-CLL-BTKi-side-effects.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-48",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 48: MGUS and multiple myeloma",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "MGUS to myeloma",
+     "sec": 336,
+     "src": "v/sap9-48/MM-1-MGUS-to-myeloma.mp4",
+     "poster": "v/sap9-48/MM-1-MGUS-to-myeloma.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Staging and risk",
+     "sec": 280,
+     "src": "v/sap9-48/MM-2-staging-and-risk.mp4",
+     "poster": "v/sap9-48/MM-2-staging-and-risk.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "First treatment",
+     "sec": 314,
+     "src": "v/sap9-48/MM-3-first-treatment.mp4",
+     "poster": "v/sap9-48/MM-3-first-treatment.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "Relapse: CAR-T and bispecifics",
+     "sec": 305,
+     "src": "v/sap9-48/MM-4-relapse-CAR-T-bispecifics.mp4",
+     "poster": "v/sap9-48/MM-4-relapse-CAR-T-bispecifics.jpg",
+     "n": 4
+    },
+    {
+     "kind": "part",
+     "title": "Myeloma complications",
+     "sec": 295,
+     "src": "v/sap9-48/MM-5-complications.mp4",
+     "poster": "v/sap9-48/MM-5-complications.jpg",
+     "n": 5
+    },
+    {
+     "kind": "short",
+     "title": "Myeloma in 2 minutes",
+     "sec": 67,
+     "src": "v/sap9-48/short-1-myeloma-in-2-minutes.mp4",
+     "poster": "v/sap9-48/short-1-myeloma-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "CRAB and SLiM",
+     "sec": 34,
+     "src": "v/sap9-48/short-2-CRAB-and-SLiM.mp4",
+     "poster": "v/sap9-48/short-2-CRAB-and-SLiM.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Myeloma: what's new",
+     "sec": 45,
+     "src": "v/sap9-48/short-3-myeloma-whats-new.mp4",
+     "poster": "v/sap9-48/short-3-myeloma-whats-new.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap9-49",
+   "book": "ASH-SAP 9th edition",
+   "title": "Chapter 49: AL amyloidosis, Waldenstrom macroglobulinemia and POEMS",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "AL amyloidosis: diagnosis",
+     "sec": 241,
+     "src": "v/sap9-49/ALWM-1-AL-amyloidosis-diagnosis.mp4",
+     "poster": "v/sap9-49/ALWM-1-AL-amyloidosis-diagnosis.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Treating AL amyloidosis",
+     "sec": 184,
+     "src": "v/sap9-49/ALWM-2-AL-treatment.mp4",
+     "poster": "v/sap9-49/ALWM-2-AL-treatment.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "Waldenstrom macroglobulinemia",
+     "sec": 243,
+     "src": "v/sap9-49/ALWM-3-Waldenstrom.mp4",
+     "poster": "v/sap9-49/ALWM-3-Waldenstrom.jpg",
+     "n": 3
+    },
+    {
+     "kind": "part",
+     "title": "POEMS syndrome",
+     "sec": 209,
+     "src": "v/sap9-49/ALWM-4-POEMS.mp4",
+     "poster": "v/sap9-49/ALWM-4-POEMS.jpg",
+     "n": 4
+    },
+    {
+     "kind": "short",
+     "title": "AL, WM, POEMS in 2 minutes",
+     "sec": 63,
+     "src": "v/sap9-49/short-1-AL-WM-POEMS-in-2-minutes.mp4",
+     "poster": "v/sap9-49/short-1-AL-WM-POEMS-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "IgM emergencies",
+     "sec": 34,
+     "src": "v/sap9-49/short-2-IgM-emergencies.mp4",
+     "poster": "v/sap9-49/short-2-IgM-emergencies.jpg"
+    }
+   ]
+  },
+  {
+   "key": "sap8-1",
+   "book": "ASH-SAP 8th edition",
+   "title": "Chapter 1: Molecular basis of hematology",
+   "videos": [
+    {
+     "kind": "part",
+     "title": "Mutations and epigenetics",
+     "sec": 247,
+     "src": "v/sap8-1/MOL-1-mutations-and-epigenetics.mp4",
+     "poster": "v/sap8-1/MOL-1-mutations-and-epigenetics.jpg",
+     "n": 1
+    },
+    {
+     "kind": "part",
+     "title": "Molecular lab methods",
+     "sec": 243,
+     "src": "v/sap8-1/MOL-2-lab-methods.mp4",
+     "poster": "v/sap8-1/MOL-2-lab-methods.jpg",
+     "n": 2
+    },
+    {
+     "kind": "part",
+     "title": "HLA typing and gene therapy",
+     "sec": 211,
+     "src": "v/sap8-1/MOL-3-HLA-and-gene-therapy.mp4",
+     "poster": "v/sap8-1/MOL-3-HLA-and-gene-therapy.jpg",
+     "n": 3
+    },
+    {
+     "kind": "short",
+     "title": "Molecular hematology in 2 minutes",
+     "sec": 66,
+     "src": "v/sap8-1/short-1-molecular-hematology-in-2-minutes.mp4",
+     "poster": "v/sap8-1/short-1-molecular-hematology-in-2-minutes.jpg"
+    },
+    {
+     "kind": "short",
+     "title": "Which test?",
+     "sec": 43,
+     "src": "v/sap8-1/short-2-which-test.mp4",
+     "poster": "v/sap8-1/short-2-which-test.jpg"
+    }
+   ]
+  }
+ ]
+}
