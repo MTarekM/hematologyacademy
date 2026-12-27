@@ -494,3 +494,15 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
   - Images: items with a figure render the app's own image element in a separate React root (vendor module found from the page's loaded resources); if that fails the question says the image could not be shown.
 - Verified before push: node --check on the chunk, entry and add-on; tests/exam-sim.test.mjs (114 checks on formats, layout of parts, option shuffling with the key kept, EBMT four options, timing and break deduction, scoring, records, rendering per platform, escaping, calculator, hub override); _dev/exam-sim/harness.mjs (36 checks on the browser glue against a small fake DOM: open, start, answer by click and key, flag, Mark checkbox, review counts, submit confirm, between papers, save through the callback, leave and resume, resume after reload with the pending result handed over, calculator, labs, notes).
 - Not verified: a real browser (none runs here) and a signed-in member's device; the image rendering path and the look on a phone.
+
+## z1096 - Quick test: USMLE Step 2 CK and Step 3 (27 Dec 2026)
+
+- Owner's report (27 Dec, with a screenshot): the Progress Test Quick test offers MRCP Part 1 and Part 2 but not USMLE Step 2 CK or Step 3.
+- App chunk: assets/app-cde41a60b0a2a5f7.js replaces assets/app-4f7f802f656d7904.js (base kept). Nine exact-string splices, each found once, written by _dev/quick-usmle/build.py; undoing them gives the base byte for byte (checked).
+  1. Material gains "USMLE Step 2 CK only" and "USMLE Step 3 only" after MRCP Part 2; the deck (window.__haLoadDeck) loads for them too, with "Loading these questions..." meanwhile.
+  2. A deck section joins the Quick test pool, and the Exam hub pool, only when the bank pool has no section of that name: Step 2 CK already comes from the bank (window.__S2DATA, sec usmle2), so it is not doubled; Step 3 comes from the deck. This also stops the hub counting deck items twice once the Quick test has added them (possible since z1082).
+  3. "Both" is again the bank pool plus mock items (as before z1082, when it included the bank's Step 2 CK); z1082 had narrowed it by section.
+  4. Saved-test labels (history table, My Progress) name USMLE Step 2 CK and USMLE Step 3.
+- Entry assets/index-3dc9ef2dc37e0a21.js: the z1095 entry with its three app-chunk references re-pointed (entry-splices 4f7f -> cde4); nothing else differs (checked).
+- Verified before push: node --check on chunk and entry; _dev/quick-usmle/check.mjs runs the spliced pool, filter, hub-pool and label code cut from the served chunk on made-up items (14 checks: Step 3 only 7 deck items, Step 2 CK only the pool's own items, MRCP Part 1 deck plus mock, Both = pool plus mock, hub pool without doubles, labels, chips); tests/exam-sim.test.mjs and _dev/exam-sim/harness.mjs still pass.
+- Not verified: a real browser or a signed-in device.
