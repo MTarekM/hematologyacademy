@@ -1,5 +1,5 @@
-/* Admin Console additions (z1096, theme and countries z1103): app statistics, access renewal (one by one, everyone, automatic),
-   email all members, and scrolling, searchable lists. Owner/admin screen only: every call goes to an
+/* Admin Console additions (z1096, theme and countries z1103, replies and internet-address countries z1104): app statistics,
+   access renewal (one by one, everyone, automatic), email all members, replies to Contact us messages, and scrolling, searchable lists. Owner/admin screen only: every call goes to an
    admin-only database function (is_owner() on the server), through the app's own signed-in client
    (window.__haAdminRpc, set by the Admin screen). Nothing here polls: data loads when a panel opens
    or when a button is pressed. Statistics come from a summary the server keeps for 10 minutes. */
@@ -24,6 +24,8 @@
     + '.hap-btn.sec{background:' + SURF + ';color:' + ACC + ';border-color:' + LINE + '}.hap-btn[disabled]{opacity:.5;cursor:default}'
     + '.hap-btn.warn{background:var(--bad,#b00020);border-color:var(--bad,#b00020);color:#fff}'
     + '.hap-filter{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px}.hap-filter span{opacity:.75}'
+    + '.hap-reply{border:1px solid ' + LINE + ';border-radius:4px;padding:8px 10px;margin:8px 0;background:' + SOFT + ';color:' + INK + '}'
+    + '.hap-reply textarea{width:100%;min-height:130px;resize:vertical;line-height:1.45}.hap-reply .hap-in{width:100%}'
     + '.hap-chip{display:inline-block;border:1px solid ' + LINE + ';background:' + SOFT + ';border-radius:999px;padding:3px 10px;margin:3px 6px 3px 0;font-size:13px}';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -62,10 +64,32 @@
       return '<div class="hap-h">Admins (' + list.length + ')</div><div>' + list.map(function (x) {
         return '<span class="hap-chip">' + esc(x.email) + (x.role === 'owner' ? ' · owner' : ' · admin') + '</span>'; }).join('') + '</div>';
     }
+    function ccName(code) {
+      try { if (window.Intl && Intl.DisplayNames) { var n = new Intl.DisplayNames(['en'], { type: 'region' }).of(code); if (n && n !== code) return n; } } catch (e) {}
+      return code;
+    }
+    function ipCountriesHtml(d) {
+      var rows = d.ip_countries || [], known = d.ip_known || 0, all = d.ip_members || 0, req = d.ip_requests || [];
+      var since = d.ip_since ? fmtDate(d.ip_since) : '';
+      var h = '<div class="hap-h">Members by country, from internet address (' + rows.length + ')</div>'
+        + '<p class="hap-note">Counted when a member opens the app' + (since ? ', starting ' + esc(since) : ' from now on') + '. '
+        + num(known) + ' of ' + num(all) + ' members are counted so far; the rest appear once they open the app again. Only the country is kept, never the address.</p>';
+      if (rows.length) {
+        var mx = Math.max.apply(null, [1].concat(rows.map(function (x) { return x.members || 0; })));
+        h += '<div class="hap-box"><table class="hap-t"><thead><tr><th>Country</th><th>Members</th><th>With access now</th></tr></thead><tbody>'
+          + rows.map(function (x) { return '<tr><td>' + esc(ccName(x.code)) + '</td><td>' + num(x.members) + '<span class="hap-bar" style="width:' + Math.round(60 * (x.members || 0) / mx) + 'px"></span></td><td>' + num(x.active) + '</td></tr>'; }).join('')
+          + '</tbody></table></div>';
+      }
+      if (req.length) {
+        h += '<div class="hap-h">New access requests by country, from internet address</div><div class="hap-box"><table class="hap-t"><thead><tr><th>Country</th><th>Requests</th></tr></thead><tbody>'
+          + req.map(function (x) { return '<tr><td>' + esc(ccName(x.code)) + '</td><td>' + num(x.requests) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      }
+      return h;
+    }
     function countriesHtml(rows) {
       if (!rows.length) return '';
       var mx = Math.max.apply(null, [1].concat(rows.map(function (x) { return x.members || 0; })));
-      return '<div class="hap-h">Members by country (' + rows.length + ')</div>'
+      return '<div class="hap-h">Members by country, from WhatsApp number (' + rows.length + ')</div>'
         + '<p class="hap-note">From the country code of the WhatsApp number in each member\'s latest access request. "Not given" means no number was left.</p>'
         + '<div class="hap-box"><table class="hap-t"><thead><tr><th>Country</th><th>Members</th><th>With access now</th></tr></thead><tbody>'
         + rows.map(function (x) { return '<tr><td>' + esc(x.country) + '</td><td>' + num(x.members) + '<span class="hap-bar" style="width:' + Math.round(60 * (x.members || 0) / mx) + 'px"></span></td><td>' + num(x.active) + '</td></tr>'; }).join('')
@@ -78,7 +102,7 @@
         + card(m.total, 'members') + card(a.active, 'with access now') + card(a.expiring_7d, 'access ends within 7 days')
         + card(a.expired, 'access ended') + card(a.never_redeemed, 'approved, no code used yet') + card(m.never_signed_in, 'approved, never signed in')
         + card(a.auto_renew_on, 'set to renew automatically') + card(m.registered, 'Google accounts signed in') + card(m.admins, 'admins') + '</div>'
-        + adminsHtml(d.admin_list || []) + countriesHtml(d.countries || [])
+        + adminsHtml(d.admin_list || []) + ipCountriesHtml(d) + countriesHtml(d.countries || [])
         + '<div class="hap-h">Learning activity</div><div class="hap-cards">'
         + card(ac.today, 'learners active today') + card(ac.last_7d, 'active in the last 7 days') + card(ac.last_30d, 'active in the last 30 days')
         + card(dv.active, 'devices registered') + card(dv.seen_24h, 'devices used in 24 hours') + card(ct.downloads_7d, 'downloads in 7 days')
@@ -275,6 +299,63 @@
     sec.addEventListener('toggle', function () { if (sec.open && !loaded) { loaded = true; preview(); list(); } });
   }
 
+  /* ---------- reply by email to a Contact us message ---------- */
+  var replied = null, repliesAt = 0, repliesBusy = false;
+  function loadReplies(force) {
+    if (repliesBusy || (!force && replied && Date.now() - repliesAt < 120000)) return;
+    repliesBusy = true;
+    rpc('owner_contact_replies').then(function (rs) {
+      replied = {}; (rs || []).forEach(function (r) { replied[r.message_id] = r; }); repliesAt = Date.now(); labelReplies();
+    }, function () { replied = replied || {}; repliesAt = Date.now(); }).then(function () { repliesBusy = false; });
+  }
+  function replyLabel(r) {
+    if (!r) return 'Reply by email';
+    var st = r.sent_at ? '' : r.failed ? ' (not sent)' : ' (sending)';
+    return 'Replied ' + fmtDate(r.replied_at) + st + ' · reply again';
+  }
+  function labelReplies() {
+    if (!replied) return;
+    var bs = document.querySelectorAll('button[data-ha-reply]');
+    for (var i = 0; i < bs.length; i++) {
+      var t = replyLabel(replied[bs[i].getAttribute('data-ha-reply')]);
+      if (bs[i].textContent !== t) bs[i].textContent = t;
+    }
+  }
+  window.__haReply = function (m, btn) {
+    if (!m || !m.id || !btn) return;
+    var row = btn.parentNode, card = row && row.parentNode;
+    if (!card) return;
+    var open = card.querySelector('.hap-reply');
+    if (open) { open.parentNode.removeChild(open); return; }
+    if (!document.getElementById('hap-css')) { var st = document.createElement('style'); st.id = 'hap-css'; st.textContent = CSS; document.head.appendChild(st); }
+    var first = String(m.name || '').trim().split(/\s+/)[0] || '';
+    var box = document.createElement('div'); box.className = 'hap-reply';
+    box.innerHTML = '<div class="hap-note" style="margin-top:0">To ' + esc(m.email) + '</div>'
+      + '<input class="hap-in" data-s maxlength="150" aria-label="Subject">'
+      + '<textarea class="hap-in" data-b maxlength="9000" aria-label="Your reply" style="margin-top:6px"></textarea>'
+      + '<div class="hap-row"><button type="button" class="hap-btn" data-go>Send reply</button><button type="button" class="hap-btn sec" data-x>Cancel</button></div>'
+      + '<div class="hap-msg" data-m></div>'
+      + '<p class="hap-note">It goes from the academy Gmail within a few minutes, with their message quoted below your words. When they answer, it comes to your Gmail.</p>';
+    card.appendChild(box);
+    var sj = box.querySelector('[data-s]'), bd = box.querySelector('[data-b]'), go = box.querySelector('[data-go]'), msg = box.querySelector('[data-m]');
+    sj.value = 'Re: ' + (m.topic ? m.topic : 'your message to Hematology Academy');
+    bd.value = 'Hi' + (first ? ' ' + first : '') + ',\n\n';
+    bd.focus(); try { bd.setSelectionRange(bd.value.length, bd.value.length); } catch (e) {}
+    box.querySelector('[data-x]').onclick = function () { box.parentNode && box.parentNode.removeChild(box); };
+    go.onclick = function () {
+      var subject = sj.value.trim(), body = bd.value.trim();
+      if (subject.length < 3) { say(msg, 'Add a subject of at least 3 characters.', 'err'); return; }
+      if (body.replace(/^hi\b[^\n]*,?/i, '').trim().length < 2) { say(msg, 'Write your reply first.', 'err'); return; }
+      go.disabled = true; say(msg, 'Sending...');
+      rpc('owner_reply_contact', { p_id: m.id, p_subject: subject, p_body: body }).then(function (r) {
+        say(msg, 'Reply queued for ' + ((r && r.email) || m.email) + '. It usually goes out within a few minutes.', 'ok');
+        sj.disabled = true; bd.disabled = true; go.style.display = 'none';
+        replied = replied || {}; replied[m.id] = { message_id: m.id, replied_at: new Date().toISOString(), sent_at: null, failed: false };
+        labelReplies(); setTimeout(function () { loadReplies(true); }, 90000);
+      }, function (e) { say(msg, 'Not sent: ' + e.message, 'err'); go.disabled = false; });
+    };
+  };
+
   /* ---------- search boxes over the console's own long lists ---------- */
   function filterTables(root) {
     var ts = root.querySelectorAll('table:not(.hap-t)');
@@ -334,6 +415,7 @@
       matchLook(people, [a, b, c]);
     }
     filterTables(root);
+    if (root.querySelector('button[data-ha-reply]')) { loadReplies(false); labelReplies(); }
   }
   var queued = false;
   function soon() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; try { place(); } catch (e) {} }); }
