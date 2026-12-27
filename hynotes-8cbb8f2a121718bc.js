@@ -73,8 +73,8 @@
     var b = document.createElement('button');
     b.type = 'button'; b.setAttribute('data-ha-hy', '1'); b.className = 'qb-toggle home-card';
     b.style.cssText = 'display:block;width:100%;max-width:520px;text-align:left;margin:4px 0 8px;padding:10px 14px;border-radius:12px;border:1px solid #1D4ED8;background:#1d4ed80f;color:inherit;font:inherit;cursor:pointer';
-    var t = document.createElement('b'); t.textContent = 'High-yield notes: USMLE and MRCP'; t.style.cssText = 'display:block;color:#1D4ED8;font-size:15px';
-    var s = document.createElement('span'); s.textContent = 'Step 1, Step 2 CK, Step 3 and MRCP, subject by subject: core tables, what examiners test, traps and a self-check';
+    var t = document.createElement('b'); t.textContent = "High-yield notes: USMLE and MRCP"; t.style.cssText = 'display:block;color:#1D4ED8;font-size:15px';
+    var s = document.createElement('span'); s.textContent = "Step 1, Step 2 CK, Step 3, MRCP Part 1 and Part 2, subject by subject: core tables, what examiners test, traps and a self-check";
     s.style.cssText = 'display:block;font-size:12.5px;opacity:.85;margin-top:2px';
     b.appendChild(t); b.appendChild(s); b.onclick = open;
     return b;
