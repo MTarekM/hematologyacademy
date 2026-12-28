@@ -23,7 +23,7 @@
 // marker is redirected once, to the same root with ?v=<BUILD>.
 //
 // BUILD is baked in at publish and must equal the build in version.json.
-const BUILD = 'z1113';
+const BUILD = 'z1114';
 const ROOT = new URL(self.registration.scope).pathname;
 const BARE = ROOT.replace(/\/$/, '');
 const SHELL = 'ha-off-shell-v1';
@@ -62,10 +62,15 @@ async function keep(name, key, res) {
   try { const c = await caches.open(name); await c.put(key, res); } catch (e) {}
 }
 
-async function networkFirst(event, key, store) {
+async function networkFirst(event, key, store, noKeep) {
   try {
     const res = await fetch(event.request);
-    if (storable(res)) event.waitUntil(keep(store, key, res.clone()));
+    if (storable(res)) {
+      const copy = res.clone();
+      // The start page is kept here only when no copy is stored yet (first visit); later builds
+      // store it together with their files at install (precache).
+      event.waitUntil((async () => { if (!noKeep || !(await fromStore(key, store))) await keep(store, key, copy); })());
+    }
     return res;
   } catch (err) {
     const hit = await fromStore(key, store);
@@ -90,7 +95,54 @@ async function cacheFirst(event, key) {
   }
 }
 
-self.addEventListener('install', () => { self.skipWaiting(); });
+// Dec 28 (offline start): the worker now saves this build's start-up files when it installs, so a
+// phone that has opened the site once online can start it offline, even before the member's bank
+// has opened and the page's own "save for offline" has run. Before this, the page was stored only
+// when it loaded under an active worker, so the first launch with no internet often showed the
+// browser's own "You're offline" screen. The page and its files are saved as one set: if any
+// start-up file cannot be fetched, nothing of the set is stored and the last working set stays.
+// For the same reason an online page load no longer replaces the stored start page by itself
+// (it used to, even when the new build's files were not saved yet).
+async function precache() {
+  const base = self.registration.scope;
+  const abs = (p) => new URL(p, base);
+  const get = async (p) => {
+    const r = await fetch(abs(p).href + (abs(p).search ? '&' : '?') + '_=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(p + ' ' + r.status);
+    return r;
+  };
+  const page = await get('index.html');
+  const html = await page.clone().text();
+  const want = new Set(['config.json', 'meta.json', 'version.json', 'admin-config.js', 'manifest.webmanifest', 'essays-index.json']);
+  const sameSite = (v) => { try { const u = new URL(v, base); return u.origin === self.location.origin && u.pathname.indexOf(ROOT) === 0 ? u.pathname.slice(ROOT.length) : null; } catch (e) { return null; } };
+  for (const m of html.matchAll(/<script[^>]+src="([^"]+)"/g)) { const r = sameSite(m[1]); if (r) want.add(r); }
+  for (const m of html.matchAll(/<link[^>]+href="([^"]+\.css)"/g)) { const r = sameSite(m[1]); if (r) want.add(r); }
+  const em = html.match(/<meta name="ha-entry" content="([^"]+)"/);
+  if (em) { const r = sameSite(em[1]); if (r) want.add(r); }
+  try {
+    const man = await (await get('offline-files.json')).json();
+    (man.shell || []).forEach((f) => { if (/^assets\/.+\.(js|css)$/.test(f.p)) want.add(f.p); });
+  } catch (e) {}
+  const files = await caches.open(FILES), shell = await caches.open(SHELL);
+  const staged = [];
+  await Promise.all([...want].map(async (rel) => {
+    const u = abs(rel), key = keyFor(u), imm = immutable(u.pathname);
+    if (imm && await files.match(key)) return;
+    const res = await fetch(u.href, { cache: imm ? 'default' : 'no-store' });
+    if (!storable(res)) throw new Error(rel + ' ' + res.status);
+    staged.push([imm ? files : shell, key, res]);
+  }));
+  for (const [c, key, res] of staged) await c.put(key, res);
+  await shell.put(keyFor(abs('index.html')), page);
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(precache().catch((e) => {
+    // Never block the update on a failed save while online: the network-first page keeps working.
+    // The page stays the last stored one, which still matches its stored files.
+    try { console.warn('[sw] start-up files not saved:', e && e.message || e); } catch (_) {}
+  }).then(() => self.skipWaiting()));
+});
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
@@ -122,7 +174,8 @@ self.addEventListener('fetch', (event) => {
       }));
       return;
     }
-    event.respondWith(networkFirst(event, keyFor(u), SHELL));
+    const k = keyFor(u);
+    event.respondWith(networkFirst(event, k, SHELL, k === u.origin + ROOT + 'index.html'));
     return;
   }
 
