@@ -1,0 +1,384 @@
+{
+ "step1": {
+  "t": "USMLE Step 1",
+  "c": [
+   "#1D4ED8",
+   "#1E3A8A"
+  ],
+  "d": "Mechanisms, pathology and pharmacology by system, mapped to the Step 1 content outline",
+  "s": [
+   [
+    "biochem",
+    "Biochemistry and genetics"
+   ],
+   [
+    "immuno",
+    "Immunology"
+   ],
+   [
+    "micro",
+    "Microbiology"
+   ],
+   [
+    "path",
+    "General pathology"
+   ],
+   [
+    "pharm",
+    "General pharmacology"
+   ],
+   [
+    "publichealth",
+    "Biostatistics, epidemiology and ethics"
+   ],
+   [
+    "cardio",
+    "Cardiovascular"
+   ],
+   [
+    "endo",
+    "Endocrine"
+   ],
+   [
+    "gi",
+    "Gastrointestinal"
+   ],
+   [
+    "heme",
+    "Haematology and oncology"
+   ],
+   [
+    "msk",
+    "Musculoskeletal, skin and connective tissue"
+   ],
+   [
+    "neuro",
+    "Neurology and special senses"
+   ],
+   [
+    "psych",
+    "Psychiatry"
+   ],
+   [
+    "renal",
+    "Renal"
+   ],
+   [
+    "repro",
+    "Reproductive"
+   ],
+   [
+    "resp",
+    "Respiratory"
+   ]
+  ]
+ },
+ "step2ck": {
+  "t": "USMLE Step 2 CK",
+  "c": [
+   "#0F766E",
+   "#134E4A"
+  ],
+  "d": "Diagnosis and next best step by subject, mapped to the Step 2 CK content outline",
+  "s": [
+   [
+    "cardiology",
+    "Cardiology"
+   ],
+   [
+    "pulm",
+    "Pulmonology and critical care"
+   ],
+   [
+    "gi",
+    "Gastroenterology and hepatology"
+   ],
+   [
+    "renal",
+    "Nephrology and urology"
+   ],
+   [
+    "endo",
+    "Endocrinology"
+   ],
+   [
+    "heme",
+    "Haematology and oncology"
+   ],
+   [
+    "id",
+    "Infectious disease"
+   ],
+   [
+    "rheum",
+    "Rheumatology and musculoskeletal"
+   ],
+   [
+    "derm",
+    "Dermatology"
+   ],
+   [
+    "neuro",
+    "Neurology"
+   ],
+   [
+    "psych",
+    "Psychiatry"
+   ],
+   [
+    "obs",
+    "Obstetrics"
+   ],
+   [
+    "gyn",
+    "Gynaecology"
+   ],
+   [
+    "peds",
+    "Paediatrics"
+   ],
+   [
+    "surg",
+    "Surgery and trauma"
+   ],
+   [
+    "em",
+    "Emergency medicine and toxicology"
+   ],
+   [
+    "ethics",
+    "Biostatistics, epidemiology and ethics"
+   ]
+  ]
+ },
+ "step3": {
+  "t": "USMLE Step 3",
+  "c": [
+   "#6D28D9",
+   "#4C1D95"
+  ],
+  "d": "Long-term management, screening, follow-up and CCS orders by subject",
+  "s": [
+   [
+    "prevent",
+    "Preventive care and screening"
+   ],
+   [
+    "cardio",
+    "Cardiology"
+   ],
+   [
+    "pulm",
+    "Pulmonology and critical care"
+   ],
+   [
+    "gi",
+    "Gastroenterology and hepatology"
+   ],
+   [
+    "renal",
+    "Nephrology"
+   ],
+   [
+    "endocrinology",
+    "Endocrinology"
+   ],
+   [
+    "heme",
+    "Haematology and oncology"
+   ],
+   [
+    "id",
+    "Infectious disease"
+   ],
+   [
+    "rheum",
+    "Rheumatology and musculoskeletal"
+   ],
+   [
+    "derm",
+    "Dermatology"
+   ],
+   [
+    "neuro",
+    "Neurology"
+   ],
+   [
+    "psych",
+    "Psychiatry"
+   ],
+   [
+    "obgyn",
+    "Obstetrics and gynaecology"
+   ],
+   [
+    "peds",
+    "Paediatrics"
+   ],
+   [
+    "em",
+    "Emergency and critical care"
+   ],
+   [
+    "ethics",
+    "Biostatistics, ethics and patient safety"
+   ],
+   [
+    "ccs",
+    "CCS case strategy"
+   ]
+  ]
+ },
+ "mrcp1": {
+  "t": "MRCP Part 1",
+  "c": [
+   "#B3141F",
+   "#7A0C14"
+  ],
+  "d": "Part 1 knowledge by specialty: mechanisms, genetics, pharmacology and the facts best-of-five questions test, UK guidance",
+  "s": [
+   [
+    "cardiology",
+    "Cardiology"
+   ],
+   [
+    "haematology",
+    "Clinical haematology"
+   ],
+   [
+    "pharm",
+    "Clinical pharmacology and toxicology"
+   ],
+   [
+    "sciences",
+    "Clinical sciences: cell biology, genetics, immunology, statistics"
+   ],
+   [
+    "derm",
+    "Dermatology"
+   ],
+   [
+    "endo",
+    "Endocrinology and metabolic medicine"
+   ],
+   [
+    "gi",
+    "Gastroenterology and hepatology"
+   ],
+   [
+    "geri",
+    "Geriatric medicine"
+   ],
+   [
+    "id",
+    "Infectious diseases and sexual health"
+   ],
+   [
+    "renal",
+    "Nephrology"
+   ],
+   [
+    "neuro",
+    "Neurology"
+   ],
+   [
+    "onc",
+    "Oncology and palliative care"
+   ],
+   [
+    "ophth",
+    "Ophthalmology"
+   ],
+   [
+    "psych",
+    "Psychiatry"
+   ],
+   [
+    "resp",
+    "Respiratory medicine"
+   ],
+   [
+    "rheum",
+    "Rheumatology"
+   ],
+   [
+    "acute",
+    "Acute medicine"
+   ]
+  ]
+ },
+ "mrcp2": {
+  "t": "MRCP Part 2",
+  "c": [
+   "#9D174D",
+   "#831843"
+  ],
+  "d": "Part 2 by specialty: data interpretation, investigation choice, next step in management and the latest UK guidance",
+  "s": [
+   [
+    "cardiology",
+    "Cardiology"
+   ],
+   [
+    "haematology",
+    "Clinical haematology"
+   ],
+   [
+    "pharm",
+    "Clinical pharmacology and toxicology"
+   ],
+   [
+    "derm",
+    "Dermatology"
+   ],
+   [
+    "endo",
+    "Endocrinology and metabolic medicine"
+   ],
+   [
+    "gi",
+    "Gastroenterology and hepatology"
+   ],
+   [
+    "geri",
+    "Geriatric medicine"
+   ],
+   [
+    "id",
+    "Infectious diseases and sexual health"
+   ],
+   [
+    "renal",
+    "Nephrology"
+   ],
+   [
+    "neuro",
+    "Neurology"
+   ],
+   [
+    "onc",
+    "Oncology and palliative care"
+   ],
+   [
+    "ophth",
+    "Ophthalmology"
+   ],
+   [
+    "psych",
+    "Psychiatry"
+   ],
+   [
+    "resp",
+    "Respiratory medicine"
+   ],
+   [
+    "rheum",
+    "Rheumatology"
+   ],
+   [
+    "acute",
+    "Acute medicine"
+   ]
+  ]
+ }
+}
