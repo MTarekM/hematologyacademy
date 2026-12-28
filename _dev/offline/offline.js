@@ -1,4 +1,5 @@
-/* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078, essentials-based Ready and kept storage z1080).
+/* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078, essentials-based Ready and kept storage z1080,
+   z1115: the worker owns the stored page (z1114 saves it with its start-up files); Ready means the device can start offline now; no repeat save prompts; help when the bank cannot open offline).
    1. After a member's bank opens online, the core (the app itself, the question bank, essays,
       conference packs) is saved on this device in the background, so the app opens with no
       internet next time. Skipped when the browser asks to save data.
@@ -33,6 +34,8 @@
   var MANIFEST = "offline-files.json";
   var BASE = new URL("./", location.href);
   var ROOTP = BASE.pathname;
+  var PAGE_KEY = BASE.origin + ROOTP + "index.html";
+
   var LABEL = { core: "question bank, essays and conference updates", lectures: "lecture pictures",
                 downloads: "lecture and guideline downloads", atlas: "atlas pictures" };
 
@@ -82,7 +85,8 @@
       var url = abs(path), k = keyFor(url);
       if (seen[k]) return;
       seen[k] = 1;
-      g[group].push({ url: url, key: k, sz: Number(sz) || 0, h: h || "", imm: immutable(new URL(url).pathname), ess: group === "core" && essential(path, k, metaKey) });
+      g[group].push({ url: url, key: k, sz: Number(sz) || 0, h: h || "", imm: immutable(new URL(url).pathname), ess: group === "core" && essential(path, k, metaKey),
+        bank: metaKey !== undefined && /^(d|s|l|x)$/.test(metaKey) });
     }
     (man.shell || []).forEach(function (f) { add("core", f.p, f.sz); });
     try {
@@ -170,7 +174,8 @@
     var have = await storedKeys(), todo = [], total = 0;
     names.forEach(function (n) {
       p.groups[n].forEach(function (it) {
-        // The page itself is always refreshed: it must match the files saved with it.
+        // The page itself is stored by the worker, only once every file it needs is here.
+        if (it.key === PAGE_KEY) return;
         if (!have[it.key] || !it.imm) { todo.push(it); total += it.sz; }
       });
     });
@@ -242,6 +247,7 @@
       if (done && complete) return;
       var r = await save(p, names, { workers: 2, prune: true, progress: function () { render(); } });
       if (!r.failed.length) { try { localStorage.setItem("ha-off-core", mark + "|" + names.length); } catch (e) {} }
+      try { if (r.failed.length) localStorage.setItem("ha-off-failed", "1"); else localStorage.removeItem("ha-off-failed"); } catch (e) {}
     } catch (e) {
       try { console.info("[offline] core save stopped:", e && e.message || e); } catch (_) {}
     }
@@ -286,6 +292,11 @@
     try { VIEW.g = await grant(); } catch (e) { VIEW.g = null; }
     if (hasCaches()) {
       try { VIEW.p = await plan(); VIEW.s = await status(VIEW.p); } catch (e) { VIEW.msg = VIEW.msg || ""; }
+      try {
+        var b = { n: 0, have: 0 };
+        if (VIEW.p) VIEW.p.groups.core.forEach(function (it) { if (it.bank) { b.n++; if (VIEW.s.have[it.key]) b.have++; } });
+        VIEW.bank = b;
+      } catch (e) { VIEW.bank = null; }
     }
     try { VIEW.est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; } catch (e) { VIEW.est = null; }
     render();
@@ -308,9 +319,15 @@
       var s = VIEW.s && VIEW.s.groups;
       if (s) {
         var c = s.core;
-        var ready = !!VIEW.g && VIEW.sw && c.essHave === c.ess && c.ess > 0;
+        /* Ready means this device can start offline now: a stored start page (the worker stores it
+           only together with all its start-up files), the offline sign-in and the question bank.
+           Files of a newer build still arriving do not make it "not ready": the stored copy opens. */
+        var bank = VIEW.bank || { n: 0, have: 0 };
+        var pageSaved = !!(VIEW.s.have && VIEW.s.have[PAGE_KEY]);
+        var ready = !!VIEW.g && VIEW.sw && pageSaved && bank.n > 0 && bank.have === bank.n;
+        var updating = ready && c.have < c.n;
         kids.push(el("p", { class: ready ? "en-ok" : "en-note", role: "status", style: "margin:6px 0 0;font-weight:700",
-          text: ready ? "Ready: this device will open the app with no internet" + (c.have < c.n ? ". New content (" + (c.n - c.have) + " files, " + mb(c.bytes - c.haveBytes) + ") is being added in the background." : ".")
+          text: ready ? "Ready: this device will open the app with no internet." + (updating ? " An update is being saved in the background; until it is, the saved copy opens offline." : "")
             : !VIEW.sw ? "Not ready yet: close the app and open it again once while online to finish setting up offline use."
             : !VIEW.g ? "Not ready yet: open the question bank once while online."
             : "Not ready yet: saving the app and question bank (" + c.essHave + " of " + c.ess + " files). Keep the app open online until this says Ready." }));
@@ -326,7 +343,7 @@
           if (t.have < t.n) { missing.push(LABEL[n] + " (" + mb(t.bytes - t.haveBytes) + ")"); rest += t.bytes - t.haveBytes; }
         });
         var all2 = wantsAll();
-        kids.push(line(missing.length ? (all2 ? "New since your last save: " : "Not saved yet: ") + missing.join(", ") + "."
+        kids.push(line(missing.length ? (all2 ? "New since your last save, being saved by itself: " : "Not saved yet: ") + missing.join(", ") + "."
           : "Lecture pictures, downloads and atlas pictures are saved too (" + mb(all) + ")."));
         if (all2) kids.push(line("New content is saved by itself each time you open the app online."));
         var run = RUN;
@@ -339,7 +356,12 @@
         } else {
           var btns = [];
           var coreMissing = c.have < c.n;
-          if ((missing.length || (coreMissing && all2)) && VIEW.g) btns.push(el("button", { type: "button", class: "en-mini", text: (all2 ? "Update saved copy (" : "Save everything (") + mb(rest + (coreMissing ? c.bytes - c.haveBytes : 0)) + ")", on: saveAll }));
+          // After Save everything, new content is saved by itself on each online open, so the
+          // button only comes back when that last save could not finish.
+          var lastFailed = false;
+          try { lastFailed = localStorage.getItem("ha-off-failed") === "1"; } catch (e) {}
+          if (VIEW.g && ((!all2 && missing.length) || (all2 && lastFailed && (missing.length || coreMissing))))
+            btns.push(el("button", { type: "button", class: "en-mini", text: (all2 ? "Retry saving (" : "Save everything (") + mb(rest + (coreMissing ? c.bytes - c.haveBytes : 0)) + ")", on: saveAll }));
           if (s.lectures.have + s.downloads.have + s.atlas.have > 0) {
             btns.push(el("button", { type: "button", class: "en-mini en-mini-ghost", text: VIEW.armed ? "Press again to remove" : "Remove pictures and downloads", on: removeAll }));
           }
@@ -375,7 +397,7 @@
     if (RUN) RUN.big = true;
     render();
     var r = await pr;
-    if (!r.stop && !r.failed.length) { try { localStorage.setItem("ha-off-all", "1"); } catch (e) {} }
+    if (!r.stop && !r.failed.length) { try { localStorage.setItem("ha-off-all", "1"); localStorage.removeItem("ha-off-failed"); } catch (e) {} }
     VIEW.msg = r.stop ? VIEW.msg : (r.failed.length ? r.failed.length + " files could not be saved. Press Save again to retry them." : "Everything is saved for offline use.");
     await refresh();
   }
@@ -453,12 +475,37 @@
     setTimeout(function () { try { n.remove(); } catch (e) {} }, 5000);
   }
 
+  /* ---------- help when the bank cannot open offline ---------- */
+  function bankHelp() {
+    var off = navigator.onLine === false || !!window.__haOfflineMode;
+    // Take away a help line whose error is gone (the app redraws), or once the network is back.
+    var old = document.querySelectorAll('[data-ha-offline-help="1"]');
+    for (var j = 0; j < old.length; j++) {
+      var pv = old[j].previousElementSibling;
+      if (!off || !pv || (pv.textContent || "").indexOf("Could not open the bank") !== 0) { try { old[j].remove(); } catch (e) {} }
+    }
+    if (!off) return;
+    var cands = document.querySelectorAll("p, div, span");
+    for (var i = 0; i < cands.length; i++) {
+      var e = cands[i];
+      if (e.children && e.children.length) continue;
+      var t = e.textContent || "";
+      if (t.indexOf("Could not open the bank") !== 0) continue;
+      var nx = e.nextElementSibling;
+      if (nx && nx.getAttribute && nx.getAttribute("data-ha-offline-help") === "1") continue;
+      var h = el("p", { class: "en-note", role: "status", "data-ha-offline-help": "1", style: "margin:6px 0 0",
+        text: "You are offline, and part of the question bank is not saved on this phone yet. Connect to the internet, open the question bank once, and wait until Offline use on your profile says Ready. After that it opens here without internet." });
+      if (e.parentNode) e.parentNode.insertBefore(h, e.nextSibling);
+    }
+  }
+
   var tick = 0;
   function poll() {
     tick++;
     try { mount(); } catch (e) {}
     try { note(); } catch (e) {}
     try { gateBox(); } catch (e) {}
+    try { bankHelp(); } catch (e) {}
     if (window.__haAppReady && !autoTried && !poll.auto) { poll.auto = 1; setTimeout(function () { poll.auto = 0; autoCore(); }, 4000); }
   }
   try {
@@ -467,6 +514,7 @@
   } catch (e) {}
   setInterval(poll, 2000);
   window.addEventListener("online", function () { autoTried = false; poll(); });
+  try { if (navigator.onLine !== false) setTimeout(function () { grant().then(function (g) { if (g) persisted(true); }); }, 3000); } catch (e) {}
   window.addEventListener("offline", function () { poll(); });
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState !== "visible" || RUN) return;
