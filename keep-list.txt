@@ -3507,3 +3507,4 @@ assets/app-cc910330768cc2fe.js             # served app chunk (admin lists load 
 admin-plus-c2dbee89f091ea5e.js             # named by the served page (admin statistics, renewal, email all, replies, countries)
 assets/index-e432532f34d7139d.js           # served entry (z1105, offline)
 assets/index-bf81b86da3f5ed79.js           # ROLLBACK - entry before z1105
+offline-3d7621cf07f8faf2.js                # named by the served page (script src, offline use, z1115)

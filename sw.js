@@ -23,7 +23,7 @@
 // marker is redirected once, to the same root with ?v=<BUILD>.
 //
 // BUILD is baked in at publish and must equal the build in version.json.
-const BUILD = 'z1114';
+const BUILD = 'z1115';
 const ROOT = new URL(self.registration.scope).pathname;
 const BARE = ROOT.replace(/\/$/, '');
 const SHELL = 'ha-off-shell-v1';
@@ -60,6 +60,46 @@ async function fromStore(key, first) {
 }
 async function keep(name, key, res) {
   try { const c = await caches.open(name); await c.put(key, res); } catch (e) {}
+}
+
+// ---------- the help page for an offline start with nothing stored (z1115) ----------
+// When there is no network and no stored start page, the browser used to show its own bare
+// "You're offline" screen. The worker now answers with this page instead: what is missing, why,
+// and the three steps that fix it. It is built here, so it needs nothing stored.
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+async function savedCount() {
+  let n = 0;
+  for (const name of KEEP) { try { const c = await caches.open(name); n += (await c.keys()).length; } catch (e) {} }
+  return n;
+}
+async function helpPage() {
+  const n = await savedCount();
+  const why = n > 0
+    ? 'Part of the app is saved on this phone, but not the start page yet, so it cannot open without internet this time.'
+    : 'This phone has no saved copy of the app. Either it was never saved here, or the phone cleared it to free space.';
+  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="theme-color" content="#b3141f"><title>Hematology Academy: needs internet once</title>' +
+    '<style>body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff7f7;color:#2b0d10}' +
+    'main{max-width:520px;margin:0 auto;padding:28px 20px}h1{font-size:22px;margin:10px 0 6px;color:#b3141f}' +
+    '.logo{width:56px;height:56px;border-radius:50%;background:#b3141f;display:flex;align-items:center;justify-content:center}' +
+    '.logo i{width:28px;height:28px;border:5px solid #fff;border-radius:50%;box-sizing:border-box;display:block;position:relative}' +
+    '.logo i:after{content:"";position:absolute;left:6px;top:6px;width:6px;height:6px;border-radius:50%;background:#fff}' +
+    'ol{padding-left:22px;margin:8px 0}li{margin:6px 0}.card{background:#fff;border:1px solid #f0c9cc;border-radius:12px;padding:14px 16px;margin:14px 0}' +
+    'button{font:inherit;font-weight:700;background:#b3141f;color:#fff;border:0;border-radius:10px;padding:12px 18px;width:100%;margin-top:8px}' +
+    'small{color:#6b4a4d}</style></head><body><main><div class="logo"><i></i></div>' +
+    '<h1>You are offline, and the app is not saved on this phone yet</h1>' +
+    '<p>' + esc(why) + '</p>' +
+    '<div class="card"><b>To use Hematology Academy without internet:</b><ol>' +
+    '<li>Connect to the internet and open the app.</li>' +
+    '<li>Open the question bank once.</li>' +
+    '<li>Go to your profile. Under <b>Offline use</b>, wait until it says <b>Ready</b>.</li></ol>' +
+    'After that, it opens without internet for 30 days from your last online open.</div>' +
+    '<p><small>So the phone keeps the copy, install the app from Chrome\'s menu (Install app or Add to Home screen), and keep some free space on the phone.</small></p>' +
+    '<button type="button" onclick="location.reload()">Try again</button>' +
+    '<p><small>This page reloads by itself when the internet is back.</small></p>' +
+    '<script>addEventListener("online",function(){location.reload()})<\/script>' +
+    '</main></body></html>';
+  return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
 async function networkFirst(event, key, store, noKeep) {
@@ -175,7 +215,8 @@ self.addEventListener('fetch', (event) => {
       return;
     }
     const k = keyFor(u);
-    event.respondWith(networkFirst(event, k, SHELL, k === u.origin + ROOT + 'index.html'));
+    // No network and nothing stored for this page: the help page, not the browser's bare offline screen.
+    event.respondWith(networkFirst(event, k, SHELL, k === u.origin + ROOT + 'index.html').catch(() => helpPage()));
     return;
   }
 
