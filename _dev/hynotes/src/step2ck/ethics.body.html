@@ -1,0 +1,128 @@
+<!--title:Biostatistics, epidemiology and ethics-->
+<!--search:High-yield USMLE Step 2 CK biostatistics, epidemiology, ethics and patient safety notes in our own words: sensitivity, specificity, predictive values, likelihood ratios, pre- and post-test probability, NNT and NNH, relative and absolute risk, odds ratio, study designs and bias, confounding, lead-time and length-time bias, hypothesis testing, p values and confidence intervals, power, screening principles, prevention levels, informed consent, capacity, surrogate decision makers, advance directives and DNR, minors and confidentiality, mandatory reporting, disclosure of errors, patient safety and root cause analysis, conflicts of interest, gifts, impaired colleagues, interpreters, end-of-life care, brain death and organ donation, as next-best-step chains with a self-check.-->
+<header><div class="k">USMLE Step 2 CK · High-yield notes · Biostatistics, epidemiology and ethics</div><h1>Biostatistics, epidemiology and ethics</h1>
+<p>Biostatistics questions are arithmetic with a 2×2 table; draw it every time. Ethics questions reward the answer that respects the capable patient, talks to them first, and is honest.</p></header>
+<nav><a href="#tests">Test accuracy</a><a href="#risk">Risk measures</a><a href="#design">Study design</a><a href="#bias">Bias</a><a href="#stats">Statistics</a><a href="#screen">Screening</a><a href="#consent">Consent</a><a href="#conf">Confidentiality</a><a href="#eol">End of life</a><a href="#safe">Safety &amp; conduct</a><a href="#quiz">Self-check</a></nav>
+<main>
+
+<h2 id="tests"><span class="n">1</span>Diagnostic test accuracy</h2>
+<div class="tw"><table><tr><th></th><th>Disease present</th><th>Disease absent</th></tr>
+<tr><td>Test positive</td><td>a (true positive)</td><td>b (false positive)</td></tr>
+<tr><td>Test negative</td><td>c (false negative)</td><td>d (true negative)</td></tr></table></div>
+<ul><li><b>Sensitivity</b> = a/(a+c): how many sick people test positive. High sensitivity, negative result rules out (good screening test).</li>
+<li><b>Specificity</b> = d/(b+d): how many healthy people test negative. High specificity, positive result rules in (good confirmatory test).</li>
+<li><b>Positive predictive value</b> = a/(a+b); <b>negative predictive value</b> = d/(c+d). Predictive values change with prevalence: higher prevalence raises PPV and lowers NPV. Sensitivity and specificity don't change with prevalence.</li>
+<li><b>Moving the cut-off:</b> lowering the threshold for "positive" raises sensitivity and lowers specificity (more false positives, fewer false negatives).</li>
+<li><b>Likelihood ratios:</b> LR+ = sensitivity/(1 − specificity); LR− = (1 − sensitivity)/specificity. Post-test odds = pre-test odds × LR. LR+ over 10 or LR− under 0.1 changes probability a lot.</li>
+<li><b>Odds and probability:</b> odds = p/(1 − p); p = odds/(1 + odds).</li>
+<li><b>Two tests in series</b> (both must be positive) raise specificity; in parallel (either positive) raise sensitivity.</li>
+<li><b>Precision vs accuracy:</b> precision is reproducibility (random error lowers it); accuracy is closeness to truth (systematic error lowers it).</li></ul>
+
+<h2 id="risk"><span class="n">2</span>Risk measures</h2>
+<ul><li><b>From a cohort or trial:</b> incidence in exposed (Ie) and unexposed (Iu).</li>
+<li><b>Relative risk</b> = Ie/Iu. <b>Attributable risk</b> (absolute risk difference) = Ie − Iu. <b>Relative risk reduction</b> = (Iu − Ie)/Iu for a treatment. <b>Absolute risk reduction</b> = control rate − treatment rate.</li>
+<li><b>Number needed to treat</b> = 1/ARR. <b>Number needed to harm</b> = 1/absolute risk increase. Round NNT up.</li>
+<li><b>Odds ratio</b> (case-control) = ad/bc; approximates relative risk when the disease is rare.</li>
+<li><b>Attributable risk percent</b> = (RR − 1)/RR.</li>
+<li><b>Incidence vs prevalence:</b> incidence counts new cases over time; prevalence counts all current cases. Prevalence ≈ incidence × duration. A new treatment that prolongs life without cure raises prevalence; a cure lowers it.</li>
+<li><b>Mortality rates:</b> case fatality (deaths among those with disease), crude mortality (deaths in population), standardised for age.</li></ul>
+
+<h2 id="design"><span class="n">3</span>Study designs</h2>
+<div class="tw"><table><tr><th>Design</th><th>Starts with</th><th>Measure</th><th>Strength or weakness</th></tr>
+<tr><td>Case report or series</td><td>Interesting patients</td><td>None</td><td>Generates hypotheses</td></tr>
+<tr><td>Cross-sectional</td><td>A population at one time</td><td>Prevalence</td><td>Can't show which came first</td></tr>
+<tr><td>Ecological</td><td>Populations, not individuals</td><td>Correlation</td><td>Ecological fallacy</td></tr>
+<tr><td>Case-control</td><td>Outcome (cases vs controls), looks back at exposure</td><td>Odds ratio</td><td>Good for rare diseases; recall bias</td></tr>
+<tr><td>Cohort (prospective or retrospective)</td><td>Exposure, follows to outcome</td><td>Relative risk, incidence</td><td>Good for rare exposures; loss to follow-up</td></tr>
+<tr><td>Randomised controlled trial</td><td>Random allocation to intervention</td><td>RR, ARR, NNT</td><td>Best for causation; costly, may not generalise</td></tr>
+<tr><td>Crossover</td><td>Each subject gets both treatments with washout</td><td>Within-person comparison</td><td>Carry-over effects</td></tr>
+<tr><td>Meta-analysis</td><td>Pooled studies</td><td>Summary effect</td><td>Only as good as the studies; publication bias</td></tr></table></div>
+<ul><li><b>Trial phases:</b> I (safety, dosing, small healthy group), II (efficacy and side effects in patients), III (compared with standard in large groups), IV (post-marketing surveillance).</li>
+<li><b>Intention-to-treat</b> analysis keeps patients in their assigned group (preserves randomisation); per-protocol analyses only those who completed.</li>
+<li><b>Non-inferiority trials:</b> a new treatment not worse by more than a set margin.</li>
+<li><b>Hill criteria</b> for causation: strength, consistency, temporality (the only essential one), dose-response, plausibility, specificity, coherence, experiment, analogy.</li></ul>
+
+<h2 id="bias"><span class="n">4</span>Bias and confounding</h2>
+<ul><li><b>Selection bias:</b> sampling not representative (Berkson: hospital controls; healthy worker effect; non-response; loss to follow-up). Fix: randomisation, population sampling.</li>
+<li><b>Recall bias:</b> cases remember exposures better (case-control). <b>Measurement bias:</b> faulty instruments or unequal measurement. <b>Observer bias:</b> investigator knows the group (fix: blinding). <b>Hawthorne effect:</b> behaviour changes when observed. <b>Pygmalion effect:</b> researcher's beliefs influence outcome.</li>
+<li><b>Lead-time bias:</b> screening finds disease earlier so survival seems longer without real benefit (fix: compare mortality, not survival time).</li>
+<li><b>Length-time bias:</b> screening finds slow-growing disease more often (fix: randomised screening trials).</li>
+<li><b>Procedure bias:</b> groups not treated equally. <b>Attrition bias:</b> dropouts differ.</li>
+<li><b>Confounding:</b> a third factor linked to both exposure and outcome (coffee and lung cancer through smoking). Fix: randomisation, matching, restriction, stratified analysis, multivariable adjustment.</li>
+<li><b>Effect modification:</b> the effect differs by levels of a third variable; it is a real finding, not a bias (report separately).</li>
+<li><b>Regression to the mean:</b> extreme values move toward average on repeat measurement.</li></ul>
+
+<h2 id="stats"><span class="n">5</span>Statistics</h2>
+<ul><li><b>Null hypothesis:</b> no difference. <b>Type I error (α):</b> rejecting a true null (false positive); p value is the chance of results this extreme if the null is true; usually α = 0.05. <b>Type II error (β):</b> missing a real difference (false negative).</li>
+<li><b>Power</b> = 1 − β: raised by larger sample, larger effect size, less variability, higher α.</li>
+<li><b>Confidence interval:</b> 95% CI for a difference that includes 0, or for a ratio that includes 1, is not significant. Non-overlapping CIs of two groups suggest a significant difference.</li>
+<li><b>Normal distribution:</b> mean = median = mode; ±1 SD 68%, ±2 SD 95%, ±3 SD 99.7%. Positive skew (tail right): mean over median over mode. Negative skew: reverse.</li>
+<li><b>Choosing tests:</b> two group means: t-test (paired for before and after); three or more means: ANOVA; categorical data: chi-square (Fisher exact for small numbers); two continuous variables: correlation (Pearson r from −1 to 1; r² is the variance explained) or regression; survival: Kaplan-Meier with log-rank test, Cox model for hazard ratios; non-normal data: non-parametric tests (Mann-Whitney, Wilcoxon, Kruskal-Wallis).</li>
+<li><b>Standard error</b> = SD/√n; shrinks with larger samples.</li>
+<li><b>Statistical vs clinical significance:</b> a tiny difference can be significant in huge samples; always look at the absolute effect.</li>
+<li><b>Reliability:</b> inter-rater agreement (kappa). <b>Validity:</b> measures what it claims.</li></ul>
+
+<h2 id="screen"><span class="n">6</span>Prevention and screening</h2>
+<ul><li><b>Levels:</b> primary prevents disease (vaccines, smoking cessation), secondary detects early (screening), tertiary reduces harm from established disease (rehab, diabetic foot care), quaternary prevents overmedicalisation.</li>
+<li><b>Good screening target:</b> common, serious, long preclinical phase, effective early treatment, acceptable affordable test with good sensitivity, benefit shown in mortality.</li>
+<li><b>Herd immunity</b> threshold depends on transmissibility (R0).</li>
+<li><b>Outbreak investigation:</b> confirm the outbreak and diagnosis, case definition, count cases, describe by time, place and person (epidemic curve), hypothesis, test, control, communicate.</li>
+<li><b>Reportable diseases:</b> report to the health department (e.g., TB, syphilis, gonorrhea, chlamydia, HIV, measles, pertussis, hepatitis, foodborne outbreaks); partner notification is done by health departments without naming the patient.</li></ul>
+
+<h2 id="consent"><span class="n">7</span>Consent and decision-making</h2>
+<ul><li><b>Informed consent:</b> diagnosis, nature of the procedure, risks, benefits, alternatives (including no treatment), chance to ask questions; voluntary; capable patient. Signed form doesn't replace the conversation.</li>
+<li><b>Exceptions:</b> emergency with no capacity and no surrogate (implied consent), therapeutic privilege (rare), patient waiver, public health threat.</li>
+<li><b>Capacity:</b> decision-specific clinical judgement by any physician: understands, appreciates, reasons, communicates a choice. Competence is a legal ruling by a court. Psychiatric illness doesn't remove capacity automatically.</li>
+<li><b>A capable adult can refuse</b> any treatment, including life-saving (Jehovah's Witness refusing blood). Explore reasons, correct misunderstandings, offer alternatives (cell salvage, erythropoietin), document.</li>
+<li><b>Surrogate order (when no advance directive or power of attorney):</b> health care power of attorney (durable), then spouse, adult children, parents, siblings, others (varies by state). Surrogate uses substituted judgement (what the patient would want), then best interests.</li>
+<li><b>Advance directives:</b> living will and power of attorney; POLST for seriously ill. Most recent clearly expressed wish of the patient wins over family wishes.</li>
+<li><b>Interpreters:</b> use professional interpreters, not family members (especially not children).</li>
+<li><b>Minors:</b> parental consent usually required. Exceptions without parents: emergencies, contraception, STI testing and treatment, prenatal care (most states), substance use treatment; emancipated minors (married, military, financially independent, parent). Abortion rules vary by state. Parents can't refuse life-saving treatment for a child (seek court order; in emergency, treat).</li>
+<li><b>Pregnant patient:</b> a capable woman can refuse treatment that would benefit the fetus (cesarean).</li>
+<li><b>Research:</b> IRB approval, informed consent, right to withdraw.</li></ul>
+
+<h2 id="conf"><span class="n">8</span>Confidentiality and reporting</h2>
+<ul><li><b>Keep information private</b> unless the patient agrees. Don't share with family without permission; don't discuss in public places.</li>
+<li><b>Exceptions (must disclose):</b> serious threat to an identifiable third party (Tarasoff), suicidal or homicidal patients, reportable infectious diseases, child abuse and elder abuse (mandatory), gunshot and stab wounds (most states), impaired drivers (state rules; epilepsy, dementia: encourage self-report, follow state law).</li>
+<li><b>Intimate partner violence in adults:</b> screen privately, offer resources and safety plan; reporting not mandatory in most states without consent.</li>
+<li><b>HIV-positive patient who won't tell partner:</b> encourage, then notify public health (partner notification) as the law allows.</li>
+<li><b>Requests for records:</b> patients have a right to their records.</li>
+<li><b>Employers, insurers, police:</b> need patient authorisation (except court orders or legal requirements).</li>
+<li><b>Genetic information:</b> GINA protects against discrimination in health insurance and employment (not life insurance). Encourage patients to inform at-risk relatives; physician doesn't tell relatives without consent except rare serious cases.</li></ul>
+
+<h2 id="eol"><span class="n">9</span>End-of-life care</h2>
+<ul><li><b>Withholding and withdrawing</b> treatment are ethically the same; patients or surrogates may stop any treatment, including ventilation, dialysis, artificial nutrition.</li>
+<li><b>DNR:</b> applies only to CPR; doesn't mean "do not treat" otherwise; review before surgery.</li>
+<li><b>Double effect:</b> giving opioids to relieve pain or dyspnea is right even if death may come sooner, when intent is comfort.</li>
+<li><b>Physician-assisted death:</b> legal only in some states with strict criteria; euthanasia illegal in all US states.</li>
+<li><b>Futile treatment:</b> physicians are not obliged to give treatment with no benefit; follow institutional policy and ethics consultation.</li>
+<li><b>Brain death:</b> legally dead; family consent not needed to stop support but compassionate communication is; organ procurement organisation approaches the family, not the treating team.</li>
+<li><b>Hospice:</b> life expectancy 6 months or less; comfort focus. Palliative care can start at any stage alongside cure-directed treatment.</li>
+<li><b>Breaking bad news:</b> private setting, find out what they know, ask how much they want to know, give information in small pieces, respond to emotions, plan next steps.</li>
+<li><b>Patient asks "how long do I have?":</b> honest range, acknowledge uncertainty.</li>
+<li><b>Family asks not to tell the patient:</b> explore why; patient has a right to information, unless the patient chose not to know.</li></ul>
+
+<h2 id="safe"><span class="n">10</span>Patient safety and professional conduct</h2>
+<ul><li><b>Medical errors:</b> disclose to the patient promptly and honestly, apologise, explain what will be done, report through institutional systems; this is required even if no harm resulted (near misses are reported too).</li>
+<li><b>Systems approach:</b> root cause analysis focuses on processes, not blame; checklists, standardised handoffs (I-PASS, SBAR), read-back of verbal orders, forcing functions, avoiding look-alike sound-alike names. Swiss cheese model: errors pass through several failed defences.</li>
+<li><b>Error types:</b> active (at the point of care) vs latent (system design); diagnostic errors from anchoring, premature closure, availability bias.</li>
+<li><b>Quality improvement:</b> PDSA cycles; process, outcome and balancing measures.</li>
+<li><b>Impaired or incompetent colleague:</b> patient safety first: report to the appropriate authority (supervisor, program director, physician health program); don't confront only.</li>
+<li><b>Gifts:</b> small gifts from patients may be accepted if they don't influence care; decline large or cash gifts. Industry gifts: only modest educational items; no personal gifts.</li>
+<li><b>Romantic relationships:</b> never with current patients; with former patients, only if no exploitation (never in psychiatry).</li>
+<li><b>Treating family or self:</b> avoid except emergencies or minor problems.</li>
+<li><b>Conflict of interest:</b> disclose; patient interest comes first.</li>
+<li><b>Angry patient:</b> listen and acknowledge feelings before explaining. Patient requests an unnecessary test or antibiotic: explore concerns, explain why not, don't simply comply.</li>
+<li><b>Conscientious objection:</b> physicians may decline certain procedures but must refer and not abandon the patient, and must provide emergency care.</li>
+<li><b>Termination of the relationship:</b> give notice and help find another physician.</li>
+<li><b>Mistakes by others:</b> discuss with the colleague first, then report if needed; never conceal.</li>
+<li><b>Social media:</b> no patient information; no relationships with patients.</li></ul>
+
+<h2 id="quiz"><span class="n">✓</span>Self-check</h2>
+<div class="q" data-a="1"><p><b>1.</b> A test has sensitivity 90% and specificity 80%. Disease prevalence rises in the tested population. What happens?</p><button>Sensitivity rises</button><button>PPV rises, NPV falls</button><button>Specificity falls</button><button>Nothing changes</button><div class="ex">Predictive values depend on prevalence.</div></div>
+<div class="q" data-a="3"><p><b>2.</b> Stroke risk falls from 10% to 6% with a drug. NNT?</p><button>4</button><button>10</button><button>17</button><button>25</button><div class="ex">ARR is 4%, so NNT = 1/0.04 = 25.</div></div>
+<div class="q" data-a="0"><p><b>3.</b> A screening test seems to prolong survival from diagnosis but doesn't change age at death. Bias?</p><button>Lead-time bias</button><button>Recall bias</button><button>Selection bias</button><button>Confounding</button><div class="ex">Earlier diagnosis lengthens measured survival only.</div></div>
+<div class="q" data-a="2"><p><b>4.</b> A 16-year-old asks for STI testing and doesn't want her parents told. Next step?</p><button>Call her parents first</button><button>Refuse without consent</button><button>Test and treat confidentially</button><button>Get a court order</button><div class="ex">Minors can consent to STI care.</div></div>
+<div class="q" data-a="1"><p><b>5.</b> A medication error caused no harm. What should the physician do?</p><button>Nothing since no harm occurred</button><button>Tell the patient and report it through the safety system</button><button>Tell only the nurse manager</button><button>Document privately</button><div class="ex">Disclose and report all errors and near misses.</div></div>
+<p class="foot">Hematology Academy high-yield notes, written in our own words. Coverage mapped to the USMLE Step 2 CK content outline, AMA Code of Medical Ethics and USPSTF principles. No text, tables or figures copied from any review book.</p>
+</main>
