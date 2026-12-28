@@ -23,22 +23,21 @@
   function mount(el, o) {
     var A = o.adapter, C = o.config, tab = 'plans'; el.classList.add('pw');
     function status() {
-      return h('div', { class: 'pw-status' + (C.paymentsActive ? ' live' : ''), role: 'status' }, [h('span', { text: C.paymentsActive ? 'Payments are active.' : 'Payments are not active yet. Checkout opens once the payment account is connected. Nothing can be charged now.' })]);
+      return h('div', { class: 'pw-status live', role: 'status' }, [h('span', { text: 'Access is free for everyone. Paying is optional: it helps keep the servers running.' })]);
     }
     function plans() {
       var wrap = h('div', { class: 'pw-plans' });
       C.plans.forEach(function (p) {
         var best = p.id === 'yearly';
-        var btn = h('button', { class: 'pw-btn', text: C.paymentsActive ? 'Subscribe' : 'Checkout not open yet', onclick: function () { checkout(p); } });
-        if (!C.paymentsActive) btn.setAttribute('disabled', 'disabled');
+        var btn = h('button', { class: 'pw-btn', text: 'Support by card', onclick: function () { location.href = './membership.html'; } });
         wrap.appendChild(h('div', { class: 'pw-card' + (best ? ' best' : '') }, [
-          best ? h('span', { class: 'pw-badge', text: 'Best value' }) : h('span'),
-          h('h2', { text: p.name }), h('div', { class: 'pw-price' }, [money(p.amountEgp), h('small', { text: ' / ' + p.period }), p.usd ? h('small', { class: 'pw-usd', text: ' ' + p.usd }) : h('span')]),
-          h('div', { class: 'pw-note', text: best ? '12 months of access, 12 for the price of 10' : 'One month of access' }),
-          h('ul', {}, [h('li', { text: 'All four exam tracks' }), h('li', { text: 'Study planner and progress tracking' }), h('li', { text: 'Department members only' })]), btn]));
+          h('span'),
+          h('h2', { text: p.name + ' support' }), h('div', { class: 'pw-price' }, [money(p.amountEgp), h('small', { text: ' / ' + p.period }), p.usd ? h('small', { class: 'pw-usd', text: ' ' + p.usd }) : h('span')]),
+          h('div', { class: 'pw-note', text: best ? 'Optional support for a year' : 'Optional support for a month' }),
+          h('ul', {}, [h('li', { text: 'Helps keep the servers running' }), h('li', { text: 'Your access stays free either way' }), h('li', { text: 'Card payment through XPay' })]), btn]));
       });
-      var box = h('div', { class: 'pw-box' }, [h('h2', { text: 'Payment methods' }), h('div', { class: 'pw-methods' }, C.methods.map(function (m) { return h('span', { class: 'pw-method', text: m.label + (m.available ? '' : ' (not connected yet)') }); })),
-        (function(){ var mn = h('div', { class: 'pw-note' }); mn.innerHTML = C.methodsNote || 'Payment details and renewal terms will appear here once payments are connected.'; return mn; })()]);
+      var box = h('div', { class: 'pw-box' }, [h('h2', { text: 'Ways to support (optional)' }), h('div', { class: 'pw-methods' }, C.methods.map(function (m) { return h('span', { class: 'pw-method', text: m.label }); })),
+        (function(){ var mn = h('div', { class: 'pw-note' }); mn.innerHTML = 'InstaPay and card support through XPay are both optional. Card support opens on the <a href="./membership.html">membership page</a>. If you support by InstaPay, you can WhatsApp your receipt to <a href="https://wa.me/201100724183" target="_blank" rel="noopener">+201100724183</a> so we can thank you.'; return mn; })()]);
       return h('div', {}, [wrap, h('div', { style: 'height:14px' }), box]);
     }
     function checkout(p) { settle(A.startCheckout(p.id, 'card')).then(function (r) { if (r && r.url) location.href = r.url; }); }
@@ -74,13 +73,13 @@
     }
     function render() {
       el.innerHTML = '';
-      el.appendChild(h('h1', { text: 'Membership' })); el.appendChild(h('p', { class: 'pw-sub', text: 'Structured haematology exam preparation for the department.' }));
+      el.appendChild(h('h1', { text: 'Membership' })); el.appendChild(h('p', { class: 'pw-sub', text: 'Structured haematology exam preparation, free for everyone.' }));
       el.appendChild(status());
       var tabs = h('div', { class: 'pw-tabs', role: 'tablist' });
-      [['plans', 'Plans'], ['access', 'My access'], ['promo', 'Promo code']].forEach(function (t) { tabs.appendChild(h('button', { class: 'pw-tab', role: 'tab', 'aria-selected': String(tab === t[0]), text: t[1], onclick: function () { tab = t[0]; render(); } })); });
+      [['plans', 'Support'], ['access', 'My access'], ['promo', 'Promo code']].forEach(function (t) { tabs.appendChild(h('button', { class: 'pw-tab', role: 'tab', 'aria-selected': String(tab === t[0]), text: t[1], onclick: function () { tab = t[0]; render(); } })); });
       el.appendChild(tabs);
       el.appendChild(tab === 'plans' ? plans() : tab === 'access' ? access() : promo());
-      el.appendChild(h('div', { class: 'pw-foot', text: 'Questions about access or billing: ' + (C.support || 'contact the course owner') + '. Access is for approved department members only.' }));
+      el.appendChild(h('div', { class: 'pw-foot', text: 'Questions: ' + (C.support || 'contact the course owner') + '. Access is free for everyone; support is optional.' }));
     }
     render(); return { render: render, setTab: function (t) { tab = t; render(); } };
   }

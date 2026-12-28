@@ -24,6 +24,7 @@ alter table public.xpay_orders enable row level security;
 drop policy if exists xpay_orders_own on public.xpay_orders;
 create policy xpay_orders_own on public.xpay_orders for select to authenticated using (user_id = auth.uid());
 revoke insert, update, delete on public.xpay_orders from anon, authenticated;
+grant select, insert, update on public.xpay_orders to service_role;  -- the payment server writes orders (missing at first, so checkout got 403 on Dec 27)
 
 -- Gives the paid days the same way the Admin screen's owner_grant does (members + entitlements,
 -- added on top of any access the member still has), recorded with source 'xpay' and the amount.
