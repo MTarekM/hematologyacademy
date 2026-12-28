@@ -1,0 +1,4 @@
+<script>
+document.querySelectorAll('.q').forEach(function(q){var a=+q.dataset.a;q.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){if(q.classList.contains('done'))return;q.classList.add('done');b.classList.add(i===a?'ok':'no');q.querySelectorAll('button')[a].classList.add('ok');};});});
+</script>
+</body></html>
