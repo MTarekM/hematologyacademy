@@ -23,8 +23,39 @@
     mrcp1: { 'Cardiology': 14, 'Clinical pharmacology': 15, 'Clinical sciences': 25, 'Dermatology': 8, 'Endocrinology': 14, 'Gastroenterology': 14, 'Geriatric medicine': 8, 'Haematology': 10, 'Infectious diseases': 14, 'Neurology': 14, 'Oncology': 5, 'Medical ophthalmology': 4, 'Palliative medicine': 4, 'Psychiatry': 9, 'Renal medicine': 14, 'Respiratory medicine': 14, 'Rheumatology': 14 },
     mrcp2: { 'Cardiology': 19, 'Clinical pharmacology': 18, 'Dermatology': 9, 'Endocrinology': 19, 'Gastroenterology': 19, 'Geriatric medicine': 9, 'Haematology': 9, 'Infectious diseases': 19, 'Medical ophthalmology': 3, 'Neurology': 17, 'Oncology': 6, 'Palliative medicine': 3, 'Psychiatry': 3, 'Renal medicine': 19, 'Respiratory medicine': 19, 'Rheumatology': 9 },
     abh: { 'Neoplastic disorders': 35, 'Coagulation': 27, 'Hematopoietic system': 25, 'Cellular therapy': 8, 'Transfusion medicine': 5 },
-    frcpath: { 'Blood transfusion': 25, 'General haematology': 25, 'Haematological oncology': 25, 'Haemostasis and thrombosis': 25 }
+    frcpath: { 'Blood transfusion': 25, 'General haematology': 25, 'Haematological oncology': 25, 'Haemostasis and thrombosis': 25 },
+    eha: { 'Non-malignant haematology': 21, 'Myeloid malignancies': 20, 'Lymphoid and plasma cell disorders': 23, 'Treatment': 13, 'Laboratory diagnosis': 12, 'Thrombosis and haemostasis': 10, 'Transfusion medicine': 10, 'General skills': 8 },
+    // EBMT publishes no weights: equal shares across the transplant syllabus areas.
+    ebmt: { 'Indications': 1, 'Donor, HLA and graft': 1, 'Conditioning': 1, 'GVHD': 1, 'Infections': 1, 'Complications and late effects': 1, 'Cellular therapy': 1 }
   };
+  // Haematology exams draw on these source groups in the Exam hub; 'own' groups are the exam's core sources.
+  var HG = {"frcpath":{"groups":["ASH Image Bank (written)","Bain lymphoid atlas (book 10)","Bain myeloid atlas (book 11)","Morphology","CH · LearnHaem: FRCPath morphology","HaemBase full conversion","HaemBase topic pages","CH · HaemBase FRCPath Part 1 MCQ/EMQ (supplied)","CH · HaemBase essay questions as MCQ (derived)","CH · LearnHaem: FRCPath transfusion","CH · LearnHaem: Anaemia","CH · LearnHaem: haematopoiesis and coagulation tests","CH · Hematomorph FRCPath Part 1 questions","ACE stems (my answers)","ACE blueprint","CH · Postgraduate Review MCQs in Hematology (supplied)"],"own":["HaemBase full conversion","HaemBase topic pages","CH · HaemBase FRCPath Part 1 MCQ/EMQ (supplied)","CH · HaemBase essay questions as MCQ (derived)","CH · LearnHaem: FRCPath transfusion","CH · LearnHaem: Anaemia","CH · LearnHaem: haematopoiesis and coagulation tests","CH · Hematomorph FRCPath Part 1 questions"]},"eha":{"groups":["ASH Image Bank (written)","Morphology","CH · LearnHaem: FRCPath morphology","CH · EHA deck cases","CH · EHA quiz (user deck)","CH · EHA Learning Mondays","EHA transplant","CH · Hematomorph FRCPath Part 1 questions","ASH Education Books 2024-2026","SAP 9 full conversion","ACE stems (my answers)","CH · SAP 9 original SBAs","HaemBase full conversion","BHS course 2026","CH · 12 SAP 9th edition Q&A (supplied)","HaemBase topic pages","BHS 2026 full conversion","CH · LearnHaem: FRCPath transfusion","SAP chapters","CH · HaemBase FRCPath Part 1 MCQ/EMQ (supplied)","CH · Sickle cell course","Thin topics (SAP and review series)","ACE blueprint","CH · HaemBase essay questions as MCQ (derived)","CH · Additional sources (BHS 2024 decks)","CH · Thalassaemia course","CH · LearnHaem: Anaemia","CH · LearnHaem: haematopoiesis and coagulation tests"],"own":["CH · EHA deck cases","CH · EHA quiz (user deck)","CH · EHA Learning Mondays","EHA transplant"]},"ebmt":{"groups":["M4 EBMT Handbook","M3 Chimera course","M1 ASTCT Fundamentals","CAR-T Handbook","M2 EBMT exam prep","M5 EBMT papers","ASH transplant","EHA transplant","Course transplant"],"own":["M4 EBMT Handbook","M3 Chimera course","M1 ASTCT Fundamentals","CAR-T Handbook","M2 EBMT exam prep","M5 EBMT papers"]},"abh":{"groups":["ASH Education Books 2024-2026","SAP 9 full conversion","CH · SAP 9 original SBAs","CH · 12 SAP 9th edition Q&A (supplied)","SAP chapters","CH · 04 Thrombosis and hemostasis","CH · 03 Anemia and iron disorders","CH · 01 Laboratory hematology and cellular therapy","CH · 07 Coagulation testing","CH · 02 Consultative hematology I","Thin topics (SAP and review series)"],"own":["ASH Education Books 2024-2026","SAP 9 full conversion","CH · SAP 9 original SBAs","CH · 12 SAP 9th edition Q&A (supplied)","SAP chapters"]}};
+  var HLEX = {
+    neo: /leuka?emi|lymphom|myeloma|myelodysplas|\bmds\b|myeloprolif|polycyth[a]?emia vera|essential thrombocyth|myelofibros|\bcml\b|\bcll\b|\baml\b|\ball\b|blast|amyloid|waldenstr|hodgkin|histiocyt|mastocyt|plasma cell|mgus|t-cell|b-cell|neoplas/g,
+    myeloid: /\baml\b|myeloid|myelodysplas|\bmds\b|myeloprolif|\bcml\b|myelofibros|polycyth[a]?emia vera|essential thrombocyth|mastocyt|eosinophilic|cmml|apl\b|promyelocyt/g,
+    lymphoid: /lymphom|\bcll\b|\ball\b|lymphoblast|myeloma|plasma cell|amyloid|waldenstr|hodgkin|mgus|t-cell|b-cell/g,
+    coag: /coagul|bleed|ha?emophil|von willebrand|thrombos|thrombo-?embol|anticoag|heparin|warfarin|doac|apixaban|rivaroxaban|\bdic\b|platelet function|factor (?:v|vii|viii|ix|x|xi|xiii)\b|antiphospholipid|\bvte\b|embol|fibrinogen/g,
+    hemato: /ana?emi|iron|ferritin|b12|folate|ha?emoly|sickle|thalass|g6pd|spherocyt|aplastic|neutropen|thrombocytopen|\bitp\b|\bttp\b|\bpnh\b|porphyri|ha?emochromat|marrow failure|red cell|eosinophil|leukocyt|reticulocyt/g,
+    cell: /transplant|\bhsct\b|stem cell|car[- ]?t\b|\bgvhd\b|graft|conditioning|donor|engraft|chimer|\bdli\b/g,
+    transf: /transfus|blood product|plasma exchange|alloimmun|crossmatch|ha?emovigil|refractor|\btrali\b|\btaco\b|rh\s?d|\babo\b|red cell antibod|irradiat/g,
+    lab: /flow cytometr|immunophenotyp|cytogenet|karyotyp|\bfish\b|\bpcr\b|sequencing|\bngs\b|mutation|morpholog|blood film|smear|aspirate|trephine|stain|assay/g,
+    treat: /chemotherap|regimen|dose|drug|inhibitor|antibody therap|bispecific|maintenance|first-line|second-line|response to/g,
+    skills: /ethic|consent|communicat|clinical trial|statistic|guideline|quality|audit|palliat/g,
+    tx_ind: /indication|\baml\b|\ball\b|\bmds\b|myeloma|lymphom|aplastic|thalass|sickle|immunodefic|autoimmun/g,
+    tx_donor: /\bhla\b|donor|haplo|cord blood|graft source|mobili[sz]|apheres|cd34|matched|mismatch|registry/g,
+    tx_cond: /conditioning|myeloablat|reduced.intensity|busulf|melphalan|\btbi\b|total body|fludarab|treosulf|cyclophosph|atg\b/g,
+    tx_gvhd: /\bgvhd\b|graft.versus.host|ptcy|ruxolit|steroid.refract|immunosuppress|tacrolimus|ciclosporin|cyclosporin|methotrexate/g,
+    tx_inf: /cmv|ebv|aspergill|fung|viral|infection|prophylax|vaccin|letermovir|neutropenic fever|adenovir/g,
+    tx_comp: /\bvod\b|\bsos\b|veno.occlusive|\btma\b|engraftment|graft failure|relapse|late effect|fertility|second(?:ary)? malign|chimerism/g,
+    tx_cell: /car[- ]?t\b|\bcrs\b|cytokine release|icans|\bdli\b|nk cell|cellular therap|t.cell therap/g
+  };
+  var HAREA = {
+    abh: { neo: 'Neoplastic disorders', coag: 'Coagulation', hemato: 'Hematopoietic system', cell: 'Cellular therapy', transf: 'Transfusion medicine' },
+    frcpath: { neo: 'Haematological oncology', cell: 'Haematological oncology', coag: 'Haemostasis and thrombosis', hemato: 'General haematology', lab: 'General haematology', transf: 'Blood transfusion' },
+    eha: { hemato: 'Non-malignant haematology', myeloid: 'Myeloid malignancies', lymphoid: 'Lymphoid and plasma cell disorders', cell: 'Treatment', treat: 'Treatment', lab: 'Laboratory diagnosis', coag: 'Thrombosis and haemostasis', transf: 'Transfusion medicine', skills: 'General skills' },
+    ebmt: { tx_ind: 'Indications', tx_donor: 'Donor, HLA and graft', tx_cond: 'Conditioning', tx_gvhd: 'GVHD', tx_inf: 'Infections', tx_comp: 'Complications and late effects', tx_cell: 'Cellular therapy' }
+  };
+  function hArea(ex, q) { var map = HAREA[ex], t = textOf(q), b = null, v = 0; for (var k in map) { var m = t.match(HLEX[k]); var n = m ? m.length : 0; if (n > v) { v = n; b = k; } } return b ? { a: map[b], hits: v } : null; }
   var AREA_NAME = { HUMDEV: 'Human development', BLOOD: 'Blood and immune', NERV_BEHAV: 'Nervous system and behaviour', MSK: 'Musculoskeletal and skin', CV: 'Cardiovascular', RESP_RENAL: 'Respiratory and renal', GI: 'Gastrointestinal', REPRO_ENDO: 'Reproductive and endocrine', MULTI: 'Multisystem', BIOSTAT: 'Biostatistics and epidemiology', SOCIAL: 'Ethics, communication, patient safety', RENAL_REPRO: 'Renal and reproductive', BEHAV: 'Behavioural health', NERV: 'Nervous system', RESP: 'Respiratory', ENDO: 'Endocrine', PREG: 'Pregnancy', SKIN: 'Skin', RENAL: 'Renal and male reproductive' };
 
   // Per exam: fast-track set (the shortest path), minimum and recommended volumes, mock target.
@@ -102,14 +133,16 @@
     }
     if (ex === 'usmle3') { var b3 = best(lexScores(textOf(q)), Object.keys(S3_LEX)); return b3 ? S3_LEX[b3] : 'BLOOD'; }
     if (ex === 'mrcp1' || ex === 'mrcp2') { var m = mrSys(q); if (ex === 'mrcp2' && m === 'Clinical sciences') return null; return m; }
+    if (HAREA[ex]) { var h = hArea(ex, q); return h ? h.a : null; }
     return null;
   }
 
   // ---------- pools and keys ----------
-  function key(q) { return q && (q.ak || q.id) ? String(q.ak || q.id) : ''; }
+  function key(q) { if (!q) return ''; if (window.__haKey) { try { return String(window.__haKey(q) || ''); } catch (e) {} } return q.ak || q.id ? String(q.ak || q.id) : ''; }
   var deck = null, deckAsked = false;
   function pools() {
-    var P = { usmle1: [], usmle2: [], usmle3: [], mrcp1: [], mrcp2: [] };
+    var P = { usmle1: [], usmle2: [], usmle3: [], mrcp1: [], mrcp2: [], abh: [], frcpath: [], eha: [], ebmt: [] };
+    var hp = hemePool(); for (var hx in HG) P[hx] = hp[hx] || [];
     if (Array.isArray(window.__UGDATA)) P.usmle1 = window.__UGDATA;
     if (Array.isArray(window.__S2DATA)) P.usmle2 = window.__S2DATA;
     var d = deck || window.__deckCache;
@@ -117,6 +150,18 @@
     var mm = window.__bankMemo && window.__bankMemo.mrcp;
     if (Array.isArray(mm) && !P.mrcp1.length && !P.mrcp2.length) mm.forEach(function (q) { var p = String(q.part || q.sec || '') ; if (/2/.test(p)) P.mrcp2.push(q); else P.mrcp1.push(q); });
     return P;
+  }
+  var HP = null, HPn = -1, HK = {};
+  function hemePool() {
+    var all = [];
+    try { if (window.__haPool) all = all.concat(window.__haPool() || []); } catch (e) {}
+    try { if (window.__poolExtra) all = all.concat(window.__poolExtra() || []); } catch (e) {}
+    if (all.length === HPn && HP) return HP;
+    var out = {}, seen = {};
+    for (var ex in HG) { out[ex] = []; seen[ex] = {}; }
+    all.forEach(function (it) { var q = it && it.q, g = it && (it.grp || it.ch); if (!q || !g) return; for (var ex in HG) if (HG[ex].groups.indexOf(g) >= 0) { var k = key(q); if (k && !seen[ex][k]) { seen[ex][k] = 1; q.__haGrp = g; out[ex].push(q); } } });
+    HK = {}; for (var ex2 in out) { var ks = {}; out[ex2].forEach(function (q) { var kk = key(q); if (kk) ks[kk] = 1; }); HK[ex2] = ks; }
+    HP = out; HPn = all.length; FS.abh = FS.frcpath = FS.eha = FS.ebmt = null; return out;
   }
   function askDeck() {
     if (deckAsked || deck) return; deckAsked = true;
@@ -140,7 +185,8 @@
     rows.forEach(function (q) { var w = {}; words(String(q.topic || '') + ' ' + String(q.ask || '')).forEach(function (x) { w[x] = 1; }); items.push({ q: q, w: w }); for (var x in w) df[x] = (df[x] || 0) + 1; });
     items.forEach(function (it) {
       var sc = 0; for (var x in it.w) if (!T || T[x]) sc += Math.log(N / (1 + df[x]));
-      it.s = T ? sc : 0; it.k = key(it.q); it.a = area(ex, it.q);
+      it.k = key(it.q); it.a = area(ex, it.q); it.s = T ? sc : 0;
+      if (HG[ex]) { var hh = hArea(ex, it.q); it.s = (HG[ex].own.indexOf(it.q.__haGrp) >= 0 ? 10 : 0) + Math.min(5, hh ? hh.hits : 0) + (it.q.topic ? 1 : 0); }
       it.t = String(it.q.topic || it.k).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 48);
     });
     var W = BP[ex], tot = 0, a; for (a in W) tot += W[a];
@@ -169,11 +215,16 @@
   function progress() {
     var pr = profile(); if (!pr) return null;
     var P = pools(), own = {};
-    for (var ex in P) P[ex].forEach(function (q) { var k = key(q); if (k) own[k] = ex; });
+    for (var ex in P) if (!HG[ex]) P[ex].forEach(function (q) { var k = key(q); if (k) own[k] = ex; });
     var out = {}, last = { t: 0, ex: null };
     function bump(ex, k, r) { var o = out[ex] || (out[ex] = { done: 0, ok: 0, keys: {} }); o.done++; if (r.ok) o.ok++; o.keys[k] = 1; if ((r.t || 0) > last.t) last = { t: r.t || 0, ex: ex }; }
     var recs = pr.recs || {};
     for (var k in recs) { var r = recs[k]; if (!r || !(r.c >= 0)) continue; var ex2 = own[k] || SEC_EX[r.s]; if (ex2) bump(ex2, k, r); }
+    for (var hx in HG) if (P[hx].length) {
+      var set = HK[hx] || {}, o2 = { done: 0, ok: 0, keys: {} };
+      for (var k3 in recs) { var r3 = recs[k3]; if (set[k3] && r3 && r3.c >= 0) { o2.done++; if (r3.ok) o2.ok++; o2.keys[k3] = 1; } }
+      out[hx] = o2;
+    }
     var tests = (pr.tests || []).filter(function (t) { return t && BY[t.scope] && t.total; });
     return { by: out, tests: tests, last: last.ex };
   }
@@ -210,9 +261,9 @@
     return '<div class="hrd-row"><div class="hrd-l">' + esc(label) + '<span>' + fmt(Math.min(have, of)) + ' of ' + fmt(of) + '</span></div><div class="hrd-t"><div class="hrd-f ' + tone + '" style="width:' + p + '%"></div></div></div>';
   }
   function state(ex, pg) {
-    var e = BY[ex], heme = e.heme ? 'heme-' + e.heme : null;
-    var o = (pg && pg.by[heme || ex]) || { done: 0, ok: 0, keys: {} };
-    var f = heme ? null : fastSet(ex), fastDone = 0;
+    var e = BY[ex], own = pg && pg.by[ex], heme = e.heme && !own ? 'heme-' + e.heme : null;
+    var o = own || (pg && heme && pg.by[heme]) || { done: 0, ok: 0, keys: {} };
+    var f = fastSet(ex), fastDone = 0;
     if (f) for (var k in o.keys) if (f.keys.has(k)) fastDone++;
     var mocks = (pg ? pg.tests : []).filter(function (t) { return t.scope === ex; }).sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
     var lastTwo = mocks.slice(-2).map(function (t) { return Math.round(100 * (t.right || 0) / t.total); });
@@ -265,14 +316,14 @@
         : 'Shortest path on Hematology Academy: ' + fmt(e.fast) + ' high-yield questions and 2 timed mocks, about ' + fmt(Math.max(1, s.hFast)) + ' hours from where you are now.';
       h += '<div class="hrd-lead">' + esc(lead) + '</div>';
       if (s.f) h += bar('Fast track (high-yield set)', s.fastDone, e.fast, '');
-      else h += '<div class="hrd-small">' + (s.heme ? 'The fast track for this exam arrives with the haematology tags. The counts below are your ' + (s.heme === 'heme-tx' ? 'transplant' : 'haematology') + ' questions, shared with the other haematology exams.' : 'Open this exam\u2019s questions once so the fast track can be worked out.') + '</div>';
+      else h += '<div class="hrd-small">' + (s.heme ? 'Open the question bank once so this exam\u2019s fast track can be worked out. Until then the counts below are your ' + (s.heme === 'heme-tx' ? 'transplant' : 'haematology') + ' questions, shared with the other haematology exams.' : 'Open this exam\u2019s questions once so the fast track can be worked out.') + '</div>';
       if (s.f && s.f.thin.length) h += '<div class="hrd-small">Still being written for this exam: ' + esc(s.f.thin.map(function (t) { return t[0] + ' (' + t[1] + ' of ' + t[2] + ')'; }).join(', ')) + '. Until then the fast track fills these places from the next highest-yield questions.</div>';
       h += bar('Minimum', s.o.done, e.min, 'b') + bar('Recommended', s.o.done, e.rec, 'c');
       var mockTxt = s.lastTwo.length ? s.lastTwo.join('%, ') + '%' : 'none yet';
       h += '<div class="hrd-k"><div>Correct so far<b>' + (s.pct == null ? '\u2013' : s.pct + '%') + '</b></div><div>Last timed mocks<b>' + esc(mockTxt) + '</b></div><div>Mock target<b>' + e.target + '% or more</b></div><div>Hours to recommended<b>about ' + fmt(s.hRec) + '</b></div></div>';
       h += '<div class="hrd-small">Sit full timed mocks in the Exam hub on questions you have not seen. Two in a row at ' + e.target + '% or more, after the fast track, is our sign that you are ready.' + (e.note ? ' ' + esc(e.note) : '') + '</div>';
       h += checkHTML();
-      h += '<details><summary>How this is worked out</summary><p>The fast-track set takes the questions that best match our high-yield notes, spread across the official exam blueprint by weight, one per topic. Minimum and recommended volumes come from studies of question-bank use and published pass rates; hours assume about 3.5 minutes a question with its explanation, and each mock with time to review it.</p><p>This is an estimate, not a pass guarantee. Your scores on unseen, timed mocks are the best guide we have until members\u2019 real results let us measure it.</p></details></div>';
+      h += '<details><summary>How this is worked out</summary><p>The fast-track set takes the questions that best match our high-yield notes (for the haematology exams, the exam\u2019s own core sources first), spread across the official exam blueprint by weight, one per topic. Minimum and recommended volumes come from studies of question-bank use and published pass rates; hours assume about 3.5 minutes a question with its explanation, and each mock with time to review it.</p><p>This is an estimate, not a pass guarantee. Your scores on unseen, timed mocks are the best guide we have until members\u2019 real results let us measure it.</p></details></div>';
     }
     host.innerHTML = h;
   }

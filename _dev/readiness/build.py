@@ -58,7 +58,5 @@ i1 = max(i for i, f in enumerate(arr) if re.match(r'\./step1-[0-9a-f]{16}\.js$',
 arr.insert(i1 + 1, './' + fname)
 idx = idx[:fm.start(1)] + ', '.join(json.dumps(f) for f in arr) + idx[fm.end(1):]
 open(idx_p, 'w', encoding='utf-8').write(idx)
-keep = {tname, jname, fname}
-for f in glob.glob(os.path.join(root, 'readiness-*')) + glob.glob(os.path.join(root, 'subject-fix-*')):
-    if os.path.basename(f) not in keep: os.remove(f)
+# Older readiness files stay for rollback and for pages still open on an older build.
 print(jname, len(jb)); print(tname, len(tb), {k: len(v) for k, v in terms.items()}); print(fname, len(fb), len(fx), 'fixes')
