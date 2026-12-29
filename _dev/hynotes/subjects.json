@@ -254,6 +254,26 @@
     "Clinical sciences: cell biology, genetics, immunology, statistics"
    ],
    [
+    "genetics",
+    "Genetics and molecular medicine"
+   ],
+   [
+    "immuno",
+    "Immunology"
+   ],
+   [
+    "stats",
+    "Statistics and epidemiology"
+   ],
+   [
+    "metabolic",
+    "Metabolic medicine"
+   ],
+   [
+    "maternal",
+    "Maternal medicine"
+   ],
+   [
     "derm",
     "Dermatology"
    ],
@@ -358,6 +378,10 @@
    [
     "onc",
     "Oncology and palliative care"
+   ],
+   [
+    "maternal",
+    "Maternal medicine"
    ],
    [
     "ophth",
