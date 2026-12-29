@@ -1,0 +1,113 @@
+{
+"frcpath": {
+"groups": [
+"ASH Image Bank (written)",
+"Bain lymphoid atlas (book 10)",
+"Bain myeloid atlas (book 11)",
+"Morphology",
+"CH \u00b7 LearnHaem: FRCPath morphology",
+"HaemBase full conversion",
+"HaemBase topic pages",
+"CH \u00b7 HaemBase FRCPath Part 1 MCQ/EMQ (supplied)",
+"CH \u00b7 HaemBase essay questions as MCQ (derived)",
+"CH \u00b7 LearnHaem: FRCPath transfusion",
+"CH \u00b7 LearnHaem: Anaemia",
+"CH \u00b7 LearnHaem: haematopoiesis and coagulation tests",
+"CH \u00b7 Hematomorph FRCPath Part 1 questions",
+"ACE stems (my answers)",
+"ACE blueprint",
+"CH \u00b7 Postgraduate Review MCQs in Hematology (supplied)"
+],
+"own": [
+"HaemBase full conversion",
+"HaemBase topic pages",
+"CH \u00b7 HaemBase FRCPath Part 1 MCQ/EMQ (supplied)",
+"CH \u00b7 HaemBase essay questions as MCQ (derived)",
+"CH \u00b7 LearnHaem: FRCPath transfusion",
+"CH \u00b7 LearnHaem: Anaemia",
+"CH \u00b7 LearnHaem: haematopoiesis and coagulation tests",
+"CH \u00b7 Hematomorph FRCPath Part 1 questions"
+]
+},
+"eha": {
+"groups": [
+"ASH Image Bank (written)",
+"Morphology",
+"CH \u00b7 LearnHaem: FRCPath morphology",
+"CH \u00b7 EHA deck cases",
+"CH \u00b7 EHA quiz (user deck)",
+"CH \u00b7 EHA Learning Mondays",
+"EHA transplant",
+"CH \u00b7 Hematomorph FRCPath Part 1 questions",
+"ASH Education Books 2024-2026",
+"SAP 9 full conversion",
+"ACE stems (my answers)",
+"CH \u00b7 SAP 9 original SBAs",
+"HaemBase full conversion",
+"BHS course 2026",
+"CH \u00b7 12 SAP 9th edition Q&A (supplied)",
+"HaemBase topic pages",
+"BHS 2026 full conversion",
+"CH \u00b7 LearnHaem: FRCPath transfusion",
+"SAP chapters",
+"CH \u00b7 HaemBase FRCPath Part 1 MCQ/EMQ (supplied)",
+"CH \u00b7 Sickle cell course",
+"Thin topics (SAP and review series)",
+"ACE blueprint",
+"CH \u00b7 HaemBase essay questions as MCQ (derived)",
+"CH \u00b7 Additional sources (BHS 2024 decks)",
+"CH \u00b7 Thalassaemia course",
+"CH \u00b7 LearnHaem: Anaemia",
+"CH \u00b7 LearnHaem: haematopoiesis and coagulation tests"
+],
+"own": [
+"CH \u00b7 EHA deck cases",
+"CH \u00b7 EHA quiz (user deck)",
+"CH \u00b7 EHA Learning Mondays",
+"EHA transplant"
+]
+},
+"ebmt": {
+"groups": [
+"M4 EBMT Handbook",
+"M3 Chimera course",
+"M1 ASTCT Fundamentals",
+"CAR-T Handbook",
+"M2 EBMT exam prep",
+"M5 EBMT papers",
+"ASH transplant",
+"EHA transplant",
+"Course transplant"
+],
+"own": [
+"M4 EBMT Handbook",
+"M3 Chimera course",
+"M1 ASTCT Fundamentals",
+"CAR-T Handbook",
+"M2 EBMT exam prep",
+"M5 EBMT papers"
+]
+},
+"abh": {
+"groups": [
+"ASH Education Books 2024-2026",
+"SAP 9 full conversion",
+"CH \u00b7 SAP 9 original SBAs",
+"CH \u00b7 12 SAP 9th edition Q&A (supplied)",
+"SAP chapters",
+"CH \u00b7 04 Thrombosis and hemostasis",
+"CH \u00b7 03 Anemia and iron disorders",
+"CH \u00b7 01 Laboratory hematology and cellular therapy",
+"CH \u00b7 07 Coagulation testing",
+"CH \u00b7 02 Consultative hematology I",
+"Thin topics (SAP and review series)"
+],
+"own": [
+"ASH Education Books 2024-2026",
+"SAP 9 full conversion",
+"CH \u00b7 SAP 9 original SBAs",
+"CH \u00b7 12 SAP 9th edition Q&A (supplied)",
+"SAP chapters"
+]
+}
+}

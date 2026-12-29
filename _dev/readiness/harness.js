@@ -16,8 +16,8 @@ console.log('subject fixes applied:',ctx.__haSubjectFix);
 const add=JSON.parse(fs.readFileSync(path.join(R,'_dev/bank-add/rows/2026-12-26-b01.json'),'utf8'));
 const rows=fs.readdirSync(path.join(R,'_dev/bank-add/rows')).flatMap(f=>JSON.parse(fs.readFileSync(path.join(R,'_dev/bank-add/rows',f),'utf8')));
 ctx.__deckCache=rows.filter(r=>r.member==='mrcp').map(q=>({sec:'mrcp'+q.part,q}));
-const rd=files.length&&fs.readdirSync(R).find(f=>/^readiness-[0-9a-f]{16}\.js$/.test(f));run(rd);
-const tf=fs.readdirSync(R).find(f=>/^readiness-terms-/.test(f));
+const rd=/readiness-[0-9a-f]{16}\.js/.exec(idx)[0];run(rd);
+const tf=/readiness-terms-[0-9a-f]{16}\.json/.exec(fs.readFileSync(path.join(R,rd),'utf8'))[0];
 const terms=JSON.parse(fs.readFileSync(path.join(R,tf),'utf8'));
 // inject terms like the fetch would
 vm.runInContext('void 0',ctx);

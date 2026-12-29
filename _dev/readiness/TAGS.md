@@ -19,7 +19,15 @@ sealed packs are tagged without anyone reading them here, and new batches are ta
 - Step 2 CK: SOCIAL 12.5, RENAL_REPRO 10, CV 9, MSK 9, BEHAV 7.5, BLOOD 7.5, GI 7.5, NERV 7.5, RESP 7.5, MULTI 6, ENDO 5, PREG 5, BIOSTAT 4, HUMDEV 3
 - Step 3: HUMDEV 2, BLOOD 7, BEHAV 5, NERV 9, SKIN 5, MSK 6, CV 10, RESP 9, GI 7, RENAL 5, PREG 8, ENDO 6, BIOSTAT 12, SOCIAL 8
 - MRCP Part 1 and Part 2: the specialty question counts per 200.
-- ABIM (35/27/25/8/5) and FRCPath (25 x 4) are listed; their questions are tagged in a later step.
+- ABIM: Neoplastic 35, Coagulation 27, Hematopoietic 25, Cellular therapy 8, Transfusion 5 (ABIM blueprint).
+- FRCPath Part 1 Paper 2: transfusion, general haematology, haematological oncology, haemostasis and thrombosis, 25 each.
+- EHA: S1 non-malignant 21, S2 myeloid 20, S3 lymphoid and plasma cell 23, S4 treatment 13, S5 laboratory diagnosis 12,
+  S6 thrombosis and haemostasis 10, S7 transfusion 10, S8 general skills 8 (EHA Exam Report 2025).
+- EBMT: no published weights; equal shares across indications, donor/HLA/graft, conditioning, GVHD, infections,
+  complications and late effects, cellular therapy.
+- Haematology questions are the Exam hub pool's items in each exam's source groups (heme-groups.json, copied from the
+  app's hub tracks); area from the question's text. Yield: the exam's core sources first, then how squarely the text
+  hits an area. Needs window.__haPool and window.__haKey (chunk splice expose-pool.py, z1124).
 
 ## Yield tiers
 - A: in the exam's fast-track set. The set is the highest-scoring questions per area, with each area's share
