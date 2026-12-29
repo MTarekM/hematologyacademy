@@ -63,6 +63,7 @@ def convert(label, items):
         else:
             base.update({'chapter': sub, 'ch': sub, 'sec': 'ug', 'step': '1', 'tag': sub, 'grp': 'Hematology Academy original',
                          'status': 'new', 'ak': 'aq' + rid})
+        if it.get('bp'): base['bp'] = it['bp']
         out.append(base)
     return out
 
