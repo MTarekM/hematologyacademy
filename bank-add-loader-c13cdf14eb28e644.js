@@ -1,7 +1,7 @@
 /* Adds the open MRCP additions to the members' MRCP bank wherever the app asks for "mrcp-items".
    The data file is fetched only when MRCP questions are first needed. Source: _dev/bank-add. */
 (function () {
-  var SRC = './bank-add-1d6a6e678924564a.js';
+  var SRC = './bank-add-a889a98e98308c18.js';
   var p = null;
   function load() {
     if (window.__HA_BANKADD) return Promise.resolve(window.__HA_BANKADD);
