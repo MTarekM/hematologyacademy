@@ -103,8 +103,13 @@
   var MR_SYS = { 'Cardiology': 'Cardiology', 'Clinical pharmacology': 'Clinical pharmacology', 'Clinical Pharmacology and Therapeutics': 'Clinical pharmacology', 'Clinical sciences': 'Clinical sciences', 'Statistics & Evidence-Based Medicine': 'Clinical sciences', 'Dermatology': 'Dermatology', 'Endocrinology': 'Endocrinology', 'Gastroenterology': 'Gastroenterology', 'Geriatric medicine': 'Geriatric medicine', 'Haematology': 'Haematology', 'Infectious diseases': 'Infectious diseases', 'Neurology': 'Neurology', 'Oncology': 'Oncology', 'Medical ophthalmology': 'Medical ophthalmology', 'Palliative medicine and end of life care': 'Palliative medicine', 'Psychiatry': 'Psychiatry', 'Renal medicine': 'Renal medicine', 'Respiratory medicine': 'Respiratory medicine', 'Rheumatology': 'Rheumatology' };
   var MR_LEX = { cardio: 'Cardiology', resp: 'Respiratory medicine', renal: 'Renal medicine', gi: 'Gastroenterology', endo: 'Endocrinology', neuro: 'Neurology', psych: 'Psychiatry', msk: 'Rheumatology', skin: 'Dermatology', heme: 'Haematology', multi: 'Infectious diseases', stats: 'Clinical sciences' };
 
+  // A question about a drug itself (kinetics, interactions, toxicity, drug-induced disease) counts toward
+  // Clinical pharmacology in both MRCP blueprints, whatever system it sits under.
+  var MR_PHARM = /\b(pharmacokinet|pharmacodynam|half-life|clearance of drug|drug clearance|cyp ?\d|cytochrome p450|zero-order|first-order kinetic|bioavailab|volume of distribution|therapeutic drug monitoring|drug interaction|enzyme induc|enzyme inhibit|antidote|overdose|poisoning|toxicity|partial agonist|adverse drug|drug-induced|teratogen|prescribing in)/i;
   function mrSys(q) {
     var s = q.system || q.ch || q.chapter || '';
+    var tp = String(q.topic || '');
+    if (MR_PHARM.test(tp) && !/vitamin/i.test(tp)) return 'Clinical pharmacology';
     for (var k in MR_SYS) if (s.toLowerCase().indexOf(k.toLowerCase()) === 0) return MR_SYS[k];
     if (/pharm/i.test(s)) return 'Clinical pharmacology';
     if (/endo|diabet/i.test(s)) return 'Endocrinology';
@@ -120,6 +125,9 @@
   }
   // area(exam, q): the official blueprint area this question counts toward.
   function area(ex, q) {
+    // A question's own blueprint tag wins: `bp` is an area code, or {exam: code} for several exams.
+    var bp = q.bp, bv = bp && (typeof bp === 'object' ? bp[ex] : bp);
+    if (bv && BP[ex] && BP[ex][bv] != null) return bv;
     var ch = q.chapter || q.ch || '';
     if (ex === 'usmle1') {
       if (S1_CH[ch]) return S1_CH[ch];
@@ -165,14 +173,14 @@
   }
   function askDeck() {
     if (deckAsked || deck) return; deckAsked = true;
-    try { if (window.__haLoadDeck) window.__haLoadDeck().then(function (d) { if (Array.isArray(d) && d.length) { deck = d; FS = {}; render(); } }, function () {}); } catch (e) {}
+    try { if (window.__haLoadDeck) window.__haLoadDeck().then(function (d) { if (Array.isArray(d) && d.length) { deck = d; FS = {}; if (FU) fastUnion(true); render(); } }, function () {}); } catch (e) {}
   }
 
   // ---------- yield and the fast-track set ----------
   var TERMS = null, termsAsked = false, FS = {};
   function askTerms() {
     if (termsAsked) return; termsAsked = true;
-    try { fetch(TERMS_URL).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { TERMS = {}; for (var x in j) { var o = {}; (j[x] || []).forEach(function (w) { o[w] = 1; }); TERMS[x] = o; } FS = {}; render(); } }, function () {}); } catch (e) {}
+    try { fetch(TERMS_URL).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { TERMS = {}; for (var x in j) { var o = {}; (j[x] || []).forEach(function (w) { o[w] = 1; }); TERMS[x] = o; } FS = {}; if (FU) fastUnion(true); render(); } }, function () {}); } catch (e) {}
   }
   function words(t) { return t.match(/[a-z][a-z0-9'-]{3,}/g) || []; }
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -208,6 +216,44 @@
   }
   window.__haExamTag = function (ex, q) { var f = fastSet(ex); var k = key(q); return f && f.tag[k] ? { exam: ex, area: f.tag[k].a, yieldTier: f.tag[k].y, fast: f.keys.has(k) } : { exam: ex, area: area(ex, q), yieldTier: null, fast: false }; };
   window.__haFastTrack = function (ex) { var f = fastSet(ex); return f ? Array.from(f.keys) : []; };
+
+  // ---------- "Fast track" choice in the bank's Show questions filter ----------
+  // FU.mem[key] = exams whose pool holds the question; FU.fast[key] = exams whose fast track holds it.
+  var FU = null, FUs = '', FUt = 0;
+  function fuStamp() {
+    hemePool();
+    var u = window.__UGDATA, s2 = window.__S2DATA, d = deck || window.__deckCache;
+    return [TERMS ? 1 : 0, Array.isArray(d) ? d.length : 0, HPn, Array.isArray(u) ? u.length : 0, Array.isArray(s2) ? s2.length : 0].join(':');
+  }
+  function fastUnion(force) {
+    var now = Date.now();
+    if (FU && !force && now - FUt < 3000) return FU;
+    FUt = now; var st = fuStamp();
+    if (FU && st === FUs) return FU;
+    var had = !!FU, U = { mem: {}, fast: {} };
+    EX.forEach(function (e) {
+      var f = fastSet(e.id); if (!f) return;
+      for (var k in f.tag) (U.mem[k] = U.mem[k] || []).push(e.id);
+      f.keys.forEach(function (k) { (U.fast[k] = U.fast[k] || []).push(e.id); });
+    });
+    FU = U; FUs = st;
+    if (had) refreshFast();
+    return FU;
+  }
+  function fastOn() { try { return !!(window.__haOrigin && window.__haOrigin.get() === 'fast'); } catch (e) { return false; } }
+  function refreshFast() {
+    if (!fastOn()) return;
+    try { window.__filtUg = null; window.__filtMrcp = null; } catch (e) {}
+    setTimeout(function () { try { window.__haOrigin.ping(); } catch (e) {} }, 0);
+  }
+  window.__haFastHas = function (q) {
+    var k = key(q); if (!k) return false;
+    if (!TERMS) askTerms(); askDeck();
+    var U = fastUnion(), cur = pick(), m = U.mem[k], f = U.fast[k];
+    if (!f) return false;
+    if (cur && m && m.indexOf(cur) >= 0) return f.indexOf(cur) >= 0;
+    return true;
+  };
 
   // ---------- the member's progress (read only) ----------
   var SEC_EX = { ug: 'usmle1', usmle2: 'usmle2', usmle3: 'usmle3', mrcp1: 'mrcp1', mrcp2: 'mrcp2', ch: 'heme-ch', tx: 'heme-tx' };
@@ -282,7 +328,7 @@
     '.hrd-lead{margin:6px 0 10px;font-weight:600}.hrd-row{margin:8px 0}.hrd-l{display:flex;justify-content:space-between;font-size:13px}.hrd-l span{opacity:.75}' +
     '.hrd-t{height:8px;border-radius:4px;background:rgba(0,0,0,.08);margin-top:3px}.hrd-f{height:100%;border-radius:4px;background:#0f766e}.hrd-f.b{background:#64748b}.hrd-f.c{background:#94a3b8}' +
     '.hrd-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.hrd-k div{background:rgba(0,0,0,.04);border-radius:8px;padding:7px 9px}.hrd-k b{display:block;font-size:17px}' +
-    '.hrd-small{font-size:12px;opacity:.8;margin:8px 0 0}.hrd-x{float:right;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:inherit}.hrd-pan details{margin-top:8px;font-size:12px}';
+    '.hrd-small{font-size:12px;opacity:.8;margin:8px 0 0}.hrd-go{margin-left:6px;padding:3px 10px;border-radius:12px;border:1px solid #0f6b52;background:#0f6b52;color:#fff;font:inherit;font-size:12px;cursor:pointer}.hrd-x{float:right;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:inherit}.hrd-pan details{margin-top:8px;font-size:12px}';
   function ensure() {
     if (host) return;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -291,8 +337,9 @@
       var t = ev.target;
       if (t.closest('.hrd-pill')) { open = !open; if (open) { askTerms(); askDeck(); } render(); }
       else if (t.closest('.hrd-x')) { open = false; render(); }
+      else if (t.closest('.hrd-go')) { try { localStorage.setItem('ha.ready.exam', cur); } catch (e) {} try { if (window.__haOrigin) window.__haOrigin.set('fast'); } catch (e) {} open = false; render(); refreshFast(); }
     });
-    host.addEventListener('change', function (ev) { if (ev.target.matches('select')) { cur = ev.target.value; try { localStorage.setItem('ha.ready.exam', cur); } catch (e) {} render(); } });
+    host.addEventListener('change', function (ev) { if (ev.target.matches('select')) { cur = ev.target.value; try { localStorage.setItem('ha.ready.exam', cur); } catch (e) {} render(); refreshFast(); } });
   }
   function hidden() {
     if (document.getElementById('ha-exam-sim') || document.querySelector('.hxs-body')) return true; // inside the exam simulator: the real exam has no such aid
@@ -316,6 +363,7 @@
         : 'Shortest path on Hematology Academy: ' + fmt(e.fast) + ' high-yield questions and 2 timed mocks, about ' + fmt(Math.max(1, s.hFast)) + ' hours from where you are now.';
       h += '<div class="hrd-lead">' + esc(lead) + '</div>';
       if (s.f) h += bar('Fast track (high-yield set)', s.fastDone, e.fast, '');
+      if (s.f) h += '<div class="hrd-small">To solve only these, choose <b>Fast track</b> under Show questions in the bank. ' + (window.__haOrigin ? '<button type="button" class="hrd-go">' + (fastOn() ? 'Fast track is on' : 'Turn on Fast track') + '</button>' : '') + '</div>';
       else h += '<div class="hrd-small">' + (s.heme ? 'Open the question bank once so this exam\u2019s fast track can be worked out. Until then the counts below are your ' + (s.heme === 'heme-tx' ? 'transplant' : 'haematology') + ' questions, shared with the other haematology exams.' : 'Open this exam\u2019s questions once so the fast track can be worked out.') + '</div>';
       if (s.f && s.f.thin.length) h += '<div class="hrd-small">Still being written for this exam: ' + esc(s.f.thin.map(function (t) { return t[0] + ' (' + t[1] + ' of ' + t[2] + ')'; }).join(', ')) + '. Until then the fast track fills these places from the next highest-yield questions.</div>';
       h += bar('Minimum', s.o.done, e.min, 'b') + bar('Recommended', s.o.done, e.rec, 'c');
@@ -333,7 +381,7 @@
     render();
     window.addEventListener('storage', soon);
     // The app writes the profile store as members answer; refresh the button gently.
-    setInterval(function () { if (!document.hidden) render(); }, 5000);
+    setInterval(function () { if (!document.hidden) { render(); if (FU && fastOn()) fastUnion(true); } }, 5000);
     try { new MutationObserver(function () { if (hidden() && host && host.innerHTML) host.innerHTML = ''; }).observe(document.body, { childList: true, subtree: false }); } catch (e) {}
     var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 4000); };
     idle(function () { askTerms(); });
