@@ -1,0 +1,6 @@
+{
+  "s1-car-1265": {"from": "Cardiovascular", "to": "Respiratory", "why": "ventilation-perfusion ratios in the lung"},
+  "s1-endo-3001": {"from": "Psychiatry", "to": "Endocrine", "why": "thyrotoxicosis biochemistry and next step"},
+  "s1-mt-4013": {"from": "Reproductive", "to": "Hematology and Oncology", "why": "when adult immune thrombocytopenia needs treatment"},
+  "s1-mt-4014": {"from": "Reproductive", "to": "Hematology and Oncology", "why": "bleeding classification in immune thrombocytopenia"}
+}
