@@ -1,5 +1,6 @@
 /* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078, essentials-based Ready and kept storage z1080,
-   z1115: the worker owns the stored page (z1114 saves it with its start-up files); Ready means the device can start offline now; no repeat save prompts; help when the bank cannot open offline).
+   z1115: the worker owns the stored page (z1114 saves it with its start-up files); Ready means the device can start offline now; no repeat save prompts; help when the bank cannot open offline;
+   z1120: keep the copy: protected storage asked on every online open, an Install button where the phone offers one, a note when the phone cleared the copy, and a report the member can copy and send).
    1. After a member's bank opens online, the core (the app itself, the question bank, essays,
       conference packs) is saved on this device in the background, so the app opens with no
       internet next time. Skipped when the browser asks to save data.
@@ -248,9 +249,73 @@
       var r = await save(p, names, { workers: 2, prune: true, progress: function () { render(); } });
       if (!r.failed.length) { try { localStorage.setItem("ha-off-core", mark + "|" + names.length); } catch (e) {} }
       try { if (r.failed.length) localStorage.setItem("ha-off-failed", "1"); else localStorage.removeItem("ha-off-failed"); } catch (e) {}
+      try { var lg = await logNow(); if (lg && lg.n >= 20 && lg.pg) LOST = null; } catch (e) {}
     } catch (e) {
       try { console.info("[offline] core save stopped:", e && e.message || e); } catch (_) {}
     }
+    render();
+  }
+
+  /* ---------- keeping the copy, and evidence when the phone clears it (z1119) ----------
+     Nothing in the app deletes the saved copy as a whole. A browser clears a site's saved files
+     (Cache Storage, IndexedDB and the worker together) when the phone runs low on space, unless the
+     site has protected ("persistent") storage. localStorage is not part of that clearing, so a short
+     log there shows afterwards when a complete copy was last seen and that it went. Nothing personal
+     is logged: counts, sizes, the build and yes/no flags. */
+  var LOGK = "ha-off-log";
+  function readLog() { try { var a = JSON.parse(localStorage.getItem(LOGK) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  async function snapshot() {
+    var n = 0, page = false;
+    for (var name of [FILES, SHELL]) {
+      try { var c = await caches.open(name), ks = await c.keys(); n += ks.length; if (name === SHELL) page = ks.some(function (r) { return keyFor(r.url) === PAGE_KEY; }); } catch (e) {}
+    }
+    var est = null; try { est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; } catch (e) {}
+    var per = await persisted(false);
+    var g = null; try { g = await grant(); } catch (e) {}
+    var b = ""; try { var m = document.querySelector('meta[name="ha-build"]'); b = m && m.content || ""; } catch (e) {}
+    return { t: Date.now(), b: b, n: n, pg: page ? 1 : 0, p: per === true ? 1 : (per === false ? 0 : -1), g: g ? 1 : 0,
+      u: est && est.usage ? Math.round(est.usage / 1e6) : -1, q: est && est.quota ? Math.round(est.quota / 1e6) : -1,
+      i: standalone() ? 1 : 0, on: navigator.onLine === false ? 0 : 1, sd: saveData() ? 1 : 0 };
+  }
+  var LOST = null;
+  async function logNow() {
+    if (!hasCaches()) return null;
+    var cur = await snapshot(), log = readLog(), prev = null;
+    for (var i = log.length - 1; i >= 0; i--) { if (log[i].n >= 20 && log[i].pg) { prev = log[i]; break; } }
+    var last = log.length ? log[log.length - 1] : null;
+    // A full copy was seen before, and now almost nothing is saved: the phone cleared it.
+    if (prev && cur.n < 5 && (!last || last.n >= 5 || last.lost)) { cur.lost = prev.t; }
+    if (cur.n < 5 && last && last.lost && !cur.lost) cur.lost = last.lost;
+    if (cur.lost) LOST = { at: cur.lost, files: prev ? prev.n : 0 };
+    log.push(cur);
+    while (log.length > 30) log.shift();
+    try { localStorage.setItem(LOGK, JSON.stringify(log)); } catch (e) {}
+    return cur;
+  }
+  function reportText() {
+    var log = readLog(), lines = ["Hematology Academy offline report", "now: " + new Date().toISOString() + " " + (navigator.userAgent || "")];
+    lines.push("t | build | files | page | protected | signin | MB used/quota | installed | online | savedata | cleared");
+    log.forEach(function (e) {
+      lines.push([new Date(e.t).toISOString().slice(0, 16), e.b, e.n, e.pg, e.p, e.g, e.u + "/" + e.q, e.i, e.on, e.sd, e.lost ? new Date(e.lost).toISOString().slice(0, 16) : ""].join(" | "));
+    });
+    return lines.join("\n");
+  }
+  var INSTALL = null;
+  try {
+    window.addEventListener("beforeinstallprompt", function (ev) { try { ev.preventDefault(); } catch (e) {} INSTALL = ev; if (BOX) render(); });
+    window.addEventListener("appinstalled", function () { INSTALL = null; try { persisted(true).then(function () { if (BOX) refresh(); }); } catch (e) {} });
+  } catch (e) {}
+  async function install() {
+    var ev = INSTALL; if (!ev) return;
+    INSTALL = null;
+    try { await ev.prompt(); var r = ev.userChoice ? await ev.userChoice : null; VIEW.msg = r && r.outcome === "accepted" ? "Installed. Open Hematology Academy from its icon from now on." : ""; } catch (e) {}
+    try { await persisted(true); } catch (e) {}
+    await refresh();
+  }
+  async function copyReport() {
+    var t = reportText();
+    try { await navigator.clipboard.writeText(t); VIEW.msg = "Report copied. Paste it in a message to the owner."; }
+    catch (e) { VIEW.report = t; VIEW.msg = "Copy the report below and paste it in a message to the owner."; }
     render();
   }
 
@@ -331,9 +396,15 @@
             : !VIEW.sw ? "Not ready yet: close the app and open it again once while online to finish setting up offline use."
             : !VIEW.g ? "Not ready yet: open the question bank once while online."
             : "Not ready yet: saving the app and question bank (" + c.essHave + " of " + c.ess + " files). Keep the app open online until this says Ready." }));
+        if (LOST) kids.push(el("p", { class: "en-note", role: "status", style: "margin:6px 0 0",
+          text: "The phone cleared the saved copy after " + new Date(LOST.at).toLocaleDateString() + " (" + LOST.files + " files were saved then). Phones do this to free space when a site's storage is not protected. It is being saved again now." }));
         if (VIEW.persisted !== null && VIEW.persisted !== undefined) kids.push(line(VIEW.persisted
-          ? "This copy stays on the device until you remove it; only changed files are fetched again."
-          : "This browser may clear the copy if the phone runs low on space. Installing the app (Add to Home screen) helps it stay."));
+          ? "Protected storage: this copy stays on the device until you remove it; only changed files are fetched again."
+          : standalone()
+            ? "Storage is not protected yet: the phone may clear this copy when it runs low on space. Keep some free space; the app asks for protection each time it opens online."
+            : "Storage is not protected: the phone may clear this copy when it runs low on space. Install the app so the phone keeps it."));
+        if (INSTALL && !standalone()) kids.push(el("button", { type: "button", class: "en-mini", style: "margin-top:6px", text: "Install the app (keeps the saved copy)", on: install }));
+        else if (!standalone() && !VIEW.persisted && !ios()) kids.push(line("To install: open Chrome's menu (the three dots) and choose Install app or Add to Home screen."));
         kids.push(line(c.have === c.n
           ? "Saved for offline: the app, " + LABEL.core + " (" + mb(c.bytes) + ")."
           : "Saved for offline: the app, " + LABEL.core + " (" + c.have + " of " + c.n + " files; the rest are new and on their way)."));
@@ -376,6 +447,8 @@
         kids.push(el("button", { type: "button", class: "en-mini en-mini-ghost", style: "margin-top:4px", text: VIEW.armedG ? "Press again to remove offline sign-in" : "Remove offline sign-in from this device", on: forgetGrant }));
       }
       if (ios() && !standalone()) kids.push(line("On iPhone and iPad, add Hematology Academy to your Home Screen so the phone keeps this copy."));
+      kids.push(el("button", { type: "button", class: "en-mini en-mini-ghost", style: "margin-top:8px", text: "Copy offline report", on: copyReport }));
+      if (VIEW.report) kids.push(el("textarea", { readonly: "readonly", style: "width:100%;min-height:90px;margin-top:6px;font:11px monospace" }, [document.createTextNode(VIEW.report)]));
       kids.push(line("ASH Image Bank pictures come from ASH's own site, so they still need internet."));
     }
     BOX.textContent = "";
@@ -514,7 +587,12 @@
   } catch (e) {}
   setInterval(poll, 2000);
   window.addEventListener("online", function () { autoTried = false; poll(); });
-  try { if (navigator.onLine !== false) setTimeout(function () { grant().then(function (g) { if (g) persisted(true); }); }, 3000); } catch (e) {}
+  try {
+    setTimeout(function () {
+      (navigator.onLine !== false ? persisted(true) : Promise.resolve(null)).catch(function () {}).then(function () { return logNow(); })
+        .then(function () { if (BOX) refresh(); }).catch(function () {});
+    }, 3000);
+  } catch (e) {}
   window.addEventListener("offline", function () { poll(); });
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState !== "visible" || RUN) return;
@@ -524,5 +602,5 @@
   });
 
   // For tests and for the owner's console. No key or member data is reachable through this.
-  window.__haOffline = { plan: plan, status: status, save: save, prune: prune, removeExtras: removeExtras, keyFor: keyFor, immutable: immutable, autoCore: autoCore };
+  window.__haOffline = { plan: plan, status: status, save: save, prune: prune, removeExtras: removeExtras, keyFor: keyFor, immutable: immutable, autoCore: autoCore, logNow: logNow, reportText: reportText };
 })();
