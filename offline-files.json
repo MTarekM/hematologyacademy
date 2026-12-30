@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1130",
+"build":"z1131",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -20,8 +20,8 @@
 "sz":35480
 },
 {
-"p":"admin-sealer-68cda1d61e6cdabf.js",
-"sz":13590
+"p":"admin-sealer-06f0a4a2e9c0c0d8.js",
+"sz":13508
 },
 {
 "p":"apple-touch-icon-v2.png",
@@ -40,8 +40,8 @@
 "sz":234138
 },
 {
-"p":"assets/index-7795abd98818d7b5.js",
-"sz":92788
+"p":"assets/index-1a686b8f1e0939d5.js",
+"sz":91631
 },
 {
 "p":"assets/index-90b32409.css",
@@ -68,11 +68,11 @@
 "sz":223639
 },
 {
-"p":"bank-add-6c072ec030b6990a.js",
-"sz":1712800
+"p":"bank-add-33d3b7dac80f7c7c.js",
+"sz":1890423
 },
 {
-"p":"bank-add-loader-76f38da0f201042b.js",
+"p":"bank-add-loader-63436cf3e575ac80.js",
 "sz":2123
 },
 {
@@ -132,8 +132,8 @@
 "sz":6950
 },
 {
-"p":"essays-end-bcd949a879cc6d05.js",
-"sz":112376
+"p":"essays-end-03bd8161036b1300.js",
+"sz":112045
 },
 {
 "p":"essays-index.json",
@@ -525,7 +525,7 @@
 },
 {
 "p":"index.html",
-"sz":30909
+"sz":30833
 },
 {
 "p":"lecture-finder-efbeea66bb786bf0.js",
@@ -544,8 +544,8 @@
 "sz":156107
 },
 {
-"p":"offline-03acfe9ad1de692f.js",
-"sz":37263
+"p":"offline-30b007937c752a5d.js",
+"sz":35677
 },
 {
 "p":"offline-files.json",
