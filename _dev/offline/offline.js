@@ -1,5 +1,7 @@
 /* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078, essentials-based Ready and kept storage z1080,
    z1115: the worker owns the stored page (z1114 saves it with its start-up files); Ready means the device can start offline now; no repeat save prompts; help when the bank cannot open offline;
+   Dec 30 (later): Save everything keeps lecture pictures, downloads, guidelines and atlas pictures in
+   the second copy too, and Remove takes them out of both;
    Dec 30 (second copy): the core is also kept in IndexedDB "ha-off-mirror" (the worker reads it when
    the phone has cleared Cache Storage); the report shows how many files the mirror holds;
    Dec 30: a bar when the sign-in ended by itself and the saved copy opened instead, with Sign in again;
@@ -199,7 +201,7 @@
     if (!type && /\.m?js$/.test(it.url)) type = "text/javascript";
     var c = await caches.open(it.imm ? FILES : SHELL);
     await c.put(it.key, new Response(buf.slice(0), { status: 200, headers: type ? { "content-type": type } : {} }));
-    if (it.grp === "core" && hasIDB()) { try { await mPut(it.key, buf.buffer, type); } catch (e) {} }
+    if (hasIDB()) { try { await mPut(it.key, buf.buffer, type); } catch (e) {} }
   }
 
   var RUN = null;
@@ -253,7 +255,7 @@
   async function removeExtras(p) {
     var c = await caches.open(FILES);
     for (var n of ["lectures", "downloads", "atlas"]) {
-      for (var it of p.groups[n]) { try { await c.delete(it.key); } catch (e) {} }
+      for (var it of p.groups[n]) { try { await c.delete(it.key); } catch (e) {} if (hasIDB()) { try { await mDel(it.key); } catch (e) {} } }
     }
   }
 
@@ -435,7 +437,7 @@
             : "Not ready yet: saving the app and question bank (" + c.essHave + " of " + c.ess + " files). Keep the app open online until this says Ready." }));
         if (LOST) kids.push(el("p", { class: "en-note", role: "status", style: "margin:6px 0 0",
           text: LOST.mi >= 20
-            ? "The phone cleared the browser's copy of the saved files after " + new Date(LOST.at).toLocaleDateString() + ". The app keeps a second copy of the app and question bank, so it still opens without internet; lecture pictures and downloads are being saved again."
+            ? "The phone cleared the browser's copy of the saved files after " + new Date(LOST.at).toLocaleDateString() + ". The app keeps a second copy of everything you saved, so it still opens without internet."
             : "The phone cleared the saved copy after " + new Date(LOST.at).toLocaleDateString() + " (" + LOST.files + " files were saved then). It is being saved again now." }));
         if (VIEW.persisted !== null && VIEW.persisted !== undefined) kids.push(line(VIEW.persisted
           ? "Protected storage: this copy stays on the device until you remove it; only changed files are fetched again."

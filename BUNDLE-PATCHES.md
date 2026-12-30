@@ -557,3 +557,9 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Entry assets/index-afcd852caa85ce08.js: the z1137 entry with its three chunk references re-pointed.
 - Verified before push: node --check; _dev/mrcp-exam-mode/check.mjs runs Q4 cut from the served chunk with a fake React (13 checks: button on Part 1 and Part 2, 200 Part 1 items to mrcp1, only that part's items and none twice, five options and numeric answers, Part 2 sends all 120 when fewer than 200, result saved, no button on PACES or without the simulator, signed out opens and saving does nothing, Blitz kept). USMLE route 11, exam-sim 114, harness 36, Quick test 14 still pass.
 - Not verified: a real browser or a signed-in device.
+
+## z1141 (Dec 30): the second copy keeps everything a member saved
+- Mo asked for clinical examination, lectures, guidelines and all their content offline. Clinical examination chapters, high-yield notes, essays packs and the bank were already in the core and its mirror; lecture pictures (meta L*), downloads and guidelines (dl:*, incl. dl:gl-*) and atlas pictures were saved to Cache Storage only.
+- sw.js: mirrorable() now mirrors every stored file except audio/video (mp4, webm, mp3, m4a, ogg); the meta-based extras() exclusion is gone.
+- offline.js: saveOne mirrors every group; removeExtras removes lecture pictures, downloads and atlas from the mirror too; cleared-copy note wording.
+- Harness (history only): F updated (lecture pictures, downloads, atlas mirrored and served after a Cache Storage wipe; Remove clears them from the mirror); 168/168.

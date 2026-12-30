@@ -25,12 +25,12 @@
 // Dec 30 (second copy): a member's offline report showed the phone clearing this site's Cache
 // Storage at almost every fresh start while its IndexedDB and localStorage stayed. So the core of
 // the saved copy (the start page, start-up files, add-on scripts, config, meta, the question-bank
-// parts, essays and conference packs; not lecture pictures, downloads or atlas pictures) is also
-// kept in IndexedDB "ha-off-mirror". When Cache Storage has lost a file, the worker answers from
+// parts, essays and conference packs, and since the later Dec 30 build also lecture pictures,
+// downloads, guidelines and atlas pictures) is also kept in IndexedDB "ha-off-mirror". When Cache Storage has lost a file, the worker answers from
 // the mirror and puts the file back into Cache Storage. Nothing new leaves the device.
 //
 // BUILD is baked in at publish and must equal the build in version.json.
-const BUILD = 'z1139';
+const BUILD = 'z1141';
 const ROOT = new URL(self.registration.scope).pathname;
 const BARE = ROOT.replace(/\/$/, '');
 const SHELL = 'ha-off-shell-v1';
@@ -79,36 +79,18 @@ function mreq(mode, fn) {
 }
 function mGet(key) { return mreq('readonly', (st) => st.get(key)); }
 function mPut(key, buf, type) { return mreq('readwrite', (st) => st.put({ b: buf, t: type || '', s: buf.byteLength, at: Date.now() }, key)); }
-// Lecture pictures, downloads and atlas pictures stay in Cache Storage only (they are large and
-// can be saved again); everything else the app needs to start and open the bank is mirrored.
-let EXTRA = null;
-async function extras() {
-  if (EXTRA) return EXTRA;
-  const out = new Set();
-  try {
-    let r = null;
-    try { const c = await caches.open(SHELL); r = await c.match(self.location.origin + ROOT + 'meta.json', { ignoreSearch: true }); } catch (e) {}
-    let meta = null;
-    if (r) meta = await r.json();
-    else { const m = await mGet(self.location.origin + ROOT + 'meta.json'); if (m) meta = JSON.parse(new TextDecoder().decode(m.b)); }
-    ((meta && meta.files) || []).forEach((f) => { const k = String(f.k || ''); if (k.indexOf('dl:') === 0 || /^L\d+$/.test(k)) out.add(self.location.origin + ROOT + f.n); });
-    EXTRA = out;
-  } catch (e) {}
-  return out;
-}
+// Dec 30 (later): everything the worker or the page stores is mirrored, lecture pictures,
+// downloads, guidelines and atlas pictures included, so a member who pressed Save everything keeps
+// all of it. Audio and video are never stored by this site, so they are left out here too.
 async function mirrorable(key) {
   const path = new URL(key).pathname;
-  if (path.indexOf(ROOT + 'atlas/') === 0) return false;
-  if (/\.(jpe?g|png|webp|gif|mp4|mp3|m4a|pdf)$/i.test(path)) return false;
-  if (/\.bin$/.test(path)) return !(await extras()).has(key);
-  return true;
+  return !/\.(mp4|webm|mp3|m4a|ogg)$/i.test(path);
 }
 async function mirror(key, res) {
   try {
     if (!(await mirrorable(key))) return;
     const buf = await res.arrayBuffer();
     await mPut(key, buf, res.headers.get('content-type') || '');
-    if (/\/meta\.json$/.test(key)) EXTRA = null;
   } catch (e) {}
 }
 async function fromStore(key, first) {
