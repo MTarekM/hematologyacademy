@@ -16,15 +16,15 @@
   ""
  ],
  [
-  "m.f=[\"./app-a566a7013cf7b44d.js\"",
-  "m.f=[\"./app-3de6a9d358d515be.js\""
+  "m.f=[\"./app-3de6a9d358d515be.js\"",
+  "m.f=[\"./app-d36417115562f36f.js\""
  ],
  [
-  "let qt=await Ra(()=>Gt(()=>ut(()=>Be(()=>import(\"./app-a566a7013cf7b44d.js\")",
-  "let qt=await Ra(()=>Gt(()=>ut(()=>Be(()=>import(\"./app-3de6a9d358d515be.js\")"
+  "let qt=await Ra(()=>Gt(()=>ut(()=>Be(()=>import(\"./app-3de6a9d358d515be.js\")",
+  "let qt=await Ra(()=>Gt(()=>ut(()=>Be(()=>import(\"./app-d36417115562f36f.js\")"
  ],
  [
-  ".catch(function(){return Be(()=>import(\"./app-a566a7013cf7b44d.js\")",
-  ".catch(function(){return Be(()=>import(\"./app-3de6a9d358d515be.js\")"
+  ".catch(function(){return Be(()=>import(\"./app-3de6a9d358d515be.js\")",
+  ".catch(function(){return Be(()=>import(\"./app-d36417115562f36f.js\")"
  ]
 ]
