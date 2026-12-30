@@ -44,7 +44,7 @@ setTimeout(()=>{const rows=ctx.__UGDATA.filter(r=>r.bp);const ok=rows.filter(r=>
 setTimeout(()=>{const ch=fs.readFileSync(path.join(R,'assets/'+/app-[0-9a-f]{16}\.js/.exec(fs.readFileSync(path.join(R,JSON.parse(fs.readFileSync(path.join(R,'version.json'),'utf8')).entry),'utf8'))[0]),'utf8');
  const src=/Di=\(a,i,q\)=>[^,]*?:a==="both"\|\|a==="supplied"===i/.exec(ch)[0];const Di=vm.runInContext('('+src.slice(3)+')',ctx);
  ctx.__haOrigin={get:()=>'fast',set(){},ping(){}};
- const fast=new Set(ctx.__haFastTrack('usmle1'));const inF=ctx.__UGDATA.filter(q=>fast.has(q.ak||q.id)),outF=ctx.__UGDATA.filter(q=>!fast.has(q.ak||q.id));
+ const inF=ctx.__UGDATA.filter(q=>ctx.__haExamTag('usmle1',q).fast),outF=ctx.__UGDATA.filter(q=>!ctx.__haExamTag('usmle1',q).fast);
  const cnt=(arr,mode)=>arr.filter(q=>Di(mode,q.origin==='supplied',q)).length;
  console.log('fast filter usmle1: in-set shown',cnt(inF,'fast'),'of',inF.length,'| out-of-set shown',cnt(outF,'fast'),'of',outF.length,'| both shows',cnt(ctx.__UGDATA,'both'),'| no-q call',Di('fast',false));
  ls['ha.ready.exam']='usmle1';const m1=ctx.__deckCache.filter(d=>d.sec==='mrcp1').map(d=>d.q),f1=new Set(ctx.__haFastTrack('mrcp1'));
