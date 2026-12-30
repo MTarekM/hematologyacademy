@@ -1,4 +1,4 @@
-/* ha-offline-grant v4 (z1080; v3 z1078, v2 z1075, v1 z1069). Lets a member who opened the bank online open it again with no
+/* ha-offline-grant v5 (Dec 30; v4 z1080, v3 z1078, v2 z1075, v1 z1069). Lets a member who opened the bank online open it again with no
    network, for up to OFFLINE_DAYS days after that last online open.
    - After the server hands this device the content key, the key is kept on this device only,
      encrypted with a device key that the browser itself holds and will not hand out
@@ -9,6 +9,10 @@
      but stops it from being used by itself: with no network the sign-in page then offers
      "Sign in offline as <email>" (window.__haOfflineSignIn), which only works for the account
      that last opened the bank online on this device, within the 30 days.
+   - v5: when the network answers but this device's sign-in has ended by itself (the member did
+     not press Sign out), a member who opened the bank here online in the last 30 days goes
+     straight into the saved copy instead of the sign-in page, and a bar offers "Sign in again"
+     (window.__haSignInAgain). This is the same 30-day reach as with no network.
    Wired in by two one-line splices at the gate's tt() call sites. */
 (function () {
   if (typeof window === "undefined" || window.__haOffWrap) return;
@@ -41,6 +45,11 @@
   function put(k, v) { return tx("readwrite", function (s) { return s.put(v, k); }); }
   function del(k) { return tx("readwrite", function (s) { return s.delete(k); }); }
   function signedOut() { try { return localStorage.getItem("qb-signedout") === "1"; } catch (e) { return false; } }
+  /* The sign-in ended by itself (not Sign out) on a device that opens automatically. */
+  function lapsedOk() {
+    try { return !signedOut() && localStorage.getItem("qb-remember") !== "0" && localStorage.getItem("qb-opened") === "1"; } catch (e) { return false; }
+  }
+  function lapsed(on) { window.__haSignInLapsed = !!on; }
   async function deviceKey() {
     var w = await get("wrap");
     if (w) return w;
@@ -118,12 +127,16 @@
       if (signedOut()) return null;
       var g = await load();
       if (!g || !g.email) return null;
-      if (!(await unreachable())) return null;
+      if (!(await unreachable())) {
+        if (!lapsedOk()) return null;
+        lapsed(true); mode(true);
+        return { email: g.email, token: "", offline: true, lapsed: true };
+      }
       mode(true);
       return { email: g.email, token: "", offline: true };
     };
     o.registerDevice = async function (d, l) {
-      if (surelyOffline() && (await load())) { mode(true); return "ok"; }
+      if ((surelyOffline() || window.__haSignInLapsed) && (await load())) { mode(true); return "ok"; }
       try { return await a.registerDevice(d, l); } catch (e) {
         if ((await load()) && (await unreachable())) { mode(true); return "ok"; }
         throw e;
@@ -131,7 +144,7 @@
     };
     o.contentKey = async function () {
       var k;
-      if (surelyOffline()) { var g0 = await load(); if (g0) { mode(true); return g0.key; } }
+      if (surelyOffline() || window.__haSignInLapsed) { var g0 = await load(); if (g0) { mode(true); return g0.key; } }
       try {
         var call = a.contentKey(), r = await slow(call.catch(function (e) { return { __err: e }; }), 10000);
         if (r.slow) {
@@ -181,4 +194,9 @@
     return g ? { email: g.email, at: g.at, until: g.at + OFFLINE_DAYS * 864e5, days: OFFLINE_DAYS } : null;
   };
   window.__haOfflineClear = clear;
+  /* From the "sign-in ended" bar: show the sign-in page once, then the app opens as usual. */
+  window.__haSignInAgain = function () {
+    try { localStorage.setItem("qb-signedout", "1"); } catch (e) {}
+    try { location.reload(); } catch (e) {}
+  };
 })();
