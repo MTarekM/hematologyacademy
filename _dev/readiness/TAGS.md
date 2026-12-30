@@ -12,7 +12,8 @@ sealed packs are tagged without anyone reading them here, and new batches are ta
   Clinical sciences in Part 1) and `part` 1 or 2. A specific `topic` (one concept) and a real `ask`.
 - USMLE Step 1: `chapter` from the Step 1 list (system chapters map straight to a USMLE system; discipline
   chapters such as Pathology are placed by their text). Step 2 CK: `chapter` from the Step 2 CK list.
-- Optional override: `bp` = the area code below, when the text alone would mislead.
+- Optional override: `bp` = the area code below (or {"usmle1": "SOCIAL", ...} for several exams), when the text alone
+  would mislead. The add-on uses it whenever it names an area of that exam's blueprint.
 
 ## Areas (weights = official midpoints)
 - Step 1: HUMDEV 2, BLOOD 11, NERV_BEHAV 12, MSK 10, CV 9, RESP_RENAL 13, GI 8, REPRO_ENDO 14, MULTI 10, BIOSTAT 5, SOCIAL 7.5
@@ -29,6 +30,14 @@ sealed packs are tagged without anyone reading them here, and new batches are ta
   app's hub tracks); area from the question's text. Yield: the exam's core sources first, then how squarely the text
   hits an area. Needs window.__haPool and window.__haKey (chunk splice expose-pool.py, z1124).
 
+## Clinical pharmacology (MRCP)
+A question whose topic is about a drug itself (kinetics, interactions, toxicity, drug-induced disease,
+prescribing) counts toward Clinical pharmacology, whatever system it is filed under. Vitamin toxicity does not.
+
+## Fast track in Show questions
+The bank's Show questions filter has a fourth choice, Fast track: only the fast-track questions of the exam
+chosen in Exam readiness (or of any exam, when the question is outside that exam's pool) are shown.
+
 ## Yield tiers
 - A: in the exam's fast-track set. The set is the highest-scoring questions per area, with each area's share
   set by its weight, one question per topic. A question scores higher when its topic and ask name terms
@@ -41,9 +50,27 @@ Step 3 1,200 / 1,500 / 1,925; MRCP 1 1,500 / 3,000 / 4,000; MRCP 2 1,200 / 2,000
 ABIM 1,000 / 1,500 / 2,500; FRCPath 1,000 / 1,500 / 2,500; EHA 800 / 1,000 / 1,500; EBMT 500 / 700 / 1,000.
 Mock target 70% on two unseen timed mocks in a row (EBMT 75%).
 
-## Where the bank is thin for the fast track (open questions, 29 Dec)
-Step 1: ethics, communication and patient safety (27 of 150 places), human development, biostatistics.
-Step 2 CK: ethics and legal (73 questions for 12.5% of the exam). New batches should lean there.
+## Coverage check and what to fill first (open questions, 29 Dec, build z1126)
+Tags were checked against the official weights. Chapter-to-area mapping is sound; the shortfalls below are
+missing questions, not mis-tags. "Need" = questions to bring the area up to its blueprint share of the pool
+as it stands today. Fill in this order.
+1. Step 2 CK ethics, legal, communication, patient safety (SOCIAL): 73 held, 12.4% of the exam, need about 300.
+2. Step 1 ethics, communication, patient safety (SOCIAL): 35 held, 7.4%, need about 450.
+3. Step 1 biostatistics and epidemiology (BIOSTAT): 116 held, 4.9%, need about 200.
+4. Human development (HUMDEV): Step 1 16 held, need about 115; Step 2 CK 6 held, need about 85
+   (normal growth, milestones, puberty, ageing, newborn and adolescent care).
+5. MRCP clinical pharmacology: 10 Part 1 and 9 Part 2 rows count there; aim for 7.5% of each Part 1 batch and
+   9% of each Part 2 batch (kinetics, interactions, toxicity, drug-induced disease, prescribing).
+6. Step 1 nervous system and behaviour (NERV_BEHAV): 565 held, 11.8%, need about 200.
+7. Step 2 CK blood (about 75), multisystem (about 70), endocrine (about 55), pregnancy (about 40).
+8. MRCP Part 2 geriatric, renal and respiratory medicine are under their shares; Part 2 neurology (16.6% vs
+   8.5%) and endocrinology are over, so lean new Part 2 batches away from them.
+Misplaced: 19 open Part 2 rows are clinical sciences or statistics (imprinting, absolute risk reduction,
+partial agonist, zero-order kinetics). Part 2 has no clinical sciences area, so these count for nothing
+there; move them to Part 1, or tag `bp` "Clinical pharmacology" where they are about a drug.
+Already over their share (no new questions needed): Step 1 blood, cardiovascular and GI; Step 2 CK neurology,
+respiratory, cardiovascular, behavioural health and GI.
+Not checkable here: sealed MRCP (8,277) and Step 3 (1,925); the in-app #subject-check covers them.
 
 ## Subject corrections
 `subject-fixes.json` lists Step 1 rows filed under the wrong subject; `subject-fix-<h>.js` applies them at load.

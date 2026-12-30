@@ -40,3 +40,12 @@ setTimeout(()=>{if(!process.env.DUMP)return;const out={};
   out[ex]={};pool.forEach(q=>{const t=ctx.__haExamTag(ex,q);out[ex][q.ak||q.id]=[t.area,t.yieldTier]})}
  fs.writeFileSync(process.env.DUMP,JSON.stringify(out));
  const c={};for(const ex in out){c[ex]={};Object.values(out[ex]).forEach(([a,y])=>{c[ex][y]=(c[ex][y]||0)+1})}console.log('tiers',JSON.stringify(c));},50);
+setTimeout(()=>{const rows=ctx.__UGDATA.filter(r=>r.bp);const ok=rows.filter(r=>ctx.__haExamTag('usmle1',r).area===r.bp).length;console.log('bp rows',rows.length,'tagged by bp',ok);},80);
+setTimeout(()=>{const ch=fs.readFileSync(path.join(R,'assets/'+/app-[0-9a-f]{16}\.js/.exec(fs.readFileSync(path.join(R,JSON.parse(fs.readFileSync(path.join(R,'version.json'),'utf8')).entry),'utf8'))[0]),'utf8');
+ const src=/Di=\(a,i,q\)=>[^,]*?:a==="both"\|\|a==="supplied"===i/.exec(ch)[0];const Di=vm.runInContext('('+src.slice(3)+')',ctx);
+ ctx.__haOrigin={get:()=>'fast',set(){},ping(){}};
+ const fast=new Set(ctx.__haFastTrack('usmle1'));const inF=ctx.__UGDATA.filter(q=>fast.has(q.ak||q.id)),outF=ctx.__UGDATA.filter(q=>!fast.has(q.ak||q.id));
+ const cnt=(arr,mode)=>arr.filter(q=>Di(mode,q.origin==='supplied',q)).length;
+ console.log('fast filter usmle1: in-set shown',cnt(inF,'fast'),'of',inF.length,'| out-of-set shown',cnt(outF,'fast'),'of',outF.length,'| both shows',cnt(ctx.__UGDATA,'both'),'| no-q call',Di('fast',false));
+ ls['ha.ready.exam']='usmle1';const m1=ctx.__deckCache.filter(d=>d.sec==='mrcp1').map(d=>d.q),f1=new Set(ctx.__haFastTrack('mrcp1'));
+ console.log('picked usmle1, mrcp1 rows shown',cnt(m1,'fast'),'= mrcp1 fast in pool',m1.filter(q=>f1.has(ctx.__haKey?ctx.__haKey(q):(q.ak||q.id))).length);},120);
