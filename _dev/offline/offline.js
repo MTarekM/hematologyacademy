@@ -1,5 +1,6 @@
 /* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078, essentials-based Ready and kept storage z1080,
    z1115: the worker owns the stored page (z1114 saves it with its start-up files); Ready means the device can start offline now; no repeat save prompts; help when the bank cannot open offline;
+   Dec 30: a bar when the sign-in ended by itself and the saved copy opened instead, with Sign in again;
    z1120: keep the copy: protected storage asked on every online open, an Install button where the phone offers one, a note when the phone cleared the copy, and a report the member can copy and send).
    1. After a member's bank opens online, the core (the app itself, the question bank, essays,
       conference packs) is saved on this device in the background, so the app opens with no
@@ -536,10 +537,26 @@
     if (form) form.insertBefore(GATE, form.firstChild); else card.appendChild(GATE);
   }
 
+  /* ---------- the sign-in ended by itself (Dec 30) ----------
+     The entry's grant opened the saved copy because this device's sign-in had ended, though the
+     network answers. Say so once, quietly, and offer to sign in again; nothing is blocked. */
+  var lapseShown = false;
+  function lapseBar() {
+    if (lapseShown || !window.__haSignInLapsed || !window.__haAppReady) return;
+    lapseShown = true;
+    var bar = el("div", { role: "status", "data-ha-lapse": "1",
+      style: "position:fixed;left:8px;right:8px;bottom:10px;z-index:2147483000;background:#fff;color:#2b0d10;border:1px solid #f0c9cc;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);font:14px/1.45 system-ui,-apple-system,sans-serif;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, [
+      el("span", { style: "flex:1 1 220px", text: "Your sign-in on this device ended, so the app opened your saved copy. Sign in again when it suits you to keep your progress in your account." })
+    ]);
+    bar.appendChild(el("button", { type: "button", class: "en-mini", text: "Sign in again", on: function () { try { window.__haSignInAgain && window.__haSignInAgain(); } catch (e) {} } }));
+    bar.appendChild(el("button", { type: "button", class: "en-mini en-mini-ghost", text: "Later", on: function () { try { bar.remove(); } catch (e) {} } }));
+    (document.body || document.documentElement).appendChild(bar);
+  }
+
   /* ---------- the brief Offline note ---------- */
   var noted = false;
   function note() {
-    if (noted || !(window.__haOfflineMode || navigator.onLine === false) || !window.__haAppReady) return;
+    if (noted || window.__haSignInLapsed || !(window.__haOfflineMode || navigator.onLine === false) || !window.__haAppReady) return;
     noted = true;
     var n = el("div", { role: "status", "data-ha-offline-note": "1",
       style: "position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;background:#222;color:#fff;font:13px/1.4 system-ui,-apple-system,sans-serif;padding:6px 14px;border-radius:14px;opacity:.92",
@@ -579,6 +596,7 @@
     try { note(); } catch (e) {}
     try { gateBox(); } catch (e) {}
     try { bankHelp(); } catch (e) {}
+    try { lapseBar(); } catch (e) {}
     if (window.__haAppReady && !autoTried && !poll.auto) { poll.auto = 1; setTimeout(function () { poll.auto = 0; autoCore(); }, 4000); }
   }
   try {
