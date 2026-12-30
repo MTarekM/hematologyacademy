@@ -13,5 +13,5 @@ vm.runInContext(fs.readFileSync(path.join(R,rd),'utf8'),ctx);
 const recs={};pool.slice(0,900).forEach((it,i)=>recs[it.q.ak]={c:1,ok:i%5!==0,s:it.sec,t:i});
 ls['tabank.profiles.v1']=JSON.stringify({cur:'me',profiles:{me:{recs,tests:[{scope:'abh',right:180,total:240,t:1}]}}});
 for(const ex of ['abh','frcpath','eha','ebmt']){const ft=ctx.__haFastTrack(ex);const st=ctx.__haReadiness.state(ex);const ar={};
- pool.forEach(it=>{if(ft.includes(it.q.ak)){const a=ctx.__haExamTag(ex,it.q).area;ar[a]=(ar[a]||0)+1}});
+ pool.forEach(it=>{{const t=ctx.__haExamTag(ex,it.q);if(t.fast)ar[t.area]=(ar[t.area]||0)+1}});
  console.log(rd,ex,'fast',ft.length,'done',st.o.done,'fastDone',st.fastDone,'st',st.st,JSON.stringify(ar),'thin',JSON.stringify(st.f&&st.f.thin));}
