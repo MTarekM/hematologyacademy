@@ -1,5 +1,7 @@
 /* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078, essentials-based Ready and kept storage z1080,
    z1115: the worker owns the stored page (z1114 saves it with its start-up files); Ready means the device can start offline now; no repeat save prompts; help when the bank cannot open offline;
+   Dec 30 (second copy): the core is also kept in IndexedDB "ha-off-mirror" (the worker reads it when
+   the phone has cleared Cache Storage); the report shows how many files the mirror holds;
    Dec 30: a bar when the sign-in ended by itself and the saved copy opened instead, with Sign in again;
    z1120: keep the copy: protected storage asked on every online open, an Install button where the phone offers one, a note when the phone cleared the copy, and a report the member can copy and send).
    1. After a member's bank opens online, the core (the app itself, the question bank, essays,
@@ -88,7 +90,7 @@
       if (seen[k]) return;
       seen[k] = 1;
       g[group].push({ url: url, key: k, sz: Number(sz) || 0, h: h || "", imm: immutable(new URL(url).pathname), ess: group === "core" && essential(path, k, metaKey),
-        bank: metaKey !== undefined && /^(d|s|l|x)$/.test(metaKey) });
+        bank: metaKey !== undefined && /^(d|s|l|x)$/.test(metaKey), grp: group });
     }
     (man.shell || []).forEach(function (f) { add("core", f.p, f.sz); });
     try {
@@ -114,6 +116,36 @@
     return { groups: g, build: man.build || "", sig: String((meta.files || []).length) + ":" + String(meta.build || "") };
   }
 
+  /* ---------- the IndexedDB mirror of the core (same store the worker reads) ---------- */
+  var MDB = "ha-off-mirror", MST = "f", MDBP = null;
+  function mdb() {
+    if (MDBP) return MDBP;
+    MDBP = new Promise(function (res, rej) {
+      var r;
+      try { r = indexedDB.open(MDB, 1); } catch (e) { rej(e); return; }
+      r.onupgradeneeded = function () { try { r.result.createObjectStore(MST); } catch (e) {} };
+      r.onsuccess = function () { var db = r.result; db.onversionchange = function () { try { db.close(); } catch (e) {} MDBP = null; }; res(db); };
+      r.onerror = function () { rej(r.error); };
+    }).catch(function (e) { MDBP = null; throw e; });
+    return MDBP;
+  }
+  function mreq(mode, fn) {
+    return mdb().then(function (db) {
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction(MST, mode), q = fn(tx.objectStore(MST));
+          if (mode === "readonly") { q.onsuccess = function () { res(q.result === undefined ? null : q.result); }; q.onerror = function () { res(null); }; }
+          else { tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); }; tx.onabort = function () { res(false); }; }
+        } catch (e) { res(null); }
+      });
+    }).catch(function () { return null; });
+  }
+  function mGet(k) { return mreq("readonly", function (st) { return st.get(k); }); }
+  function mPut(k, buf, type) { return mreq("readwrite", function (st) { return st.put({ b: buf, t: type || "", s: buf.byteLength, at: Date.now() }, k); }); }
+  function mDel(k) { return mreq("readwrite", function (st) { return st.delete(k); }); }
+  async function mKeys() { var ks = await mreq("readonly", function (st) { return st.getAllKeys(); }); return Array.isArray(ks) ? ks : []; }
+  function hasIDB() { try { return !!window.indexedDB; } catch (e) { return false; } }
+
   async function storedKeys() {
     var have = {};
     for (var name of [FILES, SHELL]) {
@@ -122,6 +154,7 @@
         ks.forEach(function (r) { have[keyFor(r.url)] = 1; });
       } catch (e) {}
     }
+    if (hasIDB()) { try { (await mKeys()).forEach(function (k) { have[k] = 1; }); } catch (e) {} }
     return have;
   }
   async function status(p) {
@@ -165,7 +198,8 @@
     var type = res.headers.get("content-type") || "";
     if (!type && /\.m?js$/.test(it.url)) type = "text/javascript";
     var c = await caches.open(it.imm ? FILES : SHELL);
-    await c.put(it.key, new Response(buf, { status: 200, headers: type ? { "content-type": type } : {} }));
+    await c.put(it.key, new Response(buf.slice(0), { status: 200, headers: type ? { "content-type": type } : {} }));
+    if (it.grp === "core" && hasIDB()) { try { await mPut(it.key, buf.buffer, type); } catch (e) {} }
   }
 
   var RUN = null;
@@ -214,6 +248,7 @@
       var c = await caches.open(FILES), ks = await c.keys();
       for (var r of ks) { var k = keyFor(r.url); if (/\.bin$/.test(k) && !keep[k]) await c.delete(r); }
     } catch (e) {}
+    if (hasIDB()) { try { for (var mk of await mKeys()) { if (/\.bin$/.test(mk) && !keep[mk]) await mDel(mk); } } catch (e) {} }
   }
   async function removeExtras(p) {
     var c = await caches.open(FILES);
@@ -270,13 +305,14 @@
     for (var name of [FILES, SHELL]) {
       try { var c = await caches.open(name), ks = await c.keys(); n += ks.length; if (name === SHELL) page = ks.some(function (r) { return keyFor(r.url) === PAGE_KEY; }); } catch (e) {}
     }
+    var mi = -1; if (hasIDB()) { try { mi = (await mKeys()).length; } catch (e) {} }
     var est = null; try { est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; } catch (e) {}
     var per = await persisted(false);
     var g = null; try { g = await grant(); } catch (e) {}
     var b = ""; try { var m = document.querySelector('meta[name="ha-build"]'); b = m && m.content || ""; } catch (e) {}
     return { t: Date.now(), b: b, n: n, pg: page ? 1 : 0, p: per === true ? 1 : (per === false ? 0 : -1), g: g ? 1 : 0,
       u: est && est.usage ? Math.round(est.usage / 1e6) : -1, q: est && est.quota ? Math.round(est.quota / 1e6) : -1,
-      i: standalone() ? 1 : 0, on: navigator.onLine === false ? 0 : 1, sd: saveData() ? 1 : 0 };
+      i: standalone() ? 1 : 0, on: navigator.onLine === false ? 0 : 1, sd: saveData() ? 1 : 0, mi: mi };
   }
   var LOST = null;
   async function logNow() {
@@ -287,7 +323,7 @@
     // A full copy was seen before, and now almost nothing is saved: the phone cleared it.
     if (prev && cur.n < 5 && (!last || last.n >= 5 || last.lost)) { cur.lost = prev.t; }
     if (cur.n < 5 && last && last.lost && !cur.lost) cur.lost = last.lost;
-    if (cur.lost) LOST = { at: cur.lost, files: prev ? prev.n : 0 };
+    if (cur.lost) LOST = { at: cur.lost, files: prev ? prev.n : 0, mi: cur.mi };
     log.push(cur);
     while (log.length > 30) log.shift();
     try { localStorage.setItem(LOGK, JSON.stringify(log)); } catch (e) {}
@@ -295,9 +331,9 @@
   }
   function reportText() {
     var log = readLog(), lines = ["Hematology Academy offline report", "now: " + new Date().toISOString() + " " + (navigator.userAgent || "")];
-    lines.push("t | build | files | page | protected | signin | MB used/quota | installed | online | savedata | cleared");
+    lines.push("t | build | files | page | protected | signin | MB used/quota | installed | online | savedata | cleared | mirror");
     log.forEach(function (e) {
-      lines.push([new Date(e.t).toISOString().slice(0, 16), e.b, e.n, e.pg, e.p, e.g, e.u + "/" + e.q, e.i, e.on, e.sd, e.lost ? new Date(e.lost).toISOString().slice(0, 16) : ""].join(" | "));
+      lines.push([new Date(e.t).toISOString().slice(0, 16), e.b, e.n, e.pg, e.p, e.g, e.u + "/" + e.q, e.i, e.on, e.sd, e.lost ? new Date(e.lost).toISOString().slice(0, 16) : "", e.mi === undefined ? "" : e.mi].join(" | "));
     });
     return lines.join("\n");
   }
@@ -398,7 +434,9 @@
             : !VIEW.g ? "Not ready yet: open the question bank once while online."
             : "Not ready yet: saving the app and question bank (" + c.essHave + " of " + c.ess + " files). Keep the app open online until this says Ready." }));
         if (LOST) kids.push(el("p", { class: "en-note", role: "status", style: "margin:6px 0 0",
-          text: "The phone cleared the saved copy after " + new Date(LOST.at).toLocaleDateString() + " (" + LOST.files + " files were saved then). Phones do this to free space when a site's storage is not protected. It is being saved again now." }));
+          text: LOST.mi >= 20
+            ? "The phone cleared the browser's copy of the saved files after " + new Date(LOST.at).toLocaleDateString() + ". The app keeps a second copy of the app and question bank, so it still opens without internet; lecture pictures and downloads are being saved again."
+            : "The phone cleared the saved copy after " + new Date(LOST.at).toLocaleDateString() + " (" + LOST.files + " files were saved then). It is being saved again now." }));
         if (VIEW.persisted !== null && VIEW.persisted !== undefined) kids.push(line(VIEW.persisted
           ? "Protected storage: this copy stays on the device until you remove it; only changed files are fetched again."
           : standalone()
