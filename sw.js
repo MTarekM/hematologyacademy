@@ -22,8 +22,15 @@
 // The one redirect is kept from z1068: a navigation to the site root that carries no ?v= build
 // marker is redirected once, to the same root with ?v=<BUILD>.
 //
+// Dec 30 (second copy): a member's offline report showed the phone clearing this site's Cache
+// Storage at almost every fresh start while its IndexedDB and localStorage stayed. So the core of
+// the saved copy (the start page, start-up files, add-on scripts, config, meta, the question-bank
+// parts, essays and conference packs; not lecture pictures, downloads or atlas pictures) is also
+// kept in IndexedDB "ha-off-mirror". When Cache Storage has lost a file, the worker answers from
+// the mirror and puts the file back into Cache Storage. Nothing new leaves the device.
+//
 // BUILD is baked in at publish and must equal the build in version.json.
-const BUILD = 'z1135';
+const BUILD = 'z1136';
 const ROOT = new URL(self.registration.scope).pathname;
 const BARE = ROOT.replace(/\/$/, '');
 const SHELL = 'ha-off-shell-v1';
@@ -47,6 +54,63 @@ function keyFor(u) {
 function storable(res) {
   return !!res && res.status === 200 && (res.type === 'basic' || res.type === 'default');
 }
+// ---------- the IndexedDB mirror of the core ----------
+const MDB = 'ha-off-mirror', MST = 'f';
+let MDBP = null;
+function mdb() {
+  if (MDBP) return MDBP;
+  MDBP = new Promise((res, rej) => {
+    let r;
+    try { r = indexedDB.open(MDB, 1); } catch (e) { rej(e); return; }
+    r.onupgradeneeded = () => { try { r.result.createObjectStore(MST); } catch (e) {} };
+    r.onsuccess = () => { const db = r.result; db.onversionchange = () => { try { db.close(); } catch (e) {} MDBP = null; }; res(db); };
+    r.onerror = () => rej(r.error);
+  }).catch((e) => { MDBP = null; throw e; });
+  return MDBP;
+}
+function mreq(mode, fn) {
+  return mdb().then((db) => new Promise((res) => {
+    try {
+      const tx = db.transaction(MST, mode), q = fn(tx.objectStore(MST));
+      if (mode === 'readonly') { q.onsuccess = () => res(q.result === undefined ? null : q.result); q.onerror = () => res(null); }
+      else { tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); }
+    } catch (e) { res(null); }
+  })).catch(() => null);
+}
+function mGet(key) { return mreq('readonly', (st) => st.get(key)); }
+function mPut(key, buf, type) { return mreq('readwrite', (st) => st.put({ b: buf, t: type || '', s: buf.byteLength, at: Date.now() }, key)); }
+// Lecture pictures, downloads and atlas pictures stay in Cache Storage only (they are large and
+// can be saved again); everything else the app needs to start and open the bank is mirrored.
+let EXTRA = null;
+async function extras() {
+  if (EXTRA) return EXTRA;
+  const out = new Set();
+  try {
+    let r = null;
+    try { const c = await caches.open(SHELL); r = await c.match(self.location.origin + ROOT + 'meta.json', { ignoreSearch: true }); } catch (e) {}
+    let meta = null;
+    if (r) meta = await r.json();
+    else { const m = await mGet(self.location.origin + ROOT + 'meta.json'); if (m) meta = JSON.parse(new TextDecoder().decode(m.b)); }
+    ((meta && meta.files) || []).forEach((f) => { const k = String(f.k || ''); if (k.indexOf('dl:') === 0 || /^L\d+$/.test(k)) out.add(self.location.origin + ROOT + f.n); });
+    EXTRA = out;
+  } catch (e) {}
+  return out;
+}
+async function mirrorable(key) {
+  const path = new URL(key).pathname;
+  if (path.indexOf(ROOT + 'atlas/') === 0) return false;
+  if (/\.(jpe?g|png|webp|gif|mp4|mp3|m4a|pdf)$/i.test(path)) return false;
+  if (/\.bin$/.test(path)) return !(await extras()).has(key);
+  return true;
+}
+async function mirror(key, res) {
+  try {
+    if (!(await mirrorable(key))) return;
+    const buf = await res.arrayBuffer();
+    await mPut(key, buf, res.headers.get('content-type') || '');
+    if (/\/meta\.json$/.test(key)) EXTRA = null;
+  } catch (e) {}
+}
 async function fromStore(key, first) {
   const order = first === FILES ? [FILES, SHELL] : [SHELL, FILES];
   for (const name of order) {
@@ -56,10 +120,21 @@ async function fromStore(key, first) {
       if (hit) return hit;
     } catch (e) {}
   }
+  // Cache Storage lost it: answer from the mirror and put it back.
+  const m = await mGet(key);
+  if (m && m.b) {
+    const headers = m.t ? { 'content-type': m.t } : {};
+    const store = immutable(new URL(key).pathname) ? FILES : SHELL;
+    try { const c = await caches.open(store); c.put(key, new Response(m.b.slice(0), { status: 200, headers })).catch(() => {}); } catch (e) {}
+    return new Response(m.b, { status: 200, headers });
+  }
   return null;
 }
 async function keep(name, key, res) {
+  let copy = null;
+  try { copy = res.clone(); } catch (e) {}
   try { const c = await caches.open(name); await c.put(key, res); } catch (e) {}
+  if (copy) await mirror(key, copy);
 }
 
 // ---------- the help page for an offline start with nothing stored (z1115) ----------
@@ -167,13 +242,15 @@ async function precache() {
   const staged = [];
   await Promise.all([...want].map(async (rel) => {
     const u = abs(rel), key = keyFor(u), imm = immutable(u.pathname);
-    if (imm && await files.match(key)) return;
+    if (imm && (await files.match(key) || await mGet(key))) return;
     const res = await fetch(u.href, { cache: imm ? 'default' : 'no-store' });
     if (!storable(res)) throw new Error(rel + ' ' + res.status);
     staged.push([imm ? files : shell, key, res]);
   }));
-  for (const [c, key, res] of staged) await c.put(key, res);
+  for (const [c, key, res] of staged) { const copy = res.clone(); await c.put(key, res); await mirror(key, copy); }
+  const pcopy = page.clone();
   await shell.put(keyFor(abs('index.html')), page);
+  await mirror(keyFor(abs('index.html')), pcopy);
 }
 
 self.addEventListener('install', (event) => {

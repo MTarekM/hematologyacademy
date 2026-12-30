@@ -543,3 +543,9 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - Entry assets/index-7795abd98818d7b5.js = the z1129 entry with helper v5: when the network answers but the sign-in ended by itself (not Sign out, Remember this device on, bank opened here before), a member with a grant from the last 30 days goes straight into the saved copy. Same 30-day reach as with no network.
 - offline-03acfe9ad1de692f.js: bar "Your sign-in on this device ended, so the app opened your saved copy" with Sign in again and Later.
 - Fixture harness: 149 of 149 (history d439064).
+
+## z1136 (Dec 30; built as z1133): a second copy of the offline core in IndexedDB
+- A member's offline report (Android 10, installed, storage protected) showed Cache Storage emptied at almost every fresh start while localStorage and often IndexedDB stayed.
+- sw.js: every file the worker stores (start page and start-up files at install, files it keeps on use) is also written to IndexedDB "ha-off-mirror" (store "f", key = stored key, value {b,t,s,at}). Lecture pictures (meta L*), downloads (dl:*), atlas and image/media files are not mirrored. When neither Cache Storage store has a file, fromStore answers from the mirror and puts the file back into Cache Storage. A start-up file present only in the mirror counts as present at install.
+- offline.js (offline-910481694e07fd8d.js): saveOne mirrors core items; storedKeys counts mirror keys (so the section stays Ready); prune also removes .bin parts meta.json no longer names from the mirror; the log and report gain "mirror" (mi = number of mirrored files); the cleared-copy note says the app still opens when the mirror holds the core.
+- Harness (history only) section F: 15 checks; 164/164.
