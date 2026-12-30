@@ -55,7 +55,9 @@
     eha: { hemato: 'Non-malignant haematology', myeloid: 'Myeloid malignancies', lymphoid: 'Lymphoid and plasma cell disorders', cell: 'Treatment', treat: 'Treatment', lab: 'Laboratory diagnosis', coag: 'Thrombosis and haemostasis', transf: 'Transfusion medicine', skills: 'General skills' },
     ebmt: { tx_ind: 'Indications', tx_donor: 'Donor, HLA and graft', tx_cond: 'Conditioning', tx_gvhd: 'GVHD', tx_inf: 'Infections', tx_comp: 'Complications and late effects', tx_cell: 'Cellular therapy' }
   };
-  function hArea(ex, q) { var map = HAREA[ex], t = textOf(q), b = null, v = 0; for (var k in map) { var m = t.match(HLEX[k]); var n = m ? m.length : 0; if (n > v) { v = n; b = k; } } return b ? { a: map[b], hits: v } : null; }
+  // A question that asks which test or finding settles it counts toward laboratory diagnosis where the exam has that area.
+  var ASK_LAB = /\b(which|what) (test|investigation|finding|stain|assay)|confirm|diagnostic|flow cytometr|karyotyp|blood film|marrow (aspirate|biopsy|trephine)/i;
+  function hArea(ex, q) { var map = HAREA[ex], t = textOf(q), b = null, v = 0, lab = map.lab && ASK_LAB.test(String(q.ask || '')) ? 2 : 0; for (var k in map) { var m = t.match(HLEX[k]); var n = (m ? m.length : 0) + (k === 'lab' ? lab : 0); if (n > v) { v = n; b = k; } } return b ? { a: map[b], hits: v } : null; }
   var AREA_NAME = { HUMDEV: 'Human development', BLOOD: 'Blood and immune', NERV_BEHAV: 'Nervous system and behaviour', MSK: 'Musculoskeletal and skin', CV: 'Cardiovascular', RESP_RENAL: 'Respiratory and renal', GI: 'Gastrointestinal', REPRO_ENDO: 'Reproductive and endocrine', MULTI: 'Multisystem', BIOSTAT: 'Biostatistics and epidemiology', SOCIAL: 'Ethics, communication, patient safety', RENAL_REPRO: 'Renal and reproductive', BEHAV: 'Behavioural health', NERV: 'Nervous system', RESP: 'Respiratory', ENDO: 'Endocrine', PREG: 'Pregnancy', SKIN: 'Skin', RENAL: 'Renal and male reproductive' };
 
   // Per exam: fast-track set (the shortest path), minimum and recommended volumes, mock target.
@@ -105,7 +107,7 @@
 
   // A question about a drug itself (kinetics, interactions, toxicity, drug-induced disease) counts toward
   // Clinical pharmacology in both MRCP blueprints, whatever system it sits under.
-  var MR_PHARM = /\b(pharmacokinet|pharmacodynam|half-life|clearance of drug|drug clearance|cyp ?\d|cytochrome p450|zero-order|first-order kinetic|bioavailab|volume of distribution|therapeutic drug monitoring|drug interaction|enzyme induc|enzyme inhibit|antidote|overdose|poisoning|toxicity|partial agonist|adverse drug|drug-induced|teratogen|prescribing in)/i;
+  var MR_PHARM = /\b(first-pass|interactions?\b|pharmacokinet|pharmacodynam|half-life|clearance of drug|drug clearance|cyp ?\d|cytochrome p450|zero-order|first-order kinetic|bioavailab|volume of distribution|therapeutic drug monitoring|drug interaction|enzyme induc|enzyme inhibit|antidote|overdose|poisoning|toxicity|partial agonist|adverse drug|drug-induced|teratogen|prescribing in)/i;
   function mrSys(q) {
     var s = q.system || q.ch || q.chapter || '';
     var tp = String(q.topic || '');
@@ -146,7 +148,22 @@
   }
 
   // ---------- pools and keys ----------
-  function key(q) { if (!q) return ''; if (window.__haKey) { try { return String(window.__haKey(q) || ''); } catch (e) {} } return q.ak || q.id ? String(q.ak || q.id) : ''; }
+  // The app's own key for a question (what its progress records use).
+  function rawKey(q) { if (!q) return ''; if (window.__haKey) { try { return String(window.__haKey(q) || ''); } catch (e) {} } return q.ak || q.id ? String(q.ak || q.id) : ''; }
+  // One key per question across every copy of it: the hub's deck items carry no ak, while the bank shows
+  // a copy that does, so the add-on keys by stem and ask (the app's own content hash) and maps the app's
+  // keys onto it through ALIAS.
+  var ALIAS = {};
+  function ck(q) { var t = String(q.stem || '') + '|' + String(q.ask || ''), o = 5381; for (var n = 0; n < t.length; n++) o = (o << 5) + o + t.charCodeAt(n) | 0; return 'q' + (o >>> 0).toString(36) + t.length.toString(36); }
+  function key(q) {
+    if (!q || !(q.stem || q.ask)) return rawKey(q);
+    var c = ck(q), r = rawKey(q); if (r && r !== c) ALIAS[r] = c;
+    if (q.ak) ALIAS[String(q.ak)] = c;
+    if (q.n != null && q.n !== '') { ALIAS[String(q.n)] = c; ALIAS['aq' + q.n] = c; }
+    if (q.id != null && q.id !== '') { ALIAS[String(q.id)] = c; ALIAS['aq' + q.id] = c; }
+    return c;
+  }
+  function canon(k) { return ALIAS[k] || k; }
   var deck = null, deckAsked = false;
   function pools() {
     var P = { usmle1: [], usmle2: [], usmle3: [], mrcp1: [], mrcp2: [], abh: [], frcpath: [], eha: [], ebmt: [] };
@@ -155,6 +172,8 @@
     if (Array.isArray(window.__S2DATA)) P.usmle2 = window.__S2DATA;
     var d = deck || window.__deckCache;
     if (Array.isArray(d)) d.forEach(function (it) { var q = it && (it.q || it); var s = it && it.sec; if (q && P[s] && s !== 'usmle1' && s !== 'usmle2') P[s].push(q); });
+    // The raw rows carry the system and chapter; the hub's deck copies do not, so prefer them for tags.
+    if (RAW) { ['usmle3', 'mrcp1', 'mrcp2'].forEach(function (x) { if (RAW[x].length) P[x] = RAW[x]; }); if (!P.usmle2.length && RAW.usmle2.length) P.usmle2 = RAW.usmle2; }
     var mm = window.__bankMemo && window.__bankMemo.mrcp;
     if (Array.isArray(mm) && !P.mrcp1.length && !P.mrcp2.length) mm.forEach(function (q) { var p = String(q.part || q.sec || '') ; if (/2/.test(p)) P.mrcp2.push(q); else P.mrcp1.push(q); });
     return P;
@@ -171,7 +190,21 @@
     HK = {}; for (var ex2 in out) { var ks = {}; out[ex2].forEach(function (q) { var kk = key(q); if (kk) ks[kk] = 1; }); HK[ex2] = ks; }
     HP = out; HPn = all.length; FS.abh = FS.frcpath = FS.eha = FS.ebmt = null; return out;
   }
+  var RAW = null, rawT = 0;
+  function askRaw() {
+    if (RAW || Date.now() - rawT < 30000 || typeof window.__getConf !== 'function') return; rawT = Date.now();
+    try {
+      Promise.all([window.__getConf('ug-items'), window.__getConf('mrcp-items')]).then(function (r) {
+        var ug = Array.isArray(r[0]) ? r[0] : [], mr = Array.isArray(r[1]) ? r[1] : [];
+        if (!ug.length && !mr.length) return;
+        RAW = { usmle2: ug.filter(function (x) { return x && x.step === '2CK'; }), usmle3: ug.filter(function (x) { return x && x.step === '3'; }),
+          mrcp1: mr.filter(function (x) { return x && Number(x.part) === 1; }), mrcp2: mr.filter(function (x) { return x && Number(x.part) === 2; }) };
+        FS = {}; if (FU) fastUnion(true); render();
+      }, function () {});
+    } catch (e) {}
+  }
   function askDeck() {
+    askRaw();
     if (deckAsked || deck) return; deckAsked = true;
     try { if (window.__haLoadDeck) window.__haLoadDeck().then(function (d) { if (Array.isArray(d) && d.length) { deck = d; FS = {}; if (FU) fastUnion(true); render(); } }, function () {}); } catch (e) {}
   }
@@ -223,7 +256,7 @@
   function fuStamp() {
     hemePool();
     var u = window.__UGDATA, s2 = window.__S2DATA, d = deck || window.__deckCache;
-    return [TERMS ? 1 : 0, Array.isArray(d) ? d.length : 0, HPn, Array.isArray(u) ? u.length : 0, Array.isArray(s2) ? s2.length : 0].join(':');
+    return [TERMS ? 1 : 0, RAW ? RAW.mrcp1.length + RAW.mrcp2.length + RAW.usmle3.length : 0, Array.isArray(d) ? d.length : 0, HPn, Array.isArray(u) ? u.length : 0, Array.isArray(s2) ? s2.length : 0].join(':');
   }
   function fastUnion(force) {
     var now = Date.now();
@@ -240,6 +273,8 @@
     if (had) refreshFast();
     return FU;
   }
+  var rbT = 0;
+  function soonRebuild() { if (rbT) return; rbT = setTimeout(function () { rbT = 0; if (Date.now() - FUt > 1000) fastUnion(true); }, 1200); }
   function fastOn() { try { return !!(window.__haOrigin && window.__haOrigin.get() === 'fast'); } catch (e) { return false; } }
   function refreshFast() {
     if (!fastOn()) return;
@@ -250,6 +285,7 @@
     var k = key(q); if (!k) return false;
     if (!TERMS) askTerms(); askDeck();
     var U = fastUnion(), cur = pick(), m = U.mem[k], f = U.fast[k];
+    if (!m) soonRebuild();
     if (!f) return false;
     if (cur && m && m.indexOf(cur) >= 0) return f.indexOf(cur) >= 0;
     return true;
@@ -265,10 +301,10 @@
     var out = {}, last = { t: 0, ex: null };
     function bump(ex, k, r) { var o = out[ex] || (out[ex] = { done: 0, ok: 0, keys: {} }); o.done++; if (r.ok) o.ok++; o.keys[k] = 1; if ((r.t || 0) > last.t) last = { t: r.t || 0, ex: ex }; }
     var recs = pr.recs || {};
-    for (var k in recs) { var r = recs[k]; if (!r || !(r.c >= 0)) continue; var ex2 = own[k] || SEC_EX[r.s]; if (ex2) bump(ex2, k, r); }
+    for (var k0 in recs) { var r = recs[k0], k = canon(k0); if (!r || !(r.c >= 0)) continue; var ex2 = own[k] || SEC_EX[r.s]; if (ex2) bump(ex2, k, r); }
     for (var hx in HG) if (P[hx].length) {
       var set = HK[hx] || {}, o2 = { done: 0, ok: 0, keys: {} };
-      for (var k3 in recs) { var r3 = recs[k3]; if (set[k3] && r3 && r3.c >= 0) { o2.done++; if (r3.ok) o2.ok++; o2.keys[k3] = 1; } }
+      for (var k30 in recs) { var r3 = recs[k30], k3 = canon(k30); if (set[k3] && r3 && r3.c >= 0) { o2.done++; if (r3.ok) o2.ok++; o2.keys[k3] = 1; } }
       out[hx] = o2;
     }
     var tests = (pr.tests || []).filter(function (t) { return t && BY[t.scope] && t.total; });
@@ -284,15 +320,42 @@
       P[ex].forEach(function (q) {
         var filed = mrSys(q), fit = MR_FIT[filed]; if (!fit) return; n++;
         var s = lexScores(textOf(q)), have = 0; fit.forEach(function (k) { have = Math.max(have, s[k]); });
-        var b = best(s, Object.keys(MR_LEX)); if (!have && b && s[b] >= 3 && MR_LEX[b] !== filed) out.push([key(q), q.system || '', MR_LEX[b], String(q.topic || '').slice(0, 70)]);
+        var b = best(s, Object.keys(MR_LEX)); if (!have && b && s[b] >= 3 && MR_LEX[b] !== filed) out.push([q.n || q.id || rawKey(q), q.system || '', MR_LEX[b], String(q.topic || '').slice(0, 70)]);
       });
     });
     return { checked: n, suspects: out };
   }
   window.__haSubjectCheck = subjectCheck;
+  // #fast-check in the address: a report of every exam's fast track on this device's real questions,
+  // for the exams whose questions are sealed and cannot be checked outside the app.
+  function fastReport() {
+    var P = pools(), U = fastUnion(true), out = [];
+    EX.forEach(function (e) {
+      var rows = P[e.id] || [], f = fastSet(e.id);
+      if (!rows.length || !f) { out.push(e.name + ': no questions loaded on this device yet'); return; }
+      var inMod = 0; rows.forEach(function (q) { var k = key(q); if (U.fast[k] && U.fast[k].indexOf(e.id) >= 0) inMod++; });
+      var W = BP[e.id], tot = 0, a, got = {}; for (a in W) tot += W[a];
+      f.keys.forEach(function (k) { var t = f.tag[k]; if (t && t.a) got[t.a] = (got[t.a] || 0) + 1; });
+      out.push(e.name + ': ' + fmt(rows.length) + ' questions, fast track ' + fmt(f.keys.size) + ' (target ' + fmt(e.fast) + '), ' + fmt(inMod) + ' reachable under Fast track');
+      for (a in W) out.push('  ' + (AREA_NAME[a] || a) + ': ' + (got[a] || 0) + ' of ' + Math.round(e.fast * W[a] / tot) + (f.cover[a] != null ? ' (pool ' + f.cover[a] + ')' : ''));
+    });
+    var seen = {}, all = [];
+    try { if (window.__haPool) all = all.concat(window.__haPool() || []); } catch (e2) {}
+    try { if (window.__poolExtra) all = all.concat(window.__poolExtra() || []); } catch (e3) {}
+    all.forEach(function (it) { var g = it && (it.grp || it.ch); if (!g) return; var m = false; for (var x in HG) if (HG[x].groups.indexOf(g) >= 0) m = true; if (!m) seen[g] = (seen[g] || 0) + 1; });
+    var un = Object.keys(seen).sort(function (x, y) { return seen[y] - seen[x]; });
+    out.push('Haematology groups in no exam\u2019s pool: ' + (un.length ? un.map(function (g) { return g + ' (' + seen[g] + ')'; }).join('; ') : 'none'));
+    return out.join('\n');
+  }
+  window.__haFastReport = fastReport;
+  function fastCheckHTML() {
+    if (!/fast-check/.test(location.hash || '')) return '';
+    askTerms(); askDeck();
+    return '<details open><summary>Fast track check on this device</summary><textarea readonly style="width:100%;height:220px;font:11px monospace">' + esc(fastReport()) + '</textarea></details>';
+  }
   function checkHTML() {
     if (!/subject-check/.test(location.hash || '')) return '';
-    if (!deck) { askDeck(); return '<div class="hrd-small">Subject check: loading the MRCP questions\u2026</div>'; }
+    if (!deck && !RAW) { askDeck(); return '<div class="hrd-small">Subject check: loading the MRCP questions\u2026</div>'; }
     var r = subjectCheck(), txt = r.suspects.map(function (x) { return x.join(' | '); }).join('\n');
     return '<details open><summary>Subject check: ' + r.suspects.length + ' of ' + fmt(r.checked) + ' MRCP questions may be filed under the wrong subject</summary><textarea readonly style="width:100%;height:140px;font:11px monospace">' + esc(txt) + '</textarea></details>';
   }
@@ -371,6 +434,7 @@
       h += '<div class="hrd-k"><div>Correct so far<b>' + (s.pct == null ? '\u2013' : s.pct + '%') + '</b></div><div>Last timed mocks<b>' + esc(mockTxt) + '</b></div><div>Mock target<b>' + e.target + '% or more</b></div><div>Hours to recommended<b>about ' + fmt(s.hRec) + '</b></div></div>';
       h += '<div class="hrd-small">Sit full timed mocks in the Exam hub on questions you have not seen. Two in a row at ' + e.target + '% or more, after the fast track, is our sign that you are ready.' + (e.note ? ' ' + esc(e.note) : '') + '</div>';
       h += checkHTML();
+      h += fastCheckHTML();
       h += '<details><summary>How this is worked out</summary><p>The fast-track set takes the questions that best match our high-yield notes (for the haematology exams, the exam\u2019s own core sources first), spread across the official exam blueprint by weight, one per topic. Minimum and recommended volumes come from studies of question-bank use and published pass rates; hours assume about 3.5 minutes a question with its explanation, and each mock with time to review it.</p><p>This is an estimate, not a pass guarantee. Your scores on unseen, timed mocks are the best guide we have until members\u2019 real results let us measure it.</p></details></div>';
     }
     host.innerHTML = h;

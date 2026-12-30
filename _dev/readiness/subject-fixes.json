@@ -2,5 +2,9 @@
   "s1-car-1265": {"from": "Cardiovascular", "to": "Respiratory", "why": "ventilation-perfusion ratios in the lung"},
   "s1-endo-3001": {"from": "Psychiatry", "to": "Endocrine", "why": "thyrotoxicosis biochemistry and next step"},
   "s1-mt-4013": {"from": "Reproductive", "to": "Hematology and Oncology", "why": "when adult immune thrombocytopenia needs treatment"},
-  "s1-mt-4014": {"from": "Reproductive", "to": "Hematology and Oncology", "why": "bleeding classification in immune thrombocytopenia"}
+  "s1-mt-4014": {"from": "Reproductive", "to": "Hematology and Oncology", "why": "bleeding classification in immune thrombocytopenia"},
+  "s1-car-1294": {"from": "Cardiovascular", "to": "Respiratory", "why": "hypoxic pulmonary vasoconstriction at altitude"},
+  "s1-car-1258": {"from": "Cardiovascular", "to": "Respiratory", "why": "fat embolism and delayed hypoxia"},
+  "s1-car-1379": {"from": "Cardiovascular", "to": "Endocrine", "why": "growth hormone treatment for short stature"},
+  "s1-skin-035": {"from": "Musculoskeletal, Skin and Connective Tissue", "to": "Hematology and Oncology", "why": "systemic mastocytosis, a marrow mast-cell neoplasm"}
 }
