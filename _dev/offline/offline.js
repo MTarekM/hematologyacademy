@@ -670,6 +670,40 @@
     if (Date.now() - (window.__haOffChecked || 0) > 18e5) autoTried = false;
   });
 
+  /* Dec 31: a bar at the bottom of the page. On Android browsers it offers the app to new and
+     existing members alike (hidden for 7 days by its close button). Inside the app it appears only
+     when app/app-version.json names a newer app than this one, and its link opens the new app
+     file in Chrome, which installs it over this one and keeps everything saved. */
+  var APK_SITE = "app/Hematology-Academy.apk";
+  var APK_OFFSITE = "https://raw.githubusercontent.com/MTarekM/hematologyacademy/main/app/Hematology-Academy.apk";
+  function appBar(msg, href, btn, hideKey, hideMs, dl) {
+    try {
+      if (document.getElementById("ha-appbar")) return;
+      if (+(localStorage.getItem(hideKey) || 0) > Date.now()) return;
+      var a = el("a", { href: href, style: "background:#facc15;color:#111;font-weight:700;border-radius:8px;padding:8px 12px;text-decoration:none;white-space:nowrap", text: btn });
+      if (dl) a.setAttribute("download", "Hematology-Academy.apk");
+      var x = el("button", { type: "button", "aria-label": "Close", style: "background:none;border:0;color:#fff;font-size:22px;line-height:1;padding:4px 6px;cursor:pointer", text: "\u00d7" });
+      var bar = el("div", { id: "ha-appbar", role: "region", "aria-label": "Hematology Academy app",
+        style: "position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:10px;background:#7f1d1d;color:#fff;border-radius:12px;padding:10px 10px 10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:14px/1.35 system-ui,sans-serif" },
+        [el("span", { style: "flex:1", text: msg }), a, x]);
+      x.addEventListener("click", function () { try { localStorage.setItem(hideKey, String(Date.now() + hideMs)); } catch (e) {} bar.remove(); });
+      a.addEventListener("click", function () { setTimeout(function () { bar.remove(); }, 500); });
+      document.body.appendChild(bar);
+    } catch (e) {}
+  }
+  function appBarCheck() {
+    if (inApp()) {
+      if (navigator.onLine === false) return;
+      fetch("app/app-version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        var have = +(window.HAApp && HAApp.version && HAApp.version()) || 0;
+        if (j && +j.code > have) appBar("A new version of the app is ready. It installs over this one and keeps everything you saved.", APK_OFFSITE, "Update", "ha-appbar-upd", 864e5, false);
+      }).catch(function () {});
+    } else if (android()) {
+      appBar("Get the Hematology Academy app: it keeps your downloads saved and opens without internet.", APK_SITE, "Download", "ha-appbar-get", 7 * 864e5, true);
+    }
+  }
+  setTimeout(appBarCheck, 2500);
+
   // For tests and for the owner's console. No key or member data is reachable through this.
   window.__haOffline = { plan: plan, status: status, save: save, prune: prune, removeExtras: removeExtras, keyFor: keyFor, immutable: immutable, autoCore: autoCore, logNow: logNow, reportText: reportText };
 })();
