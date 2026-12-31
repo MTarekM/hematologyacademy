@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex"/><title>Back to the Hematology Academy app</title>
+<style>body{font:16px system-ui,sans-serif;margin:0;padding:40px 24px;text-align:center;color:#222}h1{font-size:20px}
+a.b{display:inline-block;margin-top:12px;padding:14px 22px;background:#8e1b1b;color:#fff;border-radius:10px;text-decoration:none;font-weight:600}</style></head>
+<body><h1>You're signed in</h1><p id="m">Go back to the Hematology Academy app to carry on.</p><p><a class="b" id="b" href="#">Open the app</a></p>
+<script>
+(function () {
+  var h = location.hash || "";
+  history.replaceState(null, "", location.pathname);
+  var b = document.getElementById("b"), m = document.getElementById("m");
+  if (h.indexOf("access_token=") < 0) { m.textContent = "Open the Hematology Academy app and press Sign in again."; b.style.display = "none"; return; }
+  var intent = "intent://auth/?t=" + encodeURIComponent(h.slice(1)) + "#Intent;scheme=hematologyacademy;package=org.hematologyacademy.app;end";
+  b.href = intent;
+  b.addEventListener("click", function () { setTimeout(function () { b.removeAttribute("href"); m.textContent = "Done. You can close this page."; }, 1500); });
+  setTimeout(function () { location.href = intent; }, 60);
+})();
+</script></body></html>

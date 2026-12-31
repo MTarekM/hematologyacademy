@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex"/><title>Hematology Academy sign-in</title>
+<style>body{font:16px system-ui,sans-serif;margin:0;padding:40px 24px;text-align:center;color:#222}h1{font-size:20px}</style></head>
+<body><h1>Hematology Academy</h1><p id="m">Opening Google sign-in…</p>
+<script>
+(function () {
+  var m = document.getElementById("m");
+  try {
+    var go = new URLSearchParams(location.search).get("go") || "";
+    var u = new URL(go);
+    var ok = u.protocol === "https:" && u.hostname === "oupmgywuothwjnfjgvut.supabase.co" && u.pathname === "/auth/v1/authorize" &&
+      u.searchParams.get("provider") === "google" && u.searchParams.get("redirect_to") === "https://mtarekm.github.io/hematologyacademy/";
+    if (!ok) { m.textContent = "This sign-in link is not valid. Open the Hematology Academy app and press Sign in again."; return; }
+    localStorage.setItem("ha-app-signin", String(Date.now()));
+    location.replace(u.href);
+  } catch (e) { m.textContent = "Sign-in could not start. Open the Hematology Academy app and press Sign in again."; }
+})();
+</script></body></html>
