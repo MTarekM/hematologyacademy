@@ -10,7 +10,8 @@
     var go = new URLSearchParams(location.search).get("go") || "";
     var u = new URL(go);
     var ok = u.protocol === "https:" && u.hostname === "oupmgywuothwjnfjgvut.supabase.co" && u.pathname === "/auth/v1/authorize" &&
-      u.searchParams.get("provider") === "google" && u.searchParams.get("redirect_to") === "https://mtarekm.github.io/hematologyacademy/";
+      u.searchParams.get("provider") === "google" &&
+      ["https://mtarekm.github.io/hematologyacademy/", "hematologyacademy://auth"].indexOf(u.searchParams.get("redirect_to")) >= 0;
     if (!ok) { m.textContent = "This sign-in link is not valid. Open the Hematology Academy app and press Sign in again."; return; }
     localStorage.setItem("ha-app-signin", String(Date.now()));
     location.replace(u.href);

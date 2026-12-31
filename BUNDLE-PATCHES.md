@@ -573,3 +573,9 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 ## z1155 (Dec 31; built as z1154): "Get the Android app" download
 - app/Hematology-Academy.apk: the Android app (source android/ on branch claude/android-app, workflow "Android app" builds it unsigned). It is signed outside GitHub with the app's permanent key (kept in the project's private files, never in the repo or Actions), certificate SHA-256 1845c5ada9db5c0594af58a4dee0826d1092ba0cfef6c1a9c39713a6fcea6746. Every later APK must be signed with the same key.
 - offline.js: on Android browsers (not inside the app) the Offline section shows a "Get the Android app" button and one line of install steps.
+
+## z1161 (Dec 31; built as z1157): app sign-in fixes
+- Mo: in the signed app, nothing happened after choosing his Google account (the browser side was checked in the cloud browser with stand-in tokens and works on desktop Chrome; on the phone the page was likely taken over by the installed website).
+- Android app (build from claude/android-app, same permanent key, run 6): sign-in opens in Chrome itself; the return address stays the site root (the custom-scheme return was dropped again, since Supabase may not allow it). The app also reads tokens from hematologyacademy://auth#... if ever used.
+- app-signin.html also accepts redirect_to=hematologyacademy://auth. app/Hematology-Academy.apk replaced (installs over the earlier one).
+- Mo then saw the app come back signed out: loading the site with the tokens in its address did not sign in (page already open). The app now saves the returned sign-in under sb-oupmgywuothwjnfjgvut-auth-token (session from the token, user from its claims) and reloads.
