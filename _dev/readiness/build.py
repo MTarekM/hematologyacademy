@@ -54,8 +54,8 @@ else:
     idx = idx[:a.start()] + tag + idx[a.start():]
 fm = re.search(r'var files = \[([^\]]*)\];', idx); assert fm
 arr = [f for f in json.loads('[' + fm.group(1) + ']') if not re.match(r'\./subject-fix-[0-9a-f]{16}\.js$', f)]
-i1 = max(i for i, f in enumerate(arr) if re.match(r'\./step1-[0-9a-f]{16}\.js$', f))
-arr.insert(i1 + 1, './' + fname)
+# Last, so it also files the rows that later batch files add to the Step 1 bank.
+arr.append('./' + fname)
 idx = idx[:fm.start(1)] + ', '.join(json.dumps(f) for f in arr) + idx[fm.end(1):]
 open(idx_p, 'w', encoding='utf-8').write(idx)
 # Older readiness files stay for rollback and for pages still open on an older build.
