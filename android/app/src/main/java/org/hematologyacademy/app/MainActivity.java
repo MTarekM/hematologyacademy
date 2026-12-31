@@ -112,6 +112,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 view.evaluateJavascript(DL_JS, null);
+                if (pendingAuth != null && Store.ours(Uri.parse(url))) injectAuth();
             }
         });
 
@@ -166,8 +167,35 @@ public class MainActivity extends Activity {
         if (t == null || !t.contains("access_token=")) t = d.getQueryParameter("t");
         if (t == null || !t.contains("access_token=")) return false;
         if (t.startsWith("#")) t = t.substring(1);
-        web.loadUrl(SITE + "#" + t);
+        // Hand the sign-in to the site by saving it where the site's own sign-in code keeps it, then
+        // reloading. (Loading the site with the sign-in in its address did not work: when the page
+        // was already open, only the address changed and the page never read it.)
+        pendingAuth = t;
+        String cur = web.getUrl();
+        if (cur != null && Store.ours(Uri.parse(cur))) injectAuth();
+        else web.loadUrl(SITE);
         return true;
+    }
+
+    private String pendingAuth;
+
+    private void injectAuth() {
+        final String t = pendingAuth;
+        if (t == null) return;
+        pendingAuth = null;
+        String js = "(function(f){try{var p=new URLSearchParams(f),at=p.get('access_token'),rt=p.get('refresh_token');" +
+                "if(!at||!rt)return'missing';var b=at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');" +
+                "var c=JSON.parse(decodeURIComponent(escape(atob(b))));" +
+                "var ei=+p.get('expires_in')||3600,ea=+p.get('expires_at')||c.exp||Math.floor(Date.now()/1000)+ei;" +
+                "var s={access_token:at,token_type:p.get('token_type')||'bearer',expires_in:ei,expires_at:ea,refresh_token:rt," +
+                "user:{id:c.sub,aud:c.aud,role:c.role,email:c.email,phone:c.phone||'',app_metadata:c.app_metadata||{},user_metadata:c.user_metadata||{}}};" +
+                "localStorage.setItem('sb-oupmgywuothwjnfjgvut-auth-token',JSON.stringify(s));" +
+                "try{localStorage.removeItem('qb-signedout');localStorage.setItem('qb-opened','1')}catch(e){}" +
+                "setTimeout(function(){location.replace(location.pathname)},50);return'ok'}catch(e){return'error '+e}})(" +
+                org.json.JSONObject.quote(t) + ")";
+        web.evaluateJavascript(js, r -> {
+            if (r == null || !r.contains("ok")) Toast.makeText(MainActivity.this, "Sign-in could not be saved in the app. Press Sign in again.", Toast.LENGTH_LONG).show();
+        });
     }
 
     @Override
