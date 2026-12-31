@@ -90,6 +90,7 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
+                if (Store.ours(u) && u.getPath() != null && u.getPath().endsWith(".apk")) { openInChrome(u); return true; }
                 if (Store.ours(u)) return false;
                 String scheme = u.getScheme() == null ? "" : u.getScheme();
                 if (("https".equals(scheme)) && AUTH_HOST.equals(u.getHost()) && u.getPath() != null && u.getPath().startsWith("/auth/v1/authorize")) {
@@ -291,7 +292,11 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String version() {
-            return "1";
+            try {
+                return String.valueOf(getPackageManager().getPackageInfo(getPackageName(), 0).versionCode);
+            } catch (Exception e) {
+                return "0";
+            }
         }
     }
 }
