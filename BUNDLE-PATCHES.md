@@ -580,7 +580,7 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - app-signin.html also accepts redirect_to=hematologyacademy://auth. app/Hematology-Academy.apk replaced (installs over the earlier one).
 - Mo then saw the app come back signed out: loading the site with the tokens in its address did not sign in (page already open). The app now saves the returned sign-in under sb-oupmgywuothwjnfjgvut-auth-token (session from the token, user from its claims) and reloads.
 
-## z1166 (Dec 31): app bar and in-app updates
+## z1174 (Dec 31; built as z1166): app bar and in-app updates
 - offline.js: bottom bar on Android browsers offering the app (Download, hidden 7 days by its close button); inside the app, an Update bar when app/app-version.json names a newer app code than HAApp.version() (link opens the app file in Chrome).
 - app/Hematology-Academy.apk: run 7 (version code 7, reports its real version code; app-file links open in Chrome), same signing key.
 - app/app-version.json: {"code": 7}. Raise it with each new app file.
