@@ -30,6 +30,8 @@
     } catch (e) {}
   }
   run();
-  // Rows a later batch adds are filed too.
-  try { window.addEventListener('load', run); setTimeout(run, 4000); } catch (e) {}
+  // A batch file that loads after this one adds or rebuilds Step 1 rows. The loader sends "qb-packs"
+  // after each file, so file them then, and send it again so the Step 1 module regroups.
+  function again() { var before = window.__haSubjectFiled || 0; run(); if ((window.__haSubjectFiled || 0) > before) { try { window.dispatchEvent(new CustomEvent('qb-packs', { detail: { subjects: 1 } })); } catch (e) {} } }
+  try { window.addEventListener('qb-packs', function (ev) { if (ev && ev.detail && ev.detail.subjects) return; again(); }); window.addEventListener('load', again); setTimeout(again, 4000); } catch (e) {}
 })();

@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1148",
+"build":"z1149",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -616,8 +616,8 @@
 "sz":318022
 },
 {
-"p":"subject-fix-a1785be4d9238a3f.js",
-"sz":9602
+"p":"subject-fix-f1578524816045b5.js",
+"sz":10093
 },
 {
 "p":"support.html",
