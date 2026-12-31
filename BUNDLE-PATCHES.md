@@ -564,7 +564,7 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - offline.js: saveOne mirrors every group; removeExtras removes lecture pictures, downloads and atlas from the mirror too; cleared-copy note wording.
 - Harness (history only): F updated (lecture pictures, downloads, atlas mirrored and served after a Cache Storage wipe; Remove clears them from the mirror); 168/168.
 
-## z1144 (Dec 31; built as z1142): sign-in hand-off for the Android app; offline section aware of the app
+## z1147 (Dec 31; built as z1142): sign-in hand-off for the Android app; offline section aware of the app
 - The Android app (source android/ on branch claude/android-app) is a web view that keeps the site in its own storage. Google blocks its sign-in inside web views, so the app opens app-signin.html in the phone's browser, which checks the Supabase authorize link (our project, provider google, redirect_to the site root), sets localStorage ha-app-signin and starts it.
 - index.html head loads app-return-6daa64bf3a014497.js first: only when the address carries access_token, the visitor is not in the app (no HAApp/ in the user agent) and ha-app-signin is under 15 minutes old, it removes the tokens from the address before the site's sign-in code reads them and moves to app-return.html, which hands them to the app (intent to org.hematologyacademy.app) and clears its own address. Every other visit is untouched.
 - offline.js (offline-add6c2771f78122e.js): inside the app the Offline section says the copy is in the app's own storage and shows no install or protection hints.
