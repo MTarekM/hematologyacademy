@@ -93,7 +93,15 @@ public class MainActivity extends Activity {
                 if (Store.ours(u)) return false;
                 String scheme = u.getScheme() == null ? "" : u.getScheme();
                 if (("https".equals(scheme)) && AUTH_HOST.equals(u.getHost()) && u.getPath() != null && u.getPath().startsWith("/auth/v1/authorize")) {
-                    openOutside(Uri.parse(SITE + "app-signin.html?go=" + Uri.encode(u.toString())));
+                    // Ask the sign-in service to come straight back to this app; if it is not
+                    // allowed to, it returns to the site, whose hand-off page passes it on.
+                    Uri.Builder b = u.buildUpon().clearQuery();
+                    for (String k : u.getQueryParameterNames()) {
+                        if ("redirect_to".equals(k)) continue;
+                        for (String v : u.getQueryParameters(k)) b.appendQueryParameter(k, v);
+                    }
+                    b.appendQueryParameter("redirect_to", "hematologyacademy://auth");
+                    openInChrome(Uri.parse(SITE + "app-signin.html?go=" + Uri.encode(b.build().toString())));
                     return true;
                 }
                 if ("about".equals(scheme) || "blob".equals(scheme) || "data".equals(scheme)) return false;
@@ -154,7 +162,8 @@ public class MainActivity extends Activity {
     private boolean signInReturn(Intent intent) {
         Uri d = intent == null ? null : intent.getData();
         if (d == null || !"hematologyacademy".equals(d.getScheme()) || !"auth".equals(d.getHost())) return false;
-        String t = d.getQueryParameter("t");
+        String t = d.getEncodedFragment();
+        if (t == null || !t.contains("access_token=")) t = d.getQueryParameter("t");
         if (t == null || !t.contains("access_token=")) return false;
         if (t.startsWith("#")) t = t.substring(1);
         web.loadUrl(SITE + "#" + t);
@@ -166,6 +175,19 @@ public class MainActivity extends Activity {
         super.onNewIntent(intent);
         setIntent(intent);
         signInReturn(intent);
+    }
+
+    // Sign-in opens in Chrome itself where possible, so an installed copy of the website does
+    // not take over the page.
+    private void openInChrome(Uri u) {
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, u);
+            i.addCategory(Intent.CATEGORY_BROWSABLE);
+            i.setPackage("com.android.chrome");
+            startActivity(i);
+        } catch (Exception e) {
+            openOutside(u);
+        }
     }
 
     private void openOutside(Uri u) {
