@@ -10,10 +10,11 @@ android {
         versionCode Integer.parseInt(System.getenv('HA_VERSION_CODE') ?: '1')
         versionName System.getenv('HA_VERSION_NAME') ?: '1.0'
     }
-    // Preview builds are debug-signed. A stable release key comes later, on Mo's yes.
+    // Release builds come out unsigned here; they are signed outside GitHub with the app's
+    // permanent key, which is never stored in the repo or in Actions.
     buildTypes {
-        debug {
-            applicationIdSuffix ''
+        release {
+            minifyEnabled false
         }
     }
     compileOptions {
