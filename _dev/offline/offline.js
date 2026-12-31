@@ -1,5 +1,7 @@
 /* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078, essentials-based Ready and kept storage z1080,
    z1115: the worker owns the stored page (z1114 saves it with its start-up files); Ready means the device can start offline now; no repeat save prompts; help when the bank cannot open offline;
+   Dec 31: inside the Android app (user agent HAApp/ and window.HAApp), the section says the copy
+   is kept in the app's own storage and shows no install or protection hints;
    Dec 30 (later): Save everything keeps lecture pictures, downloads, guidelines and atlas pictures in
    the second copy too, and Remove takes them out of both;
    Dec 30 (second copy): the core is also kept in IndexedDB "ha-off-mirror" (the worker reads it when
@@ -371,7 +373,8 @@
     return e;
   }
   function ios() { try { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); } catch (e) { return false; } }
-  function standalone() { try { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; } catch (e) { return false; } }
+  function inApp() { try { return /HAApp\//.test(navigator.userAgent || "") && !!window.HAApp; } catch (e) { return false; } }
+  function standalone() { if (inApp()) return true; try { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; } catch (e) { return false; } }
   function line(t) { return el("small", { style: "display:block;margin-top:4px", text: t }); }
 
   async function workerReady() {
@@ -439,7 +442,8 @@
           text: LOST.mi >= 20
             ? "The phone cleared the browser's copy of the saved files after " + new Date(LOST.at).toLocaleDateString() + ". The app keeps a second copy of everything you saved, so it still opens without internet."
             : "The phone cleared the saved copy after " + new Date(LOST.at).toLocaleDateString() + " (" + LOST.files + " files were saved then). It is being saved again now." }));
-        if (VIEW.persisted !== null && VIEW.persisted !== undefined) kids.push(line(VIEW.persisted
+        if (inApp()) kids.push(line("Kept in the app's own storage: the browser and phone cleaners don't clear it. Only Clear storage or uninstalling the app removes it."));
+        else if (VIEW.persisted !== null && VIEW.persisted !== undefined) kids.push(line(VIEW.persisted
           ? "Protected storage: this copy stays on the device until you remove it; only changed files are fetched again."
           : standalone()
             ? "Storage is not protected yet: the phone may clear this copy when it runs low on space. Keep some free space; the app asks for protection each time it opens online."
