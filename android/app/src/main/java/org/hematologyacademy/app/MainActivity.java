@@ -93,15 +93,7 @@ public class MainActivity extends Activity {
                 if (Store.ours(u)) return false;
                 String scheme = u.getScheme() == null ? "" : u.getScheme();
                 if (("https".equals(scheme)) && AUTH_HOST.equals(u.getHost()) && u.getPath() != null && u.getPath().startsWith("/auth/v1/authorize")) {
-                    // Ask the sign-in service to come straight back to this app; if it is not
-                    // allowed to, it returns to the site, whose hand-off page passes it on.
-                    Uri.Builder b = u.buildUpon().clearQuery();
-                    for (String k : u.getQueryParameterNames()) {
-                        if ("redirect_to".equals(k)) continue;
-                        for (String v : u.getQueryParameters(k)) b.appendQueryParameter(k, v);
-                    }
-                    b.appendQueryParameter("redirect_to", "hematologyacademy://auth");
-                    openInChrome(Uri.parse(SITE + "app-signin.html?go=" + Uri.encode(b.build().toString())));
+                    openInChrome(Uri.parse(SITE + "app-signin.html?go=" + Uri.encode(u.toString())));
                     return true;
                 }
                 if ("about".equals(scheme) || "blob".equals(scheme) || "data".equals(scheme)) return false;
