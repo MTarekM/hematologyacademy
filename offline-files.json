@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1169",
+"build":"z1170",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -76,11 +76,11 @@
 "sz":223639
 },
 {
-"p":"bank-add-c3a7f3659b9eadcf.js",
-"sz":2888714
+"p":"bank-add-11f38815e6f7898f.js",
+"sz":2931603
 },
 {
-"p":"bank-add-loader-c14da2b11770db2d.js",
+"p":"bank-add-loader-5ffa60d35a6636fd.js",
 "sz":2123
 },
 {
