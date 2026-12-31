@@ -1,5 +1,6 @@
 /* Hematology Academy - offline use (z1069, kept current z1070, worker registered here z1075, offline sign-in z1078, essentials-based Ready and kept storage z1080,
    z1115: the worker owns the stored page (z1114 saves it with its start-up files); Ready means the device can start offline now; no repeat save prompts; help when the bank cannot open offline;
+   Dec 31 (later): on Android browsers the section offers "Get the Android app" (app/Hematology-Academy.apk);
    Dec 31: inside the Android app (user agent HAApp/ and window.HAApp), the section says the copy
    is kept in the app's own storage and shows no install or protection hints;
    Dec 30 (later): Save everything keeps lecture pictures, downloads, guidelines and atlas pictures in
@@ -372,6 +373,7 @@
     (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
     return e;
   }
+  function android() { try { return /Android/i.test(navigator.userAgent || ""); } catch (e) { return false; } }
   function ios() { try { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); } catch (e) { return false; } }
   function inApp() { try { return /HAApp\//.test(navigator.userAgent || "") && !!window.HAApp; } catch (e) { return false; } }
   function standalone() { if (inApp()) return true; try { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; } catch (e) { return false; } }
@@ -448,6 +450,11 @@
           : standalone()
             ? "Storage is not protected yet: the phone may clear this copy when it runs low on space. Keep some free space; the app asks for protection each time it opens online."
             : "Storage is not protected: the phone may clear this copy when it runs low on space. Install the app so the phone keeps it."));
+        if (!inApp() && android()) {
+          kids.push(el("a", { class: "en-mini", style: "display:inline-block;margin-top:6px;text-decoration:none", href: "app/Hematology-Academy.apk", download: "Hematology-Academy.apk",
+            text: "Get the Android app" }));
+          kids.push(line("The app keeps everything you save in its own storage, which the phone's cleaners don't clear. Open the downloaded file, allow installs from Chrome once, then tap Install."));
+        }
         if (INSTALL && !standalone()) kids.push(el("button", { type: "button", class: "en-mini", style: "margin-top:6px", text: "Install the app (keeps the saved copy)", on: install }));
         else if (!standalone() && !VIEW.persisted && !ios()) kids.push(line("To install: open Chrome's menu (the three dots) and choose Install app or Add to Home screen."));
         kids.push(line(c.have === c.n
