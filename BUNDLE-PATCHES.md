@@ -570,6 +570,6 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - offline.js (offline-add6c2771f78122e.js): inside the app the Offline section says the copy is in the app's own storage and shows no install or protection hints.
 - Checks: harness 168/168; app-return logic 5/5 (fixture).
 
-## z1154 (Dec 31): "Get the Android app" download
+## z1155 (Dec 31; built as z1154): "Get the Android app" download
 - app/Hematology-Academy.apk: the Android app (source android/ on branch claude/android-app, workflow "Android app" builds it unsigned). It is signed outside GitHub with the app's permanent key (kept in the project's private files, never in the repo or Actions), certificate SHA-256 1845c5ada9db5c0594af58a4dee0826d1092ba0cfef6c1a9c39713a6fcea6746. Every later APK must be signed with the same key.
 - offline.js: on Android browsers (not inside the app) the Offline section shows a "Get the Android app" button and one line of install steps.

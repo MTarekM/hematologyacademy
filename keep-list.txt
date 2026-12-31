@@ -3538,4 +3538,5 @@ app-signin.html                            # Android app sign-in hand-off (z1142
 offline-add6c2771f78122e.js                # named by the served page (script src, offline use, z1144)
 offline-add6c2771f78122e.js                # named by the served page (script src, offline use, z1147)
 offline-2dafb1fc51dfe3df.js                # named by the served page (script src, offline use, z1154)
-app/Hematology-Academy.apk                 # Android app download (z1154)
+app/Hematology-Academy.apk                 # Android app download (z1155)
+offline-2dafb1fc51dfe3df.js                # named by the served page (script src, offline use, z1155)
