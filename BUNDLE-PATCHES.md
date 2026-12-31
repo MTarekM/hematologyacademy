@@ -569,3 +569,7 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - index.html head loads app-return-6daa64bf3a014497.js first: only when the address carries access_token, the visitor is not in the app (no HAApp/ in the user agent) and ha-app-signin is under 15 minutes old, it removes the tokens from the address before the site's sign-in code reads them and moves to app-return.html, which hands them to the app (intent to org.hematologyacademy.app) and clears its own address. Every other visit is untouched.
 - offline.js (offline-add6c2771f78122e.js): inside the app the Offline section says the copy is in the app's own storage and shows no install or protection hints.
 - Checks: harness 168/168; app-return logic 5/5 (fixture).
+
+## z1154 (Dec 31): "Get the Android app" download
+- app/Hematology-Academy.apk: the Android app (source android/ on branch claude/android-app, workflow "Android app" builds it unsigned). It is signed outside GitHub with the app's permanent key (kept in the project's private files, never in the repo or Actions), certificate SHA-256 1845c5ada9db5c0594af58a4dee0826d1092ba0cfef6c1a9c39713a6fcea6746. Every later APK must be signed with the same key.
+- offline.js: on Android browsers (not inside the app) the Offline section shows a "Get the Android app" button and one line of install steps.
