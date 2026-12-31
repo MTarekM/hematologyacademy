@@ -1,0 +1,255 @@
+package org.hematologyacademy.app;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.JavascriptInterface;
+import android.webkit.ServiceWorkerClient;
+import android.webkit.ServiceWorkerController;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+
+public class MainActivity extends Activity {
+    static final String SITE = "https://" + Store.HOST + Store.ROOT;
+    // Sign-in happens in the phone's browser, because Google does not allow it inside an app's
+    // web view. The browser page hands the sign-in back to the app (see app-signin.html).
+    private static final String AUTH_HOST = "oupmgywuothwjnfjgvut.supabase.co";
+    private static final int PICK = 41;
+
+    private WebView web;
+    private Store store;
+    private FrameLayout root;
+    private View fullView;
+    private WebChromeClient.CustomViewCallback fullCb;
+    private ValueCallback<Uri[]> pickCb;
+    private WebChromeClient chrome;
+
+    private static final String DL_JS =
+            "(function(){if(window.__haAppDl||!window.HAApp)return;window.__haAppDl=1;" +
+            "var oc=HTMLAnchorElement.prototype.click;" +
+            "HTMLAnchorElement.prototype.click=function(){var h=this.href||'';" +
+            "if(this.download&&/^(blob|data):/.test(h)){var n=this.download;" +
+            "fetch(h).then(function(r){return r.blob()}).then(function(b){var fr=new FileReader();" +
+            "fr.onload=function(){var s=String(fr.result);HAApp.saveFile(n,b.type||'application/octet-stream',s.slice(s.indexOf(',')+1))};" +
+            "fr.readAsDataURL(b)}).catch(function(){});return}return oc.apply(this,arguments)};})();";
+
+    @Override
+    protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        store = new Store(this);
+        root = new FrameLayout(this);
+        web = new WebView(this);
+        root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setMediaPlaybackRequiresUserGesture(true);
+        s.setUserAgentString(s.getUserAgentString() + " HAApp/1");
+        web.addJavascriptInterface(new Bridge(), "HAApp");
+
+        if (Build.VERSION.SDK_INT >= 24) {
+            ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
+                @Override
+                public WebResourceResponse shouldInterceptRequest(WebResourceRequest request) {
+                    return store.handle(request);
+                }
+            });
+        }
+
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                return store.handle(request);
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri u = request.getUrl();
+                if (Store.ours(u)) return false;
+                String scheme = u.getScheme() == null ? "" : u.getScheme();
+                if (("https".equals(scheme)) && AUTH_HOST.equals(u.getHost()) && u.getPath() != null && u.getPath().startsWith("/auth/v1/authorize")) {
+                    openOutside(Uri.parse(SITE + "app-signin.html?go=" + Uri.encode(u.toString())));
+                    return true;
+                }
+                if ("about".equals(scheme) || "blob".equals(scheme) || "data".equals(scheme)) return false;
+                openOutside(u);
+                return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                view.evaluateJavascript(DL_JS, null);
+            }
+        });
+
+        chrome = new WebChromeClient() {
+            @Override
+            public void onShowCustomView(View view, CustomViewCallback cb) {
+                if (fullView != null) { cb.onCustomViewHidden(); return; }
+                fullView = view;
+                fullCb = cb;
+                root.addView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                web.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void onHideCustomView() {
+                if (fullView == null) return;
+                root.removeView(fullView);
+                fullView = null;
+                web.setVisibility(View.VISIBLE);
+                if (fullCb != null) fullCb.onCustomViewHidden();
+                fullCb = null;
+            }
+
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (pickCb != null) pickCb.onReceiveValue(null);
+                pickCb = cb;
+                try {
+                    startActivityForResult(params.createIntent(), PICK);
+                } catch (ActivityNotFoundException e) {
+                    pickCb = null;
+                    return false;
+                }
+                return true;
+            }
+        };
+        web.setWebChromeClient(chrome);
+
+        if (!signInReturn(getIntent())) {
+            if (saved != null) web.restoreState(saved);
+            else web.loadUrl(SITE);
+        }
+    }
+
+    // The browser page app-signin.html sends the sign-in back as hematologyacademy://auth/?t=<fragment>.
+    // The fragment is handed to the site as it would arrive from the sign-in service, and the site's
+    // own sign-in code reads it.
+    private boolean signInReturn(Intent intent) {
+        Uri d = intent == null ? null : intent.getData();
+        if (d == null || !"hematologyacademy".equals(d.getScheme()) || !"auth".equals(d.getHost())) return false;
+        String t = d.getQueryParameter("t");
+        if (t == null || !t.contains("access_token=")) return false;
+        if (t.startsWith("#")) t = t.substring(1);
+        web.loadUrl(SITE + "#" + t);
+        return true;
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        signInReturn(intent);
+    }
+
+    private void openOutside(Uri u) {
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, u);
+            i.addCategory(Intent.CATEGORY_BROWSABLE);
+            startActivity(i);
+        } catch (Exception e) {
+            Toast.makeText(this, "No app on this phone can open that link.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        if (req == PICK && pickCb != null) {
+            pickCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
+            pickCb = null;
+            return;
+        }
+        super.onActivityResult(req, res, data);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        web.saveState(out);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (fullView != null) { chrome.onHideCustomView(); return; }
+        if (web.canGoBack()) web.goBack();
+        else super.onBackPressed();
+    }
+
+    /** Lets the page save a lecture download or guideline into the phone's Downloads. */
+    private final class Bridge {
+        @JavascriptInterface
+        public void saveFile(String name, String mime, String b64) {
+            final String safe = (name == null || name.isEmpty() ? "Hematology-Academy-file" : name).replaceAll("[\\\\/:*?\"<>|]", "_");
+            final String type = mime == null || mime.isEmpty() ? "application/octet-stream" : mime;
+            try {
+                byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
+                Uri open = null;
+                String where;
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.Downloads.DISPLAY_NAME, safe);
+                    v.put(MediaStore.Downloads.MIME_TYPE, type);
+                    v.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Hematology Academy");
+                    Uri dst = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                    if (dst == null) throw new IllegalStateException("no destination");
+                    try (OutputStream o = getContentResolver().openOutputStream(dst)) { if (o == null) throw new IllegalStateException("no stream"); o.write(bytes); }
+                    open = dst;
+                    where = "Downloads/Hematology Academy";
+                } else {
+                    File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                    if (dir == null) throw new IllegalStateException("no folder");
+                    //noinspection ResultOfMethodCallIgnored
+                    dir.mkdirs();
+                    try (FileOutputStream o = new FileOutputStream(new File(dir, safe))) { o.write(bytes); }
+                    where = dir.getAbsolutePath();
+                }
+                final Uri openUri = open;
+                runOnUiThread(() -> {
+                    Toast.makeText(MainActivity.this, "Saved to " + where, Toast.LENGTH_LONG).show();
+                    if (openUri != null) {
+                        try {
+                            Intent i = new Intent(Intent.ACTION_VIEW);
+                            i.setDataAndType(openUri, type);
+                            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            startActivity(i);
+                        } catch (Exception ignored) {
+                        }
+                    }
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Could not save the file.", Toast.LENGTH_LONG).show());
+            }
+        }
+
+        @JavascriptInterface
+        public String version() {
+            return "1";
+        }
+    }
+}

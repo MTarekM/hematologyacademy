@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'org.hematologyacademy.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'org.hematologyacademy.app'
+        minSdk 24
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv('HA_VERSION_CODE') ?: '1')
+        versionName System.getenv('HA_VERSION_NAME') ?: '1.0'
+    }
+    // Preview builds are debug-signed. A stable release key comes later, on Mo's yes.
+    buildTypes {
+        debug {
+            applicationIdSuffix ''
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

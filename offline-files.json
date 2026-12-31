@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1141",
+"build":"z1142",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -22,6 +22,14 @@
 {
 "p":"admin-sealer-68cda1d61e6cdabf.js",
 "sz":13590
+},
+{
+"p":"app-return-6daa64bf3a014497.js",
+"sz":1159
+},
+{
+"p":"app-return.html",
+"sz":1392
 },
 {
 "p":"apple-touch-icon-v2.png",
@@ -525,7 +533,7 @@
 },
 {
 "p":"index.html",
-"sz":30985
+"sz":31041
 },
 {
 "p":"lecture-finder-efbeea66bb786bf0.js",
@@ -544,8 +552,8 @@
 "sz":156107
 },
 {
-"p":"offline-02ab1910a67a9f8b.js",
-"sz":40175
+"p":"offline-add6c2771f78122e.js",
+"sz":40683
 },
 {
 "p":"offline-files.json",
