@@ -5,7 +5,7 @@ on:
     branches: [claude/android-app]
     paths: ['android/**', '.github/workflows/android-app.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,3 +29,14 @@ jobs:
           name: hematology-academy-preview
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+      - name: Keep the preview APK on the android-preview branch (not on the site)
+        run: |
+          set -e
+          mkdir /tmp/out && cp android/app/build/outputs/apk/debug/*.apk /tmp/out/Hematology-Academy-preview.apk
+          cd /tmp/out
+          git init -q -b android-preview
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Hematology-Academy-preview.apk
+          git commit -q -m "Preview APK from run ${{ github.run_number }} (${{ github.sha }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-preview
