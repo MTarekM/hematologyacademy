@@ -593,3 +593,7 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - app-signin.html: DIRECT on. hematologyacademy://auth added to Supabase Redirect URLs (Jan 1, Mo's "You do Supabase"), so Supabase returns straight to the app.
 - offline.js: the "Your sign-in on this device ended" bar is shown only when no sign-in with a renewal token is stored (a just-woken phone's failed renewal no longer asks for Google).
 - Supabase Sessions checked Jan 1: single session off, time-box 0, inactivity 0, access token 3600 s, refresh-token reuse detection on (10 s).
+
+## z1194 (Jan 1): the app for every member
+- offline.js: Android browser bar with one-line install steps; in-app Update bar with steps (run 8, app-version 8); iPhone Safari bar "Share, then Add to Home Screen"; computer bar with Install (when the browser offers it). None shows once installed.
+- offline.js: new builds load by themselves in any installed copy (iPhone Home Screen, installed computer or Android web app), not only the Android app.

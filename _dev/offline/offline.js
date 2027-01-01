@@ -689,12 +689,14 @@
      file in Chrome, which installs it over this one and keeps everything saved. */
   var APK_SITE = "app/Hematology-Academy.apk";
   var APK_OFFSITE = "https://raw.githubusercontent.com/MTarekM/hematologyacademy/main/app/Hematology-Academy.apk";
-  function appBar(msg, href, btn, hideKey, hideMs, dl) {
+  function appBar(msg, href, btn, hideKey, hideMs, dl, act) {
     try {
       if (document.getElementById("ha-appbar")) return;
       if (+(localStorage.getItem(hideKey) || 0) > Date.now()) return;
-      var a = el("a", { href: href, style: "background:#facc15;color:#111;font-weight:700;border-radius:8px;padding:8px 12px;text-decoration:none;white-space:nowrap", text: btn });
+      var bs = "background:#facc15;color:#111;font-weight:700;border-radius:8px;padding:8px 12px;text-decoration:none;white-space:nowrap;border:0;font:inherit;font-weight:700;cursor:pointer";
+      var a = href ? el("a", { href: href, style: bs, text: btn }) : el("button", { type: "button", style: bs, text: btn });
       if (dl) a.setAttribute("download", "Hematology-Academy.apk");
+      if (!href) a.addEventListener("click", function () { try { localStorage.setItem(hideKey, String(Date.now() + hideMs)); } catch (e) {} try { act && act(); } catch (e) {} });
       var x = el("button", { type: "button", "aria-label": "Close", style: "background:none;border:0;color:#fff;font-size:22px;line-height:1;padding:4px 6px;cursor:pointer", text: "\u00d7" });
       var bar = el("div", { id: "ha-appbar", role: "region", "aria-label": "Hematology Academy app",
         style: "position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:10px;background:#7f1d1d;color:#fff;border-radius:12px;padding:10px 10px 10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:14px/1.35 system-ui,sans-serif" },
@@ -709,10 +711,19 @@
       if (navigator.onLine === false) return;
       fetch("app/app-version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
         var have = +(window.HAApp && HAApp.version && HAApp.version()) || 0;
-        if (j && +j.code > have) appBar("A new version of the app is ready. It installs over this one and keeps everything you saved.", APK_OFFSITE, "Update", "ha-appbar-upd", 864e5, false);
+        if (j && +j.code > have) appBar("A new version of the app is ready. Tap Update, open the downloaded file and tap Update again. Everything you saved stays.", APK_OFFSITE, "Update", "ha-appbar-upd", 864e5, false);
       }).catch(function () {});
     } else if (android()) {
-      appBar("Get the Hematology Academy app: it keeps your downloads saved and opens without internet.", APK_SITE, "Download", "ha-appbar-get", 7 * 864e5, true);
+      appBar("Get the Hematology Academy app: it keeps your downloads saved and opens without internet. Tap Download, open the file, allow installs from Chrome once, then tap Install.", APK_SITE, "Download", "ha-appbar-get", 7 * 864e5, true);
+    } else if (standalone()) {
+      return;
+    } else if (ios()) {
+      appBar("Keep Hematology Academy on your Home Screen: tap Share, then Add to Home Screen. It opens like an app and keeps your saved copy.", null, "Got it", "ha-appbar-ios", 14 * 864e5, false);
+    } else if (INSTALL) {
+      appBar("Install Hematology Academy on this computer: it opens in its own window and keeps your saved copy.", null, "Install", "ha-appbar-pc", 14 * 864e5, false, install);
+    } else if (!appBarCheck.waiting) {
+      appBarCheck.waiting = 1;
+      window.addEventListener("beforeinstallprompt", function () { setTimeout(appBarCheck, 500); });
     }
   }
   setTimeout(appBarCheck, 2500);
@@ -724,7 +735,7 @@
   function pageBuild() { try { var m = document.querySelector('meta[name="ha-build"]'); return (m && m.content) || ""; } catch (e) { return ""; } }
   function zNum(b) { var m = /^z(\d+)$/.exec(String(b || "")); return m ? +m[1] : 0; }
   function autoUpdate() {
-    if (!inApp() || navigator.onLine === false || !window.fetch) return;
+    if (!standalone() || navigator.onLine === false || !window.fetch) return;
     var have = zNum(pageBuild());
     if (!have) return;
     fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
@@ -745,7 +756,9 @@
       });
     }).catch(function () {});
   }
-  if (inApp()) {
+  /* Jan 1: the same for the installed web app (iPhone Home Screen, installed on a computer or
+     Android), which has no reload either. */
+  if (standalone()) {
     setTimeout(autoUpdate, 1500);
     var hiddenAt = 0;
     document.addEventListener("visibilitychange", function () {
