@@ -1,0 +1,87 @@
+## A 26-year-old woman with painful joints, rash and swollen legs
+H Personal data: 26-year-old teacher from Mansoura, married, one miscarriage.
+H Complaint: Joint pains for 4 months, face rash for 2 months, leg swelling for 3 weeks.
+H HPI: [[Pain and morning stiffness in the small joints of both hands and wrists]], symmetrical, about 30 minutes, no deformity. [[Red rash over the cheeks and nose]] after sun exposure. [[Hair falling out]]. [[Painless mouth ulcers]]. [[Frothy urine]] and [[ankle swelling]] for 3 weeks. Low-grade fever and tiredness.
+H Review of systems: Chest: [[pleuritic chest pain]] on the left. Skin: fingers turn [[white then blue in the cold]]. Neurological: headaches, no fits. Eyes: dry.
+H Past history: [[Miscarriage at 10 weeks]] last year.
+H Drug history: No hydralazine, procainamide or isoniazid.
+H Family history: Aunt with a thyroid disorder.
+E General survey: Pale, tired. Pulse 100/min. BP [[150/95]]. Temp 37.8°C. [[Malar rash sparing the nasolabial folds]]. [[Diffuse non-scarring alopecia]]. [[Ulcer on the hard palate]]. Cervical nodes small and mobile.
+E Hands: [[Tender, mildly swollen MCP and PIP joints bilaterally]], no deformity now, no nodules. Nailfold capillaries dilated. Fingertips cool.
+E Other joints: Wrists and knees tender, full range.
+E Chest: [[Reduced breath sounds and dullness at the left base]] (small effusion). [[Pleural rub]] above it.
+E Heart: Normal sounds, no rub, no murmur.
+E Abdomen: No organomegaly. No ascites.
+E Legs: [[Pitting oedema to mid-shins]]. No rash. No calf swelling.
+E Neurological: No focal signs.
+C Summary: Young woman with symmetrical non-erosive small-joint arthritis, photosensitive malar rash, alopecia, oral ulcers, serositis, Raynaud's, nephrotic-range features with hypertension, and a previous miscarriage.
+C Diagnosis: Systemic lupus erythematosus with lupus nephritis (likely class III-IV or V), serositis and arthritis; possible antiphospholipid syndrome.
+C Differential: Rheumatoid arthritis, mixed connective tissue disease, drug-induced lupus, post-infectious glomerulonephritis.
+C Investigations: Blood count (cytopenias), ESR, CRP (often normal), ANA, anti-dsDNA, anti-Sm, C3 and C4, urine analysis and protein-creatinine ratio, kidney function, kidney biopsy, antiphospholipid antibodies, chest X-ray.
+C Pearls: High ESR with normal CRP suggests lupus activity more than infection. Every lupus patient needs a urine dipstick and BP at every visit.
+
+## A 29-year-old man with back pain and stiffness
+H Personal data: 29-year-old IT engineer from Cairo.
+H Complaint: Low back pain and stiffness for 3 years.
+H HPI: [[Insidious low back and buttock pain]], [[alternating buttocks]]. [[Morning stiffness over an hour]], [[better with exercise, worse with rest]], [[wakes him in the second half of the night]]. [[Dramatic relief with ibuprofen]]. Now [[neck stiff]], cannot look behind when reversing the car. Heel pain on walking.
+H Review of systems: Eyes: [[painful red right eye with blurred vision twice]]. Chest: pain on deep breathing. GIT: no diarrhoea. Skin: no psoriasis. Urinary: no discharge.
+H Past history: Treated for "conjunctivitis".
+H Drug history: Ibuprofen on demand.
+H Family history: [[Father has a "bent" back]].
+E General survey: Well. Pulse 72/min. BP 120/80. No rash, no nail pitting.
+E Spine, inspection: [[Loss of lumbar lordosis]], [[increased thoracic kyphosis]], [[mild forward stoop of the neck]].
+E Palpation: [[Tender sacroiliac joints]] (FABER test positive both sides). Tender heels (Achilles insertion).
+E Movement: [[Modified Schober's 2.5 cm]] (normal at least 5). [[Lateral lumbar flexion reduced]]. [[Occiput-to-wall 6 cm]]. [[Chest expansion 2 cm]]. Cervical rotation reduced.
+E Peripheral joints: Right knee small effusion. Others normal.
+E Eyes: Quiet now.
+E Heart: [[Early diastolic murmur at the left sternal edge]] (aortic regurgitation).
+E Chest: Clear. Apical fibrosis signs absent.
+C Summary: Young man with inflammatory back pain, sacroiliitis, reduced spinal movement in all planes, enthesitis, anterior uveitis, a family history and aortic regurgitation.
+C Diagnosis: Ankylosing spondylitis (radiographic axial spondyloarthritis) with enthesitis, anterior uveitis and aortic regurgitation.
+C Differential: Psoriatic arthritis, enteropathic arthritis, reactive arthritis, mechanical back pain, diffuse idiopathic skeletal hyperostosis (older).
+C Investigations: HLA-B27, CRP and ESR, X-ray of sacroiliac joints (erosions, fusion), MRI sacroiliac joints if X-ray normal (bone marrow oedema), echocardiogram, spine X-ray (bamboo spine, syndesmophytes).
+C Pearls: Inflammatory back pain gets better with exercise and worse with rest. Measure Schober, occiput-to-wall and chest expansion at each visit.
+
+## A 45-year-old woman with tight skin and cold fingers
+H Personal data: 45-year-old housewife from Sohag.
+H Complaint: Tightening of the skin of the hands and face for 2 years, painful fingertip ulcers for 3 months.
+H HPI: [[Raynaud's for 5 years]] (white, blue, red). Then [[puffy fingers]], then [[skin tightening spreading up to the forearms and face]]. [[Cannot open her mouth wide]]. [[Painful ulcers on the fingertips]]. Now [[breathless on climbing one flight]], dry cough.
+H Review of systems: GIT: [[heartburn]], [[food sticking behind the sternum]], bloating and diarrhoea. Joints: stiff hands. Urinary: normal. No headache.
+H Past history: Nothing.
+H Drug history: Antacids.
+H Family history: None.
+E General survey: Thin. Pulse 90/min. BP 125/80. RR 20. SpO2 93% on air.
+E Face: [[Tight, shiny skin]], [[beaked nose]], [[microstomia with radial furrows around the mouth]], [[telangiectasia on the face]].
+E Hands: [[Sclerodactyly]], [[fingers flexed and tight]], [[pitting scars and active ulcers on the fingertips]], [[calcinosis nodule on the right index finger]], [[loss of finger pulp]]. [[Dilated nailfold capillaries]].
+E Skin: [[Thickening extends above the elbows and onto the chest]] (diffuse). Modified Rodnan skin score 28.
+E Chest: [[Fine bibasal "velcro" crackles]]. Chest expansion reduced.
+E Heart: [[Loud P2]], no murmur. JVP not raised.
+E Abdomen: Soft.
+E Legs: No oedema.
+C Summary: Middle-aged woman with long-standing Raynaud's, diffuse skin sclerosis to the trunk, digital ulcers, calcinosis, telangiectasia, oesophageal dysmotility, interstitial lung disease and signs of pulmonary hypertension.
+C Diagnosis: Diffuse cutaneous systemic sclerosis with interstitial lung disease, oesophageal involvement and possible pulmonary hypertension.
+C Differential: Limited cutaneous SSc (CREST, skin below elbows), overlap syndrome, morphoea, eosinophilic fasciitis, scleredema.
+C Investigations: ANA, anti-Scl-70, anti-centromere, anti-RNA polymerase III; high-resolution CT chest; lung function with DLCO; echocardiogram and right heart catheter if suggested; kidney function, BP and urine monitoring (renal crisis); barium swallow.
+C Pearls: Check BP at every visit in diffuse SSc; new high BP with falling kidney function is renal crisis (ACE inhibitor). Avoid high-dose steroids.
+
+## A 60-year-old man with lumpy, painful joints
+H Personal data: 60-year-old restaurant owner from Port Said.
+H Complaint: Recurrent hot swollen joints for 10 years, lumps on the fingers and ears for 3 years.
+H HPI: First attack: [[sudden excruciating pain and redness of the right big toe overnight]], could not bear the bed sheet, settled in a week. Attacks grew [[more frequent and now involve ankles, knees and hands]], and now he never feels free of pain. [[Chalky lumps]] on fingers, elbows and ears, [[one discharged white paste]].
+H Review of systems: Urinary: [[passed a stone twice]]. Nocturia. No fever now.
+H Past history: [[Hypertension]], [[obesity]], type 2 diabetes.
+H Drug history: [[Hydrochlorothiazide]], low-dose aspirin. [[Allopurinol stopped because he felt worse when he started it]]. Frequent colchicine.
+H Family history: Brother with gout.
+H Social: [[Large meals of red meat and seafood]], [[sugary drinks]], beer at weekends.
+E General survey: Obese (BMI 34). Pulse 82/min. BP [[160/95]]. Afebrile.
+E Hands: [[Asymmetrical, irregular firm swellings over DIP, PIP and MCP joints]], [[yellow-white deposits under thin skin]], one with a healed sinus. Joints deformed with reduced movement.
+E Ears: [[Tophi on the helix of both ears]].
+E Elbows: [[Olecranon bursitis with tophi]].
+E Feet: [[Right first MTP swollen, warm, red, very tender]] (active attack), tophi over the Achilles tendons.
+E Knees: Small left knee effusion.
+E Other: Kidneys not palpable. No signs of heart failure.
+C Summary: Older man with metabolic syndrome, on a thiazide, with recurrent acute monoarthritis starting in the big toe progressing to chronic polyarticular disease with tophi and urate stones.
+C Diagnosis: Chronic tophaceous gout with an acute flare of the right first MTP, urate nephrolithiasis, aggravated by thiazide, diet and alcohol.
+C Differential: Nodal osteoarthritis (Heberden's nodes, no tophi), rheumatoid arthritis with nodules (symmetrical), pseudogout (calcium pyrophosphate), septic arthritis (must exclude in a hot joint).
+C Investigations: Joint aspiration for negatively birefringent needle-shaped crystals and culture, serum urate (can be normal in an attack), kidney function, lipids, glucose, X-ray of hands and feet (punched-out erosions with overhanging edges), kidney ultrasound.
+C Pearls: Start urate-lowering therapy low with colchicine cover, raise it to target urate below 0.30 mmol/L with tophi, and do not stop it during a flare. Swap the thiazide for losartan.

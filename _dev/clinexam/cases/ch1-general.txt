@@ -1,0 +1,60 @@
+## A 24-year-old man with neck lumps and night sweats
+H Personal data: 24-year-old single male engineering student from Cairo, non-smoker.
+H Complaint: Painless lumps in the neck for 3 months.
+H HPI: The lumps started on the left side of the neck, painless, slowly growing, later on the right side and in both armpits. For 6 weeks he has had [[evening fever up to 38.5 °C, drenching night sweats needing a change of clothes]] and [[7 kg weight loss]] (from 72 to 65 kg, over 10%). He has [[generalised itching]], worse at night. He noticed the neck lumps ache after drinking alcohol at a party. No sore throat, dental pain, skin lesions or contact with TB.
+H Review of systems: Chest: dry cough and mild breathlessness on climbing stairs, no haemoptysis. Cardiovascular: no chest pain or leg swelling. GIT: no abdominal pain, change in bowel habit or jaundice. Haematological: no bleeding or bruising. Neurological: no headache, weakness or back pain. Urinary and musculoskeletal: normal.
+H Past history: No similar illness, no chronic disease, no operations or transfusions. No recent travel or unsafe sex.
+H Drug history: Paracetamol for fever only. No phenytoin or other regular drugs. No allergies.
+H Family history: No lymphoma, leukaemia or TB in the family.
+E General survey: Conscious and oriented, [[looks ill and thin]], average height. Pulse 104/min regular, average volume. BP 115/70. RR 18/min. Temperature [[38.2 °C]]. [[Mild pallor]], no jaundice or cyanosis. Scratch marks on the forearms.
+E Head and neck: Mouth and tonsils normal (Waldeyer's ring not enlarged). [[Left posterior triangle nodes, the largest 4 × 3 cm, several discrete, rubbery, non-tender, mobile]], normal skin over them; [[right cervical nodes up to 2 cm]]; [[left supraclavicular node 2 cm]]. Thyroid normal. Trachea central. JVP not raised.
+E Axillae and groins: [[Bilateral axillary nodes up to 3 cm, rubbery, non-tender]]. Inguinal nodes small (under 1 cm), shotty.
+E Chest: Normal shape and expansion; percussion resonant; vesicular breathing, no added sounds. Percussion over the upper sternum not dull.
+E Abdomen: Liver not felt (span 11 cm). [[Spleen tip just palpable on inspiration]], non-tender. No ascites.
+E Other: No bone tenderness. Legs: no oedema, no rash. Neurological screen normal.
+C Summary: Young man with progressive painless rubbery generalised lymphadenopathy, B symptoms, itching, alcohol-induced node pain and a palpable spleen tip.
+C Diagnosis: Lymphoma, most likely classical Hodgkin lymphoma, with B symptoms (at least stage IIIB clinically because of nodes on both sides of the diaphragm and spleen).
+C Differential: Non-Hodgkin lymphoma, TB lymphadenitis, infectious mononucleosis or CMV, HIV, sarcoidosis, metastatic carcinoma (less likely at this age).
+C Investigations: Blood count and film, ESR, LDH, liver and kidney function, HIV and hepatitis serology, chest X-ray (mediastinal mass), excision biopsy of the largest node (not FNA), PET-CT for staging, bone marrow biopsy only if indicated, pregnancy or fertility counselling before treatment.
+C Pearls: Always examine every node group, Waldeyer's ring, liver and spleen. Say node size in centimetres and consistency. B symptoms change stage and treatment.
+
+## A 45-year-old woman with fever and a new murmur
+H Personal data: 45-year-old married housewife with three children, from a village in Menoufia.
+H Complaint: Fever for 5 weeks.
+H HPI: Fever began gradually after a dental extraction, irregular, up to 38.8 °C, mostly evening, with rigors twice. She has [[night sweats, loss of appetite and 5 kg weight loss]], and [[aching joints]]. Two weeks ago she had [[painful red spots on two fingertips]] that lasted two days. She has become more breathless on walking fast. One week ago she had a sudden [[weakness of the left hand lasting one day]] that recovered.
+H Review of systems: Cardiovascular: breathless on moderate effort (NYHA II), no orthopnoea or PND, palpitations occasionally. Chest: no cough. Urinary: [[dark smoky urine once]]. GIT: dull left upper abdominal discomfort. Neurological: episode above; no headache.
+H Past history: [[Rheumatic fever at age 12]] with joint pains; told she had a murmur; stopped monthly penicillin injections at 20. No operations.
+H Drug history: Amoxicillin for 3 days by a local doctor in week 1, then stopped. No other drugs.
+H Family history: Nothing relevant.
+E General survey: Conscious, oriented, [[looks ill and pale]]. Pulse 108/min regular, average volume, equal. BP 120/60. RR 20/min. Temperature [[38.4 °C]]. [[Pallor]], no jaundice.
+E Hands: [[Early clubbing]], [[splinter haemorrhages]] in three nails, [[a tender red nodule on the left index pulp (Osler's node)]], [[painless flat red spots on both palms (Janeway lesions)]].
+E Head and neck: Poor dental hygiene. [[Conjunctival petechiae]]. JVP not raised. No lymphadenopathy.
+E Precordium, inspection and palpation: No bulge or scars. Apex in the [[left 6th space just outside the midclavicular line]], hyperdynamic, no thrill.
+E Percussion: Not required beyond the apex; no dullness to the right of the sternum.
+E Auscultation: [[Soft S1]], normal S2, [[S3]]. [[Pansystolic murmur grade 3/6 at the apex radiating to the axilla]], louder in expiration. No diastolic murmur.
+E Other: Chest: few basal crackles. Abdomen: [[spleen palpable 3 cm]], soft, slightly tender. Fundus: [[a Roth spot]] in the right eye. Neurology now normal.
+C Summary: Middle-aged woman with rheumatic heart disease and fever after a dental extraction, with peripheral stigmata, splenomegaly, haematuria and a transient embolic event.
+C Diagnosis: Subacute infective endocarditis on rheumatic mitral regurgitation, complicated by systemic emboli (TIA, renal), with early left ventricular failure; partially treated, so cultures may be negative.
+C Differential: Rheumatic activity, lymphoma, SLE, TB, brucellosis.
+C Investigations: Three sets of blood cultures from different sites before antibiotics, blood count (anaemia, high white count), ESR and CRP, urine for blood and casts, kidney function, ECG, transthoracic then transoesophageal echocardiography (vegetation, abscess, regurgitation), brain imaging for the embolic event, dental review.
+C Pearls: Fever plus a murmur is endocarditis until proved otherwise. Name each peripheral sign; examiners count them. Look at the fundus and spleen.
+
+## A 38-year-old man with generalised swelling
+H Personal data: 38-year-old married farmer from Fayoum, smoker of 10 cigarettes a day for 15 years (7.5 pack-years).
+H Complaint: Swelling of the face and legs for 2 months.
+H HPI: Swelling started around the eyes, [[worse in the morning]], then spread to both legs and the abdomen, gradually increasing. His urine became [[very frothy]]. Urine volume normal, no smoky or red urine. He gained 9 kg. Mild breathlessness on lying flat in the last week. No chest pain, palpitations or leg pain.
+H Review of systems: Cardiovascular: no orthopnoea before the last week, no PND. GIT: abdominal fullness, appetite reduced, no jaundice or haematemesis. Urinary: frothy urine, no dysuria. Skin and joints: no rash, no joint pain. Neurological: normal.
+H Past history: No diabetes, hypertension, hepatitis or schistosomiasis treatment. No sore throat before the swelling.
+H Drug history: Occasional NSAIDs for back pain in the months before. No herbal remedies.
+H Family history: No kidney disease.
+E General survey: Conscious, comfortable at rest, [[puffy pale face]]. Pulse 84/min regular. BP 130/85 (no postural drop). RR 18/min. Temperature 37 °C. [[Pale but not anaemic-looking conjunctiva]], no jaundice, no cyanosis.
+E Head and neck: [[Periorbital oedema]]. JVP [[not raised]] (important: rules against a cardiac cause). No lymphadenopathy. Thyroid normal.
+E Hands: [[White nails (leukonychia)]], no clubbing, no palmar erythema or flap.
+E Lower limbs and back: [[Soft pitting oedema up to the thighs]], [[sacral oedema]], scrotal swelling. Calves not tender.
+E Abdomen: Full flanks, [[shifting dullness]], liver and spleen not felt, no dilated veins, no spider naevi.
+E Chest and heart: [[Stony dullness and absent breath sounds at both bases]] (small effusions). Heart sounds normal, no murmur, no rub.
+C Summary: Generalised soft pitting oedema beginning around the eyes, frothy urine, leukonychia, normal JVP and no signs of liver disease.
+C Diagnosis: Nephrotic syndrome (renal oedema), possibly primary membranous nephropathy or minimal change disease; NSAID use to be considered.
+C Differential: Cardiac oedema (JVP would be raised), hepatic oedema (liver signs, ascites first), nutritional oedema, hypothyroidism, protein-losing enteropathy.
+C Investigations: Urine dipstick and protein/creatinine ratio, serum albumin and lipids, kidney function, glucose and HbA1c, hepatitis B and C, HIV, ANA and complement, anti-PLA2R, kidney ultrasound, then kidney biopsy; watch for clots (renal vein thrombosis).
+C Pearls: JVP separates cardiac from non-cardiac oedema. Renal oedema starts around the eyes in the morning; cardiac in the legs in the evening.

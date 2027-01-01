@@ -33,6 +33,7 @@
       var d = el('span', 'display:block;font-size:13.5px;color:var(--ds-muted,#5B6470);margin-top:2px', c.d);
       b.appendChild(t); b.appendChild(d);
       if (last === c.f) { var m = el('span', 'display:inline-block;margin-top:6px;font-size:12px;color:#0F766E;font-weight:700', 'Last opened'); b.appendChild(m); }
+      var pg = el('span', 'display:block;margin-top:4px;font-size:12px;color:#0F766E'); pg.setAttribute('data-ce-k', c.f.replace(/-[0-9a-f]{16}\.html$/, '')); b.appendChild(pg);
       b.onclick = function () { openChapter(c); };
       LIST.appendChild(b);
     });
@@ -41,9 +42,15 @@
     OV.appendChild(bar); OV.appendChild(LIST); OV.appendChild(FR);
     document.body.appendChild(OV);
   }
+  function progress() {
+    [].forEach.call(LIST.querySelectorAll('[data-ce-k]'), function (sp) {
+      var v = null; try { v = JSON.parse(localStorage.getItem('ha.q.' + sp.getAttribute('data-ce-k')) || 'null'); } catch (e) {}
+      var n = v ? Object.keys(v).length : 0; sp.textContent = n ? 'Self-check: ' + n + ' answered, saved on this device' : '';
+    });
+  }
   function open() { if (!OV) build(); OV.style.display = 'flex'; showList(); }
   function close() { if (OV) { OV.style.display = 'none'; FR.src = 'about:blank'; } }
-  function showList() { FR.style.display = 'none'; FR.src = 'about:blank'; LIST.style.display = 'block'; BACK.style.display = 'none'; TITLE.textContent = 'Clinical examination'; }
+  function showList() { FR.style.display = 'none'; FR.src = 'about:blank'; LIST.style.display = 'block'; BACK.style.display = 'none'; progress(); TITLE.textContent = 'Clinical examination'; }
   function openChapter(c) { store(KEY, c.f); FR.src = (window.__base || './') + c.f; FR.style.display = 'block'; LIST.style.display = 'none'; BACK.style.display = 'inline-block'; TITLE.textContent = c.t; }
   window.__haClinExamOpen = open;
 
@@ -52,7 +59,7 @@
     b.type = 'button'; b.setAttribute('data-ha-ce', '1'); b.className = 'qb-toggle home-card';
     b.style.cssText = 'display:block;width:100%;max-width:520px;text-align:left;margin:4px 0 8px;padding:10px 14px;border-radius:12px;border:1px solid var(--ds-teal,#0F766E);background:var(--accent-soft,#b3141f0f);color:inherit;font:inherit;cursor:pointer';
     var t = document.createElement('b'); t.textContent = 'Clinical examination'; t.style.cssText = 'display:block;color:var(--ds-teal,#0F766E);font-size:15px';
-    var s = document.createElement('span'); s.textContent = '7 illustrated chapters: general examination, heart, chest, abdomen, nervous system, joints, blood, kidney and glands';
+    var s = document.createElement('span'); s.textContent = '7 illustrated chapters with worked long cases and read-aloud: general examination, heart, chest, abdomen, nervous system, joints, blood, kidney and glands';
     s.style.cssText = 'display:block;font-size:12.5px;opacity:.85;margin-top:2px';
     b.appendChild(t); b.appendChild(s);
     b.onclick = open;

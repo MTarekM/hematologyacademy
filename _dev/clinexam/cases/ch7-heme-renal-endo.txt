@@ -1,0 +1,127 @@
+## A 67-year-old man with lumps in the neck and recurrent chest infections
+H Personal data: 67-year-old retired farmer from Fayoum.
+H Complaint: Painless swellings in the neck and armpits for 1 year, third chest infection this winter.
+H HPI: [[Painless rubbery lumps in the neck]], then [[armpits and groins]], slowly enlarging. [[Three chest infections in 6 months]] needing antibiotics, and [[shingles on the left chest]] last year. Tired for 6 months. [[Night sweats]] recently, [[weight loss 5 kg]]. Left upper abdominal fullness.
+H Review of systems: No bleeding, no bone pain, no itch. Dark urine once with yellow eyes during a chest infection (possible haemolysis).
+H Past history: Routine blood test 3 years ago showed a "high white count"; not followed.
+H Drug history: Antibiotics as above.
+H Family history: Brother had "lymphoma".
+E General survey: Elderly, pale. Pulse 90/min. BP 125/75. Temp 37.6°C. [[Mild pallor]], [[slight scleral icterus]]. No purpura.
+E Lymph nodes: [[Bilateral cervical nodes up to 3 cm]], [[axillary nodes 4 cm]], [[inguinal nodes 2 cm]]; all [[rubbery, discrete, non-tender, mobile, not matted]]. Skin over them normal. Tonsils enlarged.
+E Chest: [[Crackles and bronchial breathing at the right base]] (pneumonia).
+E Heart: Soft flow murmur.
+E Abdomen: [[Spleen 6 cm below the costal margin]], firm, notched. [[Liver 2 cm]], smooth. No ascites.
+E Skin: Healed shingles scars on the left T6 dermatome.
+E Other: No bone tenderness. Fundi normal.
+C Summary: Elderly man with long-standing lymphocytosis, symmetrical generalised rubbery lymphadenopathy, splenomegaly, recurrent infections (hypogammaglobulinaemia), B symptoms and possible autoimmune haemolysis.
+C Diagnosis: Chronic lymphocytic leukaemia, Binet stage B (or C if anaemia under 10 g/dL), with infection from hypogammaglobulinaemia and suspected warm autoimmune haemolytic anaemia.
+C Differential: Mantle cell lymphoma, follicular lymphoma, small lymphocytic lymphoma, Richter transformation (rapidly enlarging node, high LDH), tuberculosis.
+C Investigations: Blood count and film (smudge cells), flow cytometry (CD5, CD19, CD23, weak surface Ig), DAT, reticulocytes, LDH, bilirubin, immunoglobulins, beta-2 microglobulin, TP53 and IGHV status before treatment, CT staging, chest X-ray.
+C Pearls: Treat CLL for symptoms or progressive marrow failure, not the count. Warm AIHA in CLL is treated on its own merits.
+
+## A 15-year-old boy with a big tummy and a special face
+H Personal data: 15-year-old student from Kafr El-Sheikh, parents first cousins.
+H Complaint: Regular blood transfusions since age 1, left-sided abdominal swelling.
+H HPI: [[Pale from 6 months of age]], [[transfused every 3-4 weeks]]. Feels tired in the last week before a transfusion. [[Abdominal swelling]] growing over years. [[Short compared with classmates]], [[no signs of puberty yet]]. Iron chelation irregular because of cost.
+H Review of systems: Cardiac: [[palpitations and breathlessness on stairs]]. Endocrine: [[thirst and frequent urination]]. Bones: back pain. Jaundice on and off. No fits.
+H Past history: [[Hepatitis C found at age 10]].
+H Drug history: Deferasirox (irregular), folic acid.
+H Family history: [[Parents are first cousins]]. [[Sister died at 8 of "heart failure"]]. Parents "carriers".
+E General survey: [[Short stature (below 3rd centile)]], [[delayed puberty (Tanner 1)]]. Pulse 100/min. BP 100/60. [[Pallor]], [[mild jaundice]], [[bronze-grey skin]].
+E Face: [[Frontal and parietal bossing]], [[prominent maxilla with dental malocclusion]], [[depressed nasal bridge]] (chipmunk facies).
+E Heart: Apex in the 5th space, mid-clavicular line. [[Soft systolic flow murmur]]. No gallop.
+E Abdomen, inspection: Distended left side; [[scar of port site]].
+E Palpation: [[Spleen 10 cm below the costal margin]], firm, notched. [[Liver 5 cm]], firm, smooth.
+E Percussion: No ascites.
+E Other: [[Subcutaneous chelation pump marks]] on the abdomen (old). Legs: no ulcers.
+C Summary: Adolescent from a consanguineous family, transfusion-dependent since infancy, with thalassaemic facies, hepatosplenomegaly, growth and puberty delay, diabetes symptoms, cardiac symptoms, skin pigmentation and HCV, on irregular chelation.
+C Diagnosis: Beta-thalassaemia major with transfusional iron overload (endocrine: hypogonadism, diabetes; possible cardiac iron), hypersplenism and chronic HCV.
+C Differential: HbE/beta-thalassaemia, thalassaemia intermedia (later onset, fewer transfusions), congenital dyserythropoietic anaemia.
+C Investigations: Blood count, film, Hb electrophoresis/HPLC, ferritin, cardiac T2* MRI and liver iron concentration MRI, echocardiogram, glucose and OGTT, LH, FSH, testosterone, thyroid and PTH, calcium, bone density, HCV RNA, red cell antibodies, family screening.
+C Pearls: Cardiac iron is the main killer; T2* under 10 ms needs intensified chelation. Keep pre-transfusion Hb 9.5-10.5 g/dL to suppress marrow expansion.
+
+## A 22-year-old man with bruises, nosebleeds and fatigue
+H Personal data: 22-year-old university student from Minya.
+H Complaint: Easy bruising and gum bleeding for 6 weeks, tiredness and fever for 1 week.
+H HPI: [[Bruises on minor knocks]], [[gum bleeding on brushing]], [[nosebleed lasting an hour]]. [[Breathless on stairs]], [[palpitations]]. [[Fever 38.5°C with sore throat]] for a week. No lumps, no bone pain, no weight loss.
+H Review of systems: No jaundice 2 months ago (checked), no dark urine in the morning, no abdominal pain. No joint pain or rash.
+H Past history: [[Treated for a "virus with yellow eyes" 3 months ago]] (hepatitis, recovered).
+H Drug history: [[Chloramphenicol eye drops for weeks]]; no other drugs. No chemicals at work.
+H Family history: No blood disorders. Parents not related.
+E General survey: [[Pale]], unwell. Pulse 110/min. BP 110/70. Temp [[38.7°C]]. [[Petechiae on legs and palate]], [[ecchymoses on arms]], [[gum oozing]]. [[Ulcerated tonsils]] (neutropenic). No jaundice.
+E Lymph nodes: [[Not enlarged]].
+E Hands and skin: No nail dystrophy, no skin pigmentation (against dyskeratosis congenita). Thumbs normal.
+E Chest: Clear.
+E Heart: Flow murmur.
+E Abdomen: [[Liver and spleen not palpable]].
+E Fundi: [[Retinal haemorrhages]].
+E Other: No bone tenderness. Height normal.
+C Summary: Young man with pancytopenia features (anaemia, bleeding, neutropenic infection), no nodes or organomegaly, after a recent hepatitis and possible chloramphenicol exposure.
+C Diagnosis: Severe (possibly hepatitis-associated) aplastic anaemia with febrile neutropenia.
+C Differential: Acute leukaemia (usually nodes, organs, bone pain, blasts), hypoplastic MDS, PNH, megaloblastic anaemia, marrow infiltration, inherited marrow failure (Fanconi: check for short stature and thumb abnormalities).
+C Investigations: Blood count with reticulocytes (low), film (no blasts), bone marrow aspirate and trephine (hypocellular, fatty), cytogenetics, PNH flow cytometry, B12 and folate, viral screen, chromosome breakage test, HLA typing of patient and siblings, blood cultures now.
+C Pearls: No splenomegaly is a clue: a big spleen argues against aplastic anaemia. Start antibiotics within an hour for febrile neutropenia; HLA-type siblings early for transplant.
+
+## A 35-year-old woman with puffy eyes and swollen legs
+H Personal data: 35-year-old nurse from Ismailia.
+H Complaint: Swelling of the face and legs for 6 weeks.
+H HPI: [[Puffy eyelids in the morning]], [[leg swelling by evening]], then [[abdominal swelling]]. [[Urine very frothy]]. [[Gained 7 kg]]. No reduced urine, no red urine. Tired.
+H Review of systems: Chest: breathless when lying flat lately. Joints: no pain. Skin: no rash. No fever. Calf pain in the left leg 2 days ago.
+H Past history: [[Hepatitis B carrier found at pre-employment screening]].
+H Drug history: [[Ibuprofen often for headaches]].
+H Family history: None.
+E General survey: Pulse 86/min. BP 130/80. Afebrile. [[Periorbital oedema]]. [[Pale]]. [[Xanthelasma]]. [[White bands on nails (Muehrcke's lines)]].
+E Legs: [[Pitting oedema up to the thighs]], [[sacral oedema]]. [[Left calf swollen and tender, 3 cm larger]] (possible DVT).
+E Chest: [[Dull bases with reduced breath sounds both sides]] (effusions).
+E Heart: Normal sounds, JVP not raised.
+E Abdomen: [[Shifting dullness]] (ascites). No organomegaly.
+E Other: No rash, no joint signs.
+C Summary: Young woman with nephrotic syndrome (gross oedema, frothy urine, hyperlipidaemia signs, Muehrcke's lines) with effusions and ascites, normal BP, possible DVT, HBV carrier, NSAID use.
+C Diagnosis: Nephrotic syndrome, likely membranous nephropathy (HBV- or NSAID-associated, or primary PLA2R), complicated by left leg DVT.
+C Differential: Minimal change disease (NSAIDs), FSGS, lupus nephritis, amyloidosis, diabetic nephropathy; oedema from liver disease (low albumin without proteinuria) or heart failure (raised JVP).
+C Investigations: Urine protein-creatinine ratio (over 300 mg/mmol), serum albumin, lipids, kidney function, anti-PLA2R antibodies, HBV DNA, ANA, complement, glucose, kidney ultrasound, kidney biopsy, leg Doppler.
+C Pearls: Membranous nephropathy carries the highest clot risk; consider anticoagulation when albumin is very low. Stop the NSAID.
+
+## A 30-year-old woman with weight loss, tremor and bulging eyes
+H Personal data: 30-year-old pharmacist from Cairo.
+H Complaint: Weight loss and palpitations for 4 months.
+H HPI: [[Lost 8 kg despite a big appetite]]. [[Palpitations]], [[hands shaking]], [[heat intolerance, sweating]], [[irritable, poor sleep]]. [[Periods lighter and irregular]]. [[Eyes look bigger]], [[gritty with tearing]], [[double vision on looking up]] for a month. [[Neck swelling]] noticed by her mother.
+H Review of systems: GIT: [[frequent loose stools]]. Muscles: [[difficulty climbing stairs]]. No neck pain, no recent pregnancy or iodine contrast.
+H Past history: None.
+H Drug history: No amiodarone, no lithium, no thyroxine.
+H Family history: [[Mother has hypothyroidism]]; aunt has vitiligo.
+H Social: [[Smoker, 10 cigarettes a day]] (worsens eye disease).
+E General survey: Thin, anxious, fidgety. Pulse [[120/min, irregularly irregular]] (AF). BP [[145/60]] (wide pulse pressure). Warm, moist skin. [[Fine tremor of outstretched hands]].
+E Hands: [[Warm sweaty palms]], [[onycholysis]], [[thyroid acropachy]] absent. [[Palmar erythema]].
+E Eyes: [[Bilateral proptosis]] (sclera visible below the iris), [[lid retraction]], [[lid lag]], [[chemosis]], [[restricted upgaze with diplopia]]. Acuity and colour vision normal.
+E Neck: [[Diffuse smooth goitre, moves on swallowing]], [[bruit over the gland]]. No nodes. Trachea central.
+E Heart: Irregular, [[loud S1]], soft systolic flow murmur. No heart failure.
+E Neurological: [[Proximal weakness]] (cannot rise from a squat without arms), [[brisk reflexes]].
+E Legs: [[Pretibial myxoedema on both shins]] (raised, orange-peel plaques).
+C Summary: Young woman with hyperthyroid symptoms and signs, AF, diffuse goitre with bruit, active thyroid eye disease with diplopia, pretibial myxoedema, proximal myopathy, a smoker, family autoimmunity.
+C Diagnosis: Graves' disease with thyrotoxic atrial fibrillation, active moderate-to-severe Graves' orbitopathy and dermopathy.
+C Differential: Toxic multinodular goitre (nodules, older), toxic adenoma, subacute thyroiditis (painful gland, no eye disease), postpartum or silent thyroiditis, exogenous thyroxine.
+C Investigations: TSH (suppressed), free T4 and T3, TSH receptor antibodies, thyroid ultrasound with Doppler or uptake scan if unclear, ECG, echocardiogram, blood count and liver tests before antithyroid drugs, orbit assessment (CAS) and MRI if sight threatened.
+C Pearls: Radioiodine can worsen active eye disease; stop smoking. Warn about sore throat and fever on carbimazole (agranulocytosis).
+
+## A 38-year-old woman with weight gain and purple stretch marks
+H Personal data: 38-year-old secretary from Alexandria.
+H Complaint: Weight gain and a round face for 1 year.
+H HPI: [[Gained 15 kg mostly on the trunk]] with [[thin arms and legs]]. [[Face became round and red]]. [[Wide purple stretch marks on the abdomen]]. [[Bruises easily]]. [[Difficulty rising from a chair]]. [[Periods stopped]] 6 months ago. [[Excess facial hair]], acne. Low mood and poor sleep.
+H Review of systems: [[Back pain]] (vertebral fracture later found). [[Thirst and frequent urination]]. Headaches. Recurrent skin infections. No visual disturbance.
+H Past history: [[New diabetes and hypertension this year]].
+H Drug history: [[No steroid tablets, creams, inhalers or injections]] (asked specifically, including joint injections and herbal remedies).
+H Family history: None.
+E General survey: Pulse 84/min. BP [[165/100]]. [[Central obesity]]. [[Moon face]], [[plethora]]. [[Hirsutism]], [[acne]].
+E Neck and back: [[Dorsocervical fat pad (buffalo hump)]], [[supraclavicular fat pads]].
+E Skin: [[Purple striae over 1 cm wide on abdomen and thighs]], [[thin skin]], [[bruises of different ages]], [[poor wound healing]], tinea of the groin. No pigmentation.
+E Muscles: [[Proximal myopathy]] (cannot rise from a squat), [[thin limbs]].
+E Abdomen: No masses felt.
+E Legs: [[Mild ankle oedema]].
+E Eyes: Visual fields full to confrontation (pituitary tumour not pressing). Fundi: hypertensive changes.
+E Spine: [[Tenderness over T12]].
+C Summary: Woman with clinical hypercortisolism (central obesity, moon face, buffalo hump, wide purple striae, easy bruising, proximal myopathy, osteoporosis, diabetes, hypertension, amenorrhoea, hirsutism) with no exogenous steroid and no pigmentation.
+C Diagnosis: Cushing's syndrome, endogenous, most likely ACTH-dependent pituitary Cushing's disease (commonest in women).
+C Differential: Adrenal adenoma or carcinoma (rapid virilisation with carcinoma), ectopic ACTH (pigmentation, hypokalaemia, rapid course), pseudo-Cushing's (depression, alcohol, obesity), polycystic ovary syndrome, simple obesity.
+C Investigations: Screening: overnight 1 mg dexamethasone suppression test, late-night salivary cortisol, 24-hour urine free cortisol (two of three). Then plasma ACTH, high-dose dexamethasone or CRH test, pituitary MRI, inferior petrosal sinus sampling if MRI unclear, adrenal CT if ACTH suppressed. Potassium, glucose, bone density.
+C Pearls: Always exclude steroid use first, including creams and injections. Purple striae wider than 1 cm, bruising and proximal myopathy separate Cushing's from simple obesity.
