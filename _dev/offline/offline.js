@@ -592,8 +592,21 @@
      The entry's grant opened the saved copy because this device's sign-in had ended, though the
      network answers. Say so once, quietly, and offer to sign in again; nothing is blocked. */
   var lapseShown = false;
+  /* Jan 1: a sign-in that is still stored with its renewal token has not ended: the sign-in
+     library renews it as soon as the sign-in service answers (a phone just woken often has no
+     connection for a few seconds). Only a sign-in with nothing stored gets the bar. */
+  function storedSignIn() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("sb-") === 0 && k.indexOf("-auth-token") > 0) { var s = JSON.parse(localStorage.getItem(k) || "null"); if (s && s.refresh_token) return true; }
+      }
+    } catch (e) {}
+    return false;
+  }
   function lapseBar() {
     if (lapseShown || !window.__haSignInLapsed || !window.__haAppReady) return;
+    if (storedSignIn()) return;
     lapseShown = true;
     var bar = el("div", { role: "status", "data-ha-lapse": "1",
       style: "position:fixed;left:8px;right:8px;bottom:10px;z-index:2147483000;background:#fff;color:#2b0d10;border:1px solid #f0c9cc;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);font:14px/1.45 system-ui,-apple-system,sans-serif;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, [

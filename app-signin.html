@@ -15,7 +15,7 @@
     if (!ok) { m.textContent = "This sign-in link is not valid. Open the Hematology Academy app and press Sign in again."; return; }
     /* Straight back to the app: set to true once hematologyacademy://auth is in the sign-in
        service's allowed return addresses. Until then it returns to the site, which hands over. */
-    var DIRECT = false;
+    var DIRECT = true; /* Jan 1: allowed in Supabase */
     if (DIRECT) u.searchParams.set("redirect_to", "hematologyacademy://auth");
     localStorage.setItem("ha-app-signin", String(Date.now()));
     location.replace(u.href);
