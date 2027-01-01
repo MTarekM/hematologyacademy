@@ -9,6 +9,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,6 +30,7 @@ import android.widget.Toast;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.util.Locale;
 
 public class MainActivity extends Activity {
     static final String SITE = "https://" + Store.HOST + Store.ROOT;
@@ -43,6 +46,9 @@ public class MainActivity extends Activity {
     private WebChromeClient.CustomViewCallback fullCb;
     private ValueCallback<Uri[]> pickCb;
     private WebChromeClient chrome;
+    private TextToSpeech tts;
+    private boolean ttsReady;
+    private String[] ttsPending;
 
     private static final String DL_JS =
             "(function(){if(window.__haAppDl||!window.HAApp)return;window.__haAppDl=1;" +
@@ -237,6 +243,40 @@ public class MainActivity extends Activity {
         web.saveState(out);
     }
 
+    /** Read-aloud for the Clinical examination and High-yield notes pages (WebView has no speechSynthesis). */
+    private void ttsSay(String id, String text, float rate) {
+        if (!ttsReady) { ttsPending = new String[]{id, text, String.valueOf(rate)}; return; }
+        tts.setSpeechRate(rate <= 0 ? 1f : rate);
+        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id);
+    }
+
+    private void ttsDone(String id) {
+        final String safe = id == null ? "" : id.replaceAll("[^A-Za-z0-9_-]", "");
+        runOnUiThread(() -> web.evaluateJavascript("window.__haTtsDone&&window.__haTtsDone('" + safe + "')", null));
+    }
+
+    private void ttsStart() {
+        if (tts != null) return;
+        tts = new TextToSpeech(this, status -> {
+            if (status != TextToSpeech.SUCCESS) { tts = null; return; }
+            int r = tts.setLanguage(Locale.UK);
+            if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) tts.setLanguage(Locale.US);
+            tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                @Override public void onStart(String id) { }
+                @Override public void onDone(String id) { ttsDone(id); }
+                @Override public void onError(String id) { ttsDone(id); }
+            });
+            ttsReady = true;
+            if (ttsPending != null) { String[] p = ttsPending; ttsPending = null; ttsSay(p[0], p[1], Float.parseFloat(p[2])); }
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tts != null) { tts.stop(); tts.shutdown(); tts = null; }
+        super.onDestroy();
+    }
+
     @Override
     public void onBackPressed() {
         if (fullView != null) { chrome.onHideCustomView(); return; }
@@ -288,6 +328,17 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 runOnUiThread(() -> Toast.makeText(MainActivity.this, "Could not save the file.", Toast.LENGTH_LONG).show());
             }
+        }
+
+        @JavascriptInterface
+        public void speak(String id, String text, float rate) {
+            final String t = text == null ? "" : (text.length() > 3900 ? text.substring(0, 3900) : text);
+            runOnUiThread(() -> { ttsStart(); ttsSay(id, t, rate); });
+        }
+
+        @JavascriptInterface
+        public void stop() {
+            runOnUiThread(() -> { ttsPending = null; if (tts != null) tts.stop(); });
         }
 
         @JavascriptInterface
