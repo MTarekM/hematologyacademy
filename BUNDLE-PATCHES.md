@@ -584,3 +584,7 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - offline.js: bottom bar on Android browsers offering the app (Download, hidden 7 days by its close button); inside the app, an Update bar when app/app-version.json names a newer app code than HAApp.version() (link opens the app file in Chrome).
 - app/Hematology-Academy.apk: run 7 (version code 7, reports its real version code; app-file links open in Chrome), same signing key.
 - app/app-version.json: {"code": 7}. Raise it with each new app file.
+
+## z1186 (Jan 1): app takes new builds by itself
+- offline.js: inside the Android app, a newer build (version.json ahead of the page, server already serving it) is loaded by itself on open and on return after 5 minutes away; the site's "newer version, Reload" bar is removed in the app.
+- app-signin.html: DIRECT switch (off) to send the sign-in straight back to the app once hematologyacademy://auth is an allowed return address.

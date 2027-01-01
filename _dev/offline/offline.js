@@ -704,6 +704,51 @@
   }
   setTimeout(appBarCheck, 2500);
 
+  /* Jan 1: inside the Android app there is no pull-to-refresh, so a newer build is taken by
+     itself: when the app opens or comes back after a while, and the server already serves the
+     newer page, the app asks the worker to update and loads the new page. The site's
+     "A newer version is available. Reload" bar is not shown in the app. */
+  function pageBuild() { try { var m = document.querySelector('meta[name="ha-build"]'); return (m && m.content) || ""; } catch (e) { return ""; } }
+  function zNum(b) { var m = /^z(\d+)$/.exec(String(b || "")); return m ? +m[1] : 0; }
+  function autoUpdate() {
+    if (!inApp() || navigator.onLine === false || !window.fetch) return;
+    var have = zNum(pageBuild());
+    if (!have) return;
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+      var b = v && v.build, want = zNum(b);
+      if (!want || want <= have) return;
+      var key = "ha-autoupd:" + b;
+      try { if (+(sessionStorage.getItem(key) || 0) > Date.now() - 12e4) return; } catch (e) {}
+      var url = location.pathname + "?v=" + encodeURIComponent(b);
+      return fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+        var m = /<meta name="ha-build" content="([^"]+)"/.exec(html || "");
+        if (!m || zNum(m[1]) <= have) return;
+        try { sessionStorage.setItem(key, String(Date.now())); } catch (e) {}
+        var go = function () { try { location.replace(url); } catch (e) {} };
+        try {
+          navigator.serviceWorker.getRegistration().then(function (r) { return r && r.update(); }).catch(function () {}).then(function () { setTimeout(go, 300); });
+          setTimeout(go, 4000);
+        } catch (e) { go(); }
+      });
+    }).catch(function () {});
+  }
+  if (inApp()) {
+    setTimeout(autoUpdate, 1500);
+    var hiddenAt = 0;
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") { hiddenAt = Date.now(); return; }
+      if (hiddenAt && Date.now() - hiddenAt > 3e5) autoUpdate();
+    });
+    /* The site's own reload bar for a newer build: the app updates by itself instead. */
+    try {
+      new MutationObserver(function () {
+        if (!window.__haBankNotice || !/newer version/i.test(window.__haBankNotice)) return;
+        var d = document.querySelectorAll('div[role="alert"]');
+        for (var i = 0; i < d.length; i++) if (/newer version/i.test(d[i].textContent || "")) { d[i].remove(); autoUpdate(); }
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
   // For tests and for the owner's console. No key or member data is reachable through this.
   window.__haOffline = { plan: plan, status: status, save: save, prune: prune, removeExtras: removeExtras, keyFor: keyFor, immutable: immutable, autoCore: autoCore, logNow: logNow, reportText: reportText };
 })();
