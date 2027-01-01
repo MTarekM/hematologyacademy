@@ -1,0 +1,81 @@
+## A 56-year-old man with a swollen abdomen and confusion
+H Personal data: 56-year-old carpenter from Beni Suef, married, non-smoker, no alcohol.
+H Complaint: Abdominal swelling for 3 months and confusion for 2 days.
+H HPI: Gradual [[abdominal distension]], then ankle swelling. Yellow eyes for a month with dark urine. His wife noticed [[sleeping by day and awake at night]] for a week, and for 2 days he is [[confused and slow]]. [[Black tarry stool]] once 3 days ago. Bleeding gums when brushing.
+H Review of systems: Cardiovascular: no orthopnoea or chest pain. Chest: breathless when the abdomen is tense. Endocrine: [[loss of libido]], breast swelling. Urinary: less urine. No fever or abdominal pain.
+H Past history: [[Told of hepatitis C at a blood donation 10 years ago, not treated]]. Injections for schistosomiasis as a child.
+H Drug history: Occasional NSAIDs for back pain. Herbal remedies.
+H Family history: Brother has hepatitis C.
+E General survey: [[Drowsy but rousable, disoriented to time]]. Pulse 96/min. BP 100/65. RR 18. Afebrile. [[Jaundice]], [[pallor]]. [[Fetor hepaticus]]. [[Flapping tremor]].
+E Hands: [[Palmar erythema]], [[leukonychia]], [[Dupuytren's contracture]] on the right, bruises on the forearms.
+E Chest and face: [[Spider naevi (8) over the upper chest]], [[gynaecomastia]], scanty axillary hair, parotids slightly enlarged.
+E Abdomen, inspection: [[Distended with full flanks]], [[everted umbilicus]], [[dilated veins flowing away from the umbilicus]], no scars.
+E Palpation: Tense; liver [[not palpable (shrunken)]], [[left lobe felt in the epigastrium, firm, nodular]]; [[spleen 5 cm below the left costal margin, firm]] (dipping). No tenderness.
+E Percussion: [[Shifting dullness]] and [[fluid thrill]]. Liver span 8 cm.
+E Auscultation: Bowel sounds normal. [[Venous hum between the umbilicus and xiphoid]].
+E Other: [[Pitting oedema to the knees]]. [[Small testes]]. Rectal examination: melaena on the glove.
+C Summary: Middle-aged man with untreated hepatitis C, stigmata of chronic liver disease, shrunken liver with big left lobe, splenomegaly, ascites, collaterals, melaena and grade 2 encephalopathy.
+C Diagnosis: Decompensated post-hepatitic (HCV) cirrhosis, with portal hypertension (ascites, varices, splenomegaly), upper GI bleeding and hepatic encephalopathy precipitated by the bleed; Child-Pugh C.
+C Differential: Mixed schistosomal periportal fibrosis with HCV cirrhosis, hepatocellular carcinoma on cirrhosis, spontaneous bacterial peritonitis as a trigger.
+C Investigations: Blood count, INR, albumin, bilirubin, kidney function and sodium, AFP, diagnostic ascitic tap (cell count for SBP, albumin for SAAG, culture), upper endoscopy for varices, ultrasound with Doppler (portal vein, focal lesion), HCV RNA.
+C Pearls: Always look for the trigger of encephalopathy (bleed, infection, drugs, constipation, electrolytes). Tap new or worsening ascites to exclude SBP.
+
+## A 68-year-old woman with deepening painless jaundice and itch
+H Personal data: 68-year-old retired teacher from Cairo, non-smoker.
+H Complaint: Yellow eyes and itching for 5 weeks.
+H HPI: [[Painless progressive jaundice]], [[severe generalised itching]], [[dark tea-coloured urine]] and [[pale putty-coloured stool]]. [[Weight loss 8 kg in 3 months]], poor appetite, dull upper abdominal ache going to the back at night. New onset diabetes found 2 months ago.
+H Review of systems: No fever or rigors (makes cholangitis less likely), no vomiting of blood. No alcohol.
+H Past history: No gallstone colic, no hepatitis, no transfusions.
+H Drug history: Metformin since 2 months.
+H Family history: Nothing relevant.
+E General survey: Thin, conscious. Pulse [[58/min]] (bradycardia of cholestasis). BP 120/80. Afebrile. [[Deep greenish-yellow jaundice]], [[scratch marks]], mild pallor. No stigmata of chronic liver disease. [[Left supraclavicular node not palpable]] (checked). [[Xanthelasma]] mild.
+E Abdomen, inspection: Slightly full upper abdomen, no scars.
+E Palpation: [[Liver 4 cm below the costal margin, smooth, firm, sharp edge]], non-tender. [[Smooth, pear-shaped, non-tender mass at the tip of the right 9th costal cartilage, moving with respiration (palpable gallbladder)]]. No splenomegaly. Murphy's sign negative.
+E Percussion: No ascites.
+E Auscultation: Normal bowel sounds, no bruit.
+E Other: Rectal examination: pale stool. No leg oedema. No migratory thrombophlebitis now.
+C Summary: Elderly woman with painless progressive obstructive jaundice, weight loss, new diabetes, back pain and a palpable non-tender gallbladder.
+C Diagnosis: Obstructive jaundice from carcinoma of the head of the pancreas (Courvoisier's law).
+C Differential: Cholangiocarcinoma, periampullary carcinoma, common bile duct stone (usually painful, gallbladder shrunken), metastatic nodes at the porta hepatis.
+C Investigations: Bilirubin (conjugated), ALP and GGT, INR (vitamin K), CA 19-9, ultrasound (dilated ducts), contrast CT pancreas protocol for staging and resectability, endoscopic ultrasound with biopsy, ERCP with stent if needed.
+C Pearls: A palpable gallbladder with painless jaundice is unlikely to be stones. Give vitamin K before procedures.
+
+## A 44-year-old man with high blood pressure and lumps in both flanks
+H Personal data: 44-year-old civil servant from Zagazig.
+H Complaint: Headache and high blood pressure for 2 years, loin pain for 3 months.
+H HPI: Hypertension found on routine check 2 years ago. Recently [[dull aching pain in both loins]], and [[two episodes of red urine]]. Nocturia twice nightly. No frothy urine. Recently tired with poor appetite.
+H Review of systems: Neurological: headaches, no weakness. Cardiovascular: no chest pain. GIT: early fullness. No fever.
+H Past history: Urinary tract infection twice. No diabetes.
+H Drug history: Amlodipine 10 mg.
+H Family history: [[Father died on dialysis at 55]]; [[uncle had a brain haemorrhage at 48]].
+E General survey: Well. Pulse 76/min. BP [[165/100]] in both arms. No oedema. Mild pallor. Fundus: grade 2 hypertensive changes.
+E Abdomen, inspection: [[Fullness in both flanks]].
+E Palpation: [[Bilateral irregular, knobbly loin masses, right larger]], [[ballotable]], [[can get above them]], move slightly with breathing, mildly tender. [[Liver edge 2 cm below the costal margin, nodular]] (liver cysts). Spleen not felt.
+E Percussion: [[Resonant band over the masses]] (colon in front).
+E Auscultation: No renal bruit.
+E Other: Heart: mid-systolic click at the apex (mitral prolapse). No flap or uraemic signs yet.
+C Summary: Middle-aged man with hypertension, haematuria, nocturia, bilateral knobbly ballotable kidneys, liver cysts and a family history of kidney failure and brain haemorrhage.
+C Diagnosis: Autosomal dominant polycystic kidney disease with hypertension and chronic kidney disease, with polycystic liver.
+C Differential: Bilateral hydronephrosis, bilateral renal tumours (von Hippel-Lindau), amyloidosis or lymphoma infiltration.
+C Investigations: Kidney function and eGFR, urine analysis, ultrasound (kidney size, cysts, liver cysts), MRI for kidney volume, family screening, MR angiography for intracranial aneurysm given family history.
+C Pearls: Kidneys: ballotable, can get above, resonant band in front. Control BP tightly; tolvaptan in selected patients.
+
+## A 63-year-old man with a huge spleen and tiredness
+H Personal data: 63-year-old retired army officer from Cairo.
+H Complaint: Fatigue and left-sided abdominal heaviness for 8 months.
+H HPI: Gradual [[fatigue]], [[left upper abdominal dragging]], [[early fullness after small meals]]. [[Night sweats]], [[itching after hot showers]], [[6 kg weight loss]]. Two episodes of sharp left upper pain lasting days. Bone pains in the legs.
+H Review of systems: No bleeding, no fever, no lumps in neck or groin. Gout attack in the big toe last year.
+H Past history: Gout. No schistosomiasis, no liver disease, no alcohol.
+H Drug history: Allopurinol.
+H Family history: Nothing relevant.
+E General survey: Thin, [[pale]]. Pulse 92/min. BP 130/80. Afebrile. No jaundice. No lymphadenopathy. No bruises. No stigmata of liver disease.
+E Abdomen, inspection: [[Visible fullness of the left abdomen, moving down with breathing]].
+E Palpation: [[Massive splenomegaly reaching the right iliac fossa]], firm, smooth, [[palpable notch]], cannot get above it, not ballotable, slightly tender at one point. [[Liver 5 cm below the costal margin, firm]].
+E Percussion: Dull over the mass continuous with Traube's space. No shifting dullness.
+E Auscultation: [[Splenic friction rub]] over the tender point (infarct).
+E Other: No bone tenderness over the sternum. Legs normal.
+C Summary: Older man with constitutional symptoms, massive hepatosplenomegaly with splenic infarction, pallor, no nodes and no liver disease.
+C Diagnosis: Myeloproliferative neoplasm, most likely primary myelofibrosis (with extramedullary haematopoiesis); CML is the main alternative.
+C Differential: CML, hairy cell leukaemia, splenic lymphoma, visceral leishmaniasis, hepatosplenic schistosomiasis (look for portal hypertension), thalassaemia (young patient).
+C Investigations: Blood count and film (leucoerythroblastic picture, teardrop cells), LDH, urate, BCR-ABL1, JAK2, CALR and MPL mutations, bone marrow biopsy (dry tap, reticulin fibrosis), abdominal ultrasound.
+C Pearls: Massive spleen in an Egyptian exam: think CML, myelofibrosis, schistosomiasis, thalassaemia, leishmaniasis. The notch and the "can't get above it" sign are what make it spleen.
