@@ -588,3 +588,8 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 ## z1186 (Jan 1): app takes new builds by itself
 - offline.js: inside the Android app, a newer build (version.json ahead of the page, server already serving it) is loaded by itself on open and on return after 5 minutes away; the site's "newer version, Reload" bar is removed in the app.
 - app-signin.html: DIRECT switch (off) to send the sign-in straight back to the app once hematologyacademy://auth is an allowed return address.
+
+## z1189 (Jan 1): app sign-in comes straight back; no false "sign-in ended" bar
+- app-signin.html: DIRECT on. hematologyacademy://auth added to Supabase Redirect URLs (Jan 1, Mo's "You do Supabase"), so Supabase returns straight to the app.
+- offline.js: the "Your sign-in on this device ended" bar is shown only when no sign-in with a renewal token is stored (a just-woken phone's failed renewal no longer asks for Google).
+- Supabase Sessions checked Jan 1: single session off, time-box 0, inactivity 0, access token 3600 s, refresh-token reuse detection on (10 s).
