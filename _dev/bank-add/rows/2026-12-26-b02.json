@@ -1147,7 +1147,7 @@
 ],
 "answer": 1,
 "explanation": "For penicillin allergy, first-line eradication is a PPI with clarithromycin and metronidazole for 7 days.",
-"distractors": "A: This regimen contains amoxicillin, which she is allergic to. B: Correct: avoids amoxicillin. C: This regimen contains amoxicillin, which she is allergic to. D: Does not eradicate H. pylori. E: Ranitidine with metronidazole is not an eradication regimen.",
+"distractors": "A: This regimen includes amoxicillin, which her penicillin allergy rules out. B: Correct: avoids amoxicillin. C: This regimen also includes amoxicillin, so it cannot be used. D: Does not eradicate H. pylori. E: Ranitidine with metronidazole is not an eradication regimen.",
 "source": "Hematology Academy original question, written December 2026 (not taken from any question bank)",
 "origin": "original",
 "added": "2026-12-26",
