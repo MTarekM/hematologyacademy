@@ -1,0 +1,111 @@
+## A 61-year-old man who woke with a weak right side
+H Personal data: 61-year-old shopkeeper from Tanta, right-handed, smoker 40 pack-years.
+H Complaint: Weakness of the right arm and leg and difficulty speaking for 3 weeks.
+H HPI: [[Woke with a weak right arm and leg]], could not stand. [[Speech slow and effortful, understands everything]]. [[Right side of the mouth droops]]. No headache, vomiting, fits or loss of consciousness at onset. No visual loss. Some recovery of the leg over 3 weeks; arm still weak and now [[stiff]].
+H Review of systems: Cardiovascular: [[palpitations on and off for months]]. Urinary: urgency first week, now controlled. Swallowing: coughs on thin fluids.
+H Past history: [[Hypertension 10 years, poorly controlled]]. [[Type 2 diabetes]]. No previous stroke or TIA.
+H Drug history: Stopped his tablets 6 months ago.
+H Family history: Father had a stroke at 65.
+E General survey: Alert, cooperative. Pulse [[88/min irregularly irregular]]. BP [[175/100]]. Afebrile. No carotid bruit. Right-handed.
+E Higher functions: Oriented. [[Expressive (Broca's) aphasia]]: non-fluent, good comprehension, poor repetition. No neglect.
+E Cranial nerves: [[Right lower motor-sparing UMN facial weakness (forehead spared)]]. Fields full. Tongue deviates slightly to the right. Palate moves; gag present.
+E Motor, inspection: [[Right arm flexed, leg extended]] (hemiplegic posture). No wasting or fasciculation.
+E Tone: [[Spastic hypertonia on the right, clasp-knife]], more in arm flexors and leg extensors.
+E Power: Right arm [[2/5 proximally, 1/5 distally]]; right leg [[3/5]], worse in hip flexors and ankle dorsiflexion (pyramidal pattern). Left side 5/5.
+E Reflexes: [[Right biceps, triceps, knee and ankle brisk]], [[ankle clonus 4 beats]], [[right plantar extensor]], right abdominal reflexes absent.
+E Sensation: Light touch and pinprick reduced slightly on the right; proprioception intact.
+E Coordination and gait: Cannot test the right arm. [[Circumduction gait]] with a stick.
+C Summary: Older hypertensive, diabetic smoker with AF, sudden right face-arm-leg UMN weakness (arm more than leg), spasticity and expressive aphasia.
+C Diagnosis: Left middle cerebral artery territory ischaemic stroke (cardioembolic from AF), now in the spastic stage, with dominant-hemisphere involvement.
+C Differential: Lacunar infarct in the internal capsule (pure motor, no aphasia), intracerebral haemorrhage, subdural haematoma, tumour (gradual onset).
+C Investigations: CT or MRI brain, ECG and Holter, echocardiogram, carotid Doppler, glucose, HbA1c, lipids, swallow assessment.
+C Pearls: Aphasia or neglect places the lesion in the cortex, not the capsule. Anticoagulate for AF after the right interval; swallow screen before oral fluids.
+
+## A 58-year-old woman with burning feet and a foot ulcer
+H Personal data: 58-year-old housewife from Assiut.
+H Complaint: Burning and numbness of both feet for 2 years, painless ulcer of the right sole for 1 month.
+H HPI: [[Pins and needles in the toes]], rising slowly to the mid-shins, [[worse at night]], then [[numbness "like walking on cotton"]]. Now tingling in the fingertips. [[Unsteady in the dark]] and in the bathroom. Found a [[painless ulcer under the right big toe]] after wearing new shoes.
+H Review of systems: Autonomic: [[dizziness on standing]], [[early satiety and vomiting after meals]], [[diarrhoea at night]]. Eyes: blurred vision. Urinary: incomplete emptying.
+H Past history: [[Type 2 diabetes 18 years]], poorly controlled. Retinal laser last year.
+H Drug history: Insulin mixtard, metformin. No chemotherapy, no isoniazid, no alcohol.
+H Family history: Mother diabetic, had an amputation.
+E General survey: Obese. Pulse 98/min, regular. BP [[140/85 lying, 110/70 standing]]. Afebrile. Fundi: laser scars, dot haemorrhages.
+E Inspection: [[Distal wasting of small muscles of the feet]], [[pes cavus, clawed toes]], dry cracked skin, [[punched-out ulcer 1.5 cm over the right first metatarsal head]] with callus edge. No fasciculation.
+E Tone and power: Tone normal. Power 5/5 proximally, [[toe extension 4/5]].
+E Reflexes: [[Ankle jerks absent]], knee jerks reduced, arms normal. Plantars flexor.
+E Sensation: [[Stocking loss of pinprick and light touch to mid-shin]], [[glove loss to the wrists]]; [[vibration absent at the toes and ankles]]; [[proprioception lost at the toes]]; [[10 g monofilament not felt at 5 of 10 sites]].
+E Coordination and gait: [[Romberg positive]]. [[High-stepping unsteady gait]].
+E Vascular: Dorsalis pedis and posterior tibial pulses present. Foot warm.
+C Summary: Long-standing poorly controlled diabetic with symmetrical distal sensorimotor neuropathy (glove and stocking), sensory ataxia, autonomic neuropathy and a neuropathic foot ulcer, with diabetic retinopathy.
+C Diagnosis: Diabetic distal symmetrical sensorimotor polyneuropathy with autonomic neuropathy and neuropathic (non-ischaemic) foot ulcer.
+C Differential: B12 deficiency (especially with metformin), hypothyroidism, alcohol, uraemia, CIDP, paraproteinaemic neuropathy.
+C Investigations: HbA1c, B12, thyroid function, kidney function, serum protein electrophoresis, nerve conduction studies, foot X-ray for osteomyelitis, probe-to-bone test, ulcer swab.
+C Pearls: Check B12 in every diabetic on metformin with neuropathy. Off-loading and daily foot inspection are the treatment of the ulcer.
+
+## A 32-year-old woman with unsteadiness and stiff legs
+H Personal data: 32-year-old accountant from Alexandria.
+H Complaint: Unsteady walking and stiff legs for 1 year.
+H HPI: Stepwise course. [[Blurred, painful vision in the right eye 4 years ago]], recovered in 6 weeks. [[Numbness of both legs rising to the waist 2 years ago]], recovered. Now [[progressive stiffness and heaviness of both legs]], [[veering when walking]], [[shaky hands when writing]]. [[Electric shock down the spine on bending the neck]]. Symptoms [[worse after a hot bath]].
+H Review of systems: Urinary: [[urgency and urge incontinence]]. Fatigue out of proportion. Low mood. No fever or weight loss.
+H Past history: Nothing else.
+H Drug history: Combined oral contraceptive.
+H Family history: Cousin with MS.
+E General survey: Alert. Pulse 74/min. BP 115/75. No skin lesions.
+E Higher functions: Normal speech apart from [[slurred, scanning speech]].
+E Cranial nerves: [[Right relative afferent pupillary defect]], [[pale right optic disc]], acuity 6/12 right. [[Left internuclear ophthalmoplegia]]: on looking right, left eye fails to adduct, right eye shows abducting nystagmus. [[Gaze-evoked nystagmus]].
+E Motor: [[Spastic tone in both legs]], [[pyramidal weakness of both legs 4/5]], arms 5/5.
+E Reflexes: [[Brisk in all four limbs]], [[both plantars extensor]], [[sustained ankle clonus]], abdominal reflexes absent.
+E Sensation: [[Vibration reduced at both ankles]], proprioception reduced at the toes. Lhermitte's sign positive.
+E Coordination: [[Intention tremor and past-pointing on finger-nose, worse on the right]], [[dysdiadochokinesia]], [[heel-shin ataxia]].
+E Gait: [[Spastic-ataxic, wide-based gait]], cannot tandem walk.
+C Summary: Young woman with episodes separated in time (optic neuritis, sensory myelitis) and signs separated in place (optic nerve, brainstem INO, cerebellum, spinal cord), heat sensitivity and bladder urgency.
+C Diagnosis: Multiple sclerosis, relapsing-remitting now becoming secondary progressive.
+C Differential: Neuromyelitis optica spectrum disorder, B12 deficiency, spinocerebellar ataxia, SLE or sarcoid, spinal cord compression (would not explain optic and brainstem signs).
+C Investigations: MRI brain and whole spine with contrast, CSF oligoclonal bands, visual evoked potentials, AQP4 and MOG antibodies, B12, bladder scan.
+C Pearls: Bilateral INO in a young adult is MS until proven otherwise. Spasticity and bladder care matter as much as disease-modifying drugs.
+
+## A 70-year-old man with a shaking hand and slowness
+H Personal data: 70-year-old retired engineer from Giza, right-handed.
+H Complaint: Shaking of the right hand and slowness for 2 years.
+H HPI: [[Rest tremor of the right hand, "pill-rolling"]], [[goes away when he reaches for things]], worse when anxious. [[Slow to dress and button]], [[handwriting getting smaller]]. Wife says his [[face looks blank]] and his [[voice is soft]]. Walking slower, [[shuffles]], [[one near-fall on turning]]. Left hand began shaking 3 months ago.
+H Review of systems: [[Constipation for years]], [[loss of smell]], [[acts out dreams in sleep]], low mood. No hallucinations. Dizziness on standing mild. Urinary frequency at night.
+H Past history: Hypertension.
+H Drug history: Amlodipine. [[No metoclopramide or antipsychotics]].
+H Family history: None.
+E General survey: [[Hypomimia (mask-like face)]], [[reduced blinking]], [[drooling]]. Pulse 70/min. BP 135/80 lying, 125/75 standing.
+E Higher functions: Oriented. [[Soft monotonous speech]]. MMSE 28/30.
+E Cranial nerves: [[Glabellar tap fails to habituate]]. Eye movements full (vertical gaze normal).
+E Inspection: [[Resting tremor 4-6 Hz of the right hand, pill-rolling, less in the left]], increases with mental arithmetic, settles with action.
+E Tone: [[Cogwheel rigidity at the right wrist]], lead-pipe rigidity at the elbow, increased by moving the other hand (reinforcement). Left milder.
+E Power and reflexes: Power 5/5. Reflexes normal. Plantars flexor.
+E Bradykinesia: [[Finger tapping slow with decrement, right worse]]. Micrographia on writing.
+E Gait: [[Stooped posture]], [[short shuffling steps]], [[reduced right arm swing]], [[turning in several steps (en bloc)]]. [[Pull test: 3 backward steps before recovery]].
+E Sensation and coordination: Normal.
+C Summary: Older man with asymmetrical rest tremor, bradykinesia and rigidity, starting on one side, with loss of smell, constipation and REM sleep behaviour disorder; no drug cause, normal vertical gaze, no early falls or dementia.
+C Diagnosis: Idiopathic Parkinson's disease, Hoehn and Yahr stage 2-2.5.
+C Differential: Drug-induced parkinsonism, progressive supranuclear palsy (vertical gaze palsy, early falls), multiple system atrophy (early autonomic failure, cerebellar signs), vascular parkinsonism (lower body), essential tremor (action tremor, no bradykinesia).
+C Investigations: Mainly clinical. MRI brain if atypical. DaT scan if the diagnosis is uncertain. Trial of levodopa with a clear response supports the diagnosis.
+C Pearls: Rest tremor plus bradykinesia with decrement is the core. Ask about smell, constipation and dream enactment.
+
+## A 55-year-old man with weak hands and twitching
+H Personal data: 55-year-old bus driver from Cairo.
+H Complaint: Weakness of the hands and twitching of the muscles for 8 months.
+H HPI: [[Difficulty turning keys and buttoning]], started in the right hand then the left. [[Muscles of the arms and shoulders twitch]]. [[Cramps]] in the calves. For 2 months [[slurred speech]] and [[choking on liquids]]. [[Weight loss 7 kg]]. No numbness or tingling, no pain. Bladder and bowels normal. No double vision.
+H Review of systems: Mild breathlessness lying flat, morning headaches. Emotional: [[laughs or cries without reason]].
+H Past history: No neck injury or surgery.
+H Drug history: None.
+H Family history: No similar illness.
+E General survey: Thin. Pulse 80/min. BP 125/80. RR 20. Alert.
+E Cranial nerves: [[Dysarthria, mixed spastic and flaccid]]. [[Tongue wasted with fasciculations]], slow movements. [[Brisk jaw jerk]]. Eye movements normal. Sensation on the face normal.
+E Motor, inspection: [[Wasting of the small hand muscles]] (first dorsal interosseous, thenar) and [[shoulder girdle]], [[fasciculations in the arms, chest and thighs]].
+E Tone: Reduced in the arms, [[increased in the legs]].
+E Power: [[Hands 3/5]], shoulders 4/5, legs 4+/5.
+E Reflexes: [[Brisk in wasted arms]] (UMN and LMN signs in the same limb), brisk knee jerks, [[both plantars extensor]].
+E Sensation: [[Completely normal]] to all modalities.
+E Coordination and gait: Slightly spastic gait. No ataxia.
+E Chest: Reduced chest expansion; [[paradoxical abdominal movement when lying flat]].
+C Summary: Middle-aged man with progressive painless weakness, mixed upper and lower motor neurone signs in bulbar, cervical and lumbar regions, fasciculations, normal sensation, normal eye movements and sphincters, with emotional lability and early respiratory weakness.
+C Diagnosis: Motor neurone disease (amyotrophic lateral sclerosis) with bulbar involvement (spastic and bulbar palsy) and early diaphragm weakness.
+C Differential: Cervical myeloradiculopathy (would not explain bulbar signs), multifocal motor neuropathy with conduction block (LMN only, treatable), Kennedy's disease, myasthenia gravis (fatigable, no wasting).
+C Investigations: EMG and nerve conduction studies, MRI cervical spine and brain, CK, thyroid, calcium, anti-GM1 antibodies, forced vital capacity and overnight oximetry.
+C Pearls: MND spares sensation, eye movements and sphincters. Check breathing and swallowing early and discuss gastrostomy and non-invasive ventilation in good time.

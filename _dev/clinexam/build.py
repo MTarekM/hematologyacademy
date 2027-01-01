@@ -9,6 +9,36 @@ root = os.getcwd(); src = os.path.join(root, '_dev', 'clinexam', 'src')
 def h16(b): return hashlib.sha256(b).hexdigest()[:16]
 head = open(os.path.join(src, 'head.html'), encoding='utf-8').read()
 tail = open(os.path.join(src, 'tail.html'), encoding='utf-8').read()
+tail = tail.replace('/*PAGETOOLS*/', open(os.path.join(root, '_dev', 'pagetools', 'pagetools.js'), encoding='utf-8').read())  # shared read-aloud + saved answers
+
+import html as _html
+def _cell(t):
+    t = _html.escape(t.strip(), quote=False)
+    return re.sub(r'\[\[(.+?)\]\]', r'<span class="pos">\1</span>', t)
+def cases_html(key, num):
+    cp = os.path.join(root, '_dev', 'clinexam', 'cases', key + '.txt')
+    if not os.path.isfile(cp): return '', None
+    cases = []
+    for line in open(cp, encoding='utf-8').read().splitlines():
+        if line.startswith('## '): cases.append({'t': line[3:].strip(), 'H': [], 'E': [], 'C': []})
+        elif line[:2] in ('H ', 'E ', 'C ') and ':' in line:
+            lab, val = line[2:].split(':', 1); cases[-1][line[0]].append((lab.strip(), val))
+    out = ['<h2 id="longcases"><span class="n">%s</span>Worked long cases</h2>' % num,
+           '<p>Complete cases the way you present them in the exam: full history, then the examination system by system, then what it adds up to. <span class="pos">Highlighted</span> words are the positive findings. Cover the conclusion, make your own diagnosis, then open it to check.</p>']
+    for i, c in enumerate(cases, 1):
+        out.append('<details><summary>Case %d: %s</summary>' % (i, _html.escape(c['t'], quote=False)))
+        for k, head in (('H', 'History'), ('E', 'Examination'), ('C', 'Conclusion')):
+            out.append('<h4>%s</h4><table>' % head + ''.join('<tr><th style="width:28%%">%s</th><td>%s</td></tr>' % (_html.escape(a, quote=False), _cell(b)) for a, b in c[k]) + '</table>')
+        out.append('</details>')
+    return '\n'.join(out) + '\n', len(cases)
+def add_cases(key, b):
+    m = re.search(r'<h2 id="quiz"><span class="n">([^<]*)</span>', b)
+    if not m: return b
+    n = m.group(1); nxt = str(int(n) + 1) if n.isdigit() else chr(ord(n) + 1)
+    block, cnt = cases_html(key, n)
+    if not block: return b
+    b = b[:m.start()] + block + b[m.start():].replace('<span class="n">%s</span>Self-check' % n, '<span class="n">%s</span>Self-check' % nxt, 1)
+    return b.replace('<a href="#quiz">Self-check</a>', '<a href="#longcases">Worked cases</a><a href="#quiz">Self-check</a>', 1)
 DESC = {
  'ch1-general': 'The bedside route, vital signs, colour, neck veins, hands, nails, legs, lymph nodes',
  'ch2-cardiology': 'Cardiac symptoms, the precordium, heart sounds, murmurs, valve and congenital disease',
@@ -20,7 +50,7 @@ DESC = {
 chapters = []; written = []
 for p in sorted(glob.glob(os.path.join(src, 'ch*.body.html'))):
     key = os.path.basename(p)[:-len('.body.html')]
-    b = open(p, encoding='utf-8').read()
+    b = add_cases(key, open(p, encoding='utf-8').read())
     title = re.search(r'<!--title:(.*?)-->', b).group(1)
     search = re.search(r'<!--search:(.*?)-->', b, re.S).group(1).strip()
     page = (head.replace('{TITLE}', title).replace('{SEARCH}', search) + b + tail).encode('utf-8')

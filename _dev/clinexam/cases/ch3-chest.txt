@@ -1,0 +1,99 @@
+## A 64-year-old heavy smoker with breathlessness and swollen legs
+H Personal data: 64-year-old retired bus driver from Cairo, [[smoker of 30 cigarettes a day for 45 years (67 pack-years)]].
+H Complaint: Increasing breathlessness for 6 years and leg swelling for 2 months.
+H HPI: [[Morning cough with white sputum most days for more than 3 months each winter]] for 10 years. Breathlessness has slowly increased; now breathless on walking 50 metres or dressing (MRC grade 4). Winter flare-ups with yellow sputum needing antibiotics, two admissions last year. For 2 months [[ankle swelling]] and [[drowsiness with morning headache]].
+H Review of systems: Cardiovascular: no chest pain, no orthopnoea beyond usual. GIT: right upper abdominal heaviness. Neurological: morning headache, daytime sleepiness. No weight loss or haemoptysis.
+H Past history: No asthma in childhood, no TB.
+H Drug history: Salbutamol inhaler, tiotropium, home oxygen not yet prescribed.
+H Family history: None relevant.
+E General survey: Conscious but drowsy, [[sitting forward with hands on knees (tripod), pursed-lip breathing]]. Pulse 100/min regular, [[bounding]]. BP 130/80. RR 26/min. [[Central cyanosis]]. [[Warm hands with a flapping tremor]] (CO₂ retention). [[Tar-stained fingers]], no clubbing. [[JVP raised 6 cm]]. [[Pitting oedema to mid-shins]].
+E Chest, inspection: [[Barrel-shaped chest]], [[use of sternomastoids and scalenes]], [[indrawing of lower ribs on inspiration (Hoover's sign)]], [[cricosternal distance two fingers]].
+E Palpation: Trachea central, [[descends with inspiration (tracheal tug)]]. Expansion reduced equally (2 cm). Apex not felt. Vocal fremitus reduced equally.
+E Percussion: [[Hyper-resonant]] everywhere, [[liver dullness pushed down to the 7th space]], heart dullness lost.
+E Auscultation: [[Quiet vesicular breathing with prolonged expiration]], [[widespread expiratory wheeze]], few coarse crackles at both bases.
+E Other: Heart: [[loud P2]], soft pansystolic murmur at the lower left sternal edge louder in inspiration (functional TR). [[Tender smooth liver 3 cm below the costal margin]].
+C Summary: Heavy smoker with chronic productive cough, hyperinflation, wheeze, CO₂ retention signs and right heart failure.
+C Diagnosis: COPD (chronic bronchitis type), severe, with chronic type 2 respiratory failure and cor pulmonale.
+C Differential: Chronic asthma, bronchiectasis (large purulent sputum, clubbing), heart failure from left heart disease, lung cancer (look for clubbing, nodes, haemoptysis).
+C Investigations: Arterial blood gas, blood count (secondary polycythaemia), chest X-ray, spirometry when stable (FEV₁/FVC below 0.7 after bronchodilator), ECG and echo (RV strain, pulmonary pressure), sputum culture in flares.
+C Pearls: Clubbing is not COPD: find the cause. Give controlled oxygen (target 88-92%) in CO₂ retainers. Stopping smoking is the one thing that slows decline.
+
+## A 32-year-old woman with a cup of sputum every morning
+H Personal data: 32-year-old schoolteacher from Tanta, non-smoker.
+H Complaint: Cough with large amounts of sputum since childhood, worse for 1 month.
+H HPI: After [[whooping cough and measles at age 5]] she has had [[daily cough with about a cupful of yellow-green sputum, most in the morning and on lying on her left side]]. Repeated chest infections each year. Three episodes of [[blood-streaked sputum]]. For a month the sputum is more and [[foul-smelling]], with fever and breathlessness on stairs.
+H Review of systems: ENT: chronic nasal discharge (sinusitis). Cardiovascular: no leg swelling. GIT: no diarrhoea or malabsorption. Fertility: not married. No weight loss.
+H Past history: Many antibiotic courses. No TB. No heartburn.
+H Drug history: Antibiotics as needed; no regular inhalers.
+H Family history: No cystic fibrosis.
+E General survey: Thin, conscious, [[foul breath]]. Pulse 96/min. BP 110/70. RR 22/min. Temperature [[37.9 °C]]. No cyanosis at rest. [[Finger clubbing grade 2]]. [[Sputum pot: 100 mL of purulent sputum settling in three layers]].
+E Chest, inspection: Normal shape, reduced movement at both bases.
+E Palpation: Trachea central, apex normal. Expansion slightly reduced at both bases. Vocal fremitus normal.
+E Percussion: Resonant; slightly impaired at the left base.
+E Auscultation: [[Coarse crackles over both lower zones, more on the left, that change after coughing]], [[scattered wheeze]], breath sounds vesicular.
+E Other: Heart normal (no dextrocardia). Sinuses tender. No oedema.
+C Summary: Young woman with daily copious purulent sputum since childhood infections, clubbing and coarse crackles at both bases.
+C Diagnosis: Bilateral lower lobe bronchiectasis (post-infective) with an infective exacerbation.
+C Differential: Cystic fibrosis, primary ciliary dyskinesia (sinusitis, dextrocardia, infertility), immunodeficiency, allergic bronchopulmonary aspergillosis, lung abscess.
+C Investigations: Sputum culture (Pseudomonas, Haemophilus) and acid-fast bacilli, high-resolution CT chest (dilated bronchi), spirometry, immunoglobulins, sweat test if young, blood count.
+C Pearls: Measure the sputum. Crackles in bronchiectasis are coarse and change with coughing. Airway clearance physiotherapy every day is part of treatment.
+
+## A 66-year-old man with dry cough and crackles like Velcro
+H Personal data: 66-year-old retired carpenter from Ismailia, ex-smoker (25 pack-years, stopped 10 years ago).
+H Complaint: Dry cough and progressive breathlessness for 18 months.
+H HPI: [[Persistent dry cough]] and breathlessness, first on hills, now [[on walking 100 metres]]. No wheeze, no haemoptysis. [[Weight loss 4 kg]]. No fever.
+H Review of systems: Joints: no pain or stiffness. Skin: no tight skin, no Raynaud's, no rash. Muscles: no weakness. GIT: heartburn. No birds at home, no mould exposure; no asbestos work.
+H Past history: No rheumatoid arthritis, no connective tissue disease.
+H Drug history: [[No amiodarone, methotrexate or nitrofurantoin]]. Omeprazole.
+H Family history: None.
+E General survey: Comfortable at rest, RR 22/min, [[SpO₂ 92% at rest falling to 85% on walking]]. [[Finger clubbing]]. No cyanosis at rest. No rash or joint deformity. JVP not raised.
+E Chest, inspection: Normal shape, [[reduced movement on both sides]].
+E Palpation: Trachea central. [[Expansion reduced to 2.5 cm]] on both sides. Vocal fremitus normal.
+E Percussion: Resonant.
+E Auscultation: Vesicular breathing; [[fine late inspiratory crackles at both bases and mid zones, like Velcro, not cleared by coughing]].
+E Other: Heart: loud P2 (possible pulmonary hypertension). No oedema.
+C Summary: Older man with progressive dry cough, exertional desaturation, clubbing and bilateral fine basal crackles, with no exposure, drug or connective tissue cause.
+C Diagnosis: Interstitial lung disease, most likely idiopathic pulmonary fibrosis.
+C Differential: Fibrosis with connective tissue disease, chronic hypersensitivity pneumonitis, asbestosis, drug-induced fibrosis, heart failure (crackles but raised JVP and oedema).
+C Investigations: High-resolution CT (usual interstitial pneumonia pattern), full lung function with diffusing capacity (restrictive pattern, low DLCO), 6-minute walk test, ANA, rheumatoid factor, anti-CCP, myositis antibodies, echocardiography.
+C Pearls: Fine late crackles plus clubbing make fibrosis the first thought. Antifibrotic drugs slow decline; oxygen for exertional desaturation.
+
+## A 48-year-old man with high fever and chest pain on breathing
+H Personal data: 48-year-old diabetic taxi driver from Cairo, smoker (20 pack-years).
+H Complaint: Fever, cough and right-sided chest pain for 4 days.
+H HPI: Sudden onset of [[high fever with rigors]], then cough, first dry then with [[rusty sputum]]. [[Sharp right lower chest pain worse on breathing in and coughing]]. Increasing breathlessness. No haemoptysis of pure blood.
+H Review of systems: GIT: no vomiting or diarrhoea. Neurology: mild confusion today, per wife. Urine output reduced.
+H Past history: Type 2 diabetes for 8 years, poorly controlled. No previous pneumonia.
+H Drug history: Gliclazide.
+H Family history: None.
+E General survey: [[Ill, flushed, confused (AMT 7/10)]]. Pulse [[118/min]] regular. BP [[95/60]]. RR [[30/min]]. Temperature [[39.6 °C]]. SpO₂ 90% on air. [[Herpes labialis]]. No cyanosis. (CURB-65 = 4: confusion, RR ≥ 30, low BP, age under 65 does not count.)
+E Chest, inspection: [[Reduced movement of the right lower chest]], splinting from pain.
+E Palpation: Trachea central, apex normal. [[Expansion reduced on the right below the 5th rib]]. [[Vocal fremitus increased over the right lower zone]].
+E Percussion: [[Dull over the right lower zone at the back]], not stony.
+E Auscultation: [[Bronchial breathing]], [[increased vocal resonance with whispering pectoriloquy]], [[coarse crackles]] and a [[pleural rub]] over the right lower zone.
+E Other: Heart: tachycardia, no murmur. Abdomen: no tenderness.
+C Summary: Diabetic smoker with acute fever, rusty sputum, pleuritic pain and classic consolidation signs in the right lower lobe, with confusion, hypotension and high respiratory rate.
+C Diagnosis: Severe right lower lobe community-acquired pneumonia (probably pneumococcal) with sepsis (CURB-65 high risk).
+C Differential: Pulmonary infarction from PE, lung abscess, obstructing tumour with distal infection, empyema if dullness becomes stony.
+C Investigations: Chest X-ray, blood count, CRP, urea and electrolytes, glucose, blood cultures, sputum culture, urinary pneumococcal and Legionella antigens, arterial gas, lactate; repeat X-ray at 6 weeks in a smoker.
+C Pearls: Consolidation is the one lesion with both dullness and bronchial breathing with a central trachea. Score severity (CURB-65) and act on it.
+
+## A 55-year-old man with old TB and a pulled trachea
+H Personal data: 55-year-old farmer from Qena, non-smoker.
+H Complaint: Cough with sputum and recurrent haemoptysis for 2 years.
+H HPI: [[Pulmonary TB treated 20 years ago]] (completed 6 months). Since then morning cough with small amounts of sputum. Over 2 years, [[four episodes of haemoptysis]], the largest half a cup. Breathless on stairs. [[No fever or night sweats now]], weight stable.
+H Review of systems: No chest pain, no leg swelling. Others normal.
+H Past history: TB as above. Diabetes recently diagnosed.
+H Drug history: Metformin.
+H Family history: Brother had TB.
+E General survey: Thin, comfortable. Pulse 80/min. BP 125/80. RR 18/min. Afebrile. No clubbing, no cyanosis, no lymphadenopathy.
+E Chest, inspection: [[Flattening of the right upper chest]], [[reduced movement of the right upper zone]].
+E Palpation: [[Trachea deviated to the right]]. Apex in normal position. [[Expansion reduced in the right upper zone]]. [[Vocal fremitus increased over the right upper zone]].
+E Percussion: [[Dull over the right upper zone and right Krönig's isthmus narrowed]].
+E Auscultation: [[Bronchial breathing over the right upper zone]], [[coarse crackles]], increased vocal resonance. Left lung normal.
+E Other: Heart normal. No hepatosplenomegaly.
+C Summary: Middle-aged man with treated TB, recurrent haemoptysis, right upper flattening, trachea pulled to the right and bronchial breathing with coarse crackles.
+C Diagnosis: Post-tuberculous right upper lobe fibrosis with traction bronchiectasis; haemoptysis possibly from bronchiectasis or an aspergilloma in an old cavity.
+C Differential: Reactivated TB, lung cancer, right upper lobe collapse (absent breath sounds rather than bronchial).
+C Investigations: Sputum for acid-fast bacilli and GeneXpert ×3, chest X-ray and CT, Aspergillus serology, blood count, glucose control, bronchoscopy if a mass is suspected.
+C Pearls: Fibrosis and collapse both pull the trachea; breath sounds separate them (bronchial in fibrosis, absent in collapse with a blocked bronchus).

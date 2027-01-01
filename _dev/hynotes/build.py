@@ -9,6 +9,7 @@ root = os.getcwd(); base = os.path.join(root, '_dev', 'hynotes'); src = os.path.
 h16 = lambda b: hashlib.sha256(b).hexdigest()[:16]
 head = open(os.path.join(src, 'head.html'), encoding='utf-8').read()
 tail = open(os.path.join(src, 'tail.html'), encoding='utf-8').read()
+tail = tail.replace('/*PAGETOOLS*/', open(os.path.join(root, '_dev', 'pagetools', 'pagetools.js'), encoding='utf-8').read())  # shared read-aloud + saved answers
 subj = json.load(open(os.path.join(base, 'subjects.json'), encoding='utf-8'))
 live_p = os.path.join(base, 'live.txt')
 if os.path.isfile(live_p):
