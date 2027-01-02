@@ -183,7 +183,7 @@ public class MainActivity extends Activity {
     private String pendingAuth, pendingDrive;
 
     // app-drive.html sends the Google Drive token back as hematologyacademy://drive#access_token=...&expires_in=...
-    // It is kept in the site's local storage for the site's Drive code to use, then the site is told.
+    // It is kept in the site's local storage for the site's Drive code to use, then the page reloads and its Drive code picks it up.
     private boolean driveReturn(Uri d) {
         String t = d.getEncodedFragment();
         if (t == null || !t.contains("access_token=")) return false;
@@ -199,8 +199,8 @@ public class MainActivity extends Activity {
         if (t == null) return;
         pendingDrive = null;
         String js = "(function(f){try{var p=new URLSearchParams(f),at=p.get('access_token'),ei=+p.get('expires_in')||3600;" +
-                "if(!at)return'missing';localStorage.setItem('ha-drive-tok',JSON.stringify({t:at,x:Date.now()+ei*1000}));" +
-                "try{window.__haDriveGot&&window.__haDriveGot()}catch(e){}return'ok'}catch(e){return'error '+e}})(" +
+                "if(!at)return'missing';localStorage.setItem('qb-drive-tok2',JSON.stringify({t:at,e:Date.now()+ei*1000}));" +
+                "localStorage.setItem('qb-drive-dev','1');setTimeout(function(){location.reload()},50);return'ok'}catch(e){return'error '+e}})(" +
                 org.json.JSONObject.quote(t) + ")";
         web.evaluateJavascript(js, r -> {
             if (r == null || !r.contains("ok")) Toast.makeText(MainActivity.this, "Google Drive could not be connected in the app. Tap Reconnect Google Drive again.", Toast.LENGTH_LONG).show();
