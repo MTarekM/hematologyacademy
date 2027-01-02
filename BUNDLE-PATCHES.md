@@ -609,3 +609,7 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 ## z1214: Drive reconnect page ends on one big "Back to the app" button
 - Mo (Jan 2): after picking his account, it stayed in Chrome. Chrome opens the app only from a tap, so app-drive.html now ends on a full-width Back to the app button.
 - If the page opens inside an app older than update 10, it says to update first, with the update link.
+
+## z1215: the Drive reconnect change now reaches the Reconnect button
+- The app chunk imports its Drive code from the second entry copy assets/index-Bz-b-Tc6.js, not the served entry, so the z1213 splice never ran there (Mo: no "Almost done" page).
+- New copy assets/index-6528d0c50a67f99f.js = that file with the same Ke() splice; the import map sends ./assets/index-Bz-b-Tc6.js to it.

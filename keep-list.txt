@@ -3562,3 +3562,4 @@ offline-4ca3004010f5d690.js                # named by the served page (script sr
 assets/index-cbd75ff1ad5f09af.js           # served entry (z1213, offline)
 assets/index-afcd852caa85ce08.js           # ROLLBACK - entry before z1213
 app-drive.html                             # Android app Google Drive connect hand-off (z1213)
+assets/index-6528d0c50a67f99f.js           # app chunk's second entry copy with the Drive reconnect splice (z1215)
