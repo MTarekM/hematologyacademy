@@ -4,7 +4,7 @@
    clears an answer, because it is read from the question cards the app itself draws, and
    those come from the member's saved answers (profile store), so it is right on first open.
    A slim rail fixed on the right edge repeats the bar for the chapter in view, so it stays
-   visible while scrolling (z1208). Also colours the tick green and the cross red on each answered question.
+   visible while scrolling (z1208); its squares carry the question number (z1210). Also colours the tick green and the cross red on each answered question.
    No changes to the app's own elements beyond one data attribute on the "answered" chip;
    the bar is a sibling placed before the chapter's first question. Source: _dev/qprogress. */
 (function () {
@@ -36,17 +36,19 @@
     + '.hapb-seg i.cur{outline:2px solid var(--ds-ink,#333);outline-offset:1px}'
     + '.hapb-sub{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 0;font-size:12px;opacity:.9}'
     + '.hapb-sub .g{color:var(--hapb-ok);font-weight:700}.hapb-sub .r{color:var(--hapb-bad);font-weight:700}'
-    + '.hapr{position:fixed;right:3px;top:72px;bottom:210px;z-index:2147483000;width:34px;display:none;flex-direction:column;align-items:center;gap:4px;'
+    + '.hapr{position:fixed;right:3px;top:72px;bottom:210px;z-index:2147483000;width:38px;display:none;flex-direction:column;align-items:center;gap:4px;'
     + 'padding:5px 0;border-radius:17px;background:var(--surface,#fff);border:1px solid var(--ds-hairline,#e0e4ea);box-shadow:0 2px 10px rgba(0,0,0,.14);'
     + 'font:700 11px/1.1 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ds-ink,#222);-webkit-user-select:none;user-select:none;touch-action:manipulation}'
     + 'html.hapr-on .hapr{display:flex}'
-    + '@media (max-width:820px){html.hapr-on body{padding-right:38px!important}}'
+    + '@media (max-width:820px){html.hapr-on body{padding-right:42px!important}}'
     + '.hapr-pct{font-size:11.5px;font-weight:800;text-align:center;letter-spacing:-.3px}'
-    + '.hapr-seg{flex:1 1 auto;width:12px;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-height:40px}'
-    + '.hapr-seg i{flex:1 1 0;min-height:1px;border-radius:3px;background:var(--hapb-todo);transition:background .2s}'
-    + '.hapr-seg.dense{gap:0}.hapr-seg.dense i{border-radius:0}'
+    + '.hapr-seg{flex:1 1 auto;width:30px;display:flex;flex-direction:column;gap:3px;cursor:pointer;min-height:40px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:2px 0}'
+    + '.hapr-seg::-webkit-scrollbar{display:none}'
+    + '.hapr-seg i{flex:0 0 20px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:var(--hapb-todo);'
+    + 'font:700 10px/1 system-ui,-apple-system,Segoe UI,sans-serif;font-style:normal;color:var(--ds-ink,#333);letter-spacing:-.4px;transition:background .2s}'
+    + '.hapr-seg i.ok,.hapr-seg i.bad{color:#fff}'
     + '.hapr-seg i.ok{background:var(--hapb-ok)}.hapr-seg i.bad{background:var(--hapb-bad)}'
-    + '.hapr-seg i.here{box-shadow:0 0 0 2px var(--ds-ink,#333)}'
+    + '.hapr-seg i.here{box-shadow:inset 0 0 0 2px var(--ds-ink,#333)}'
     + '.hapr-n{font-size:10px;font-weight:600;opacity:.8;text-align:center;line-height:1.15}';
   var st = document.createElement('style'); st.id = 'ha-qprogress-css'; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
@@ -126,8 +128,8 @@
   var rseg = rail.querySelector('.hapr-seg');
   rseg.addEventListener('click', function (e) {
     if (!active || !active.cards.length) return;
-    var r = rseg.getBoundingClientRect(), n = active.cards.length;
-    go(active.cards[Math.min(n - 1, Math.max(0, Math.floor((e.clientY - r.top) / r.height * n)))]);
+    var t = e.target, i = t && t.parentNode === rseg ? Array.prototype.indexOf.call(rseg.children, t) : -1;
+    if (i >= 0 && active.cards[i]) go(active.cards[i]);
   });
   function pick() {
     var vh = window.innerHeight || 800, best = null, bv = 0;
@@ -146,15 +148,14 @@
     var d = b.el.__d, sig = d.sts.join(','), i;
     if (rail.__sig !== sig) {
       rail.__sig = sig;
-      rseg.classList.toggle('dense', d.total > 60);
       while (rseg.children.length > d.total) rseg.removeChild(rseg.lastChild);
-      while (rseg.children.length < d.total) rseg.appendChild(document.createElement('i'));
+      while (rseg.children.length < d.total) { var q = document.createElement('i'); q.textContent = rseg.children.length + 1; rseg.appendChild(q); }
       for (i = 0; i < d.total; i++) rseg.children[i].className = d.sts[i] > 0 ? 'ok' : d.sts[i] < 0 ? 'bad' : '';
       var pe = rail.querySelector('.hapr-pct');
       pe.textContent = d.done ? d.pct + '%' : '0%';
       pe.style.color = !d.done ? '' : d.pct >= 60 ? 'var(--hapb-ok)' : 'var(--hapb-bad)';
       rail.querySelector('.hapr-n').innerHTML = d.done + '<br>/' + d.total;
-      rseg.setAttribute('aria-label', 'Chapter progress: ' + d.ok + ' correct, ' + d.bad + ' incorrect, ' + (d.total - d.done) + ' not answered. Tap to jump to a question.');
+      rseg.setAttribute('aria-label', 'Chapter progress: ' + d.ok + ' correct, ' + d.bad + ' incorrect, ' + (d.total - d.done) + ' not answered. Tap a number to jump to that question.');
       rail.__here = -1;
     }
     /* mark the question at the middle of the screen */
@@ -162,7 +163,13 @@
     for (i = 0; i < b.cards.length; i++) { var r = b.cards[i].getBoundingClientRect(); if (r.bottom >= mid) { here = r.top <= mid ? i : Math.max(0, i - 1); break; } }
     if (here !== rail.__here) {
       var old = rseg.querySelector('i.here'); if (old) old.classList.remove('here');
-      if (here >= 0 && rseg.children[here]) rseg.children[here].classList.add('here');
+      var hq = here >= 0 ? rseg.children[here] : null;
+      if (hq) {
+        hq.classList.add('here');
+        /* keep the current square in view inside the rail, without moving the page */
+        var top = hq.offsetTop - rseg.offsetTop, h = rseg.clientHeight;
+        if (top < rseg.scrollTop + 4 || top + 20 > rseg.scrollTop + h - 4) rseg.scrollTop = Math.max(0, top - h / 2 + 10);
+      }
       rail.__here = here;
     }
   }
