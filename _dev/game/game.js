@@ -3,8 +3,10 @@
    - a small score chip (level, points, streak, today's goal) at the bottom left, above the Exam
      readiness button, on every screen except sign-in and Exam mode; "+15" pops up as they answer;
    - a profile card at the top of My Progress (and in a sheet when the chip is tapped): level and
-     title, points to the next level, questions solved, accuracy, streak, today's goal, exam
-     readiness, badges earned and still to earn, and certificates to open and print.
+     title, points to the next level, questions solved, accuracy, streak, today's goal, where they
+     stand among all members (private rank and percentile, no names), exam readiness, the
+     leaderboard (members join under a nickname they pick, off by default, can leave any time),
+     badges earned and still to earn, and certificates to open and print.
    Points: 10 for each question answered for the first time, 5 more if right, up to 1,000 for each
    exam group's readiness, 50 for each day of the best streak, 20 for each day studied.
    Counted on the device from the app's own answers (tabank.profiles.v1, read only), so it works
@@ -189,6 +191,78 @@
     }, function () { if (G && G.uid === uid) G.dirty = true; }).then(function () { busy = false; });
   }
 
+  function rpc(name, body) {
+    var s = session();
+    if (!cfg.url || !cfg.anonKey || !s || !G || s.uid !== G.uid || navigator.onLine === false) return Promise.reject('offline');
+    return fetch(cfg.url + '/rest/v1/rpc/' + name, {
+      method: 'POST', headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + s.token, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); });
+  }
+
+  /* ---------- where you stand (private) and the leaderboard (opt-in) ---------- */
+  var ST = { stand: null, standAt: 0, board: null, boardAt: 0, kind: 'all', draft: '', edit: false, msg: '', busy: false, hide: '' };
+  var WHY = { length: 'Use 3 to 20 characters.', chars: 'Use letters, numbers, spaces, dots, dashes or underscores, not an email or phone number.',
+    word: 'Please pick another nickname.', taken: 'That nickname is taken. Please pick another.', soon: 'You can change your nickname once an hour.' };
+  function fetchSocial(force) {
+    if (!G || ST.busy || navigator.onLine === false) return;
+    var t = now(), need = [];
+    if (force || t - ST.standAt > 300e3) { ST.standAt = t; need.push(rpc('game_standing').then(function (x) { ST.stand = x; })); }
+    if (force || t - ST.boardAt > 180e3 || ST.reqKind !== ST.kind) {
+      ST.boardAt = t; ST.reqKind = ST.kind;
+      need.push(rpc('game_board', { p_kind: ST.kind }).then(function (x) { ST.board = x; }));
+    }
+    if (!need.length) return;
+    ST.busy = true;
+    Promise.all(need.map(function (p) { return p.catch(function () {}); })).then(function () { ST.busy = false; refresh(false); });
+  }
+  function standHTML() {
+    var x = ST.stand;
+    if (!x) return '<div class="hag-small" style="margin:0">' + (navigator.onLine === false ? 'Your rank shows when you are online.' : 'Working out your rank\u2026') + '</div>';
+    if (!x.rank) return '<div class="hag-small" style="margin:0">Your rank shows once your score is saved to your account.</div>';
+    var h = '<div class="hag-rd">Points<span>#' + fmt(x.rank) + ' of ' + fmt(x.members) + ' members, ahead of ' + x.ahead + '%</span></div>';
+    h += '<div class="hag-bar"><b style="width:' + x.ahead + '%"></b></div>';
+    if (x.week_rank) h += '<div class="hag-rd">This week: ' + fmt(x.week) + ' questions<span>#' + fmt(x.week_rank) + ' of ' + fmt(x.week_members) + ', ahead of ' + x.week_ahead + '%</span></div><div class="hag-bar"><b style="width:' + x.week_ahead + '%"></b></div>';
+    else h += '<div class="hag-small" style="margin-top:4px">Solve a question this week to get a weekly rank too.</div>';
+    return h + '<div class="hag-small">Only you see this. It compares your numbers with every member\'s, with no names.</div>';
+  }
+  function boardHTML() {
+    var b = ST.board, j = b && b.joined || {}, h = '';
+    h += '<div class="hag-tabs"><button type="button" data-kind="all" class="' + (ST.kind === 'all' ? 'on' : '') + '">All time points</button><button type="button" data-kind="week" class="' + (ST.kind === 'week' ? 'on' : '') + '">Questions this week</button></div>';
+    if (!b) h += '<div class="hag-small" style="margin:0">' + (navigator.onLine === false ? 'The leaderboard needs a connection.' : 'Loading the leaderboard\u2026') + '</div>';
+    else if (!b.rows.length || b.kind !== ST.kind) h += '<div class="hag-small" style="margin:0">' + (b.kind !== ST.kind ? 'Loading\u2026' : 'Nobody has joined yet. Be the first.') + '</div>';
+    else {
+      h += '<ol class="hag-lb">' + b.rows.slice(0, 20).map(function (r) {
+        return '<li class="' + (r.me ? 'me' : '') + '"><b>' + r.r + '</b><span>' + esc(r.n) + ' <em>Lv ' + r.l + '</em></span><i>' + (ST.kind === 'week' ? fmt(r.w) + ' q' : fmt(r.s) + ' pts') + '</i>'
+          + (b.owner && !r.me ? '<button type="button" class="hag-rm" data-hide="' + esc(r.n) + '">' + (ST.hide === r.n ? 'Remove?' : 'Remove') + '</button>' : '') + '</li>';
+      }).join('') + '</ol>';
+      var me = b.me; if (me && me.r > 20) h += '<ol class="hag-lb"><li class="me"><b>' + me.r + '</b><span>' + esc(me.n) + ' <em>Lv ' + me.l + '</em></span><i>' + (ST.kind === 'week' ? fmt(me.w) + ' q' : fmt(me.s) + ' pts') + '</i></li></ol>';
+    }
+    var form = '<div class="hag-join"><input type="text" maxlength="20" autocomplete="off" placeholder="Nickname, 3 to 20 characters" value="' + esc(ST.draft || (j.nick || '')) + '" aria-label="Nickname"><button type="button" class="hag-btn" data-join>' + (j.board ? 'Save' : 'Join') + '</button></div>';
+    if (b && j.board && !ST.edit) h += '<div class="hag-small">You are on the leaderboard as <b>' + esc(j.nick) + '</b>. <button type="button" class="hag-link" data-edit>Change nickname</button> \u00B7 <button type="button" class="hag-link" data-leave>Leave the leaderboard</button></div>';
+    else if (b) h += '<div class="hag-small">' + (j.board ? 'Pick a new nickname.' : 'Joining is up to you. You appear only under the nickname you pick, never your name or email, and you can leave any time.') + '</div>' + form;
+    if (ST.msg) h += '<div class="hag-small" style="color:#d93025;opacity:1">' + esc(ST.msg) + '</div>';
+    return h;
+  }
+  function social(act, el) {
+    if (ST.busy) return;
+    var p, a = document.activeElement;
+    if (a && a.tagName === 'INPUT' && a.closest('.hag-join')) { ST.draft = a.value; a.blur(); }
+    if (act === 'join') {
+      var inp = el.closest('.hag-card').querySelector('.hag-join input'), nk = (inp ? inp.value : ST.draft).trim();
+      if (nk.length < 3) { ST.msg = WHY.length; refresh(false); return; }
+      p = rpc('game_board_set', { p_on: true, p_nick: nk }).then(function (x) { if (x && x.ok) { ST.msg = ''; ST.draft = ''; ST.edit = false; } else ST.msg = WHY[x && x.why] || 'Please try another nickname.'; });
+    } else if (act === 'leave') p = rpc('game_board_set', { p_on: false }).then(function () { ST.msg = ''; });
+    else if (act === 'hide') {
+      var n = el.getAttribute('data-hide');
+      if (ST.hide !== n) { ST.hide = n; refresh(false); return; }
+      ST.hide = ''; p = rpc('game_board_hide', { p_nick: n });
+    }
+    if (!p) return;
+    ST.busy = true;
+    p.catch(function () { ST.msg = 'That needs a connection. Please try again when you are online.'; }).then(function () { ST.busy = false; fetchSocial(true); refresh(false); });
+  }
+
   /* ---------- view ---------- */
   var CSS = ''
     + '.hag-chip{position:fixed;left:12px;bottom:12px;z-index:2147482990;display:flex;align-items:center;gap:7px;border:0;border-radius:20px;'
@@ -226,6 +300,13 @@
     + '.hag-cert .hag-paper{max-width:760px;margin:0 auto;background:#fffdf6;color:#2b2b2b;border:10px double var(--hag-c);padding:34px 28px;text-align:center;font-family:Georgia,"Times New Roman",serif}'
     + '.hag-paper h2{margin:0 0 6px;font-size:30px;letter-spacing:1px}.hag-paper .nm{font-size:28px;font-weight:700;margin:14px 0;border-bottom:1px solid #bbb;display:inline-block;padding:0 16px 4px}'
     + '.hag-paper p{margin:8px 0;font-size:16px}.hag-certbar{max-width:760px;margin:10px auto 0;display:flex;gap:8px;justify-content:center}'
+    + '.hag-tabs{display:flex;gap:6px;margin:2px 0 8px}.hag-tabs button{flex:1;border:1px solid var(--ds-hairline,#d9dde3);background:none;color:inherit;border-radius:14px;padding:5px 8px;font:600 12px system-ui,sans-serif;cursor:pointer}'
+    + '.hag-tabs button.on{background:var(--hag-c);border-color:var(--hag-c);color:#fff}.hag-lb{list-style:none;margin:0;padding:0}'
+    + '.hag-lb li{display:flex;align-items:center;gap:8px;padding:6px 4px;border-top:1px solid var(--ds-hairline,#eceff3);font-size:13px}.hag-lb li b{width:26px;text-align:right;opacity:.8}'
+    + '.hag-lb li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hag-lb li em{font-style:normal;font-size:11px;opacity:.65;margin-left:4px}.hag-lb li i{font-style:normal;font-weight:700}'
+    + '.hag-lb li.me{background:color-mix(in srgb,var(--hag-c) 14%,transparent);border-radius:8px}.hag-rm{border:0;background:none;color:#d93025;font-size:11px;cursor:pointer}'
+    + '.hag-join{display:flex;gap:6px;margin-top:6px}.hag-join input{flex:1;min-width:0;font:inherit;padding:5px 9px;border-radius:10px;border:1px solid rgba(0,0,0,.25);background:inherit;color:inherit}'
+    + '.hag-link{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}'
     + '@media print{body>*:not(.hag-cert){display:none!important}.hag-cert{position:static;background:none;padding:0}.hag-certbar{display:none}}';
   var chip = null, lastX = null, inCard = null, sheet = null;
   function ensure() {
@@ -265,6 +346,7 @@
       + '<div><b>' + X.streak + (X.streak === 1 ? ' day' : ' days') + '</b>streak (best ' + X.best_streak + ')</div>'
       + '<div class="hag-goal"><b>' + X.today + ' / ' + G.goal + '</b>today\'s goal <select aria-label="Daily goal">'
       + [10, 20, 30, 50, 100].map(function (n) { return '<option' + (n === G.goal ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></div></div>';
+    h += '<h4>Where you stand</h4>' + standHTML();
     var rows = '', R = window.__haReadiness, specs = []; try { specs = R.specs || []; } catch (e) {}
     var shown = {};
     specs.forEach(function (e) {
@@ -273,6 +355,7 @@
       var st = X.rs[e.id]; rows += '<div class="hag-rd">' + esc(nm) + '<span>' + p + '%' + (st === 'ready' ? ', ready' : st === 'track' ? ', on track' : '') + ' (' + p * 10 + ' pts)</span></div><div class="hag-bar"><b style="width:' + p + '%"></b></div>';
     });
     h += '<h4>Exam readiness</h4>' + (rows || '<div class="hag-small" style="margin:0">Solve questions in an exam\'s bank to start its readiness. Each exam group earns up to 1,000 points.</div>');
+    h += '<h4>Leaderboard</h4>' + boardHTML();
     var all = allBadges(X), got = all.filter(function (b) { return X.badges[b.id]; }), list = got.concat(all.filter(function (b) { return !X.badges[b.id]; }));
     h += '<h4>Badges: ' + got.length + ' of ' + list.length + '</h4><div class="hag-bd">'
       + list.map(function (b) { var on = !!X.badges[b.id]; return '<div class="' + (on ? '' : 'off') + '" title="' + esc(b.how) + '"><em>' + b.icon + '</em>' + esc(b.name) + (on ? '' : '<br><span style="opacity:.8">' + esc(b.how) + '</span>') + '</div>'; }).join('') + '</div>';
@@ -289,7 +372,17 @@
   }
   function wire(root) {
     root.addEventListener('change', function (e) { if (e.target.matches('.hag-goal select')) { G.goal = +e.target.value || 30; save(); refresh(true); } });
-    root.addEventListener('click', function (e) { var b = e.target.closest('[data-cert]'); if (b) cert(+b.getAttribute('data-cert')); });
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cert],[data-kind],[data-join],[data-leave],[data-edit],[data-hide]'); if (!b) return;
+      if (b.hasAttribute('data-cert')) cert(+b.getAttribute('data-cert'));
+      else if (b.hasAttribute('data-kind')) { ST.kind = b.getAttribute('data-kind'); fetchSocial(false); refresh(false); }
+      else if (b.hasAttribute('data-join')) social('join', b);
+      else if (b.hasAttribute('data-leave')) social('leave', b);
+      else if (b.hasAttribute('data-edit')) { ST.edit = true; ST.msg = ''; refresh(false); }
+      else social('hide', b);
+    });
+    root.addEventListener('input', function (e) { if (e.target.matches('.hag-join input')) { ST.draft = e.target.value; ST.msg = ''; } });
+    root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('.hag-join input')) social('join', e.target); });
   }
   function openSheet() {
     if (sheet || !G) return;
@@ -297,6 +390,7 @@
     var X = calc(); if (!X) return;
     sheet = document.createElement('div'); sheet.className = 'hag-sheet';
     sheet.innerHTML = '<div role="dialog" aria-label="Your score and badges"><button type="button" class="hag-x" aria-label="Close">\u00D7</button><div class="hag-card" style="border:0;padding:8px 4px"></div></div>';
+    fetchSocial(false);
     sheet.querySelector('.hag-card').innerHTML = cardHTML(X);
     sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('.hag-x')) closeSheet(); });
     wire(sheet); document.body.appendChild(sheet);
@@ -353,12 +447,15 @@
     for (var i = 0; i < hs.length; i++) if (hs[i].textContent === 'My Progress') return hs[i].parentNode;
     return null;
   }
+  function typing(root) { var a = document.activeElement; return !!(a && a.tagName === 'INPUT' && root.contains(a)); }
   function placeCard(X) {
     var head = progHead();
     if (!head && inCard && inCard.parentNode) inCard.parentNode.removeChild(inCard);
     if (!head || !head.parentNode) { inCard = null; return; }
     if (!inCard) { inCard = document.createElement('div'); inCard.className = 'hag-card'; inCard.setAttribute('data-hag', ''); wire(inCard); }
     if (inCard.previousSibling !== head) head.parentNode.insertBefore(inCard, head.nextSibling);
+    fetchSocial(false);
+    if (typing(inCard)) return;
     var html = cardHTML(X);
     if (inCard.__h !== html) { inCard.__h = html; inCard.innerHTML = html; }
   }
@@ -379,7 +476,7 @@
       save();
     }
     placeCard(X);
-    if (sheet) { var c = sheet.querySelector('.hag-card'), hh = cardHTML(X); if (c.__h !== hh) { c.__h = hh; c.innerHTML = hh; } }
+    if (sheet && !typing(sheet)) { var c = sheet.querySelector('.hag-card'), hh = cardHTML(X); if (c.__h !== hh) { c.__h = hh; c.innerHTML = hh; } }
     lastX = X;
     try { window.dispatchEvent(new CustomEvent('ha-game', { detail: X })); } catch (e) {}
   }

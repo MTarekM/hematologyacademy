@@ -16,6 +16,23 @@ window.fetch = function (u, o) {
     var p = JSON.parse(o.body).p; __calls.push(p);
     return Promise.resolve({ ok: true, json: function () { return Promise.resolve({ a: p.a, c: p.c, t: p.t, tp: p.tp, s: p.s, rd: p.rd, rs: p.rs, streak: 3, best_streak: 3, best_day: 30, days_active: 3, today: 20, score: 0, level: 1, badges: [], at: new Date().toISOString() }); } });
   }
+  var mk = String(u).match(/\/rpc\/(game_standing|game_board_set|game_board_hide|game_board)$/);
+  if (mk) {
+    var b = o.body ? JSON.parse(o.body) : {}, M = window.__mock = window.__mock || { joined: { board: false, nick: null }, others: [{ n: 'HemeHero', l: 9, s: 9800, a: 700, w: 120 }, { n: 'د. مريم', l: 5, s: 3100, a: 220, w: 35 }] }, out;
+    if (mk[1] === 'game_standing') out = { members: 1052, rank: 431, ahead: 59, week: 22, week_members: 245, week_rank: 80, week_ahead: 67 };
+    else if (mk[1] === 'game_board_set') {
+      if (!b.p_on) { M.joined.board = false; out = { ok: true }; }
+      else if (/^heme ?hero$/i.test(b.p_nick)) out = { ok: false, why: 'taken' };
+      else { M.joined = { board: true, nick: b.p_nick }; out = { ok: true, board: true, nick: b.p_nick }; }
+    } else if (mk[1] === 'game_board_hide') { M.others = M.others.filter(function (r) { return r.n !== b.p_nick; }); out = null; }
+    else {
+      var rows = M.others.map(function (r) { return { n: r.n, l: r.l, s: r.s, a: r.a, w: r.w, me: false }; });
+      if (M.joined.board) rows.push({ n: M.joined.nick, l: 3, s: 1184, a: 62, w: 22, me: true });
+      rows.sort(function (x, y) { return b.p_kind === 'week' ? y.w - x.w : y.s - x.s; }); rows.forEach(function (r, i) { r.r = i + 1; });
+      out = { rows: rows, me: rows.filter(function (r) { return r.me; })[0] || null, kind: b.p_kind === 'week' ? 'week' : 'all', joined: M.joined, owner: true };
+    }
+    return Promise.resolve({ ok: true, json: function () { return Promise.resolve(out); } });
+  }
   return of.apply(this, arguments);
 };
 window.__haReadiness = { specs: [{ id: 'mrcp1', name: 'MRCP Part 1', fast: 1500, min: 3000, target: 70 }, { id: 'abh', name: 'ABIM Hematology', fast: 1000, min: 1500, target: 70, heme: 'ch' }],
