@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1204",
+"build":"z1205",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -158,6 +158,10 @@
 {
 "p":"favicon-v2.ico",
 "sz":3269
+},
+{
+"p":"highlight-4024c15535e69199.js",
+"sz":26097
 },
 {
 "p":"hynotes-8c851e57c8500998.js",
@@ -533,7 +537,7 @@
 },
 {
 "p":"index.html",
-"sz":31099
+"sz":31161
 },
 {
 "p":"lecture-finder-efbeea66bb786bf0.js",
