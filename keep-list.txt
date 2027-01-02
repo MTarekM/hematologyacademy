@@ -3552,3 +3552,5 @@ usage-157d64a54784470f.js                  # named by the served page (script sr
 highlight-4024c15535e69199.js              # named by the served page (script src, highlight while you read, z1205)
 usage-464e54a6f27a82d8.js                  # named by the served page (script src, usage list as second Admin card, z1206)
 qprogress-b3bc523967e308a7.js              # named by the served page (script src, qbank progress bar, z1207)
+qprogress-196c7da01936608f.js              # named by the served page (script src, qbank progress rail, z1208)
+qprogress-b3bc523967e308a7.js              # ROLLBACK - qbank progress bar before z1208
