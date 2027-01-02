@@ -312,6 +312,7 @@
       if (!M.moved && Math.abs(e.clientX - M.x) + Math.abs(e.clientY - M.y) < 6) return;
       M.moved = true;
       var p = textAt(doc, e.clientX, e.clientY);
+      if (p && !M.s) M.s = p;
       if (p && M.s) { M.e = p; preview(D, M.s, p); }
     }, cap);
     doc.addEventListener('mouseup', function (e) {
