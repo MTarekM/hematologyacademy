@@ -3559,3 +3559,6 @@ game-6c34d5d96c8b5aa6.js                   # named by the served page (script sr
 qprogress-b6afdae066bd7b07.js              # named by the served page (script src, numbered progress rail, z1211)
 qprogress-196c7da01936608f.js              # ROLLBACK - progress rail before z1211
 offline-4ca3004010f5d690.js                # named by the served page (script src, offline use, z1212)
+assets/index-cbd75ff1ad5f09af.js           # served entry (z1213, offline)
+assets/index-afcd852caa85ce08.js           # ROLLBACK - entry before z1213
+app-drive.html                             # Android app Google Drive connect hand-off (z1213)

@@ -600,3 +600,8 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 
 ## z1212 (Jan 2): start page stored for offline opening
 - offline.js ensurePage(): once every other core file of this build is stored, the page stores its own start page (same build as the server's) in Cache Storage and the IndexedDB mirror. Mo's Android report showed page 0 on every open: the worker's own copy never landed in the app's web view, so an offline open had no start page.
+
+## z1213: Reconnect Google Drive comes back to the Android app
+- In the app, "Reconnect Google Drive" opened Google's window, which left the app for the browser and never returned.
+- Entry splice in Ke(): inside the app (window.HAApp) a tap opens app-drive.html, which the app opens in Chrome; silent reconnects no longer try Google's window inside the app.
+- app-drive.html gets the Drive token with Google's own sign-in in Chrome and hands it back as hematologyacademy://drive; the app (claude/android-app, run 9+) saves it where the site keeps it and reloads.

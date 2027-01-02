@@ -26,5 +26,9 @@
  [
   ".catch(function(){return Be(()=>import(\"./app-d36417115562f36f.js\")",
   ".catch(function(){return Be(()=>import(\"./app-18f759f9e6310f85.js\")"
+ ],
+ [
+  "if(!rt())throw Error(\"Your Google sign-in has expired. Sign in again to save progress to Drive.\");",
+  "if(!rt())throw Error(\"Your Google sign-in has expired. Sign in again to save progress to Drive.\");if(window.HAApp){if(e){location.href=\"app-drive.html?cid=\"+encodeURIComponent(rt())+\"&hint=\"+encodeURIComponent(Je||\"\");throw Error(\"Connecting Google Drive in Chrome. It comes back to the app by itself.\")}throw Error(\"Tap Reconnect Google Drive to connect it again.\")}"
  ]
 ]
