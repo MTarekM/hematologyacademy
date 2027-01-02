@@ -597,3 +597,6 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 ## z1196 (Jan 1; built as z1194): the app for every member
 - offline.js: Android browser bar with one-line install steps; in-app Update bar with steps (run 8, app-version 8); iPhone Safari bar "Share, then Add to Home Screen"; computer bar with Install (when the browser offers it). None shows once installed.
 - offline.js: new builds load by themselves in any installed copy (iPhone Home Screen, installed computer or Android web app), not only the Android app.
+
+## z1212 (Jan 2): start page stored for offline opening
+- offline.js ensurePage(): once every other core file of this build is stored, the page stores its own start page (same build as the server's) in Cache Storage and the IndexedDB mirror. Mo's Android report showed page 0 on every open: the worker's own copy never landed in the app's web view, so an offline open had no start page.
