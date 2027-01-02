@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex"/><title>Hematology Academy: connect Google Drive</title>
 <style>body{font:16px system-ui,sans-serif;margin:0;padding:40px 24px;text-align:center;color:#222}h1{font-size:20px}
-button,a.b{display:inline-block;margin-top:16px;padding:12px 22px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:16px;text-decoration:none}</style></head>
+button,a.b{display:inline-block;box-sizing:border-box;margin-top:16px;padding:12px 22px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:16px;text-decoration:none}</style></head>
 <body><h1>Hematology Academy</h1><p id="m">Connect Google Drive to save your progress to your own Drive.</p>
-<button id="go" type="button">Connect Google Drive</button><p><a id="back" class="b" href="hematologyacademy://drive" style="display:none">Back to the app</a></p>
+<button id="go" type="button">Connect Google Drive</button><p><a id="back" class="b" href="hematologyacademy://drive" style="display:none;width:100%;padding:20px;font-size:20px">Back to the app</a></p>
 <script>
 /* Opened in Chrome by the Android app (Google's sign-in window can't open inside the app).
    Gets a Google Drive token for the app's own Drive space and hands it back as
@@ -14,16 +14,24 @@ button,a.b{display:inline-block;margin-top:16px;padding:12px 22px;border:0;borde
   var q = new URLSearchParams(location.search), cid = q.get("cid") || "", hint = q.get("hint") || "";
   if (!/^[0-9A-Za-z-]+\.apps\.googleusercontent\.com$/.test(cid)) { m.textContent = "This link is not valid. Open the Hematology Academy app and tap Reconnect Google Drive again."; go.style.display = "none"; return; }
   if (!/^[^\s@<>"]+@[^\s@<>"]+$/.test(hint)) hint = "";
+  /* Still inside the app means the app is older than update 10, which opens this page in Chrome. */
+  if (window.HAApp) {
+    m.textContent = "Please update the app first, then tap Reconnect Google Drive again.";
+    go.style.display = "none"; back.textContent = "Update the app"; back.style.display = "block";
+    back.href = "https://raw.githubusercontent.com/MTarekM/hematologyacademy/main/app/Hematology-Academy.apk";
+    return;
+  }
   function ready() {
     var c = google.accounts.oauth2.initTokenClient({
       client_id: cid, scope: "openid email https://www.googleapis.com/auth/drive.appdata", login_hint: hint || undefined,
       callback: function (r) {
         if (!r || r.error || !r.access_token) { m.textContent = "Google Drive was not connected (" + ((r && (r.error_description || r.error)) || "no answer") + "). Tap the button to try again."; return; }
         var to = "hematologyacademy://drive#access_token=" + encodeURIComponent(r.access_token) + "&expires_in=" + encodeURIComponent(String(+r.expires_in || 3600));
-        back.href = to; back.style.display = ""; go.style.display = "none";
-        m.textContent = "Connected. Going back to the app…";
-        location.href = to;
-        setTimeout(function () { m.textContent = "Connected. Tap Back to the app if it didn't open by itself."; }, 1500);
+        /* Chrome only opens the app from a tap, so the last step is one big button. */
+        back.href = to; back.style.display = "block"; go.style.display = "none";
+        document.querySelector("h1").textContent = "Almost done";
+        m.textContent = "Google Drive is connected. Tap the button to go back to the app.";
+        try { location.href = to; } catch (e) {}
       },
       error_callback: function (e) { m.textContent = (e && e.type === "popup_failed_to_open") ? "The Google window was blocked. Allow pop-ups for this page and tap again." : "Google Drive was not connected. Tap the button to try again."; }
     });
