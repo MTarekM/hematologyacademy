@@ -3,9 +3,10 @@
 <style>body{font-family:system-ui;margin:0;padding:10px;max-width:780px}.qb-card{border:1px solid #ddd;border-radius:10px;padding:10px;margin:0 0 10px}
 .qb-options li{padding:6px;cursor:pointer}.qb-origin{border:1px solid #999;border-radius:10px;padding:1px 8px;font-size:12px}
 .qb-options li.qb-correct:after{content:" ✓";color:teal}.qb-options li.qb-wrong:after{content:" ✗";color:#b00020}</style></head>
-<body><h2>Chapter tabs (like the app)</h2><div id="tabs"><button data-c="A">Chapter A (6)</button> <button data-c="B">Chapter B (wrapped, 5)</button> <button data-c="C">Chapter C (120)</button></div>
+<body><div id="box"><h2>Chapter tabs (like the app)</h2><div id="tabs"><button data-c="A">Chapter A (6)</button> <button data-c="B">Chapter B (wrapped, 5)</button> <button data-c="C">Chapter C (120)</button></div>
 <div id="chap"></div><h2>Single question section</h2><div id="single"></div>
-<script>
+</div><script>
+if(/box/.test(location.search)){var b=document.getElementById('box');b.style.cssText='height:100vh;overflow:auto;padding:10px';document.body.style.cssText='margin:0;padding:0;overflow:hidden';}
 var store={};
 function card(id,n){var a=document.createElement('article');a.className='qb-card';var ans=n%4;
  function draw(){var r=store[id];a.innerHTML='<div class="qb-meta"><span class="qb-num">Q'+n+'</span>'+(r!=null?'<span class="qb-origin">'+(r===ans?'answered: correct':'answered: incorrect')+'</span>':'')+'</div><p class="qb-stem">Question '+n+'</p><ol class="qb-options"></ol>'+(r!=null?'<button class="qb-toggle clr">Clear my answer</button>':'');
@@ -17,5 +18,5 @@ function card(id,n){var a=document.createElement('article');a.className='qb-card
 function show(c){var el=document.getElementById('chap');el.innerHTML='';var box=document.createElement('div');el.appendChild(box);
  var n=c==='A'?6:c==='B'?5:120;for(var i=1;i<=n;i++){var k=card(c+i,i);if(c==='B'){var w=document.createElement('div');w.appendChild(k);box.appendChild(w);}else box.appendChild(k);}}
 document.getElementById('tabs').onclick=function(e){if(e.target.dataset.c)show(e.target.dataset.c)};
-store.A1=1;store.A2=0;show('A');document.getElementById('single').appendChild(card('S1',1));
+store.A1=1;store.A2=0;store.C1=1;store.C2=0;store.C5=1;show(/box/.test(location.search)?'C':'A');document.getElementById('single').appendChild(card('S1',1));
 </script><script defer src="qprogress.js"></script></body></html>
