@@ -605,3 +605,7 @@ Chunks: new App chunk and new entry chunk, old ones left served; index.html poin
 - In the app, "Reconnect Google Drive" opened Google's window, which left the app for the browser and never returned.
 - Entry splice in Ke(): inside the app (window.HAApp) a tap opens app-drive.html, which the app opens in Chrome; silent reconnects no longer try Google's window inside the app.
 - app-drive.html gets the Drive token with Google's own sign-in in Chrome and hands it back as hematologyacademy://drive; the app (claude/android-app, run 9+) saves it where the site keeps it and reloads.
+
+## z1214: Drive reconnect page ends on one big "Back to the app" button
+- Mo (Jan 2): after picking his account, it stayed in Chrome. Chrome opens the app only from a tap, so app-drive.html now ends on a full-width Back to the app button.
+- If the page opens inside an app older than update 10, it says to update first, with the update link.
