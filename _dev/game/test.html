@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>game test</title>
+<style>body{font:15px system-ui;margin:0;padding:10px 12px 120px}.qb-card{border:1px solid #ccc;border-radius:10px;padding:8px;margin:8px 0}
+.qb-options li{padding:6px;margin:3px 0;border:1px solid #ddd;border-radius:6px;cursor:pointer;list-style:none}.qb-correct{background:#dfd}.qb-wrong{background:#fdd}
+#fakepill{position:fixed;left:12px;bottom:12px;background:#0f766e;color:#fff;border-radius:18px;padding:7px 13px}</style>
+<script>
+// a signed-in member with 60 earlier answers (some on the last three days) and one timed test
+var now = Date.now(), recs = {};
+for (var i = 0; i < 60; i++) recs['old' + i] = { c: 0, ok: i % 4 !== 0, s: i < 30 ? 'mrcp1' : 'ug', t: now - (i % 3) * 864e5 };
+localStorage.setItem('tabank.profiles.v1', JSON.stringify({ cur: 'me', profiles: { me: { name: 'me', recs: recs, tests: [{ scope: 'mrcp1', total: 20, right: 15 }] } } }));
+localStorage.setItem('sb-test-auth-token', JSON.stringify({ access_token: 't', expires_at: Math.floor(now / 1000) + 3600, user: { id: 'u1', email: 'dr.test@example.com', user_metadata: { full_name: 'Dr Test Member' } } }));
+window.ACADEMY_ADMIN = { url: 'https://mock.example', anonKey: 'k' };
+window.__calls = [];
+var of = window.fetch;
+window.fetch = function (u, o) {
+  if (String(u).indexOf('/rpc/game_sync') > 0) {
+    var p = JSON.parse(o.body).p; __calls.push(p);
+    return Promise.resolve({ ok: true, json: function () { return Promise.resolve({ a: p.a, c: p.c, t: p.t, tp: p.tp, s: p.s, rd: p.rd, rs: p.rs, streak: 3, best_streak: 3, best_day: 30, days_active: 3, today: 20, score: 0, level: 1, badges: [], at: new Date().toISOString() }); } });
+  }
+  return of.apply(this, arguments);
+};
+window.__haReadiness = { specs: [{ id: 'mrcp1', name: 'MRCP Part 1', fast: 1500, min: 3000, target: 70 }, { id: 'abh', name: 'ABIM Hematology', fast: 1000, min: 1500, target: 70, heme: 'ch' }],
+  state: function (ex) { var P = JSON.parse(localStorage.getItem('tabank.profiles.v1')).profiles.me, n = 0; for (var k in P.recs) if (ex === 'mrcp1' ? P.recs[k].s === 'mrcp1' : 0) n++; return { o: { done: n }, f: { keys: new Set() }, fastDone: n, lastTwo: [75], st: n > 30 ? 'track' : 'build' }; } };
+</script></head><body>
+<div><div style="display:flex;gap:10px"><h2>My Progress</h2><button>Back to the bank</button></div><p>Everything here is counted on this device.</p></div>
+<div id="bank"></div><div id="fakepill">Exam readiness: MRCP</div>
+<script>
+var bank = document.getElementById('bank'), h = '';
+for (var q = 0; q < 12; q++) h += '<article class="qb-card"><p class="qb-stem">Question ' + (q + 1) + '</p><ol class="qb-options" data-k="new' + q + '"><li role="button">A right</li><li role="button">B wrong</li></ol></article>';
+bank.innerHTML = h;
+bank.addEventListener('click', function (e) {
+  var li = e.target.closest('li'); if (!li) return; var ol = li.parentNode, right = li === ol.children[0];
+  [].forEach.call(ol.children, function (x) { x.removeAttribute('aria-pressed'); x.className = ''; });
+  li.setAttribute('aria-pressed', 'true'); li.className = right ? 'qb-correct' : 'qb-wrong';
+  var S = JSON.parse(localStorage.getItem('tabank.profiles.v1')); S.profiles.me.recs[ol.getAttribute('data-k')] = { c: right ? 0 : 1, ok: right, s: 'mrcp1', t: Date.now() };
+  localStorage.setItem('tabank.profiles.v1', JSON.stringify(S));
+});
+</script>
+<script src="game.js"></script>
+</body></html>

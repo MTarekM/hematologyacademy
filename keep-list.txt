@@ -3554,3 +3554,4 @@ usage-464e54a6f27a82d8.js                  # named by the served page (script sr
 qprogress-b3bc523967e308a7.js              # named by the served page (script src, qbank progress bar, z1207)
 qprogress-196c7da01936608f.js              # named by the served page (script src, qbank progress rail, z1208)
 qprogress-b3bc523967e308a7.js              # ROLLBACK - qbank progress bar before z1208
+game-21080039cc471d52.js                   # named by the served page (script src, learning score and badges, z1209)
