@@ -30,7 +30,7 @@
 // the mirror and puts the file back into Cache Storage. Nothing new leaves the device.
 //
 // BUILD is baked in at publish and must equal the build in version.json.
-const BUILD = 'z1203';
+const BUILD = 'z1204';
 const ROOT = new URL(self.registration.scope).pathname;
 const BARE = ROOT.replace(/\/$/, '');
 const SHELL = 'ha-off-shell-v1';
