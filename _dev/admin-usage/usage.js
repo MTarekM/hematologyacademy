@@ -1,4 +1,4 @@
-/* Member usage (Jan 2027). Two parts:
+/* Member usage (Jan 2027; z1205: list sits open as the second Admin card). Two parts:
    1. Every signed-in member: counts opens (the app in use after a 30-minute gap), active time
       (the app on screen and in use in the last 5 minutes, or playing audio/video or reading aloud),
       questions solved and correct on the current profile, and the device kind, Android app
@@ -27,7 +27,7 @@
     return null;
   }
   function ios() { try { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); } catch (e) { return false; } }
-  function inApp() { try { return /HAApp\//.test(navigator.userAgent || '') && !!window.HAApp; } catch (e) { return false; } }
+  function inApp() { try { return /HAApp\//.test(navigator.userAgent || '') || !!window.HAApp; } catch (e) { return false; } }
   function standalone() { try { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { return false; } }
   function device() {
     var ua = navigator.userAgent || '', pad = /iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -119,7 +119,7 @@
       + '<div class="hap-msg" data-m></div><div class="hap-box" data-b></div>'
       + '<p class="hap-note" data-n>Tap a column name to sort. Visits, time, solved questions and device are counted from the version that added this list; days active and last seen go back further. Solved and correct are from the member\'s current profile on their latest device.</p>';
     var sel = sec.querySelector('[data-p]'), f = sec.querySelector('[data-f]'), msg = sec.querySelector('[data-m]'), box = sec.querySelector('[data-b]');
-    var rows = [], key = 'seconds', dir = -1, latestApp = 0, loaded = false, cur = zNum(build());
+    var tries = 0, rows = [], key = 'seconds', dir = -1, latestApp = 0, loaded = false, cur = zNum(build());
     function say(t, k) { msg.textContent = t || ''; msg.className = 'hap-msg' + (k ? ' ' + k : ''); }
     function val(r, k) {
       if (k === 'pct') return r.answered ? r.correct / r.answered : -1;
@@ -146,7 +146,7 @@
       say(used + ' of ' + rows.length + ' members have usage counted' + (list.length > 1000 ? '; showing the first 1,000' : '') + '.', '');
     }
     function load() {
-      if (typeof window.__haAdminRpc !== 'function') { say('Open the Admin screen again.', 'err'); return; }
+      if (typeof window.__haAdminRpc !== 'function') { if (!tries++) { setTimeout(load, 1500); return; } say('Open the Admin screen again.', 'err'); return; }
       say('Loading…');
       window.__haAdminRpc('owner_usage', { p_days: +sel.value }).then(function (r) {
         if (r && r.error) throw new Error(r.error.message || String(r.error));
@@ -170,10 +170,19 @@
     var root = people.parentNode;
     fixNote(root);
     if (root.querySelector('[data-hau]')) return;
-    var anchor = root.querySelector('[data-hap-panels]');
+    /* z1205: sit inside the statistics panels as the second card, open, with the same look */
+    var wrap = root.querySelector('[data-hap-panels]'), first = wrap && wrap.firstElementChild;
     var sec = document.createElement('details'); sec.className = 'hap-sec'; sec.setAttribute('data-hau', ''); sec.setAttribute('aria-label', 'Most active members');
     panel(sec);
-    if (anchor && anchor.nextSibling) root.insertBefore(sec, anchor.nextSibling); else if (anchor) root.appendChild(sec); else root.insertBefore(sec, people);
+    if (first) {
+      wrap.insertBefore(sec, first.nextSibling);
+      try {
+        sec.style.cssText = first.style.cssText;
+        var s1 = first.querySelector('summary'), s2 = sec.querySelector('summary');
+        if (s1 && s2) s2.style.cssText = s1.style.cssText;
+      } catch (e) {}
+    } else root.insertBefore(sec, people);
+    sec.open = true;
   }
   /* the statistics note said question use stays on devices; now counts do reach this list */
   function fixNote(root) {
