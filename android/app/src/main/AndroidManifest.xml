@@ -27,6 +27,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="hematologyacademy" android:host="auth" />
+                <data android:scheme="hematologyacademy" android:host="drive" />
             </intent-filter>
         </activity>
     </application>

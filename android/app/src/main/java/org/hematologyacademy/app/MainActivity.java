@@ -97,6 +97,8 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
                 if (Store.ours(u) && u.getPath() != null && u.getPath().endsWith(".apk")) { openInChrome(u); return true; }
+                // Google Drive connects in Chrome (Google's popup doesn't work inside an app) and comes back as hematologyacademy://drive.
+                if (Store.ours(u) && u.getPath() != null && u.getPath().endsWith("app-drive.html")) { openInChrome(u); return true; }
                 if (Store.ours(u)) return false;
                 String scheme = u.getScheme() == null ? "" : u.getScheme();
                 if (("https".equals(scheme)) && AUTH_HOST.equals(u.getHost()) && u.getPath() != null && u.getPath().startsWith("/auth/v1/authorize")) {
@@ -112,6 +114,7 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 view.evaluateJavascript(DL_JS, null);
                 if (pendingAuth != null && Store.ours(Uri.parse(url))) injectAuth();
+                if (pendingDrive != null && Store.ours(Uri.parse(url))) injectDrive();
             }
         });
 
@@ -161,6 +164,7 @@ public class MainActivity extends Activity {
     // own sign-in code reads it.
     private boolean signInReturn(Intent intent) {
         Uri d = intent == null ? null : intent.getData();
+        if (d != null && "hematologyacademy".equals(d.getScheme()) && "drive".equals(d.getHost())) return driveReturn(d);
         if (d == null || !"hematologyacademy".equals(d.getScheme()) || !"auth".equals(d.getHost())) return false;
         String t = d.getEncodedFragment();
         if (t == null || !t.contains("access_token=")) t = d.getQueryParameter("t");
@@ -176,7 +180,32 @@ public class MainActivity extends Activity {
         return true;
     }
 
-    private String pendingAuth;
+    private String pendingAuth, pendingDrive;
+
+    // app-drive.html sends the Google Drive token back as hematologyacademy://drive#access_token=...&expires_in=...
+    // It is kept in the site's local storage for the site's Drive code to use, then the site is told.
+    private boolean driveReturn(Uri d) {
+        String t = d.getEncodedFragment();
+        if (t == null || !t.contains("access_token=")) return false;
+        pendingDrive = t;
+        String cur = web.getUrl();
+        if (cur != null && Store.ours(Uri.parse(cur))) injectDrive();
+        else web.loadUrl(SITE);
+        return true;
+    }
+
+    private void injectDrive() {
+        final String t = pendingDrive;
+        if (t == null) return;
+        pendingDrive = null;
+        String js = "(function(f){try{var p=new URLSearchParams(f),at=p.get('access_token'),ei=+p.get('expires_in')||3600;" +
+                "if(!at)return'missing';localStorage.setItem('ha-drive-tok',JSON.stringify({t:at,x:Date.now()+ei*1000}));" +
+                "try{window.__haDriveGot&&window.__haDriveGot()}catch(e){}return'ok'}catch(e){return'error '+e}})(" +
+                org.json.JSONObject.quote(t) + ")";
+        web.evaluateJavascript(js, r -> {
+            if (r == null || !r.contains("ok")) Toast.makeText(MainActivity.this, "Google Drive could not be connected in the app. Tap Reconnect Google Drive again.", Toast.LENGTH_LONG).show();
+        });
+    }
 
     private void injectAuth() {
         final String t = pendingAuth;
