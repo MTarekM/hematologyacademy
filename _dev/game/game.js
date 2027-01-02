@@ -242,7 +242,7 @@
   }
   function chipHTML(X) {
     var r = ringVars(X);
-    chip.setAttribute('style', r.style);
+    chip.style.setProperty('--hag-c', r.t.color); chip.style.setProperty('--hag-p', r.p + '%');
     return '<span class="hag-lv"><i>' + X.level + '</i></span><span>' + fmt(X.score) + ' pts</span>'
       + (X.streak ? '<span class="hag-f">\u{1F525}' + X.streak + '</span>' : '')
       + '<span class="hag-g">' + (X.today >= G.goal ? '\u2705' : Math.min(X.today, G.goal) + '/' + G.goal) + '</span>';
@@ -273,7 +273,7 @@
       var st = X.rs[e.id]; rows += '<div class="hag-rd">' + esc(nm) + '<span>' + p + '%' + (st === 'ready' ? ', ready' : st === 'track' ? ', on track' : '') + ' (' + p * 10 + ' pts)</span></div><div class="hag-bar"><b style="width:' + p + '%"></b></div>';
     });
     h += '<h4>Exam readiness</h4>' + (rows || '<div class="hag-small" style="margin:0">Solve questions in an exam\'s bank to start its readiness. Each exam group earns up to 1,000 points.</div>');
-    var list = allBadges(X), got = list.filter(function (b) { return X.badges[b.id]; });
+    var all = allBadges(X), got = all.filter(function (b) { return X.badges[b.id]; }), list = got.concat(all.filter(function (b) { return !X.badges[b.id]; }));
     h += '<h4>Badges: ' + got.length + ' of ' + list.length + '</h4><div class="hag-bd">'
       + list.map(function (b) { var on = !!X.badges[b.id]; return '<div class="' + (on ? '' : 'off') + '" title="' + esc(b.how) + '"><em>' + b.icon + '</em>' + esc(b.name) + (on ? '' : '<br><span style="opacity:.8">' + esc(b.how) + '</span>') + '</div>'; }).join('') + '</div>';
     h += '<h4>Prizes</h4>';
