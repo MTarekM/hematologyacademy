@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>qprogress test</title>
+<style>body{font-family:system-ui;margin:0;padding:10px;max-width:780px}.qb-card{border:1px solid #ddd;border-radius:10px;padding:10px;margin:0 0 10px}
+.qb-options li{padding:6px;cursor:pointer}.qb-origin{border:1px solid #999;border-radius:10px;padding:1px 8px;font-size:12px}
+.qb-options li.qb-correct:after{content:" ✓";color:teal}.qb-options li.qb-wrong:after{content:" ✗";color:#b00020}</style></head>
+<body><h2>Chapter tabs (like the app)</h2><div id="tabs"><button data-c="A">Chapter A (6)</button> <button data-c="B">Chapter B (wrapped, 5)</button> <button data-c="C">Chapter C (120)</button></div>
+<div id="chap"></div><h2>Single question section</h2><div id="single"></div>
+<script>
+var store={};
+function card(id,n){var a=document.createElement('article');a.className='qb-card';var ans=n%4;
+ function draw(){var r=store[id];a.innerHTML='<div class="qb-meta"><span class="qb-num">Q'+n+'</span>'+(r!=null?'<span class="qb-origin">'+(r===ans?'answered: correct':'answered: incorrect')+'</span>':'')+'</div><p class="qb-stem">Question '+n+'</p><ol class="qb-options"></ol>'+(r!=null?'<button class="qb-toggle clr">Clear my answer</button>':'');
+  var ol=a.querySelector('ol');for(var i=0;i<4;i++){var li=document.createElement('li');li.setAttribute('role','button');li.setAttribute('aria-pressed',String(r===i));
+  if(r!=null&&i===ans)li.className='qb-correct';else if(r===i)li.className='qb-wrong';li.innerHTML='<span class="qb-letter">'+'ABCD'[i]+'.</span><span>Option '+i+'</span>'+(r===i?'<span class="qb-mark">'+(i===ans?' (your answer: correct)':' (your answer: incorrect)')+'</span>':'');
+  (function(i){li.onclick=function(){if(store[id]==null){store[id]=i;draw();}}})(i);ol.appendChild(li);}
+  var c=a.querySelector('.clr');if(c)c.onclick=function(){delete store[id];draw();};}
+ draw();return a;}
+function show(c){var el=document.getElementById('chap');el.innerHTML='';var box=document.createElement('div');el.appendChild(box);
+ var n=c==='A'?6:c==='B'?5:120;for(var i=1;i<=n;i++){var k=card(c+i,i);if(c==='B'){var w=document.createElement('div');w.appendChild(k);box.appendChild(w);}else box.appendChild(k);}}
+document.getElementById('tabs').onclick=function(e){if(e.target.dataset.c)show(e.target.dataset.c)};
+store.A1=1;store.A2=0;show('A');document.getElementById('single').appendChild(card('S1',1));
+</script><script defer src="qprogress.js"></script></body></html>
