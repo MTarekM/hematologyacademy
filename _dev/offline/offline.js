@@ -262,6 +262,29 @@
     }
   }
 
+  /* Jan 2: an Android app report showed the start page never stored in Cache Storage (the
+     worker's own copy failed in the app's web view), so with no network the worker had nothing
+     to open. Once every other core file of this build is stored, the page stores its own start
+     page too, only when the server's page is this same build. */
+  async function ensurePage(p) {
+    try {
+      if (!p || !p.groups || !p.groups.core || navigator.onLine === false) return;
+      var have = await storedKeys();
+      if (have[PAGE_KEY]) return;
+      for (var it of p.groups.core) if (it.key !== PAGE_KEY && !have[it.key]) return;
+      var mine = ""; try { var mm = document.querySelector('meta[name="ha-build"]'); mine = (mm && mm.content) || ""; } catch (e) {}
+      var res = await fetch(ROOTP + "index.html?_=" + Date.now(), { cache: "no-store", headers: { "x-ha-offline": "1" } });
+      if (!res.ok) return;
+      var html = await res.text();
+      var m = /<meta name="ha-build" content="([^"]+)"/.exec(html);
+      if (!m || !mine || m[1] !== mine || (p.build && m[1] !== p.build)) return;
+      var buf = new TextEncoder().encode(html), type = "text/html; charset=utf-8";
+      var c = await caches.open(SHELL);
+      await c.put(PAGE_KEY, new Response(buf.slice(0), { status: 200, headers: { "content-type": type } }));
+      if (hasIDB()) { try { await mPut(PAGE_KEY, buf.buffer, type); } catch (e) {} }
+    } catch (e) {}
+  }
+
   /* ---------- background save of the core ---------- */
   async function grant() { try { return window.__haOfflineGrant ? await window.__haOfflineGrant() : null; } catch (e) { return null; } }
   function saveData() { try { return !!(navigator.connection && navigator.connection.saveData); } catch (e) { return false; } }
@@ -286,8 +309,9 @@
       var done = false;
       try { done = localStorage.getItem("ha-off-core") === mark + "|" + names.length; } catch (e) {}
       var complete = names.every(function (n) { return s.groups[n].have === s.groups[n].n; });
-      if (done && complete) return;
+      if (done && complete) { await ensurePage(p); return; }
       var r = await save(p, names, { workers: 2, prune: true, progress: function () { render(); } });
+      await ensurePage(p);
       if (!r.failed.length) { try { localStorage.setItem("ha-off-core", mark + "|" + names.length); } catch (e) {} }
       try { if (r.failed.length) localStorage.setItem("ha-off-failed", "1"); else localStorage.removeItem("ha-off-failed"); } catch (e) {}
       try { var lg = await logNow(); if (lg && lg.n >= 20 && lg.pg) LOST = null; } catch (e) {}
