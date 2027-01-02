@@ -3,7 +3,8 @@
    The percentage (correct out of answered) updates as the member answers, re-answers or
    clears an answer, because it is read from the question cards the app itself draws, and
    those come from the member's saved answers (profile store), so it is right on first open.
-   Also colours the tick green and the cross red on each answered question.
+   A slim rail fixed on the right edge repeats the bar for the chapter in view, so it stays
+   visible while scrolling (z1208). Also colours the tick green and the cross red on each answered question.
    No changes to the app's own elements beyond one data attribute on the "answered" chip;
    the bar is a sibling placed before the chapter's first question. Source: _dev/qprogress. */
 (function () {
@@ -21,7 +22,7 @@
     + '.qb-origin[data-hapb-ok="1"]{color:#fff!important;background:var(--hapb-ok)!important;border-color:var(--hapb-ok)!important}'
     + '.qb-origin[data-hapb-ok="0"]{color:#fff!important;background:var(--hapb-bad)!important;border-color:var(--hapb-bad)!important}'
     + '.qb-origin[data-hapb-ok="1"]:before{content:"\\2714  "}.qb-origin[data-hapb-ok="0"]:before{content:"\\2718  "}'
-    + '.hapb{position:sticky;top:0;z-index:4;margin:0 0 12px;padding:9px 11px 8px;border-radius:12px;'
+    + '.hapb{position:relative;margin:0 0 12px;padding:9px 11px 8px;border-radius:12px;'
     + 'background:var(--surface,#fff);border:1px solid var(--ds-hairline,#e0e4ea);box-shadow:0 2px 8px rgba(0,0,0,.07);'
     + 'font-size:13px;color:var(--ds-ink,inherit);-webkit-user-select:none;user-select:none}'
     + '.hapb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px}'
@@ -34,14 +35,26 @@
     + '.hapb-seg i.ok{background:var(--hapb-ok)}.hapb-seg i.bad{background:var(--hapb-bad)}'
     + '.hapb-seg i.cur{outline:2px solid var(--ds-ink,#333);outline-offset:1px}'
     + '.hapb-sub{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 0;font-size:12px;opacity:.9}'
-    + '.hapb-sub .g{color:var(--hapb-ok);font-weight:700}.hapb-sub .r{color:var(--hapb-bad);font-weight:700}';
+    + '.hapb-sub .g{color:var(--hapb-ok);font-weight:700}.hapb-sub .r{color:var(--hapb-bad);font-weight:700}'
+    + '.hapr{position:fixed;right:3px;top:72px;bottom:210px;z-index:2147483000;width:34px;display:none;flex-direction:column;align-items:center;gap:4px;'
+    + 'padding:5px 0;border-radius:17px;background:var(--surface,#fff);border:1px solid var(--ds-hairline,#e0e4ea);box-shadow:0 2px 10px rgba(0,0,0,.14);'
+    + 'font:700 11px/1.1 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ds-ink,#222);-webkit-user-select:none;user-select:none;touch-action:manipulation}'
+    + 'html.hapr-on .hapr{display:flex}'
+    + '@media (max-width:820px){html.hapr-on body{padding-right:38px!important}}'
+    + '.hapr-pct{font-size:11.5px;font-weight:800;text-align:center;letter-spacing:-.3px}'
+    + '.hapr-seg{flex:1 1 auto;width:12px;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-height:40px}'
+    + '.hapr-seg i{flex:1 1 0;min-height:1px;border-radius:3px;background:var(--hapb-todo);transition:background .2s}'
+    + '.hapr-seg.dense{gap:0}.hapr-seg.dense i{border-radius:0}'
+    + '.hapr-seg i.ok{background:var(--hapb-ok)}.hapr-seg i.bad{background:var(--hapb-bad)}'
+    + '.hapr-seg i.here{box-shadow:0 0 0 2px var(--ds-ink,#333)}'
+    + '.hapr-n{font-size:10px;font-weight:600;opacity:.8;text-align:center;line-height:1.15}';
   var st = document.createElement('style'); st.id = 'ha-qprogress-css'; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
 
   var bars = [];   // {el, cards, root}
   var timer = 0, busy = false;
 
-  function isQ(card) { return card.querySelector('ol.qb-options') && !card.closest('.hxs-q,[role="dialog"],.hapb'); }
+  function isQ(card) { return card.querySelector('ol.qb-options') && !card.closest('.hxs-q,[role="dialog"],[data-hapb]'); }
   function shown(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
   function state(card) {
     var li = card.querySelector('ol.qb-options > li[aria-pressed="true"]');
@@ -69,8 +82,9 @@
     for (var i = 0; i < cards.length; i++) { var s = state(cards[i]); sts.push(s); if (s > 0) ok++; else if (s < 0) bad++; }
     var done = ok + bad, total = cards.length, pct = done ? Math.round(100 * ok / done) : 0;
     var sig = sts.join(',');
+    bar.__d = { sts: sts, ok: ok, bad: bad, done: done, total: total, pct: pct };
     if (bar.__sig === sig) return;
-    bar.__sig = sig;
+    bar.__sig = sig; rail.__sig = '';
     var seg = bar.querySelector('.hapb-seg');
     seg.classList.toggle('dense', total > 80);
     while (seg.children.length > total) seg.removeChild(seg.lastChild);
@@ -96,13 +110,63 @@
       var seg = e.currentTarget, rec = seg.getBoundingClientRect(), b = bars.find(function (x) { return x.el === el; });
       if (!b || !b.cards.length) return;
       var i = Math.min(b.cards.length - 1, Math.max(0, Math.floor((e.clientX - rec.left) / rec.width * b.cards.length)));
-      var card = b.cards[i], top = card.getBoundingClientRect().top + window.scrollY - el.offsetHeight - 10;
-      try { window.scrollTo({ top: top, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, top); }
+      go(b.cards[i]);
       var cur = seg.querySelector('i.cur'); if (cur) cur.classList.remove('cur');
       if (seg.children[i]) seg.children[i].classList.add('cur');
     });
     return el;
   }
+
+  function go(card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { card.scrollIntoView(true); } }
+
+  /* right-edge rail: the chapter in view */
+  var rail = document.createElement('div'), active = null, raf = 0;
+  rail.className = 'hapr'; rail.setAttribute('data-hapb', '');
+  rail.innerHTML = '<div class="hapr-pct"></div><div class="hapr-seg" role="img"></div><div class="hapr-n"></div>';
+  var rseg = rail.querySelector('.hapr-seg');
+  rseg.addEventListener('click', function (e) {
+    if (!active || !active.cards.length) return;
+    var r = rseg.getBoundingClientRect(), n = active.cards.length;
+    go(active.cards[Math.min(n - 1, Math.max(0, Math.floor((e.clientY - r.top) / r.height * n)))]);
+  });
+  function pick() {
+    var vh = window.innerHeight || 800, best = null, bv = 0;
+    for (var i = 0; i < bars.length; i++) {
+      var r = bars[i].root.getBoundingClientRect(), v = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      if (v > bv) { bv = v; best = bars[i]; }
+    }
+    return bv > 80 ? best : null;
+  }
+  function railDraw() {
+    raf = 0;
+    var b = pick();
+    if (b !== active) { active = b; rail.__sig = ''; }
+    document.documentElement.classList.toggle('hapr-on', !!b);
+    if (!b || !b.el.__d) return;
+    var d = b.el.__d, sig = d.sts.join(','), i;
+    if (rail.__sig !== sig) {
+      rail.__sig = sig;
+      rseg.classList.toggle('dense', d.total > 60);
+      while (rseg.children.length > d.total) rseg.removeChild(rseg.lastChild);
+      while (rseg.children.length < d.total) rseg.appendChild(document.createElement('i'));
+      for (i = 0; i < d.total; i++) rseg.children[i].className = d.sts[i] > 0 ? 'ok' : d.sts[i] < 0 ? 'bad' : '';
+      var pe = rail.querySelector('.hapr-pct');
+      pe.textContent = d.done ? d.pct + '%' : '0%';
+      pe.style.color = !d.done ? '' : d.pct >= 60 ? 'var(--hapb-ok)' : 'var(--hapb-bad)';
+      rail.querySelector('.hapr-n').innerHTML = d.done + '<br>/' + d.total;
+      rseg.setAttribute('aria-label', 'Chapter progress: ' + d.ok + ' correct, ' + d.bad + ' incorrect, ' + (d.total - d.done) + ' not answered. Tap to jump to a question.');
+      rail.__here = -1;
+    }
+    /* mark the question at the middle of the screen */
+    var mid = (window.innerHeight || 800) / 2, here = -1;
+    for (i = 0; i < b.cards.length; i++) { var r = b.cards[i].getBoundingClientRect(); if (r.bottom >= mid) { here = r.top <= mid ? i : Math.max(0, i - 1); break; } }
+    if (here !== rail.__here) {
+      var old = rseg.querySelector('i.here'); if (old) old.classList.remove('here');
+      if (here >= 0 && rseg.children[here]) rseg.children[here].classList.add('here');
+      rail.__here = here;
+    }
+  }
+  function railSoon() { if (!raf) raf = requestAnimationFrame(railDraw); }
 
   function colourChips() {
     var ch = document.querySelectorAll('article.qb-card .qb-origin');
@@ -130,6 +194,8 @@
       });
       for (var i = 0; i < bars.length; i++) if (keep.indexOf(bars[i]) < 0 && bars[i].el.parentNode) bars[i].el.parentNode.removeChild(bars[i].el);
       bars = keep;
+      if (!rail.parentNode) document.body.appendChild(rail);
+      railDraw();
     } catch (e) {}
     try { mo.takeRecords(); } catch (e) {}
     busy = false;
@@ -141,7 +207,7 @@
     for (var i = 0; i < list.length; i++) {
       var t = list[i].target;
       if (t.nodeType !== 1) t = t.parentNode;
-      if (t && t.closest && t.closest('.hapb')) continue;
+      if (t && t.closest && t.closest('[data-hapb]')) continue;
       if (list[i].type === 'attributes' && list[i].attributeName === 'data-hapb-ok') continue;
       soon(); return;
     }
@@ -151,6 +217,8 @@
     update();
     window.addEventListener('ha-open-tab', soon);
     window.addEventListener('qb-packs', soon);
+    document.addEventListener('scroll', railSoon, { capture: true, passive: true });
+    window.addEventListener('resize', railSoon);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
