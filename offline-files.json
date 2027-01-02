@@ -1,6 +1,6 @@
 {
 "v":1,
-"build":"z1209",
+"build":"z1210",
 "note":"Files the offline copy needs besides meta.json parts. Rebuild with _dev/offline/build.py --manifest when the page, entry or app chunk names new files.",
 "shell":[
 {
@@ -592,8 +592,8 @@
 "sz":2335
 },
 {
-"p":"qprogress-196c7da01936608f.js",
-"sz":13687
+"p":"qprogress-b6afdae066bd7b07.js",
+"sz":14354
 },
 {
 "p":"readiness-933598cd7b4b63ff.js",
