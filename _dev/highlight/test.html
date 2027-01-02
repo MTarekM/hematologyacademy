@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="qb-protect">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Highlighter test page</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;max-width:760px}
+html.qb-protect :not(input):not(textarea):not(select):not([contenteditable=true]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.qb-card{border:1px solid #ccc;border-radius:12px;padding:16px;margin:0 0 16px}
+.qb-stem{white-space:pre-line;margin:0 0 8px}
+.qb-options{list-style:none;padding:0;margin:0}
+.qb-options li{display:flex;gap:10px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.qb-options li.qb-correct{background:#e0f5ef}
+#log{white-space:pre-wrap;font:12px/1.4 monospace;background:#f4f4f4;padding:8px;border-radius:8px}
+iframe{width:100%;height:220px;border:1px solid #ccc;border-radius:8px}
+</style>
+<script>
+/* fake signed-in member, fake database */
+localStorage.setItem('sb-test-auth-token', JSON.stringify({ access_token: 't', expires_at: Math.floor(Date.now() / 1000) + 86400, user: { id: 'test-user-1' } }));
+window.ACADEMY_ADMIN = { url: 'https://db.invalid', anonKey: 'k' };
+window.__srv = {}; window.__calls = 0;
+window.fetch = function (u, o) {
+  window.__calls++;
+  var b = JSON.parse(o.body), rows = [];
+  b.p_up.forEach(function (r) { if (r.z) { if (__srv[r.i]) __srv[r.i].z = true; } else __srv[r.i] = Object.assign({}, r, { z: false }); });
+  for (var k in __srv) rows.push(Object.assign({ i: k }, __srv[k]));
+  return Promise.resolve({ ok: true, json: function () { return Promise.resolve({ rows: rows, until: new Date().toISOString(), more: false }); } });
+};
+document.addEventListener('selectstart', function (e) { e.preventDefault(); }, true);
+document.addEventListener('contextmenu', function (e) { e.preventDefault(); }, true);
+</script>
+</head>
+<body>
+<h2>Question</h2>
+<div class="qb-card">
+  <p class="qb-stem">A 34-year-old woman has fatigue and a <b id="w1">microcytic</b> anaemia. Her ferritin is 6 ng/mL and the <b id="w2">RDW</b> is raised.</p>
+  <ol class="qb-options" id="opts">
+    <li role="button" id="o1"><span class="qb-letter">A.</span><span id="o1t">Iron deficiency</span></li>
+    <li role="button" id="o2"><span class="qb-letter">B.</span><span id="o2t">Thalassaemia trait</span></li>
+    <li role="button" id="o3"><span class="qb-letter">C.</span><span id="o3t">Anaemia of inflammation</span></li>
+  </ol>
+</div>
+<h2>Lecture</h2>
+<p id="lec1">Hepcidin is made by the liver and <b id="d1">blocks</b> ferroportin, so iron stays inside <b id="d2">enterocytes</b> and macrophages. Inflammation raises hepcidin through interleukin 6.</p>
+<p id="lec2">Oral iron is taken on alternate days because one dose raises hepcidin for about 24 hours.</p>
+<iframe id="fr" srcdoc="<!doctype html><html><body style='font:16px/1.5 system-ui;padding:10px'><h3>High-yield: iron</h3><p>Transferrin saturation below <b id='fw'>16</b> percent supports iron deficiency.</p></body></html>"></iframe>
+<h3>Log</h3>
+<div id="log"></div>
+<script>
+document.getElementById('opts').addEventListener('click', function (e) {
+  var li = e.target.closest('li'); if (!li || li.classList.contains('qb-correct')) return;
+  li.classList.add('qb-correct'); var s = document.createElement('span'); s.textContent = ' Your answer'; li.appendChild(s);
+  window.__answered = (window.__answered || 0) + 1;
+});
+setInterval(function () {
+  var st = JSON.parse(localStorage.getItem('ha-hl.v1.test-user-1') || '{"r":{}}'), recs = [];
+  for (var k in st.r) { var r = st.r[k]; recs.push(r.z ? k + ' removed' : JSON.stringify(r.q) + ' colour ' + r.c + (r.x ? ' ctx' : '')); }
+  var reg = CSS.highlights ? [].concat.apply([], Array.from(CSS.highlights.keys()).map(function (k) { return k + ':' + CSS.highlights.get(k).size; })) : ['no highlight API'];
+  var fr = document.getElementById('fr').contentWindow, fReg = fr && fr.CSS && fr.CSS.highlights ? Array.from(fr.CSS.highlights.keys()).map(function (k) { return k + ':' + fr.CSS.highlights.get(k).size; }) : [];
+  document.getElementById('log').textContent = 'answered clicks: ' + (window.__answered || 0) + '\npainted (page): ' + reg.join(' ') + '\npainted (frame): ' + fReg.join(' ') +
+    '\nsaved: ' + recs.length + '\n' + recs.join('\n') + '\nserver rows: ' + Object.keys(__srv).length + ', syncs: ' + __calls + ', pending: ' + Object.keys(st.d || {}).length;
+}, 500);
+</script>
+<script src="./highlight.js"></script>
+</body>
+</html>
