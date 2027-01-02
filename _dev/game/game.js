@@ -246,7 +246,8 @@
   }
   function social(act, el) {
     if (ST.busy) return;
-    var p;
+    var p, a = document.activeElement;
+    if (a && a.tagName === 'INPUT' && a.closest('.hag-join')) { ST.draft = a.value; a.blur(); }
     if (act === 'join') {
       var inp = el.closest('.hag-card').querySelector('.hag-join input'), nk = (inp ? inp.value : ST.draft).trim();
       if (nk.length < 3) { ST.msg = WHY.length; refresh(false); return; }
